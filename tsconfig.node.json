@@ -1,6 +1,7 @@
 {
-  // The build, the tests and their helpers run in Node and see its types, but
-  // are otherwise checked as the client is.
+  // The build, the options of the TypeScript reference, the tests and their
+  // helpers run in Node and see its types, but are otherwise checked as the
+  // client is.
   "extends": "./tsconfig.client.json",
   "compilerOptions": {
     "target": "es2024",
@@ -8,6 +9,6 @@
     "types": ["node"],
     "tsBuildInfoFile": "node_modules/.tmp/tsconfig.node.tsbuildinfo"
   },
-  "include": ["srcts/build", "srcts/stubs", "srcts/testing", "srcts/**/*.test.ts", "srcts/**/*.test.tsx", "*.config.ts"],
+  "include": ["srcts/build", "srcts/docs", "srcts/stubs", "srcts/testing", "srcts/**/*.test.ts", "srcts/**/*.test.tsx", "*.config.ts"],
   "exclude": []
 }

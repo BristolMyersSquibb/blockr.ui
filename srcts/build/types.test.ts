@@ -124,6 +124,38 @@ afterEach(() => undefined);
   expect(output?.imports.map(({ path }) => path).sort()).toEqual(["happy-dom/lib/config/HTMLElementConfig.js", "node:util", "vitest"]);
 }, 60_000);
 
+test("writes the options of the reference as `@blockr/ui/docs`, leaving TypeDoc, typedoc-plugin-markdown and Node's own modules imports", async () => {
+  await write(root, {
+    "srcts/docs/index.ts": `import { basename } from "node:path";
+import { Converter } from "typedoc";
+import { MarkdownPageEvent } from "typedoc-plugin-markdown";
+
+export function names(): string[] {
+  return [basename("docs/index.ts"), Converter.EVENT_RESOLVE_END, MarkdownPageEvent.BEGIN];
+}
+`,
+  });
+
+  const written = await types(root);
+
+  expect(written.filter((file) => file.startsWith("inst/types/docs/"))).toEqual(["inst/types/docs/index.d.ts", "inst/types/docs/index.js"]);
+  expect(await readFile(join(root, "inst/types/docs/index.d.ts"), "utf8")).toContain("export declare function names(): string[];");
+
+  // The bundle imports the TypeDoc and the typedoc-plugin-markdown of the
+  // package that writes its reference, rather than copies of them.
+  const result = await esbuild.build({
+    entryPoints: [join(root, "inst/types/docs/index.js")],
+    bundle: true,
+    external: ["*"],
+    format: "esm",
+    metafile: true,
+    write: false,
+    logLevel: "silent",
+  });
+  const [output] = Object.values(result.metafile.outputs);
+  expect(output?.imports.map(({ path }) => path).sort()).toEqual(["node:path", "typedoc", "typedoc-plugin-markdown"]);
+}, 60_000);
+
 test("names React and React Aria's three packages as the peers of the package, at the versions that blockr.ui's files hold", async () => {
   const manifest = JSON.parse(await readFile(join(repo, "inst/types/package.json"), "utf8")) as typeof TYPES_PACKAGE;
   const versions = await Promise.all(
