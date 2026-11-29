@@ -7,24 +7,38 @@
 import { find } from "./inputs.ts";
 import { step } from "./react.ts";
 
-// The dialog that is open.
+/**
+ * The dialog that is open, anywhere on the page.
+ * It throws where no dialog is open.
+ */
 export function openDialog(): HTMLElement {
   return find(document, '[role="dialog"]');
 }
 
-// The menu that is open, by its label.
+/**
+ * The menu that is open, by its label.
+ * It throws where no such menu is open.
+ */
 export function openMenu(label: string): HTMLElement {
   return find(document, `[role="menu"][aria-label="${label}"]`);
 }
 
-// The item of the menu, or of one of its groups, whose label is the one given.
+/**
+ * The item of the menu, or of one of its groups, whose label is the one given.
+ * An item's label is what its slot "label" holds, as React Aria names the item
+ * by it, and otherwise the item's text.
+ * It throws where the menu holds no such item.
+ */
 export function menuItem(menu: ParentNode, label: string): HTMLElement {
   const found = [...menu.querySelectorAll<HTMLElement>('[role="menuitem"]')].find((item) => itemLabel(item) === label);
   if (found === undefined) throw new Error(`Found no menu item ${label}.`);
   return found;
 }
 
-// The label of each item of the menu, or of one of its groups, in order.
+/**
+ * The label of each item of the menu, or of one of its groups, in order, as
+ * `menuItem()` reads it.
+ */
 export function menuItems(menu: ParentNode): string[] {
   return [...menu.querySelectorAll('[role="menuitem"]')].map(itemLabel);
 }
@@ -36,8 +50,10 @@ function itemLabel(item: Element): string {
   return ((id === "" ? null : item.ownerDocument.getElementById(id)) ?? item).textContent.trim();
 }
 
-// The texts that name the item's description and shortcut to assistive
-// technology, through its aria-describedby, in order.
+/**
+ * The texts that name the item's description and shortcut to assistive
+ * technology, through its aria-describedby, in order.
+ */
 export function itemDescribed(item: Element): string[] {
   return (item.getAttribute("aria-describedby") ?? "")
     .split(" ")
@@ -45,7 +61,10 @@ export function itemDescribed(item: Element): string[] {
     .filter((text) => text !== "");
 }
 
-// The group of the menu under the title given.
+/**
+ * The group of the menu under the title given.
+ * It throws where the menu holds no such group.
+ */
 export function menuGroup(menu: ParentNode, title: string): HTMLElement {
   const found = [...menu.querySelectorAll<HTMLElement>('[role="group"]')].find((group) => {
     const heading = group.ownerDocument.getElementById(group.getAttribute("aria-labelledby") ?? "");
@@ -55,7 +74,7 @@ export function menuGroup(menu: ParentNode, title: string): HTMLElement {
   return found;
 }
 
-// Whether the element sits in a part of the page that a modal made inert.
+/** Whether the element sits in a part of the page that a modal made inert. */
 export function inert(el: Element): boolean {
   for (let node: Element | null = el; node !== null; node = node.parentElement) {
     if (node.hasAttribute("inert") || (node instanceof HTMLElement && node.inert)) return true;
@@ -63,15 +82,18 @@ export function inert(el: Element): boolean {
   return false;
 }
 
-// The text of the tooltip that shows, or null while none shows.
+/** The text of the tooltip that shows, or null while none shows. */
 export function shownTip(): string | null {
   return document.querySelector('[role="tooltip"]')?.textContent ?? null;
 }
 
-// The text of the tooltip that shows as the keyboard's focus moves to the
-// element, which React Aria shows at once, or null where none shows.
-// The keyboard's Tab moves the focus there, so that React Aria counts the
-// focus as the keyboard's.
+/**
+ * The text of the tooltip that shows as the keyboard's focus moves to the
+ * element, which React Aria shows at once, or null where none shows.
+ * The keyboard's Tab moves the focus there, so that React Aria counts the
+ * focus as the keyboard's.
+ * It moves the focus through `step()`.
+ */
 export async function tipOnFocus(el: HTMLElement): Promise<string | null> {
   await step(() => {
     el.ownerDocument.dispatchEvent(new KeyboardEvent("keydown", { key: "Tab", bubbles: true }));
@@ -80,17 +102,23 @@ export async function tipOnFocus(el: HTMLElement): Promise<string | null> {
   return shownTip();
 }
 
-// Moves the pointer onto the element, as a mouse does, so that React Aria
-// counts what the user does next as the pointer's, and hears the element as
-// hovered.
+/**
+ * Moves the pointer onto the element, as a mouse does, so that React Aria
+ * counts what the user does next as the pointer's, and hears the element as
+ * hovered.
+ */
 export function pointTo(el: Element): void {
   el.dispatchEvent(new PointerEvent("pointermove", { bubbles: true, pointerType: "mouse" }));
   el.dispatchEvent(new PointerEvent("pointerover", { bubbles: true, pointerType: "mouse" }));
 }
 
-// Presses the element with the mouse's main button and lets it go, as a
-// browser fires the events of the pointer and then the click.
-// React Aria takes click() for a virtual press and moves the focus later.
+/**
+ * Presses the element with the mouse's main button and lets it go, as a
+ * browser fires the events of the pointer and then the click, through
+ * `step()`.
+ * The element's own click() differs: React Aria takes it for a virtual press,
+ * and moves the focus later.
+ */
 export async function pointerPress(el: HTMLElement): Promise<void> {
   const pointer = { bubbles: true, cancelable: true, composed: true, pointerId: 1, pointerType: "mouse", isPrimary: true, button: 0 };
   await step(() => {

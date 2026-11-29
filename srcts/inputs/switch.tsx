@@ -1,15 +1,5 @@
-// The switch of blockr.ui: React Aria's SwitchField and SwitchButton,
-// drawn as one (https://react-aria.adobe.com/Switch), drawn with the theme variables, after
-// the Switch of React Aria's Tailwind starter kit
-// (https://github.com/adobe/react-spectrum/blob/react-aria-components%401.22.1/starters/tailwind/src/Switch.tsx).
-// It takes what that takes: the props of React Aria's parts, and the
-// description and the error message that the starter kit adds.
-// It holds its label as its children.
-//
-// Given `bound`, it shows and edits the boolean that the `bound` gives, as
-// blockr.ui's other inputs do (./inputs.tsx).
-// It submits the user's pick at once, and says below itself why the submit
-// was refused, where it was.
+// The switch of blockr.ui: React Aria's SwitchField and SwitchButton, drawn as
+// one with the theme variables.
 
 import type { ReactElement, ReactNode } from "react";
 import { composeRenderProps, SwitchButton, SwitchField } from "react-aria-components";
@@ -17,16 +7,36 @@ import type { SwitchFieldProps, ValidationResult } from "react-aria-components";
 import type { Bound } from "./bound.ts";
 import { Description, FieldError, Refusal } from "./inputs.tsx";
 
+/** The props of `Switch`: those of React Aria's SwitchField, and the ones below. */
 export interface SwitchProps extends Omit<SwitchFieldProps, "children"> {
-  // Its label.
+  /** The label, which the switch shows beside its track. */
   readonly children?: ReactNode;
-  // What the starter kit adds.
+  /** The description below the switch, which the starter kit adds. */
   readonly description?: string;
+  /**
+   * What the switch says below itself while it is invalid, which the starter
+   * kit adds: a text, or a function that gives the text from React Aria's
+   * result of the validation.
+   */
   readonly errorMessage?: string | ((validation: ValidationResult) => string);
-  // The value that it shows and submits.
+  /** The boolean that the switch shows and submits. */
   readonly bound?: Bound;
 }
 
+/**
+ * The switch of blockr.ui: React Aria's SwitchField and SwitchButton
+ * (https://react-aria.adobe.com/Switch), drawn as one with the theme
+ * variables, after the Switch of React Aria's Tailwind starter kit
+ * (https://github.com/adobe/react-spectrum/blob/react-aria-components%401.22.1/starters/tailwind/src/Switch.tsx).
+ * It holds its label as its children.
+ * Where it is on, its track takes the brand colour, and its handle slides to
+ * the right.
+ *
+ * Given `bound`, it shows and edits the boolean that its `bound` gives, as
+ * blockr.ui's other inputs do.
+ * It submits the user's pick at once, and says below itself why the submit
+ * was refused, where it was.
+ */
 export function Switch({ bound, onChange, ...props }: SwitchProps): ReactElement {
   if (bound === undefined) return <Drawn {...props} onChange={onChange} />;
   return (

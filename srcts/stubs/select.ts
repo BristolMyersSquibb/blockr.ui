@@ -3,20 +3,25 @@
 // the ComboBox's field, or the Select's button, by its label, opens its list,
 // picks an item of the list and removes a chip of the ComboBox's field, by
 // what the user reads.
-// React Aria draws the list in a portal at the end of the page's body, which
-// the field or the button names in aria-controls while the list is open.
 // The ComboBox keeps the focus in its field while its list is open, and the
 // Select moves it into the list, so a key that closes the list goes to the
 // element that has the focus.
 
 import { press } from "./inputs.ts";
 
-// What lets React draw what the user did, as step() of ./react.ts does in a
-// test of a React component.
+/**
+ * What lets React draw what the user did, as `step()` does in a test of a
+ * React component.
+ * Each helper of a select that acts takes one, and acts through it.
+ */
 export type Act = (fn: () => void) => Promise<void>;
 
-// The labels of the rows of the select's list, which it opens and closes
-// again.
+/**
+ * The labels of the rows of the select's list, which it opens by a click of
+ * the field and closes again by Escape.
+ * Its `field` is a `ComboBox`'s field, as `labelled()` finds it, or a
+ * `Select`'s button, as `selectButton()` finds it.
+ */
 export async function listed(field: HTMLElement, act: Act): Promise<string[]> {
   await act(() => {
     field.click();
@@ -28,8 +33,13 @@ export async function listed(field: HTMLElement, act: Act): Promise<string[]> {
   return rows;
 }
 
-// Opens the select's list and clicks the rows of the labels given, as a user
-// picks them, and closes the list of several again, as it submits its picks.
+/**
+ * Opens the select's list and clicks the rows of the labels given, as a user
+ * picks them, and closes the list of several again, as it submits its picks.
+ * Its `field` is a `ComboBox`'s field, as `labelled()` finds it, or a
+ * `Select`'s button, as `selectButton()` finds it.
+ * It throws where the list holds no row of a label given.
+ */
 export async function picked(field: HTMLElement, act: Act, ...labels: string[]): Promise<void> {
   await act(() => {
     field.click();
@@ -54,8 +64,11 @@ function focused(field: HTMLElement): HTMLElement {
   return active instanceof HTMLElement && (active === field || list?.contains(active) === true) ? active : field;
 }
 
-// The button of the Select whose label is the text given, in `el`, which
-// React Aria names by the pick it shows and by the label.
+/**
+ * The button of the `Select` whose label is the text given, in `el`, which
+ * React Aria names by the pick it shows and by the label.
+ * It throws where `el` holds no such select.
+ */
 export function selectButton(el: ParentNode, label: string): HTMLButtonElement {
   const found = [...el.querySelectorAll('button[aria-haspopup="listbox"]')].find((button) =>
     (button.getAttribute("aria-labelledby") ?? "").split(" ").some((id) => byId(button, id)?.textContent.trim() === label),
@@ -64,15 +77,20 @@ export function selectButton(el: ParentNode, label: string): HTMLButtonElement {
   return found;
 }
 
-// What the Select's button shows: the pick, the picks of several, or the
-// placeholder.
+/**
+ * What the `Select`'s button shows: the pick, the picks of several, or the
+ * placeholder.
+ */
 export function selectShows(button: HTMLElement): string {
   const [id] = (button.getAttribute("aria-labelledby") ?? "").split(" ");
   return byId(button, id ?? "")?.textContent.trim() ?? "";
 }
 
-// The text field that the label of the text given names, through its for
-// attribute or by holding it, in `el`, such as the field of a select.
+/**
+ * The text field that the label of the text given names, through its for
+ * attribute or by holding it, in `el`, such as the field of a select.
+ * It throws where `el` holds no such field.
+ */
 export function labelled(el: ParentNode, label: string): HTMLInputElement {
   const found = [...el.querySelectorAll("label")].find((l) => l.textContent.trim() === label);
   const field = found === undefined ? null : (byId(found, found.htmlFor) ?? found.querySelector("input"));
@@ -80,14 +98,25 @@ export function labelled(el: ParentNode, label: string): HTMLInputElement {
   return field;
 }
 
-// The list of the select's rows while its list is open.
+/**
+ * The list of the select's rows while its list is open, and null while it is
+ * closed.
+ * React Aria draws the list in a portal at the end of the page's body, which
+ * the field or the button names in aria-controls while the list is open.
+ */
 export function listFromField(field: HTMLElement): HTMLElement | null {
   const id = field.getAttribute("aria-controls");
   return id === null ? null : byId(field, id);
 }
 
-// The labels of the rows that the open list shows, by section where it has
-// sections, as "section: label".
+/**
+ * The labels of the rows that the open list shows, by section where it has
+ * sections, as "section: label".
+ * A row's label is what its slot "label" holds, as React Aria names the row by
+ * it, and otherwise the row's text.
+ * A closed list shows no rows, and neither does a list that says why it holds
+ * none.
+ */
 export function optionLabels(field: HTMLElement): string[] {
   const list = listFromField(field);
   // React Aria holds what an empty list says in a row of its own.
@@ -100,45 +129,63 @@ export function optionLabels(field: HTMLElement): string[] {
   });
 }
 
-// The row of the label given in the open list.
+/**
+ * The row of the label given in the open list.
+ * It throws where the list holds no such row, or is closed.
+ */
 export function optionFromLabel(field: HTMLElement, label: string): HTMLElement {
   const found = [...(listFromField(field)?.querySelectorAll('[role="option"]') ?? [])].find((option) => optionLabel(option) === label);
   if (!(found instanceof HTMLElement)) throw new Error(`Found no option ${label} of ${field.id}.`);
   return found;
 }
 
-// The labels of the rows that the open list ticks or shows as the pick.
+/** The labels of the rows that the open list ticks or shows as the pick. */
 export function pickedLabels(field: HTMLElement): string[] {
   return [...(listFromField(field)?.querySelectorAll('[role="option"][aria-selected="true"]') ?? [])].map(optionLabel);
 }
 
-// What the open list says where it shows no row, such as that no item
-// matches.
+/**
+ * What the open list says where it shows no row, such as that no item
+ * matches, or null where it says nothing.
+ */
 export function listNote(field: HTMLElement): string | null {
   return listFromField(field)?.querySelector("p")?.textContent ?? null;
 }
 
-// The label of the row that the keyboard marks, as the field names it in
-// aria-activedescendant.
+/**
+ * The label of the row that the keyboard marks, as the field names it in
+ * aria-activedescendant, or null where the keyboard marks none.
+ */
 export function markedLabel(field: HTMLElement): string | null {
   const id = field.getAttribute("aria-activedescendant");
   const option = id === null ? null : byId(field, id);
   return option === null ? null : optionLabel(option);
 }
 
-// The labels of the chips in the field of a select of several.
+/**
+ * The labels of the chips in the field of a select of several.
+ * The chips are the rows of the tag group that React Aria draws, or the items
+ * of the plain list that a disabled select draws.
+ */
 export function chipLabels(field: HTMLElement): string[] {
   return chips(field).map((chip) => chip.textContent.trim());
 }
 
-// The chip of the label given in the field of a select of several.
+/**
+ * The chip of the label given in the field of a select of several.
+ * It throws where the field holds no such chip.
+ */
 export function chipFromLabel(field: HTMLElement, label: string): HTMLElement {
   const found = chips(field).find((chip) => chip.textContent.trim() === label);
   if (!(found instanceof HTMLElement)) throw new Error(`Found no chip ${label} of ${field.id}.`);
   return found;
 }
 
-// Clicks the button that removes the chip of the label given.
+/**
+ * Clicks the button that removes the chip of the label given.
+ * It throws where the chip shows no such button, as on a disabled or read-only
+ * select.
+ */
 export async function removeChip(field: HTMLElement, act: Act, label: string): Promise<void> {
   const button = chipFromLabel(field, label).querySelector("button");
   if (!(button instanceof HTMLElement)) throw new Error(`Found no button that removes the chip ${label} of ${field.id}.`);
@@ -147,14 +194,19 @@ export async function removeChip(field: HTMLElement, act: Act, label: string): P
   });
 }
 
-// The button of the field that clears the pick, or every pick, where the
-// field offers it.
+/**
+ * The button of the field that clears the pick, or every pick, where the
+ * field offers it, and null otherwise.
+ */
 export function clearButton(field: HTMLElement): HTMLButtonElement | null {
   const found = field.closest('[role="group"]')?.querySelector(':scope > button[aria-label^="Clear"]');
   return found instanceof HTMLButtonElement ? found : null;
 }
 
-// Clicks the button that clears the pick, or every pick.
+/**
+ * Clicks the button that clears the pick, or every pick.
+ * It throws where the field offers no such button.
+ */
 export async function cleared(field: HTMLElement, act: Act): Promise<void> {
   const button = clearButton(field);
   if (button === null) throw new Error(`Found no button that clears ${field.id}.`);
@@ -188,8 +240,10 @@ function optionLabel(option: Element): string {
   return (label ?? option).textContent.trim();
 }
 
-// What the lines below the inputs in `el` say of the values that their items
-// lack, as "Not available: wt", in their order.
+/**
+ * What the lines below the inputs in `el` say of the values that their items
+ * lack, as "Not available: wt", in their order.
+ */
 export function notAvailable(el: ParentNode): string[] {
   return [...el.querySelectorAll('[role="alert"]')].map((line) => line.textContent.trim()).filter((text) => text.startsWith("Not available"));
 }

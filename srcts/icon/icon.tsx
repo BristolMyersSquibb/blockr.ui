@@ -1,13 +1,6 @@
-// Draws an icon of Lucide's, which a module takes from @blockr/ui/icons
-// (https://github.com/BristolMyersSquibb/blockr/wiki/Rewrite-1.7.3#the-icons).
-// Each icon there is its shape as data: a list of SVG elements, each a tag with its attributes,
-// on Lucide's grid of 24 pixels.
-// The component Icon draws the shape with React.
-// The function iconMarkup() writes the same drawing as SVG markup, which is what a board action's icon is
-// (https://github.com/BristolMyersSquibb/blockr/wiki/Rewrite-1.1.16#a-board-action).
-//
-// Both draw the shape in the colour of the text around it, with Lucide's round caps and joins.
-// The shape's stroke is 1.875 pixels wide on Lucide's grid.
+// The component that draws an icon of Lucide's, Icon, and the function that writes the same drawing as
+// SVG markup, iconMarkup().
+// Both draw the shape with a stroke 1.875 pixels wide on Lucide's grid.
 // At 14 pixels, that draws 1.09 pixels wide, as a stroke of 1.25 on a grid of 16 does,
 // the stroke of blockr.ui's icons before Lucide's.
 // Lucide's own stroke of 2 would draw 1.17 pixels wide.
@@ -28,17 +21,29 @@ const VIEW_BOX = "0 0 24 24";
 // The attributes of an SVG element, by their names in SVG, as an icon's shape gives them.
 type Attributes = IconNode[number][1];
 
-interface IconProps {
-  // The icon's shape, from @blockr/ui/icons.
+/** The props of `Icon`. */
+export interface IconProps {
+  /** The icon's shape, from `@blockr/ui/icons`. */
   icon: IconNode;
-  // Its width and height in pixels.
+  /** Its width and height in pixels, 14 unless a caller gives another size. */
   size?: number;
-  // What a screen reader says for the icon.
-  // Without one, a screen reader skips the icon,
-  // since what holds an icon names what it does, as a button's label does.
+  /**
+   * What a screen reader says for the icon.
+   * Without one, a screen reader skips the icon,
+   * since what holds an icon names what it does, as a button's label does.
+   */
   label?: string;
 }
 
+/**
+ * Draws an icon of Lucide's, which a module takes from `@blockr/ui/icons`
+ * (https://github.com/BristolMyersSquibb/blockr/wiki/Rewrite-1.7.3#the-icons).
+ * Each icon there is its shape as data: a list of SVG elements, each a tag with its attributes,
+ * on Lucide's grid of 24 pixels.
+ * The component draws the shape with React, in the colour of the text around it, with Lucide's round
+ * caps and joins.
+ * Its stroke is 1.875 pixels wide on Lucide's grid, rather than Lucide's own 2.
+ */
 export function Icon({ icon, size = SIZE, label }: IconProps): ReactElement {
   return (
     <svg
@@ -57,10 +62,15 @@ export function Icon({ icon, size = SIZE, label }: IconProps): ReactElement {
   );
 }
 
-// The drawing of Icon without a label, as SVG markup.
-// It writes the attributes of the svg element in the order that Icon gives them to React,
-// so that the markup reads as the element that Icon draws.
+/**
+ * The drawing of `Icon` without a label, as SVG markup, which is what a board action's icon is
+ * (https://github.com/BristolMyersSquibb/blockr/wiki/Rewrite-1.1.16#a-board-action).
+ * The markup draws the icon's shape, from `@blockr/ui/icons`, `size` pixels wide and high,
+ * 14 unless a caller gives another size.
+ */
 export function iconMarkup(icon: IconNode, size: number = SIZE): string {
+  // The attributes of the svg element, in the order that Icon gives them to React,
+  // so that the markup reads as the element that Icon draws.
   const svg = attributeList({
     width: size,
     height: size,

@@ -8,9 +8,19 @@
 
 import { vi } from "vitest";
 
-// The element that the selector finds in `el`, which the test expects there,
-// of the class given, or an HTMLElement.
+/**
+ * The element that the selector finds in `el`, which the test expects there,
+ * as an HTMLElement.
+ * It throws where `el` holds no such element, or where the element is no
+ * HTMLElement.
+ */
 export function find(el: ParentNode, selector: string): HTMLElement;
+/**
+ * The element that the selector finds in `el`, which the test expects there,
+ * of the class given, such as HTMLInputElement.
+ * It throws where `el` holds no such element, or where the element is of
+ * another class.
+ */
 export function find<E extends Element>(el: ParentNode, selector: string, type: abstract new () => E): E;
 export function find(el: ParentNode, selector: string, type: abstract new () => Element = HTMLElement): Element {
   const found = el.querySelector(selector);
@@ -18,14 +28,20 @@ export function find(el: ParentNode, selector: string, type: abstract new () => 
   return found;
 }
 
-// The text of each element that the selector finds in `el`.
+/** The text of each element that the selector finds in `el`, in order. */
 export function texts(el: ParentNode, selector: string): string[] {
   return [...el.querySelectorAll(selector)].map((node) => node.textContent);
 }
 
-// Types the text into a text or number input as a user does,
-// in place of what it held, one keystroke at a time.
-// An empty text clears the input.
+/**
+ * Types the text into a text or number input as a user does, in place of what
+ * it held, one keystroke at a time.
+ * It focuses the input first.
+ * Each keystroke sets the input's value through the setter of the input's
+ * class, which React does not track as a value it set itself, and then fires
+ * the event "input", as a browser does.
+ * An empty text clears the input.
+ */
 export function type(input: HTMLInputElement | HTMLTextAreaElement, text: string): void {
   input.focus();
   const steps = text === "" ? [""] : Array.from({ length: text.length }, (_, i) => text.slice(0, i + 1));
@@ -35,15 +51,22 @@ export function type(input: HTMLInputElement | HTMLTextAreaElement, text: string
   }
 }
 
-// The error message below a field of blockr.ui in `el`, or null where
-// it shows none.
+/**
+ * The error message below a field of blockr.ui in `el`, or null where it shows
+ * none.
+ */
 export function fieldError(el: ParentNode): string | null {
   return el.querySelector('[slot="errorMessage"]')?.textContent ?? null;
 }
 
-// What the browser's own number input says of the number in the text, under
-// the range and the step given, as the NumberField of blockr.ui says it, or null
-// where the number fits them.
+/**
+ * What the browser's own number input says of the number in the text, under
+ * the `min`, the `max` and the `step` given, as the `NumberField` of blockr.ui
+ * says it, or null where the number fits them.
+ *
+ * @param text - The text that the user types.
+ * @param limits - The `min`, the `max` and the `step` of the field.
+ */
 export function numberSaid(text: string, { min, max, step }: { min?: number; max?: number; step?: number }): string | null {
   const input = document.createElement("input");
   input.type = "number";
@@ -54,30 +77,46 @@ export function numberSaid(text: string, { min, max, step }: { min?: number; max
   return input.validationMessage === "" ? null : input.validationMessage;
 }
 
+/**
+ * Presses the key on the element, through the event "keydown" that a browser
+ * fires, with what `init` adds to the event, such as `{ shiftKey: true }`.
+ * The event bubbles.
+ * It fires no "keyup", which `pressAndRelease()` fires as well.
+ */
 export function press(input: HTMLElement, key: string, init: KeyboardEventInit = {}): void {
   input.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true, ...init }));
 }
 
-// Presses a key on the element and lets it go, as React Aria runs the action
-// of a row or a button as the key goes up.
+/**
+ * Presses a key on the element and lets it go, through the events "keydown"
+ * and "keyup", as React Aria runs the action of a row or a button as the key
+ * goes up.
+ */
 export function pressAndRelease(el: HTMLElement, key: string): void {
   el.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }));
   el.dispatchEvent(new KeyboardEvent("keyup", { key, bubbles: true, cancelable: true }));
 }
 
-// Checks or clears a checkbox as a user does, by clicking it.
+/** Checks or clears a checkbox as a user does, by clicking it. */
 export function toggle(checkbox: HTMLInputElement): void {
   checkbox.click();
 }
 
-// Picks a file in a file input as a user does.
+/**
+ * Picks a file in a file input as a user does.
+ * The file becomes the one file of the input's `files`, and the input fires the
+ * event "change".
+ */
 export function choose(input: HTMLInputElement, file: File): void {
   Object.defineProperty(input, "files", { value: [file], configurable: true });
   input.dispatchEvent(new Event("change", { bubbles: true }));
 }
 
-// Drags the file over the element and drops it there, as the browser fires
-// the events of a drop.
+/**
+ * Drags the file over the element and drops it there, as the browser fires
+ * the events of a drop: "dragenter", "dragover" and "drop", each of which
+ * carries the file.
+ */
 // The DragEvent of happy-dom leaves out the dataTransfer that it is given, so
 // each event carries it as a property of its own.
 export function drop(target: HTMLElement, file: File): void {
@@ -90,10 +129,23 @@ export function drop(target: HTMLElement, file: File): void {
   }
 }
 
-// The browser's file picker, which shows as a file input is clicked, and in
-// which the user picks the file given, or none. It returns what each input
-// clicked takes and whether it was on the page then.
-export function picking(file: File | undefined): { accept: string; connected: boolean }[] {
+/**
+ * Plays the browser's file picker, which shows as a file input is clicked, and
+ * in which the user picks the file given, or none.
+ * From then on, a click of an input picks the file, as `choose()` does, or
+ * fires the event "cancel" where no file is given.
+ * That holds for every input, not only for a file input, until the test
+ * restores Vitest's mocks.
+ * It returns a list that grows with each click: for each input clicked, the
+ * kinds of file that it takes, as `accept`, and whether it was on the page
+ * then, as `connected`.
+ */
+export function picking(file: File | undefined): {
+  /** The kinds of file that the input takes, its attribute accept. */
+  accept: string;
+  /** Whether the input was on the page as it was clicked. */
+  connected: boolean;
+}[] {
   const clicked: { accept: string; connected: boolean }[] = [];
   vi.spyOn(HTMLInputElement.prototype, "click").mockImplementation(function (this: HTMLInputElement) {
     clicked.push({ accept: this.accept, connected: this.isConnected });
@@ -111,25 +163,49 @@ function setValue(element: HTMLInputElement | HTMLTextAreaElement, value: string
   }
 }
 
-// The toggle buttons of the group whose label is the text given, in `el`, by
-// their labels, with whether each is picked, as React Aria marks a button of
-// a group of one as a radio and of several as a pressed button.
-export function toggles(el: ParentNode, label: string): { readonly label: string; readonly picked: boolean }[] {
+/**
+ * The toggle buttons of the group whose label is the text given, in `el`, by
+ * their labels, with whether each is picked.
+ * It gives each button as its `label`, the button's text, and whether it is
+ * `picked`.
+ * It throws where `el` holds no such group.
+ */
+export function toggles(
+  el: ParentNode,
+  label: string,
+): {
+  /** The button's label, its text. */
+  readonly label: string;
+  /**
+   * Whether the button is picked, as React Aria marks a button of a group that
+   * picks one as a checked radio, and of a group that picks several as a
+   * pressed button.
+   */
+  readonly picked: boolean;
+}[] {
   return [...toggleGroup(el, label).querySelectorAll("button")].map((button) => ({
     label: button.textContent.trim(),
     picked: button.getAttribute("aria-checked") === "true" || button.getAttribute("aria-pressed") === "true",
   }));
 }
 
-// The toggle button of the label given, in the group whose label is the text
-// given, in `el`.
+/**
+ * The toggle button of the label given, in the group whose label is the text
+ * given, in `el`.
+ * It throws where `el` holds no such group, or the group no such button.
+ */
 export function toggleButton(el: ParentNode, group: string, label: string): HTMLButtonElement {
   const found = [...toggleGroup(el, group).querySelectorAll("button")].find((button) => button.textContent.trim() === label);
   if (found === undefined) throw new Error(`Found no toggle button ${label} in ${group}.`);
   return found;
 }
 
-// The group of toggle buttons whose label is the text given, in `el`.
+/**
+ * The group of toggle buttons whose label is the text given, in `el`.
+ * It reads the label that the group's `aria-labelledby` names, on the page or
+ * not, or else the group's `aria-label`.
+ * It throws where `el` holds no such group.
+ */
 export function toggleGroup(el: ParentNode, label: string): HTMLElement {
   const found = [...el.querySelectorAll<HTMLElement>('[role="radiogroup"], [role="toolbar"]')].find((group) => {
     // The label sits beside the group, on the page or not, as in the element

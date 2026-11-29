@@ -75,6 +75,6 @@ export { ToggleButton, ToggleButtonGroup } from "./toggle.tsx";
 export type { ToggleButtonGroupProps, ToggleButtonProps } from "./toggle.tsx";
 export { Token, TokenField } from "./tokenfield.tsx";
 export type { TokenFieldProps } from "./tokenfield.tsx";
-export { Autocomplete, FileTrigger, Text, useFilter } from "react-aria-components";
-export type { Color, ColorSwatchPickerItemProps, ColorSwatchProps, ColorThumbProps } from "react-aria-components";
+export { Autocomplete, FileTrigger, Text, useFilter } from "./aria.ts";
+export type { Color, ColorSwatchPickerItemProps, ColorSwatchProps, ColorThumbProps } from "./aria.ts";
 export type { Bound, Json } from "./bound.ts";
