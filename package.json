@@ -1,7 +1,7 @@
 {
   "name": "blockr.ui",
   "private": true,
-  "description": "Builds and checks the client of blockr.ui: TypeScript in srcts/, bundled into inst/js, with the build preset and the types in inst/types.",
+  "description": "Builds, checks and documents the client of blockr.ui: TypeScript in srcts/, bundled into inst/js, with the build preset and the types in inst/types, and its reference written into vignettes/articles/typescript for pkgdown.",
   "type": "module",
   "engines": {
     "node": "^22.18.0 || >=24"
@@ -10,7 +10,9 @@
     "typecheck": "tsc -b",
     "lint": "eslint .",
     "test": "vitest run",
-    "build": "node srcts/build/build.ts"
+    "build": "node srcts/build/build.ts",
+    "docs": "typedoc --options typedoc.config.ts",
+    "linkcheck": "linkinator \"**/articles/**/*.html\" --server-root docs --check-fragments --skip \"^https?://(?!127\\.0\\.0\\.1:|localhost:)\""
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
