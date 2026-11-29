@@ -1,1 +1,2 @@
-export { Icon, iconMarkup } from "./icon.tsx";
+export { Icon } from "./icon.tsx";
+export { iconMarkup } from "./markup.ts";
