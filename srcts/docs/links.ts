@@ -1,7 +1,7 @@
 // Links the names of declarations in the comments of the reference.
 
 import { ReflectionKind } from "typedoc";
-import type { CommentDisplayPart, DeclarationReflection, ProjectReflection, Reflection, ReflectionCategory } from "typedoc";
+import type { CommentDisplayPart, DeclarationReflection, ProjectReflection, Reflection, ReflectionGroup } from "typedoc";
 
 // The end of a text that names another package's declaration next: the
 // possessive of a name in capitals, as "React Aria's " or "Lucide's ".
@@ -41,7 +41,7 @@ export function linkNames(
   project: ProjectReflection,
   exported: ReadonlyMap<string, ReadonlyMap<string, DeclarationReflection>>,
   entries: ReadonlyMap<Reflection, string>,
-  sections: readonly ReflectionCategory[],
+  sections: readonly ReflectionGroup[],
 ): void {
   const within = (owner: Reflection | undefined, target: Reflection): boolean => {
     for (let reflection = owner; reflection; reflection = reflection.parent) {

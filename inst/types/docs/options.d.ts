@@ -41,8 +41,13 @@ export interface Page {
 export type Entry = {
     /** The file that TypeDoc reads the entry from, as `srcts/index.ts`. */
     readonly source: string;
-    /** The pages of the entry, in the order that the index lists them. */
-    readonly pages: readonly Page[];
+    /**
+     * The pages of the entry, in the order that the index lists them.
+     * An entry with many pages gives them under the heading of each topic,
+     * which the index shows within the entry's section, so that each list of
+     * pages stays short.
+     */
+    readonly pages: readonly Page[] | Readonly<Record<string, readonly Page[]>>;
 } | {
     /** What the entry offers, which introduces it in the index. */
     readonly description: string;
@@ -78,6 +83,7 @@ export interface ReferenceOptions {
  * - The index has a section for each entry, which the entry's comment
  *   introduces, and lists the entry's pages in a table, each beside its
  *   description.
+ *   An entry with topics lists the pages of each topic under its heading.
  * - Each page documents the declarations that the map gives it, each with its
  *   comment, and its properties and parameters in tables.
  * - A name of a declaration in a comment links the declaration, as downlit

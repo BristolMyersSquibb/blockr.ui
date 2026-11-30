@@ -16,185 +16,195 @@ const lucide = (createRequire(import.meta.url)("lucide/package.json") as { versi
 // the pages of its reference.
 // Each page documents related declarations, as a page of blockr.ui's R
 // reference documents related functions.
+// The pages of @blockr/ui fall under topics, so that each list of the index
+// stays short.
 // TypeDoc warns about an export that no page holds, and about a name here
 // that the entry does not export.
 const reference: Reference = {
   "@blockr/ui": {
     source: "srcts/index.ts",
-    pages: [
-      {
-        title: "Bound",
-        description: "The interface through which an input takes the value that it shows and submits, and the values that it takes.",
-        members: ["Bound", "Json"],
-      },
-      {
-        title: "Fields and forms",
-        description:
-          "The parts of a field, the field itself, the form and the layout of its controls, and the parts of React Aria " +
-          "that a field draws its text or its files with.",
-        members: {
-          Forms: ["Form", "FormLayout"],
-          Fields: ["Field", "Label", "Description", "FieldError", "FieldButton", "Text"],
-          Files: ["DropZone", "FileTrigger"],
+    pages: {
+      Inputs: [
+        {
+          title: "Bound",
+          description: "The interface through which an input takes the value that it shows and submits, and the values that it takes.",
+          members: ["Bound", "Json"],
         },
-      },
-      {
-        title: "Buttons",
-        description: "The button, which blockr.ui's menus and dialogs open from.",
-        members: ["Button", "ButtonProps"],
-      },
-      {
-        title: "Text fields",
-        description: "The inputs of a text, a number, a search or a list of tokens.",
-        members: {
-          Text: ["TextField", "TextFieldProps"],
-          Numbers: ["NumberField", "NumberFieldProps"],
-          Searches: ["SearchField", "SearchFieldProps"],
-          Tokens: ["TokenField", "TokenFieldProps", "Token"],
+        {
+          title: "Fields and forms",
+          description:
+            "The parts of a field, the field itself, the form and the layout of its controls, and the parts of React Aria " +
+            "that a field draws its text or its files with.",
+          members: {
+            Forms: ["Form", "FormLayout"],
+            Fields: ["Field", "Label", "Description", "FieldError", "FieldButton", "Text"],
+            Files: ["DropZone", "FileTrigger"],
+          },
         },
-      },
-      {
-        title: "Selects",
-        description:
-          "The selects, which pick one item or several out of a list, with their items and sections, " +
-          "and the parts of React Aria that narrow a list to what the user types.",
-        members: {
-          "Combo boxes": ["ComboBox", "ComboBoxProps", "ComboBoxItem", "ComboBoxSection", "ComboBoxSectionProps"],
-          Selects: ["Select", "SelectProps", "SelectItem", "SelectSection", "SelectSectionProps"],
-          Filtering: ["Autocomplete", "useFilter"],
+        {
+          title: "Buttons",
+          description: "The button, which blockr.ui's menus and dialogs open from.",
+          members: ["Button", "ButtonProps"],
         },
-      },
-      {
-        title: "Choices",
-        description: "The checkboxes, the radios, the switch, the toggle buttons and the slider, with their groups.",
-        members: {
-          Checkboxes: ["Checkbox", "CheckboxProps", "CheckboxGroup", "CheckboxGroupProps"],
-          Radios: ["Radio", "RadioProps", "RadioGroup", "RadioGroupProps"],
-          Switches: ["Switch", "SwitchProps"],
-          "Toggle buttons": ["ToggleButton", "ToggleButtonProps", "ToggleButtonGroup", "ToggleButtonGroupProps"],
-          Sliders: ["Slider", "SliderProps"],
+        {
+          title: "Text fields",
+          description: "The inputs of a text, a number, a search or a list of tokens.",
+          members: {
+            Text: ["TextField", "TextFieldProps"],
+            Numbers: ["NumberField", "NumberFieldProps"],
+            Searches: ["SearchField", "SearchFieldProps"],
+            Tokens: ["TokenField", "TokenFieldProps", "Token"],
+          },
         },
-      },
-      {
-        title: "Colours",
-        description: "The inputs of a colour, as hex, and the parts that a colour picker draws.",
-        members: {
-          Fields: ["ColorField", "ColorFieldProps"],
-          Pickers: ["ColorPicker", "ColorPickerProps"],
-          Swatches: [
-            "ColorSwatchPicker",
-            "ColorSwatchPickerProps",
-            "ColorSwatchPickerItem",
-            "ColorSwatchPickerItemProps",
-            "ColorSwatch",
-            "ColorSwatchProps",
-          ],
-          "Parts of a picker": [
-            "ColorArea",
-            "ColorAreaProps",
-            "ColorSlider",
-            "ColorSliderProps",
-            "ColorWheel",
-            "ColorWheelProps",
-            "ColorThumb",
-            "ColorThumbProps",
-            "Color",
-          ],
+        {
+          title: "Selects",
+          description:
+            "The selects, which pick one item or several out of a list, with their items and sections, " +
+            "and the parts of React Aria that narrow a list to what the user types.",
+          members: {
+            "Combo boxes": ["ComboBox", "ComboBoxProps", "ComboBoxItem", "ComboBoxSection", "ComboBoxSectionProps"],
+            Selects: ["Select", "SelectProps", "SelectItem", "SelectSection", "SelectSectionProps"],
+            Filtering: ["Autocomplete", "useFilter"],
+          },
         },
-      },
-      {
-        title: "Dates and times",
-        description: "The inputs of a date, a time or a range of dates, in the forms that R reads.",
-        members: {
-          Fields: ["DateField", "DateFieldProps", "TimeField", "TimeFieldProps"],
-          Pickers: ["DatePicker", "DatePickerProps", "DateRangePicker", "DateRangePickerProps"],
-          Calendars: ["Calendar", "CalendarProps", "RangeCalendar", "RangeCalendarProps"],
+        {
+          title: "Choices",
+          description: "The checkboxes, the radios, the switch, the toggle buttons and the slider, with their groups.",
+          members: {
+            Checkboxes: ["Checkbox", "CheckboxProps", "CheckboxGroup", "CheckboxGroupProps"],
+            Radios: ["Radio", "RadioProps", "RadioGroup", "RadioGroupProps"],
+            Switches: ["Switch", "SwitchProps"],
+            "Toggle buttons": ["ToggleButton", "ToggleButtonProps", "ToggleButtonGroup", "ToggleButtonGroupProps"],
+            Sliders: ["Slider", "SliderProps"],
+          },
         },
-      },
-      {
-        title: "Lists and tags",
-        description: "The list box, which lists items to pick, and the tags, which show a list of items as chips.",
-        members: {
-          "List boxes": ["ListBox", "ListBoxItem"],
-          Tags: ["TagGroup", "TagGroupProps", "Tag", "TagProps"],
+        {
+          title: "Colours",
+          description: "The inputs of a colour, as hex, and the parts that a colour picker draws.",
+          members: {
+            Fields: ["ColorField", "ColorFieldProps"],
+            Pickers: ["ColorPicker", "ColorPickerProps"],
+            Swatches: [
+              "ColorSwatchPicker",
+              "ColorSwatchPickerProps",
+              "ColorSwatchPickerItem",
+              "ColorSwatchPickerItemProps",
+              "ColorSwatch",
+              "ColorSwatchProps",
+            ],
+            "Parts of a picker": [
+              "ColorArea",
+              "ColorAreaProps",
+              "ColorSlider",
+              "ColorSliderProps",
+              "ColorWheel",
+              "ColorWheelProps",
+              "ColorThumb",
+              "ColorThumbProps",
+              "Color",
+            ],
+          },
         },
-      },
-      {
-        title: "Dialogs",
-        description: "The modal and its dialog, the dialog that asks, the sheet and the popover, with what opens and titles them.",
-        members: {
-          Dialogs: ["Modal", "Dialog", "DialogTrigger", "Heading"],
-          "Dialogs that ask": ["AlertDialog", "AlertDialogProps"],
-          Sheets: ["Sheet", "SheetProps"],
-          Popovers: ["Popover"],
+        {
+          title: "Dates and times",
+          description: "The inputs of a date, a time or a range of dates, in the forms that R reads.",
+          members: {
+            Fields: ["DateField", "DateFieldProps", "TimeField", "TimeFieldProps"],
+            Pickers: ["DatePicker", "DatePickerProps", "DateRangePicker", "DateRangePickerProps"],
+            Calendars: ["Calendar", "CalendarProps", "RangeCalendar", "RangeCalendarProps"],
+          },
         },
-      },
-      {
-        title: "Menus",
-        description: "The menu, with its items, sections and triggers, and the command palette, a menu that a search narrows.",
-        members: {
-          Menus: ["Menu", "MenuItem", "MenuSection", "MenuSectionProps", "MenuTrigger", "MenuTriggerProps", "SubmenuTrigger", "Keyboard"],
-          "Command palettes": ["CommandPalette", "CommandPaletteProps"],
+        {
+          title: "Lists and tags",
+          description: "The list box, which lists items to pick, and the tags, which show a list of items as chips.",
+          members: {
+            "List boxes": ["ListBox", "ListBoxItem"],
+            Tags: ["TagGroup", "TagGroupProps", "Tag", "TagProps"],
+          },
         },
-      },
-      {
-        title: "Tooltips and toasts",
-        description: "The tooltip, with its triggers, and the toasts, with the queue that holds them.",
-        members: {
-          Tooltips: ["Tooltip", "TooltipProps", "TooltipTrigger", "Focusable"],
-          Toasts: ["ToastQueue", "QueuedToast", "ToastRegion", "Toast", "ToastContent"],
+      ],
+      Overlays: [
+        {
+          title: "Dialogs",
+          description: "The modal and its dialog, the dialog that asks, the sheet and the popover, with what opens and titles them.",
+          members: {
+            Dialogs: ["Modal", "Dialog", "DialogTrigger", "Heading"],
+            "Dialogs that ask": ["AlertDialog", "AlertDialogProps"],
+            Sheets: ["Sheet", "SheetProps"],
+            Popovers: ["Popover"],
+          },
         },
-      },
-      {
-        title: "Layout",
-        description: "The disclosure, the tabs, the toolbar, the breadcrumbs, the link, the meter and the progress bar.",
-        members: {
-          Disclosures: ["Disclosure", "DisclosureHeader", "DisclosureHeaderProps", "DisclosurePanel", "DisclosureGroup"],
-          "Tab panels": ["Tabs", "TabList", "Tab", "TabPanel"],
-          Toolbars: ["Toolbar", "Separator"],
-          "Breadcrumb trails": ["Breadcrumbs", "Breadcrumb", "BreadcrumbProps"],
-          Links: ["Link", "LinkProps"],
-          Meters: ["Meter", "MeterProps", "ProgressBar", "ProgressBarProps"],
+        {
+          title: "Menus",
+          description: "The menu, with its items, sections and triggers, and the command palette, a menu that a search narrows.",
+          members: {
+            Menus: ["Menu", "MenuItem", "MenuSection", "MenuSectionProps", "MenuTrigger", "MenuTriggerProps", "SubmenuTrigger", "Keyboard"],
+            "Command palettes": ["CommandPalette", "CommandPaletteProps"],
+          },
         },
-      },
-      {
-        title: "Tables",
-        description: "The table, with its header, its columns, its body, its rows and their cells.",
-        members: ["Table", "TableProps", "TableHeader", "Column", "ColumnProps", "TableBody", "Row", "Cell"],
-      },
-      {
-        title: "Trees",
-        description: "The tree, and the navigation tree, which lists the places that a user goes to.",
-        members: {
-          Trees: ["Tree", "TreeItem", "TreeItemProps"],
-          "Navigation trees": [
-            "NavigationTree",
-            "NavigationTreeProps",
-            "NavigationTreeSection",
-            "NavigationTreeHeader",
-            "NavigationTreeItem",
-            "NavigationTreeItemContent",
-            "NavigationTreeItemLink",
-            "NavigationTreeItemLinkProps",
-          ],
+        {
+          title: "Tooltips and toasts",
+          description: "The tooltip, with its triggers, and the toasts, with the queue that holds them.",
+          members: {
+            Tooltips: ["Tooltip", "TooltipProps", "TooltipTrigger", "Focusable"],
+            Toasts: ["ToastQueue", "QueuedToast", "ToastRegion", "Toast", "ToastContent"],
+          },
         },
-      },
-      {
-        title: "Grid lists",
-        description: "The grid list, a list of rows that each hold controls of their own, with its items, sections and headers.",
-        members: ["GridList", "GridListItem", "GridListSection", "GridListHeader"],
-      },
-      {
-        title: "Drag and drop",
-        description: "What drags the items of a grid list, a table or a tree, and drops onto them.",
-        members: ["useDragAndDrop", "DragAndDropOptions", "DragAndDropHooks", "DropIndicator", "DropIndicatorProps"],
-      },
-      {
-        title: "Icons",
-        description: "The component that draws an icon of Lucide's, and the function that writes the same drawing as SVG markup.",
-        members: ["Icon", "IconProps", "iconMarkup"],
-      },
-    ],
+      ],
+      "Tables, trees and grid lists": [
+        {
+          title: "Tables",
+          description: "The table, with its header, its columns, its body, its rows and their cells.",
+          members: ["Table", "TableProps", "TableHeader", "Column", "ColumnProps", "TableBody", "Row", "Cell"],
+        },
+        {
+          title: "Trees",
+          description: "The tree, and the navigation tree, which lists the places that a user goes to.",
+          members: {
+            Trees: ["Tree", "TreeItem", "TreeItemProps"],
+            "Navigation trees": [
+              "NavigationTree",
+              "NavigationTreeProps",
+              "NavigationTreeSection",
+              "NavigationTreeHeader",
+              "NavigationTreeItem",
+              "NavigationTreeItemContent",
+              "NavigationTreeItemLink",
+              "NavigationTreeItemLinkProps",
+            ],
+          },
+        },
+        {
+          title: "Grid lists",
+          description: "The grid list, a list of rows that each hold controls of their own, with its items, sections and headers.",
+          members: ["GridList", "GridListItem", "GridListSection", "GridListHeader"],
+        },
+        {
+          title: "Drag and drop",
+          description: "What drags the items of a grid list, a table or a tree, and drops onto them.",
+          members: ["useDragAndDrop", "DragAndDropOptions", "DragAndDropHooks", "DropIndicator", "DropIndicatorProps"],
+        },
+      ],
+      "Layout and icons": [
+        {
+          title: "Layout",
+          description: "The disclosure, the tabs, the toolbar, the breadcrumbs, the link, the meter and the progress bar.",
+          members: {
+            Disclosures: ["Disclosure", "DisclosureHeader", "DisclosureHeaderProps", "DisclosurePanel", "DisclosureGroup"],
+            "Tab panels": ["Tabs", "TabList", "Tab", "TabPanel"],
+            Toolbars: ["Toolbar", "Separator"],
+            "Breadcrumb trails": ["Breadcrumbs", "Breadcrumb", "BreadcrumbProps"],
+            Links: ["Link", "LinkProps"],
+            Meters: ["Meter", "MeterProps", "ProgressBar", "ProgressBarProps"],
+          },
+        },
+        {
+          title: "Icons",
+          description: "The component that draws an icon of Lucide's, and the function that writes the same drawing as SVG markup.",
+          members: ["Icon", "IconProps", "iconMarkup"],
+        },
+      ],
+    },
   },
   "@blockr/ui/icons": {
     description:

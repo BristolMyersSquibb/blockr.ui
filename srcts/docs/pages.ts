@@ -1,7 +1,8 @@
 // Lays out the reference by the map of its pages (./options.ts).
 // TypeDoc writes a page for each module, so each page of the map becomes a
 // module that holds the page's declarations, and each entry a section of the
-// index, which lists the entry's pages.
+// index, which lists the entry's pages, under the headings of its topics where
+// it has topics.
 // The declarations move only once TypeDoc has resolved the links of comments,
 // which it would otherwise look up among the declarations of the comment's
 // page alone.
@@ -87,7 +88,7 @@ function layOut(app: Application, project: ProjectReflection, reference: Referen
   const exported = new Map<string, ReadonlyMap<string, DeclarationReflection>>();
   const titles = new Set<string>();
   const sections = Object.entries(reference).map(([name, entry]) => {
-    const section = new ReflectionCategory(name);
+    const section = new ReflectionGroup(name, project);
     if (!("source" in entry)) {
       section.description = [{ kind: "text", text: entry.description }];
       return section;
@@ -101,13 +102,23 @@ function layOut(app: Application, project: ProjectReflection, reference: Referen
     const declarations = new Map(module.declarations.map((child) => [child.name, child]));
     exported.set(name, declarations);
     const placed = new Set<DeclarationReflection>();
-    for (const page of entry.pages) {
+    const write = (page: Page): DeclarationReflection => {
       if (titles.has(page.title)) warn(`Two pages of the reference are titled ${page.title}.`);
       titles.add(page.title);
       const reflection = pageOf(project, page, name, declarations, placed, warn);
       entries.set(reflection, name);
       section.children.push(reflection);
       pages.push(reflection);
+      return reflection;
+    };
+    if (isList(entry.pages)) {
+      entry.pages.forEach(write);
+    } else {
+      section.categories = Object.entries(entry.pages).map(([heading, topic]) => {
+        const category = new ReflectionCategory(heading);
+        category.children = topic.map(write);
+        return category;
+      });
     }
     for (const child of declarations.values()) {
       if (placed.has(child)) continue;
@@ -122,10 +133,10 @@ function layOut(app: Application, project: ProjectReflection, reference: Referen
 
   project.children = pages;
   project.childrenIncludingDocuments = pages;
-  // The index lists the pages under the headings of its sections, in place of
-  // the groups by kind that TypeDoc formed of the modules.
-  delete project.groups;
-  project.categories = sections;
+  // The index lists the pages under the headings of its sections, and of their
+  // topics, in place of the groups by kind that TypeDoc formed of the modules.
+  delete project.categories;
+  project.groups = sections;
   linkNames(project, exported, entries, sections);
 }
 
@@ -181,8 +192,10 @@ function pageOf(
   return reflection;
 }
 
-function isList(members: Page["members"]): members is readonly string[] {
-  return Array.isArray(members);
+// Whether `given`, the members of a page or the pages of an entry, is a list
+// rather than a map of headings to lists.
+function isList<T>(given: readonly T[] | Readonly<Record<string, readonly T[]>>): given is readonly T[] {
+  return Array.isArray(given);
 }
 
 // Drops each member that a declaration inherits from a declaration of another

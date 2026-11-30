@@ -148,7 +148,7 @@ function layOut(app, project, reference) {
   const exported = /* @__PURE__ */ new Map();
   const titles = /* @__PURE__ */ new Set();
   const sections = Object.entries(reference).map(([name, entry]) => {
-    const section = new ReflectionCategory(name);
+    const section = new ReflectionGroup(name, project);
     if (!("source" in entry)) {
       section.description = [{ kind: "text", text: entry.description }];
       return section;
@@ -162,13 +162,23 @@ function layOut(app, project, reference) {
     const declarations = new Map(module.declarations.map((child) => [child.name, child]));
     exported.set(name, declarations);
     const placed = /* @__PURE__ */ new Set();
-    for (const page of entry.pages) {
+    const write = (page) => {
       if (titles.has(page.title)) warn(`Two pages of the reference are titled ${page.title}.`);
       titles.add(page.title);
       const reflection = pageOf(project, page, name, declarations, placed, warn);
       entries.set(reflection, name);
       section.children.push(reflection);
       pages.push(reflection);
+      return reflection;
+    };
+    if (isList(entry.pages)) {
+      entry.pages.forEach(write);
+    } else {
+      section.categories = Object.entries(entry.pages).map(([heading, topic]) => {
+        const category = new ReflectionCategory(heading);
+        category.children = topic.map(write);
+        return category;
+      });
     }
     for (const child of declarations.values()) {
       if (placed.has(child)) continue;
@@ -180,8 +190,8 @@ function layOut(app, project, reference) {
   for (const module of gone) project.removeReflection(module);
   project.children = pages;
   project.childrenIncludingDocuments = pages;
-  delete project.groups;
-  project.categories = sections;
+  delete project.categories;
+  project.groups = sections;
   linkNames(project, exported, entries, sections);
 }
 function pageOf(project, page, entry, declarations, placed, warn) {
@@ -224,8 +234,8 @@ Import ${count === 1 ? "it" : "them"} from ` },
   ]);
   return reflection;
 }
-function isList(members) {
-  return Array.isArray(members);
+function isList(given) {
+  return Array.isArray(given);
 }
 function dropInherited(project) {
   const parents = /* @__PURE__ */ new Set();

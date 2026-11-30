@@ -147,6 +147,29 @@ test("writes each page as an .Rmd file whose YAML header gives its title, and th
   expect(sections[2]).toContain("| [Spare parts](Spare-parts.md) | The spare parts. |");
 }, 60_000);
 
+test("lists the pages of an entry with topics under the heading of each topic, within the entry's section", async () => {
+  const { pages, warnings } = await run({
+    ...reference,
+    "@fixture": {
+      source: "srcts/index.ts",
+      pages: {
+        Drawing: [{ title: "Things", description: "The things.", members: ["Thing", "ThingProps"] }],
+        Making: [{ title: "Making things", description: "What makes things.", members: ["makeThing"] }],
+      },
+    },
+  });
+
+  expect(warnings).toEqual([]);
+  const index = pages["index.Rmd"] ?? "";
+  expect(index.match(/^#{2,3} .*$/gm)).toEqual(["## @fixture", "### Drawing", "### Making", "## @fixture/icons", "## @fixture/spare"]);
+  const fixture = index.slice(index.indexOf("## @fixture"), index.indexOf("## @fixture/icons"));
+  expect(fixture.indexOf("The things of the fixture")).toBeLessThan(fixture.indexOf("### Drawing"));
+  expect(fixture.indexOf("| [Things](Things.md) | The things. |")).toBeGreaterThan(fixture.indexOf("### Drawing"));
+  expect(fixture.indexOf("| [Things](Things.md) | The things. |")).toBeLessThan(fixture.indexOf("### Making"));
+  expect(fixture.indexOf("| [Making things](Making-things.md) | What makes things. |")).toBeGreaterThan(fixture.indexOf("### Making"));
+  expect(pages["Making-things.Rmd"]).toContain("What makes things.\n\nImport it from `@fixture`.");
+}, 60_000);
+
 test("opens a page with its description and its entry, and lists its declarations under the headings of its sections", async () => {
   const { pages } = await run(reference);
   const things = pages["Things.Rmd"] ?? "";
