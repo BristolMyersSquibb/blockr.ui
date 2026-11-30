@@ -26,13 +26,33 @@ export function texts(el: ParentNode, selector: string): string[] {
 // Types the text into a text or number input as a user does,
 // in place of what it held, one keystroke at a time.
 // An empty text clears the input.
+// It first selects what the input holds, as a user does to type over it.
+// So a handler that reads the selection sees the change that a keystroke
+// makes.
+// Each keystroke fires beforeinput and then input, as in a browser.
+// React Aria's Autocomplete needs beforeinput to give the first item of its
+// list the virtual focus as the user types, so that Enter picks that item.
 export function type(input: HTMLInputElement | HTMLTextAreaElement, text: string): void {
   input.focus();
-  const steps = text === "" ? [""] : Array.from({ length: text.length }, (_, i) => text.slice(0, i + 1));
-  for (const step of steps) {
-    setValue(input, step);
-    input.dispatchEvent(new Event("input", { bubbles: true }));
+  input.select();
+  if (text === "") {
+    keystroke(input, "", { inputType: "deleteContentBackward", data: null });
+    return;
   }
+  let typed = "";
+  for (const character of text) {
+    if (keystroke(input, typed + character, { inputType: "insertText", data: character })) typed += character;
+  }
+}
+
+// Gives the input the value that a keystroke makes, and says whether it did.
+// A handler can cancel the keystroke's beforeinput, as in a browser.
+// The input then keeps its value and hears no input event.
+function keystroke(input: HTMLInputElement | HTMLTextAreaElement, value: string, init: InputEventInit): boolean {
+  if (!input.dispatchEvent(new InputEvent("beforeinput", { ...init, bubbles: true, cancelable: true }))) return false;
+  setValue(input, value);
+  input.dispatchEvent(new InputEvent("input", { ...init, bubbles: true }));
+  return true;
 }
 
 // The error message below a field of blockr.ui in `el`, or null where
@@ -54,8 +74,12 @@ export function numberSaid(text: string, { min, max, step }: { min?: number; max
   return input.validationMessage === "" ? null : input.validationMessage;
 }
 
+// Presses a key on the element, as a browser has the keydown happen.
+// A handler can cancel the keydown, unless `init` says otherwise.
+// React Aria's Autocomplete needs that to run an item's action on Enter only
+// once.
 export function press(input: HTMLElement, key: string, init: KeyboardEventInit = {}): void {
-  input.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true, ...init }));
+  input.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true, ...init }));
 }
 
 // Presses a key on the element and lets it go, as React Aria runs the action
