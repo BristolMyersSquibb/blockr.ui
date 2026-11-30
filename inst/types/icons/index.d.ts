@@ -2400,4 +2400,6 @@ export {
   ZoomIn,
   ZoomOut,
 } from "lucide";
+// The function iconMarkup() writes an icon as SVG markup, from a file that imports nothing.
+export { iconMarkup } from "../icon/markup.js";
 export type { IconNode } from "lucide";

@@ -101,6 +101,19 @@
   The preset fails a build that imports one of Lucide's packages itself, such
   as `lucide` or `lucide-react`, with an error that names `@blockr/ui/icons`.
 
+* The entry `@blockr/ui/icons` offers `iconMarkup()` too, from a file that
+  imports nothing (#140).
+  A package's build bundles the function into its vendor file, as it bundles
+  the icons.
+  So a module that writes icons as it loads, such as core's runtime, loads
+  neither React nor blockr.ui's components to write them.
+  The entry `@blockr/ui` keeps offering the function.
+  The vendor check names `@blockr/ui/icons` where a build puts the function
+  into one of the package's own files.
+  The package `@blockr/ui` in `inst/types` names blockr.ui's version and holds
+  its license file, since a package's build lists the code of `@blockr/ui`
+  that it bundles by both.
+
 * The vignette "Migration notes for app scripts" lists each change that an app
   script of blockr.ui 0.0.1 needs to run on version 0.2.0 (#117).
   It is written so that an AI can apply it to a script.
