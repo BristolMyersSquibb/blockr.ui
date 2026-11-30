@@ -125,6 +125,9 @@ export function typedocOptions(options: ReferenceOptions): Partial<TypeDocOption
     tsconfig: "tsconfig.json",
     // The README is the R package's.
     readme: "none",
+    // The pages name the file of each declaration by its path in the package,
+    // as srcts/index.ts, rather than from the directory that its sources share.
+    displayBasePath: ".",
     plugin: ["typedoc-plugin-markdown", referencePages(reference), pkgdownArticles],
     // The theme and the router that referencePages defines, and the order of
     // the source for the members of each declaration.
