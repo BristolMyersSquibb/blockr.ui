@@ -28,6 +28,8 @@ export const styles = {
 // them itself.
 // A hovered button that draws no fill of its own takes the fill of a hover,
 // `accent`, and its text, since muted text reads too faint on it.
+// A disabled button of each look draws at half its opacity,
+// with the default cursor.
 export const buttons = {
   primary:
     "bk:inline-flex bk:items-center bk:gap-1 bk:rounded-md bk:border bk:border-primary bk:bg-primary bk:px-2 bk:py-1 bk:font-sans bk:text-sm bk:text-primary-foreground bk:cursor-pointer bk:disabled:cursor-default bk:disabled:opacity-50",
@@ -36,5 +38,5 @@ export const buttons = {
   destructive:
     "bk:inline-flex bk:items-center bk:gap-1 bk:rounded-md bk:border bk:border-destructive bk:bg-destructive bk:px-2 bk:py-1 bk:font-sans bk:text-sm bk:text-destructive-foreground bk:cursor-pointer bk:hover:bg-destructive/90 bk:disabled:cursor-default bk:disabled:opacity-50",
   quiet:
-    "bk:inline-flex bk:items-center bk:gap-1 bk:rounded-md bk:border-0 bk:bg-transparent bk:px-1.5 bk:py-0.5 bk:font-sans bk:text-xs bk:text-muted-foreground bk:cursor-pointer bk:hover:bg-accent bk:hover:text-accent-foreground",
+    "bk:inline-flex bk:items-center bk:gap-1 bk:rounded-md bk:border-0 bk:bg-transparent bk:px-1.5 bk:py-0.5 bk:font-sans bk:text-xs bk:text-muted-foreground bk:cursor-pointer bk:hover:bg-accent bk:hover:text-accent-foreground bk:disabled:cursor-default bk:disabled:opacity-50",
 } as const;
