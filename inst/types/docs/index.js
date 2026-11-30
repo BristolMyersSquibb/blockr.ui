@@ -15,21 +15,19 @@ title: ${JSON.stringify(context.partials.pageTitle())}
 // srcts/docs/pages.ts
 import {
   Comment,
-  ContainerReflection,
   Converter,
   DeclarationReflection,
   Reflection,
   ReflectionCategory,
   ReflectionGroup,
-  ReflectionKind as ReflectionKind2,
-  ReflectionType
+  ReflectionKind as ReflectionKind2
 } from "typedoc";
 import { MarkdownTheme, ModuleRouter } from "typedoc-plugin-markdown";
 
 // srcts/docs/links.ts
 import { ReflectionKind } from "typedoc";
 var FOREIGN = /\b[A-Z][\w.-]*'s\s+$/;
-function linkNames(project, exported, entries, sections) {
+function linkNames(project, exported, entries, sections, external) {
   const within = (owner, target) => {
     for (let reflection = owner; reflection; reflection = reflection.parent) {
       if (reflection === target) return true;
@@ -63,12 +61,16 @@ function linkNames(project, exported, entries, sections) {
       before = part.text;
       if (part.kind === "code") {
         const match = /^`([A-Za-z_$][\w$]*)((?:\.[A-Za-z_$][\w$]*)*)(\(\))?`$/.exec(part.text);
-        if (!match || FOREIGN.test(preceding)) return [part];
+        if (!match) return [part];
         const [, first = "", path = "", call] = match;
+        const url = path === "" ? external.get(first) : void 0;
+        const outside = url === void 0 ? [part] : [{ kind: "inline-tag", tag: "@linkcode", text: part.text.slice(1, -1), target: url }];
+        if (FOREIGN.test(preceding)) return outside;
         const members = path.split(".").slice(1);
         const declaration = documented(owner)?.getChildByName(first) ?? declared(first, entry, members.length > 0);
         const target = members.length > 0 ? declaration?.getChildByName(members) : declaration;
-        if (!target || within(owner, target)) return [part];
+        if (!target) return outside;
+        if (within(owner, target)) return [part];
         const name = members.at(-1) ?? first;
         if (/^[a-z]/.test(name) && target.kindOf([ReflectionKind.Function, ReflectionKind.Method]) && call === void 0) return [part];
         return [{ kind: "inline-tag", tag: "@linkcode", text: part.text.slice(1, -1), target }];
@@ -77,9 +79,11 @@ function linkNames(project, exported, entries, sections) {
       const linked = [];
       let last = 0;
       for (const match of part.text.matchAll(/https?:\/\/\S+|\b[A-Z][A-Za-z0-9]*[A-Z][A-Za-z0-9]*\b/g)) {
-        if (FOREIGN.test((match.index === 0 ? preceding : "") + part.text.slice(0, match.index))) continue;
-        const target = declared(match[0], entry, true);
-        if (!target || within(owner, target)) continue;
+        const foreign = FOREIGN.test((match.index === 0 ? preceding : "") + part.text.slice(0, match.index));
+        const declaration = foreign ? void 0 : declared(match[0], entry, true);
+        if (declaration && within(owner, declaration)) continue;
+        const target = declaration ?? external.get(match[0]);
+        if (target === void 0) continue;
         linked.push({ kind: "text", text: part.text.slice(last, match.index) });
         linked.push({ kind: "inline-tag", tag: "@link", text: match[0], target });
         last = match.index + match[0].length;
@@ -120,8 +124,6 @@ function layOut(app, project, reference) {
   const warn = (message) => {
     app.logger.warn(message);
   };
-  dropInherited(project);
-  dropAliasedCalls(project);
   nameProps(project);
   const named = Object.entries(reference).flatMap(([name, entry]) => "source" in entry ? [name] : []);
   const read = /* @__PURE__ */ new Map();
@@ -150,7 +152,7 @@ function layOut(app, project, reference) {
   const sections = Object.entries(reference).map(([name, entry]) => {
     const section = new ReflectionGroup(name, project);
     if (!("source" in entry)) {
-      section.description = [{ kind: "text", text: entry.description }];
+      section.description = displayParts(entry.description);
       return section;
     }
     const module = read.get(name);
@@ -192,7 +194,10 @@ function layOut(app, project, reference) {
   project.childrenIncludingDocuments = pages;
   delete project.categories;
   project.groups = sections;
-  linkNames(project, exported, entries, sections);
+  const external = new Map(
+    Object.values(app.options.getValue("externalSymbolLinkMappings")).flatMap((names) => Object.entries(names)).filter(([name]) => name !== "*")
+  );
+  linkNames(project, exported, entries, sections, external);
 }
 function pageOf(project, page, entry, declarations, placed, warn) {
   const reflection = new DeclarationReflection(page.title, ReflectionKind2.Module, project);
@@ -226,7 +231,8 @@ function pageOf(project, page, entry, declarations, placed, warn) {
   }
   const count = isList(members) ? members.length : Object.values(members).flat().length;
   reflection.comment = new Comment([
-    { kind: "text", text: `${page.description}
+    ...displayParts(page.description),
+    { kind: "text", text: `
 
 Import ${count === 1 ? "it" : "them"} from ` },
     { kind: "code", text: `\`${entry}\`` },
@@ -234,37 +240,11 @@ Import ${count === 1 ? "it" : "them"} from ` },
   ]);
   return reflection;
 }
+function displayParts(text) {
+  return text.split(/(`[^`\n]+`)/).filter((piece) => piece !== "").map((piece) => piece.startsWith("`") ? { kind: "code", text: piece } : { kind: "text", text: piece });
+}
 function isList(given) {
   return Array.isArray(given);
-}
-function dropInherited(project) {
-  const parents = /* @__PURE__ */ new Set();
-  for (const reflection of Object.values(project.reflections)) {
-    if (!(reflection instanceof DeclarationReflection) || !reflection.inheritedFrom) continue;
-    const from = project.getSymbolIdFromReflection(reflection)?.packageName;
-    if (from === void 0 || from === project.packageName) continue;
-    if (reflection.parent instanceof ContainerReflection) parents.add(reflection.parent);
-    project.removeReflection(reflection);
-  }
-  const kept = (sections) => {
-    const left = sections?.filter((section) => {
-      section.children = section.children.filter((child) => project.getReflectionById(child.id) === child);
-      if (section instanceof ReflectionGroup) section.categories = kept(section.categories);
-      return section.children.length > 0;
-    });
-    return left?.length ? left : void 0;
-  };
-  for (const parent of parents) {
-    parent.groups = kept(parent.groups);
-    parent.categories = kept(parent.categories);
-  }
-}
-function dropAliasedCalls(project) {
-  for (const reflection of project.getReflectionsByKind(ReflectionKind2.Variable)) {
-    if (!(reflection instanceof DeclarationReflection) || !reflection.comment) continue;
-    if (!(reflection.type instanceof ReflectionType)) continue;
-    for (const signature of reflection.type.declaration.signatures ?? []) delete signature.comment;
-  }
 }
 function nameProps(project) {
   for (const reflection of project.getReflectionsByKind(ReflectionKind2.Function)) {
@@ -339,6 +319,11 @@ function typedocOptions(options) {
     propertyMembersFormat: "table",
     parametersFormat: "table",
     enumMembersFormat: "table",
+    // The reference documents only the package's own declarations, and leaves
+    // what an entry re-exports from another package, and the members that a
+    // declaration inherits from one, to that package's documentation, as the
+    // props of blockr.ui's Button inherit those of React Aria's Button.
+    excludeExternals: true,
     intentionallyNotExported: [...intentionallyNotExported],
     // TypeDoc warns about an export without a comment, as R CMD check warns
     // about an R export without a help page.

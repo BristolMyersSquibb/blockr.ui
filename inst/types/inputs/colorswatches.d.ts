@@ -1,6 +1,5 @@
 import type { ReactElement } from "react";
-import type { ColorSwatchPickerProps as AriaColorSwatchPickerProps } from "react-aria-components";
-import type { ColorSwatchPickerItemProps, ColorSwatchProps } from "./aria.ts";
+import type { ColorSwatchPickerItemProps, ColorSwatchPickerProps as AriaColorSwatchPickerProps, ColorSwatchProps } from "react-aria-components";
 import type { Bound } from "./bound.ts";
 /**
  * The swatch of blockr.ui: React Aria's ColorSwatch

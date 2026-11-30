@@ -98,6 +98,13 @@ export interface ReferenceOptions {
  *   An entry with topics lists the pages of each topic under its heading.
  * - Each page documents the declarations that the map gives it, each with its
  *   comment, and its properties and parameters in tables.
+ * - The reference leaves the declarations of other packages to their own
+ *   documentation: those that an entry re-exports as they are, and the members
+ *   that a declaration inherits from one, as roxygen's page of re-exports
+ *   leaves an R package's re-exports to the help of their own package.
+ *   A type or a comment that names one links the page that TypeDoc's option
+ *   `externalSymbolLinkMappings` gives for it, which a package sets on what
+ *   this returns.
  * - A name of a declaration in a comment links the declaration, as downlit
  *   links the functions that an article names.
  * - A declaration's anchor is its name, as `#blockhost`, and a member's is its
@@ -155,6 +162,11 @@ export function typedocOptions(options: ReferenceOptions): Partial<TypeDocOption
     propertyMembersFormat: "table",
     parametersFormat: "table",
     enumMembersFormat: "table",
+    // The reference documents only the package's own declarations, and leaves
+    // what an entry re-exports from another package, and the members that a
+    // declaration inherits from one, to that package's documentation, as the
+    // props of blockr.ui's Button inherit those of React Aria's Button.
+    excludeExternals: true,
     intentionallyNotExported: [...intentionallyNotExported],
     // TypeDoc warns about an export without a comment, as R CMD check warns
     // about an R export without a help page.

@@ -8,8 +8,9 @@
  * overlays, the layout, the table, the trees and the grid list, with what drags
  * the items of the last three and drops onto them.
  * Beside them are the parts of React Aria that blockr.ui offers as they are,
- * such as `Autocomplete`, `Text` and `Focusable`, and `Icon` and
- * `iconMarkup()`, which draw an icon of Lucide's from `@blockr/ui/icons`.
+ * such as `Autocomplete`, `Text` and `Focusable`, which React Aria documents,
+ * and `Icon` and `iconMarkup()`, which draw an icon of Lucide's from
+ * `@blockr/ui/icons`.
  *
  * The components came from core's React SDK with their names and their props,
  * so that a UI that draws with one changes only its import, from

@@ -3,12 +3,13 @@
 // The options with which a package writes its TypeScript reference, as TypeDoc
 // runs them on a package of two entries, beside an entry without a source.
 // The package's props extend those of another package, whose members the
-// reference leaves out.
+// reference leaves out, as it leaves out what an entry re-exports from there.
 
 import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { Application, Logger, LogLevel } from "typedoc";
+import type { TypeDocOptions } from "typedoc";
 import { afterEach, beforeEach, expect, test } from "vitest";
 import { typedocOptions } from "./index.ts";
 import type { Reference } from "./index.ts";
@@ -105,12 +106,14 @@ class Warnings extends Logger {
   }
 }
 
-// Runs TypeDoc with the options of `reference` on the fixture, and gives the
-// pages that it writes, by their files, and its warnings.
-async function run(given: Reference): Promise<{ pages: Record<string, string>; warnings: string[] }> {
+// Runs TypeDoc with the options of `reference` on the fixture, and those of
+// `extra`, and gives the pages that it writes, by their files, and its
+// warnings.
+async function run(given: Reference, extra: Partial<TypeDocOptions> = {}): Promise<{ pages: Record<string, string>; warnings: string[] }> {
   const options = typedocOptions({ reference: given });
   const app = await Application.bootstrapWithPlugins({
     ...options,
+    ...extra,
     entryPoints: (options.entryPoints ?? []).map((file) => join(root, file)),
     tsconfig: join(root, "tsconfig.json"),
     out: join(root, "out"),
@@ -189,6 +192,41 @@ test("leaves out the members that a declaration inherits from another package, a
   expect(things).not.toContain("inherited");
   expect(things).toContain("**Thing**(`props`)");
   expect(things).not.toContain("__namedParameters");
+}, 60_000);
+
+test("leaves out what an entry re-exports from another package, and links the page that externalSymbolLinkMappings gives for it", async () => {
+  await write({
+    "srcts/index.ts": `/**
+ * The things of the fixture, which \`Spare\` sits beside, and the \`Base\` of the
+ * other package.
+ *
+ * @module
+ */
+
+export { Thing, makeThing } from "./thing.ts";
+export type { ThingProps } from "./thing.ts";
+export type { Base } from "other";
+`,
+  });
+  const { pages, warnings } = await run(
+    {
+      ...reference,
+      "@fixture": {
+        source: "srcts/index.ts",
+        pages: [{ title: "Things", description: "The things, on the other package's `Base`.", members: ["Thing", "ThingProps", "makeThing"] }],
+      },
+    },
+    { externalSymbolLinkMappings: { other: { Base: "https://other.example/base" } } },
+  );
+
+  expect(warnings).toEqual([]);
+  const things = pages["Things.Rmd"] ?? "";
+  expect(things).not.toContain("### Base");
+  // The type that extends it, the page's description and the entry's comment
+  // link the page.
+  expect(things).toContain("- [`Base`](https://other.example/base)");
+  expect(things).toContain("The things, on the other package's [`Base`](https://other.example/base).");
+  expect(pages["index.Rmd"]).toContain("and the [`Base`](https://other.example/base) of the");
 }, 60_000);
 
 test("anchors a declaration by its name and a member by its path on the page, and links the names in comments across entries", async () => {

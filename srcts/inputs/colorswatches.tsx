@@ -9,8 +9,7 @@ import {
   ColorSwatchPickerItem as AriaColorSwatchPickerItem,
   composeRenderProps,
 } from "react-aria-components";
-import type { ColorSwatchPickerProps as AriaColorSwatchPickerProps } from "react-aria-components";
-import type { ColorSwatchPickerItemProps, ColorSwatchProps } from "./aria.ts";
+import type { ColorSwatchPickerItemProps, ColorSwatchPickerProps as AriaColorSwatchPickerProps, ColorSwatchProps } from "react-aria-components";
 import type { Bound } from "./bound.ts";
 import { Ended, FALLBACK, hex, valueColor } from "./colors.ts";
 import { Refusal } from "./inputs.tsx";

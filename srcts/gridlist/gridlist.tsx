@@ -8,17 +8,13 @@ import {
   GridList as AriaGridList,
   GridListHeader as AriaGridListHeader,
   GridListItem as AriaGridListItem,
-  GridListSection as AriaGridListSection,
+  GridListSection,
 } from "react-aria-components";
 import type { GridListItemProps, GridListProps } from "react-aria-components";
 import { DragButton } from "../dnd/index.ts";
 import { Checkbox } from "../inputs/index.ts";
 
-/**
- * React Aria's GridListSection, as it is, which groups the items of a
- * `GridList` under the `GridListHeader` that it holds.
- */
-export const GridListSection = AriaGridListSection;
+export { GridListSection };
 
 /**
  * The grid list of blockr.ui: React Aria's GridList

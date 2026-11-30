@@ -21,9 +21,9 @@ import type {
   Color,
   ColorAreaProps as AriaColorAreaProps,
   ColorSliderProps as AriaColorSliderProps,
+  ColorThumbProps,
   ColorWheelProps as AriaColorWheelProps,
 } from "react-aria-components";
-import type { ColorThumbProps } from "./aria.ts";
 import type { Bound } from "./bound.ts";
 import { Ended, useDragged } from "./colors.ts";
 import { Label, Refusal } from "./inputs.tsx";

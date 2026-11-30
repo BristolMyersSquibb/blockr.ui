@@ -1,10 +1,7 @@
 import type { HTMLAttributes, ReactElement } from "react";
+import { GridListSection } from "react-aria-components";
 import type { GridListItemProps, GridListProps } from "react-aria-components";
-/**
- * React Aria's GridListSection, as it is, which groups the items of a
- * `GridList` under the `GridListHeader` that it holds.
- */
-export declare const GridListSection: <T extends unknown>(props: import("react-aria-components").GridListSectionProps<T> & React.RefAttributes<HTMLDivElement>) => React.ReactElement | null;
+export { GridListSection };
 /**
  * The grid list of blockr.ui: React Aria's GridList
  * (https://react-aria.adobe.com/GridList), drawn with the theme variables,

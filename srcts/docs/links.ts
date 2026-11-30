@@ -30,8 +30,11 @@ const FOREIGN = /\b[A-Z][\w.-]*'s\s+$/;
 // Any other member's name alone, as `options`, links nothing, since it may
 // name the member of another object, as of R's reply.
 // A comment links nothing that it documents itself.
+// A name that the reference does not document, as `DialogTrigger`, which
+// blockr.ui offers as React Aria has it, links the page of the other package's
+// documentation that the map `external` gives for it, if any.
 // A name after the possessive of another package, as React Aria's ComboBox,
-// names that package's declaration, and links nothing.
+// names that package's declaration, and links only such a page.
 //
 // The map `exported` gives the declarations of each entry by their names, and
 // the map `entries` gives the entry of each page.
@@ -42,6 +45,7 @@ export function linkNames(
   exported: ReadonlyMap<string, ReadonlyMap<string, DeclarationReflection>>,
   entries: ReadonlyMap<Reflection, string>,
   sections: readonly ReflectionGroup[],
+  external: ReadonlyMap<string, string>,
 ): void {
   const within = (owner: Reflection | undefined, target: Reflection): boolean => {
     for (let reflection = owner; reflection; reflection = reflection.parent) {
@@ -80,12 +84,16 @@ export function linkNames(
       before = part.text;
       if (part.kind === "code") {
         const match = /^`([A-Za-z_$][\w$]*)((?:\.[A-Za-z_$][\w$]*)*)(\(\))?`$/.exec(part.text);
-        if (!match || FOREIGN.test(preceding)) return [part];
+        if (!match) return [part];
         const [, first = "", path = "", call] = match;
+        const url = path === "" ? external.get(first) : undefined;
+        const outside: CommentDisplayPart[] = url === undefined ? [part] : [{ kind: "inline-tag", tag: "@linkcode", text: part.text.slice(1, -1), target: url }];
+        if (FOREIGN.test(preceding)) return outside;
         const members = path.split(".").slice(1);
         const declaration = documented(owner)?.getChildByName(first) ?? declared(first, entry, members.length > 0);
         const target = members.length > 0 ? declaration?.getChildByName(members) : declaration;
-        if (!target || within(owner, target)) return [part];
+        if (!target) return outside;
+        if (within(owner, target)) return [part];
         const name = members.at(-1) ?? first;
         if (/^[a-z]/.test(name) && target.kindOf([ReflectionKind.Function, ReflectionKind.Method]) && call === undefined) return [part];
         return [{ kind: "inline-tag", tag: "@linkcode", text: part.text.slice(1, -1), target }];
@@ -94,9 +102,11 @@ export function linkNames(
       const linked: CommentDisplayPart[] = [];
       let last = 0;
       for (const match of part.text.matchAll(/https?:\/\/\S+|\b[A-Z][A-Za-z0-9]*[A-Z][A-Za-z0-9]*\b/g)) {
-        if (FOREIGN.test((match.index === 0 ? preceding : "") + part.text.slice(0, match.index))) continue;
-        const target = declared(match[0], entry, true);
-        if (!target || within(owner, target)) continue;
+        const foreign = FOREIGN.test((match.index === 0 ? preceding : "") + part.text.slice(0, match.index));
+        const declaration = foreign ? undefined : declared(match[0], entry, true);
+        if (declaration && within(owner, declaration)) continue;
+        const target = declaration ?? external.get(match[0]);
+        if (target === undefined) continue;
         linked.push({ kind: "text", text: part.text.slice(last, match.index) });
         linked.push({ kind: "inline-tag", tag: "@link", text: match[0], target });
         last = match.index + match[0].length;

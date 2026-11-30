@@ -1,19 +1,6 @@
 import type { ReactElement } from "react";
-import type { DragAndDropHooks as AriaDragAndDropHooks, DragAndDropOptions as AriaDragAndDropOptions, DropIndicatorProps as AriaDropIndicatorProps } from "react-aria-components";
-/**
- * What `useDragAndDrop()` takes: the options of React Aria's useDragAndDrop
- * (https://react-aria.adobe.com/dnd), such as `getItems`, which gives what each
- * dragged item carries, and `onReorder`, which hears where the user moved the
- * items to.
- */
-export type DragAndDropOptions<T = object> = AriaDragAndDropOptions<T>;
-/**
- * What `useDragAndDrop()` returns as `dragAndDropHooks`, React Aria's, which a
- * caller hands to its `Table`, `GridList` or `Tree` as their prop of that name.
- */
-export type DragAndDropHooks<T = object> = AriaDragAndDropHooks<T>;
-/** The props of `DropIndicator`: those of React Aria's DropIndicator. */
-export type DropIndicatorProps = AriaDropIndicatorProps;
+import type { DragAndDropHooks, DragAndDropOptions, DropIndicatorProps } from "react-aria-components";
+export type { DragAndDropHooks, DragAndDropOptions, DropIndicatorProps };
 /**
  * What drags the items of blockr.ui's `Table`, `GridList` and `Tree`, and drops
  * onto them: React Aria's useDragAndDrop (https://react-aria.adobe.com/dnd).

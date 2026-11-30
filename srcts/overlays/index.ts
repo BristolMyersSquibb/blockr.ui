@@ -24,4 +24,4 @@ export { Toast, ToastContent, ToastQueue, ToastRegion } from "./toast.tsx";
 export type { QueuedToast } from "./toast.tsx";
 export { Tooltip } from "./tooltip.tsx";
 export type { TooltipProps } from "./tooltip.tsx";
-export { DialogTrigger, Focusable, Heading, Keyboard, TooltipTrigger } from "./aria.ts";
+export { DialogTrigger, Focusable, Heading, Keyboard, TooltipTrigger } from "react-aria-components";

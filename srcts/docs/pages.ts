@@ -9,14 +9,12 @@
 
 import {
   Comment,
-  ContainerReflection,
   Converter,
   DeclarationReflection,
   Reflection,
   ReflectionCategory,
   ReflectionGroup,
   ReflectionKind,
-  ReflectionType,
 } from "typedoc";
 import type { Application, CommentDisplayPart, Context, ProjectReflection, RouterTarget } from "typedoc";
 import { MarkdownTheme, ModuleRouter } from "typedoc-plugin-markdown";
@@ -50,8 +48,6 @@ function layOut(app: Application, project: ProjectReflection, reference: Referen
   const warn = (message: string): void => {
     app.logger.warn(message);
   };
-  dropInherited(project);
-  dropAliasedCalls(project);
   nameProps(project);
 
   // The declarations and the comment of each entry that has a source, by the
@@ -90,7 +86,7 @@ function layOut(app: Application, project: ProjectReflection, reference: Referen
   const sections = Object.entries(reference).map(([name, entry]) => {
     const section = new ReflectionGroup(name, project);
     if (!("source" in entry)) {
-      section.description = [{ kind: "text", text: entry.description }];
+      section.description = displayParts(entry.description);
       return section;
     }
     const module = read.get(name);
@@ -137,7 +133,14 @@ function layOut(app: Application, project: ProjectReflection, reference: Referen
   // topics, in place of the groups by kind that TypeDoc formed of the modules.
   delete project.categories;
   project.groups = sections;
-  linkNames(project, exported, entries, sections);
+  // The pages of other packages' documentation that TypeDoc links a type to,
+  // by the names of the declarations that they document.
+  const external = new Map(
+    Object.values(app.options.getValue("externalSymbolLinkMappings"))
+      .flatMap((names) => Object.entries(names))
+      .filter(([name]) => name !== "*"),
+  );
+  linkNames(project, exported, entries, sections, external);
 }
 
 // The page that documents the declarations that `page` names, of the entry
@@ -185,62 +188,28 @@ function pageOf(
   }
   const count = isList(members) ? members.length : Object.values(members).flat().length;
   reflection.comment = new Comment([
-    { kind: "text", text: `${page.description}\n\nImport ${count === 1 ? "it" : "them"} from ` },
+    ...displayParts(page.description),
+    { kind: "text", text: `\n\nImport ${count === 1 ? "it" : "them"} from ` },
     { kind: "code", text: `\`${entry}\`` },
     { kind: "text", text: "." },
-  ] satisfies CommentDisplayPart[]);
+  ]);
   return reflection;
+}
+
+// The parts of a description of the map, as TypeDoc reads a comment into them,
+// so that a name in code, as `DialogTrigger`, is a part of its own, which links
+// as it does in a comment.
+function displayParts(text: string): CommentDisplayPart[] {
+  return text
+    .split(/(`[^`\n]+`)/)
+    .filter((piece) => piece !== "")
+    .map((piece): CommentDisplayPart => (piece.startsWith("`") ? { kind: "code", text: piece } : { kind: "text", text: piece }));
 }
 
 // Whether `given`, the members of a page or the pages of an entry, is a list
 // rather than a map of headings to lists.
 function isList<T>(given: readonly T[] | Readonly<Record<string, readonly T[]>>): given is readonly T[] {
   return Array.isArray(given);
-}
-
-// Drops each member that a declaration inherits from a declaration of another
-// package, as the props of blockr.ui's Button inherit those of React Aria's
-// Button.
-// The pages then list what the package's own declarations add, and their
-// comments name what they inherit, which the other package documents.
-// A member that a declaration of the package declares again stays, as does
-// one that it inherits from another declaration of the package.
-function dropInherited(project: ProjectReflection): void {
-  const parents = new Set<ContainerReflection>();
-  for (const reflection of Object.values(project.reflections)) {
-    if (!(reflection instanceof DeclarationReflection) || !reflection.inheritedFrom) continue;
-    // The package that declares the member.
-    const from = project.getSymbolIdFromReflection(reflection)?.packageName;
-    if (from === undefined || from === project.packageName) continue;
-    if (reflection.parent instanceof ContainerReflection) parents.add(reflection.parent);
-    project.removeReflection(reflection);
-  }
-  // TypeDoc has formed the groups and categories of each declaration's members
-  // by now, which still list a member that it removes.
-  const kept = <T extends ReflectionGroup | ReflectionCategory>(sections: T[] | undefined): T[] | undefined => {
-    const left = sections?.filter((section) => {
-      section.children = section.children.filter((child) => project.getReflectionById(child.id) === child);
-      if (section instanceof ReflectionGroup) section.categories = kept(section.categories);
-      return section.children.length > 0;
-    });
-    return left?.length ? left : undefined;
-  };
-  for (const parent of parents) {
-    parent.groups = kept(parent.groups);
-    parent.categories = kept(parent.categories);
-  }
-}
-
-// Drops the comment of each call of a variable that has a comment of its own,
-// as blockr.ui's DialogTrigger, an alias of React Aria's.
-// TypeDoc reads such an alias as a variable of the function's type, whose call
-// carries the comment of the function, beside the variable's own comment.
-function dropAliasedCalls(project: ProjectReflection): void {
-  for (const reflection of project.getReflectionsByKind(ReflectionKind.Variable)) {
-    if (!(reflection instanceof DeclarationReflection) || !reflection.comment) continue;
-    if (!(reflection.type instanceof ReflectionType)) continue;
-    for (const signature of reflection.type.declaration.signatures ?? []) delete signature.comment;
-  }
 }
 
 // Names the props of each component "props", as React does.

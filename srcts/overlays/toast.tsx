@@ -5,45 +5,11 @@
 // The region sits one above the overlays (./stacking.ts).
 
 import type { CSSProperties, ReactElement } from "react";
-import {
-  composeRenderProps,
-  UNSTABLE_Toast as AriaToast,
-  UNSTABLE_ToastContent as AriaToastContent,
-  UNSTABLE_ToastQueue as AriaToastQueue,
-  UNSTABLE_ToastRegion as AriaToastRegion,
-} from "react-aria-components";
-import type { QueuedToast as AriaQueuedToast, ToastProps, ToastRegionProps } from "react-aria-components";
+import { composeRenderProps, UNSTABLE_Toast as AriaToast, UNSTABLE_ToastRegion as AriaToastRegion } from "react-aria-components";
+import type { ToastProps, ToastRegionProps } from "react-aria-components";
 
-/**
- * The queue that holds the toasts of a UI: React Aria's ToastQueue
- * (https://react-aria.adobe.com/Toast), which a `ToastRegion` draws.
- * A UI adds a toast with `add()`, which takes what the toast shows and returns
- * the toast's key, and closes one with `close()`, given the key.
- * A toast added with a `timeout`, in milliseconds, closes once it is up, and
- * fades in its last 300 milliseconds, but not while the user prefers reduced
- * motion.
- * One added without a timeout stays until the user or the UI closes it.
- * Its `onClose` runs whichever way it closes.
- */
-// A class of blockr.ui's, which adds nothing to React Aria's, so that it
-// carries the comment above.
-export class ToastQueue<T> extends AriaToastQueue<T> {}
-
-/**
- * React Aria's ToastContent, which holds what a `Toast` says, with a title and
- * a description in React Aria's `Text` of the slots "title" and "description".
- * React Aria makes the content an alert, which a screen reader reads out at
- * once, unless its `role` says otherwise, as "status" does.
- */
-// The type names React Aria's, since its props are a type that React Aria does
-// not export, which the declarations could not name.
-export const ToastContent: typeof AriaToastContent = AriaToastContent;
-
-/**
- * A toast of a `ToastQueue`, as React Aria's queue holds it, with the
- * `content` that `add()` was given and the toast's `key`, which `Toast` takes.
- */
-export type QueuedToast<T> = AriaQueuedToast<T>;
+export { UNSTABLE_ToastContent as ToastContent, UNSTABLE_ToastQueue as ToastQueue } from "react-aria-components";
+export type { QueuedToast } from "react-aria-components";
 
 // How long a toast takes to fade, in milliseconds, at the end of its timeout.
 const FADES_FOR = 300;
@@ -82,8 +48,9 @@ export function ToastRegion<T>({ className, ...props }: ToastRegionProps<T>): Re
  * variables.
  * It takes the props of React Aria's Toast, among them its `toast`, the
  * `QueuedToast` of the queue that it draws.
- * It holds a `ToastContent`, which holds what it says, beside a `Button` of
- * blockr.ui in the slot "close", which closes the toast.
+ * It holds a `ToastContent`, which holds what it says, with a title and a
+ * description in `Text` of the slots "title" and "description", beside a
+ * `Button` of blockr.ui in the slot "close", which closes the toast.
  * A toast with a `timeout` fades in its last 300 milliseconds, but not while
  * the user prefers reduced motion.
  * A toast draws in the colours of an overlay, `popover` and

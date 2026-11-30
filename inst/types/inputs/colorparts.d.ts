@@ -1,6 +1,5 @@
 import type { ReactElement } from "react";
-import type { ColorAreaProps as AriaColorAreaProps, ColorSliderProps as AriaColorSliderProps, ColorWheelProps as AriaColorWheelProps } from "react-aria-components";
-import type { ColorThumbProps } from "./aria.ts";
+import type { ColorAreaProps as AriaColorAreaProps, ColorSliderProps as AriaColorSliderProps, ColorThumbProps, ColorWheelProps as AriaColorWheelProps } from "react-aria-components";
 import type { Bound } from "./bound.ts";
 /**
  * The thumb of blockr.ui, React Aria's ColorThumb, which the user drags in a

@@ -33,12 +33,12 @@ const reference: Reference = {
         {
           title: "Fields and forms",
           description:
-            "The parts of a field, the field itself, the form and the layout of its controls, and the parts of React Aria " +
-            "that a field draws its text or its files with.",
+            "The parts of a field, the field itself, the form and the layout of its controls, " +
+            "and React Aria's `Text` and `FileTrigger`, with which a field draws a text and picks files.",
           members: {
             Forms: ["Form", "FormLayout"],
-            Fields: ["Field", "Label", "Description", "FieldError", "FieldButton", "Text"],
-            Files: ["DropZone", "FileTrigger"],
+            Fields: ["Field", "Label", "Description", "FieldError", "FieldButton"],
+            Files: ["DropZone"],
           },
         },
         {
@@ -60,11 +60,10 @@ const reference: Reference = {
           title: "Selects",
           description:
             "The selects, which pick one item or several out of a list, with their items and sections, " +
-            "and the parts of React Aria that narrow a list to what the user types.",
+            "and React Aria's `Autocomplete` and `useFilter()`, which narrow a list to what the user types.",
           members: {
             "Combo boxes": ["ComboBox", "ComboBoxProps", "ComboBoxItem", "ComboBoxSection", "ComboBoxSectionProps"],
             Selects: ["Select", "SelectProps", "SelectItem", "SelectSection", "SelectSectionProps"],
-            Filtering: ["Autocomplete", "useFilter"],
           },
         },
         {
@@ -80,29 +79,14 @@ const reference: Reference = {
         },
         {
           title: "Colours",
-          description: "The inputs of a colour, as hex, and the parts that a colour picker draws.",
+          description:
+            "The inputs of a colour, as hex, and the parts that a colour picker draws, " +
+            "which give and take a colour as React Aria's `Color` where no `Bound` holds it.",
           members: {
             Fields: ["ColorField", "ColorFieldProps"],
             Pickers: ["ColorPicker", "ColorPickerProps"],
-            Swatches: [
-              "ColorSwatchPicker",
-              "ColorSwatchPickerProps",
-              "ColorSwatchPickerItem",
-              "ColorSwatchPickerItemProps",
-              "ColorSwatch",
-              "ColorSwatchProps",
-            ],
-            "Parts of a picker": [
-              "ColorArea",
-              "ColorAreaProps",
-              "ColorSlider",
-              "ColorSliderProps",
-              "ColorWheel",
-              "ColorWheelProps",
-              "ColorThumb",
-              "ColorThumbProps",
-              "Color",
-            ],
+            Swatches: ["ColorSwatchPicker", "ColorSwatchPickerProps", "ColorSwatchPickerItem", "ColorSwatch"],
+            "Parts of a picker": ["ColorArea", "ColorAreaProps", "ColorSlider", "ColorSliderProps", "ColorWheel", "ColorWheelProps", "ColorThumb"],
           },
         },
         {
@@ -126,9 +110,11 @@ const reference: Reference = {
       Overlays: [
         {
           title: "Dialogs",
-          description: "The modal and its dialog, the dialog that asks, the sheet and the popover, with what opens and titles them.",
+          description:
+            "The modal and its dialog, the dialog that asks, the sheet and the popover, " +
+            "which React Aria's `DialogTrigger` opens and its `Heading` titles.",
           members: {
-            Dialogs: ["Modal", "Dialog", "DialogTrigger", "Heading"],
+            Dialogs: ["Modal", "Dialog"],
             "Dialogs that ask": ["AlertDialog", "AlertDialogProps"],
             Sheets: ["Sheet", "SheetProps"],
             Popovers: ["Popover"],
@@ -136,18 +122,22 @@ const reference: Reference = {
         },
         {
           title: "Menus",
-          description: "The menu, with its items, sections and triggers, and the command palette, a menu that a search narrows.",
+          description:
+            "The menu, with its items, sections and triggers, the command palette, a menu that a search narrows, " +
+            "and React Aria's `Keyboard`, which shows the shortcut of an item.",
           members: {
-            Menus: ["Menu", "MenuItem", "MenuSection", "MenuSectionProps", "MenuTrigger", "MenuTriggerProps", "SubmenuTrigger", "Keyboard"],
+            Menus: ["Menu", "MenuItem", "MenuSection", "MenuSectionProps", "MenuTrigger", "MenuTriggerProps", "SubmenuTrigger"],
             "Command palettes": ["CommandPalette", "CommandPaletteProps"],
           },
         },
         {
           title: "Tooltips and toasts",
-          description: "The tooltip, with its triggers, and the toasts, with the queue that holds them.",
+          description:
+            "The tooltip, which React Aria's `TooltipTrigger` and `Focusable` attach to an element, " +
+            "and the toasts, which React Aria's `ToastQueue` holds, with the `ToastContent` that holds what each says.",
           members: {
-            Tooltips: ["Tooltip", "TooltipProps", "TooltipTrigger", "Focusable"],
-            Toasts: ["ToastQueue", "QueuedToast", "ToastRegion", "Toast", "ToastContent"],
+            Tooltips: ["Tooltip", "TooltipProps"],
+            Toasts: ["ToastRegion", "Toast"],
           },
         },
       ],
@@ -176,21 +166,25 @@ const reference: Reference = {
         },
         {
           title: "Grid lists",
-          description: "The grid list, a list of rows that each hold controls of their own, with its items, sections and headers.",
-          members: ["GridList", "GridListItem", "GridListSection", "GridListHeader"],
+          description:
+            "The grid list, a list of rows that each hold controls of their own, with its items, " +
+            "and the headers of the sections into which React Aria's `GridListSection` groups them.",
+          members: ["GridList", "GridListItem", "GridListHeader"],
         },
         {
           title: "Drag and drop",
           description: "What drags the items of a grid list, a table or a tree, and drops onto them.",
-          members: ["useDragAndDrop", "DragAndDropOptions", "DragAndDropHooks", "DropIndicator", "DropIndicatorProps"],
+          members: ["useDragAndDrop", "DropIndicator"],
         },
       ],
       "Layout and icons": [
         {
           title: "Layout",
-          description: "The disclosure, the tabs, the toolbar, the breadcrumbs, the link, the meter and the progress bar.",
+          description:
+            "The disclosure, which React Aria's `DisclosureGroup` groups, the tabs, the toolbar, the breadcrumbs, " +
+            "the link, the meter and the progress bar.",
           members: {
-            Disclosures: ["Disclosure", "DisclosureHeader", "DisclosureHeaderProps", "DisclosurePanel", "DisclosureGroup"],
+            Disclosures: ["Disclosure", "DisclosureHeader", "DisclosureHeaderProps", "DisclosurePanel"],
             "Tab panels": ["Tabs", "TabList", "Tab", "TabPanel"],
             Toolbars: ["Toolbar", "Separator"],
             "Breadcrumb trails": ["Breadcrumbs", "Breadcrumb", "BreadcrumbProps"],
@@ -334,11 +328,53 @@ const reference: Reference = {
   },
 };
 
-export default typedocOptions({
-  reference,
-  // The types that the exports refer to, but which no entry exports, so that
-  // the pages name them without a link.
-  // A select's type parameter of the mode of its selection, "single" or
-  // "multiple", and a slider's of its value, a number or an array of numbers.
-  intentionallyNotExported: ["Mode", "Value"],
-});
+// The entries of React Aria's documentation of the parts of React Aria that
+// @blockr/ui offers as they are, which the reference leaves to React Aria.
+// TypeDoc links each type that names one of them, and the reference each name
+// of one in a comment.
+// TypeDoc looks a part up under the package that declares it, which for some
+// of them is react-aria or react-stately, rather than react-aria-components.
+// Text, Keyboard, Heading, Focusable and Color have no entry of their own, so
+// each links what shows it.
+const reactAria = "https://react-aria.adobe.com";
+const externalSymbolLinkMappings = {
+  "react-aria-components": {
+    Text: `${reactAria}/ListBox#text-slots`,
+    FileTrigger: `${reactAria}/FileTrigger#filetrigger`,
+    Autocomplete: `${reactAria}/Autocomplete#autocomplete`,
+    ColorSwatchProps: `${reactAria}/ColorSwatch#api`,
+    ColorSwatchPickerItemProps: `${reactAria}/ColorSwatchPicker#colorswatchpickeritem`,
+    ColorThumbProps: `${reactAria}/ColorSlider#colorthumb`,
+    DialogTrigger: `${reactAria}/Modal#dialogtrigger`,
+    Heading: `${reactAria}/Modal`,
+    Keyboard: `${reactAria}/Menu#text-slots`,
+    TooltipTrigger: `${reactAria}/Tooltip#tooltiptrigger`,
+    DisclosureGroup: `${reactAria}/DisclosureGroup#disclosuregroup`,
+    ToastContent: `${reactAria}/Toast#toastcontent`,
+    GridListSection: `${reactAria}/GridList#gridlistsection`,
+    DragAndDropOptions: `${reactAria}/dnd#usedraganddrop`,
+    DragAndDropHooks: `${reactAria}/dnd#usedraganddrop`,
+    DropIndicatorProps: `${reactAria}/dnd#dropindicator`,
+  },
+  "react-aria": {
+    useFilter: `${reactAria}/useFilter`,
+    Focusable: `${reactAria}/Tooltip#custom-trigger`,
+  },
+  "react-stately": {
+    Color: `${reactAria}/ColorPicker#value`,
+    ToastQueue: `${reactAria}/Toast#toastqueue`,
+    QueuedToast: `${reactAria}/Toast#toastqueue`,
+  },
+};
+
+export default {
+  ...typedocOptions({
+    reference,
+    // The types that the exports refer to, but which no entry exports, so that
+    // the pages name them without a link.
+    // A select's type parameter of the mode of its selection, "single" or
+    // "multiple", and a slider's of its value, a number or an array of numbers.
+    intentionallyNotExported: ["Mode", "Value"],
+  }),
+  externalSymbolLinkMappings,
+};

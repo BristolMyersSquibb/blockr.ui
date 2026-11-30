@@ -8,4 +8,4 @@ export { Meter, ProgressBar } from "./meter.tsx";
 export type { MeterProps, ProgressBarProps } from "./meter.tsx";
 export { Tab, TabList, TabPanel, Tabs } from "./tabs.tsx";
 export { Separator, Toolbar } from "./toolbar.tsx";
-export { DisclosureGroup } from "./aria.ts";
+export { DisclosureGroup } from "react-aria-components";
