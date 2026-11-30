@@ -1,25 +1,11 @@
-// The component that draws an icon of Lucide's, Icon, and the function that writes the same drawing as
-// SVG markup, iconMarkup().
-// Both draw the shape with a stroke 1.875 pixels wide on Lucide's grid.
-// At 14 pixels, that draws 1.09 pixels wide, as a stroke of 1.25 on a grid of 16 does,
-// the stroke of blockr.ui's icons before Lucide's.
-// Lucide's own stroke of 2 would draw 1.17 pixels wide.
+// The component that draws an icon of Lucide's, Icon.
+// The function iconMarkup() writes the same drawing as SVG markup, apart from React, in ./markup.ts,
+// which holds the size, the stroke and the grid that both draw with.
 
 import { createElement } from "react";
 import type { ReactElement } from "react";
 import type { IconNode } from "lucide";
-
-// The width and height of an icon in pixels, unless a caller gives another size.
-const SIZE = 14;
-
-// The width of an icon's stroke on Lucide's grid.
-const STROKE_WIDTH = 1.875;
-
-// Lucide's grid.
-const VIEW_BOX = "0 0 24 24";
-
-// The attributes of an SVG element, by their names in SVG, as an icon's shape gives them.
-type Attributes = IconNode[number][1];
+import { SIZE, STROKE_WIDTH, VIEW_BOX } from "./markup.ts";
 
 /** The props of `Icon`. */
 export interface IconProps {
@@ -60,42 +46,4 @@ export function Icon({ icon, size = SIZE, label }: IconProps): ReactElement {
       {icon.map(([tag, attributes], i) => createElement(tag, { key: i, ...attributes }))}
     </svg>
   );
-}
-
-/**
- * The drawing of `Icon` without a label, as SVG markup, which is what a board action's icon is
- * (https://github.com/BristolMyersSquibb/blockr/wiki/Rewrite-1.1.16#a-board-action).
- * The markup draws the icon's shape, from `@blockr/ui/icons`, `size` pixels wide and high,
- * 14 unless a caller gives another size.
- */
-export function iconMarkup(icon: IconNode, size: number = SIZE): string {
-  // The attributes of the svg element, in the order that Icon gives them to React,
-  // so that the markup reads as the element that Icon draws.
-  const svg = attributeList({
-    width: size,
-    height: size,
-    viewBox: VIEW_BOX,
-    fill: "none",
-    stroke: "currentColor",
-    "stroke-width": STROKE_WIDTH,
-    "stroke-linecap": "round",
-    "stroke-linejoin": "round",
-    "aria-hidden": "true",
-  });
-  return `<svg${svg}>${icon.map(([tag, attributes]) => `<${tag}${attributeList(attributes)}/>`).join("")}</svg>`;
-}
-
-// The attributes of an element as markup, each after a space.
-// It leaves out an attribute without a value, as React does.
-// A value is escaped, so that the markup holds it as it is.
-function attributeList(attributes: Attributes): string {
-  return Object.entries(attributes)
-    .flatMap(([name, value]) => (value === undefined ? [] : [` ${name}="${escaped(String(value))}"`]))
-    .join("");
-}
-
-// A value as an attribute of markup holds it,
-// with each character that could end the attribute or start markup as a character reference.
-function escaped(value: string): string {
-  return value.replace(/[&<>"']/g, (char) => `&#${String(char.charCodeAt(0))};`);
 }

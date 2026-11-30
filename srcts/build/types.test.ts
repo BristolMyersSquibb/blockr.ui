@@ -2,8 +2,9 @@
 
 // What the build ships in inst/types, which a package's build resolves as `@blockr/ui`:
 // the declarations of blockr.ui's components and of the build preset, each bundled,
-// the entry of Lucide's icons, `@blockr/ui/icons`, the Tailwind half of the preset,
-// and the package.json that names them, with React and React Aria as its peers and lucide as its dependency.
+// the entry of Lucide's icons, `@blockr/ui/icons`, which offers iconMarkup() as well, the Tailwind half of the preset,
+// blockr.ui's license file, and the package.json that names them,
+// with blockr.ui's version, React and React Aria as its peers and lucide as its dependency.
 // The setup of the tests goes there as an entry of its own, `@blockr/ui/stubs/setup`.
 // How a package's stylesheet builds against the Tailwind half is in ./stylesheet.test.ts.
 
@@ -12,10 +13,12 @@ import { tmpdir } from "node:os";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import * as esbuild from "esbuild";
+import { Pin } from "lucide";
 import ts from "typescript";
 import { afterEach, beforeEach, expect, test } from "vitest";
+import { iconMarkup } from "../icon/index.ts";
 import type * as Build from "./index.ts";
-import { iconNames, types, TYPES_PACKAGE } from "./build.ts";
+import { iconNames, licenses, types, TYPES_PACKAGE } from "./build.ts";
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 
@@ -50,7 +53,7 @@ async function files(dir: string): Promise<string[]> {
     .sort();
 }
 
-test("writes the declarations of the components and of the build preset, each bundled, the preset's stylesheet as it stands, and the package.json that names them", async () => {
+test("writes the declarations of the components and of the build preset, each bundled, the preset's stylesheet and blockr.ui's license file as they stand, and the package.json that names them", async () => {
   const presetCss = "@theme inline reference {\n  --spacing: var(--bk-spacing);\n}\n";
   await write(root, {
     "srcts/index.ts": "export function greet(name: string): string {\n  return `Hello, ${name}`;\n}\n",
@@ -62,6 +65,7 @@ test("writes the declarations of the components and of the build preset, each bu
   const written = await types(root);
 
   expect(written).toEqual([
+    "inst/types/LICENSE.md",
     "inst/types/build/index.d.ts",
     "inst/types/build/index.js",
     "inst/types/icons/index.d.ts",
@@ -72,6 +76,9 @@ test("writes the declarations of the components and of the build preset, each bu
     "inst/types/preset.css",
   ]);
   expect(await readFile(join(root, "inst/types/preset.css"), "utf8")).toBe(presetCss);
+  expect(await readFile(join(root, "inst/types/LICENSE.md"), "utf8")).toBe(await readFile(join(repo, "LICENSE.md"), "utf8"));
+  // The package's srcts holds no source of iconMarkup(), so its entry of the icons offers the icons alone.
+  expect(await readFile(join(root, "inst/types/icons/index.js"), "utf8")).not.toContain("iconMarkup");
   expect(await files(join(root, "inst", "types"))).toEqual(written.map((file) => relative("inst/types", file)));
   expect(JSON.parse(await readFile(join(root, "inst/types/package.json"), "utf8"))).toEqual(TYPES_PACKAGE);
   expect(await readFile(join(root, "inst/types/index.d.ts"), "utf8")).toContain("export declare function greet(name: string): string;");
@@ -182,7 +189,8 @@ test("names lucide and @internationalized/date as the dependencies of the packag
 
 test("offers each icon of lucide as @blockr/ui/icons, under the names that lucide exports, with their aliases, but neither `icons` nor its functions", async () => {
   const lucide = (await import("lucide")) as Record<string, unknown>;
-  const entry = (await import(pathToFileURL(join(repo, "inst/types/icons/index.js")).href)) as Record<string, unknown>;
+  // Beside the icons, the entry offers iconMarkup().
+  const { iconMarkup: offered, ...entry } = (await import(pathToFileURL(join(repo, "inst/types/icons/index.js")).href)) as Record<string, unknown>;
   const names = await iconNames();
 
   // The names that lucide's declarations export.
@@ -206,6 +214,12 @@ test("offers each icon of lucide as @blockr/ui/icons, under the names that lucid
   const listed = /^export \{\n([^}]*)\} from "lucide";$/m.exec(declarations)?.[1] ?? "";
   expect(listed.split(",\n").map((name) => name.trim()).filter((name) => name !== "")).toEqual(names);
   expect(declarations).toContain('export type { IconNode } from "lucide";');
+
+  // The function writes the markup that iconMarkup() of @blockr/ui writes.
+  // The entry and its declarations take it from the types' file of the function,
+  // which imports nothing, rather than from the bundle of the components, which imports React.
+  expect((offered as typeof iconMarkup)(Pin, 16)).toBe(iconMarkup(Pin, 16));
+  expect(declarations).toContain('export { iconMarkup } from "../icon/markup.js";');
 });
 
 test("refuses types that do not check", async () => {
@@ -239,6 +253,13 @@ export const markup: string[] = shapes.map((shape) => iconMarkup(shape, 16));
 export default function Pinned() {
   return <Icon icon={Pin} size={16} label="Pinned" />;
 }
+`;
+
+// A package's module that writes an icon of Lucide's as markup with the iconMarkup() of @blockr/ui/icons,
+// which imports no React, as core's runtime writes the icons of its board actions.
+const marked = `import { iconMarkup, Pin } from "@blockr/ui/icons";
+
+export const pin: string = iconMarkup(Pin, 16);
 `;
 
 // A package's build, which bundles the module with the preset and the vendor check,
@@ -303,10 +324,11 @@ test.each(["bundler", "nodenext"] as const)(
         "package.json": JSON.stringify({ name: "blockr.test", private: true, type: "module" }),
         "src/count.tsx": view,
         "src/pinned.tsx": pinned,
+        "src/marked.ts": marked,
         "src/build.ts": build,
       });
 
-      expect(typeCheck(pkg, ["count.tsx", "pinned.tsx", "build.ts"], resolution)).toEqual([]);
+      expect(typeCheck(pkg, ["count.tsx", "pinned.tsx", "marked.ts", "build.ts"], resolution)).toEqual([]);
     } finally {
       await rm(pkg, { recursive: true, force: true });
     }
@@ -394,6 +416,41 @@ test("a package's build bundles into its vendor file the icons that the package 
   }
 });
 
+test("a package's build bundles iconMarkup() from @blockr/ui/icons into its vendor file, from blockr.ui's types, with no import of React", async () => {
+  const pkg = await mkdtemp(join(tmpdir(), "blockr-ui-package-"));
+  try {
+    await installTypes(pkg);
+
+    // The package's build writes its vendor file with the preset, minified, as for the icons above.
+    const { preset } = (await import(pathToFileURL(join(pkg, "node_modules/@blockr/ui/build/index.js")).href)) as typeof Build;
+    const vendor = join(pkg, "inst", "js", "vendor.js");
+    const result = await esbuild.build({
+      ...preset,
+      absWorkingDir: pkg,
+      stdin: { contents: 'export { iconMarkup } from "@blockr/ui/icons";\n', resolveDir: pkg, loader: "js" },
+      outfile: vendor,
+      minify: true,
+      metafile: true,
+      logLevel: "silent",
+    });
+
+    // The file holds the code of the function's own file in the types alone,
+    // and imports nothing, so no React, which the bundle of the components imports.
+    const [output] = Object.values(result.metafile.outputs);
+    const held = Object.entries(output?.inputs ?? {}).filter(([, { bytesInOutput }]) => bytesInOutput > 0);
+    expect(held.map(([input]) => relative(join(pkg, "node_modules"), resolve(pkg, input)))).toEqual(["@blockr/ui/icon/markup.js"]);
+    expect(output?.imports).toEqual([]);
+    expect(output?.exports).toEqual(["iconMarkup"]);
+    expect((await readFile(vendor, "utf8")).length).toBeLessThan(1_000);
+
+    // It writes the markup that iconMarkup() of @blockr/ui writes.
+    const bundled = (await import(pathToFileURL(vendor).href)) as { iconMarkup: typeof iconMarkup };
+    expect(bundled.iconMarkup(Pin, 16)).toBe(iconMarkup(Pin, 16));
+  } finally {
+    await rm(pkg, { recursive: true, force: true });
+  }
+});
+
 test("the vendor check fails a package's build that puts icons of @blockr/ui/icons into one of its own files, naming the entry", async () => {
   const pkg = await mkdtemp(join(tmpdir(), "blockr-ui-package-"));
   try {
@@ -418,6 +475,64 @@ test("the vendor check fails a package's build that puts icons of @blockr/ui/ico
     expect(failure?.errors.map(({ text }) => text)).toEqual([
       "The build put icons of @blockr/ui/icons into inst/js/pinned.js. Bundle the icons that the package imports into its vendor file instead, and import them from there.",
     ]);
+  } finally {
+    await rm(pkg, { recursive: true, force: true });
+  }
+});
+
+test("the vendor check fails a package's build that puts iconMarkup() of @blockr/ui/icons into one of its own files, naming the entry rather than @blockr/ui", async () => {
+  const pkg = await mkdtemp(join(tmpdir(), "blockr-ui-package-"));
+  try {
+    await installTypes(pkg);
+    await write(pkg, { "src/marked.ts": marked });
+
+    const { preset, vendorCheck } = (await import(pathToFileURL(join(pkg, "node_modules/@blockr/ui/build/index.js")).href)) as typeof Build;
+    const failure = await esbuild
+      .build({
+        ...preset,
+        plugins: [...preset.plugins, vendorCheck],
+        absWorkingDir: pkg,
+        entryPoints: ["src/marked.ts"],
+        outdir: "inst/js",
+        logLevel: "silent",
+      })
+      .then(
+        () => undefined,
+        (error: unknown) => error as esbuild.BuildFailure,
+      );
+
+    // The module put an icon of lucide and the function of @blockr/ui into its file.
+    // The check names both as what the package imported from @blockr/ui/icons,
+    // since the package bundles neither lucide nor @blockr/ui itself.
+    expect(failure?.errors.map(({ text }) => text).sort()).toEqual([
+      "The build put iconMarkup() of @blockr/ui/icons into inst/js/marked.js. Bundle it into the package's vendor file instead, and import it from there.",
+      "The build put icons of @blockr/ui/icons into inst/js/marked.js. Bundle the icons that the package imports into its vendor file instead, and import them from there.",
+    ]);
+  } finally {
+    await rm(pkg, { recursive: true, force: true });
+  }
+});
+
+test("names blockr.ui's version and holds its license file, by which a package's build lists the code of @blockr/ui that it bundles", async () => {
+  const manifest = JSON.parse(await readFile(join(repo, "inst/types/package.json"), "utf8")) as typeof TYPES_PACKAGE;
+  const description = await readFile(join(repo, "DESCRIPTION"), "utf8");
+  const license = await readFile(join(repo, "LICENSE.md"), "utf8");
+  expect(manifest.version).toBe(/^Version: (.+)$/m.exec(description)?.[1]);
+  expect(await readFile(join(repo, "inst/types/LICENSE.md"), "utf8")).toBe(license);
+
+  // A package's vendor file that holds iconMarkup() holds code from the package's copy of the types.
+  // Its LICENSES names that code by the version and the license of the copy,
+  // as the build of blockr.ui names each package from node_modules in its own files.
+  const pkg = await mkdtemp(join(tmpdir(), "blockr-ui-package-"));
+  try {
+    await installTypes(pkg);
+    const out = join(pkg, "inst", "js");
+    await mkdir(out, { recursive: true });
+    await licenses(pkg, out, new Map([[join(out, "vendor-0f1e2d3c.js"), [join(pkg, "node_modules", "@blockr", "ui")]]]));
+
+    expect(await readFile(join(out, "LICENSES"), "utf8")).toBe(
+      `@blockr/ui ${manifest.version}, in vendor-0f1e2d3c.js\n\n${license.replace(/\r\n/g, "\n").trimEnd()}\n`,
+    );
   } finally {
     await rm(pkg, { recursive: true, force: true });
   }

@@ -60,7 +60,9 @@ const BLOCKR_UI = /^@blockr\/ui(\/.*)?$/;
 // (https://github.com/BristolMyersSquibb/blockr/wiki/Rewrite-1.7.3#the-icons).
 // The page's import map names no entry for it.
 // So the build of a package's file of libraries, its vendor file, holds the icons that the package draws, and no others.
-// The entry re-exports the icons of Lucide's package lucide, which npm installs with blockr.ui's types (./build.ts).
+// The entry re-exports the icons of Lucide's package lucide, which npm installs with blockr.ui's types (./build.ts),
+// and iconMarkup(), from a file of those types that imports nothing.
+// So the vendor file holds the function too, where the package imports it from the entry.
 const ICONS = "@blockr/ui/icons";
 
 // The imports of Lucide's packages, such as lucide, lucide-react and @lucide/lab, and of what lies inside one.
@@ -223,7 +225,7 @@ const imports: Plugin = {
  * The module leaves its imports of React's entry points, of blockr.ui's components and of React Aria's three packages imports,
  * which the page that R serves resolves through its import map.
  * So the module's bundle holds none of them.
- * The icons of `@blockr/ui/icons` are the exception, since the import map names no entry for them:
+ * The icons of `@blockr/ui/icons` and its `iconMarkup()` are the exception, since the import map names no entry for them:
  * the preset bundles those that the module imports.
  *
  * A package's build adds its entry points and where they go,

@@ -204,7 +204,7 @@ const reference: Reference = {
     description:
       `Each icon of Lucide ${lucide}, under its name in Lucide, such as \`Pin\` or \`TriangleAlert\`. ` +
       "Each is the icon's shape, which `Icon` draws and `iconMarkup()` writes as SVG markup. " +
-      "The entry exports the type of a shape too, Lucide's `IconNode`. " +
+      "The entry offers `iconMarkup()` too, apart from React, and the type of a shape, Lucide's `IconNode`. " +
       "Lucide lists its icons at https://lucide.dev/icons.",
   },
   "@blockr/ui/build": {

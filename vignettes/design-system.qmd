@@ -450,17 +450,21 @@ It draws it 14 pixels wide, unless it is given a `size`.
 It hides the icon from screen readers unless it is given a `label`.
 What holds an icon names what it does instead, as the button's `aria-label` does above.
 
-The function `iconMarkup()` writes the same drawing as SVG markup, which is what the icon of a board action is:
+The function `iconMarkup()` writes the same drawing as SVG markup, which is what the icon of a board action is.
+The entry `@blockr/ui/icons` offers it beside the icons:
 
 ```ts
-import { iconMarkup } from "@blockr/ui";
-import { Plus } from "@blockr/ui/icons";
+import { iconMarkup, Plus } from "@blockr/ui/icons";
 
 export const icon = iconMarkup(Plus);
 ```
 
+The function imports nothing.
+So a module that writes icons as it loads, such as core's runtime, loads neither React nor blockr.ui's components through it.
+The entry `@blockr/ui` offers the function too.
+
 The page's import map names no entry for `@blockr/ui/icons`.
-So the build preset bundles the icons that a package imports into the package's own build.
+So the build preset bundles the icons that a package imports into the package's own build, and `iconMarkup()` with them.
 The page then loads only the icons that its packages draw.
 A package draws a new icon without a change to blockr.ui, unless Lucide added the icon after the version that blockr.ui pins.
 Where Lucide renames an icon, it keeps the old name as an alias, so an import of the old name still builds.
@@ -672,7 +676,7 @@ import { FormLayout, NumberField, ToggleButton, ToggleButtonGroup } from "@block
 import { jsx, jsxs } from "react/jsx-runtime";
 ```
 
-The preset bundles the icons that a module imports from `@blockr/ui/icons`, since the page's import map names no entry for them.
+The preset bundles the icons and the function `iconMarkup()` that a module imports from `@blockr/ui/icons`, since the page's import map names no entry for them.
 The preset fails a build that would bundle a second copy of something that the page holds once.
 Its error names what to import instead.
 It fails a build that imports any of these:

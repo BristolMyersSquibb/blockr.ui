@@ -61,15 +61,19 @@
 //   their declarations, each bundled, and the package.json that names them.
 //   The icons of Lucide's package lucide go there too, as `@blockr/ui/icons`:
 //   an ES module that re-exports each of them, and its declarations.
+//   The entry offers iconMarkup() as well, from srcts/icon/markup.ts, bundled into a file of its own,
+//   which imports nothing, so that a package's build bundles the function without React.
 //   The Tailwind half of the preset goes there as it stands,
 //   which a package's stylesheet imports as `@blockr/ui/preset.css`.
+//   The package.json names blockr.ui's version, and blockr.ui's license file, LICENSE.md, goes beside it,
+//   since a package's build lists the code of `@blockr/ui` that it bundles by both.
 //
 // The build owns inst/js and inst/types and empties them first,
 // so that nothing is left of a file that is gone.
 
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { copyFile, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -529,13 +533,25 @@ function packageVersion(name: string): string {
   return version;
 }
 
+// The version of the R package blockr.ui, from its DESCRIPTION.
+// A version of a package in development, such as 0.2.0.9000, is no semantic version, but npm installs the types package at it too.
+function descriptionVersion(): string {
+  const version = /^Version:\s*(\S+)/m.exec(readFileSync(join(repo, "DESCRIPTION"), "utf8"))?.[1];
+  if (version === undefined) throw new Error("The DESCRIPTION of blockr.ui names no version.");
+  return version;
+}
+
 // The package that inst/types is: blockr.ui's components, as `@blockr/ui`,
 // the build preset, as `@blockr/ui/build`, what blockr.ui ships for tests, as `@blockr/ui/stubs`,
 // the setup of the tests, as `@blockr/ui/stubs/setup`,
 // and the options with which a package writes its TypeScript reference, as `@blockr/ui/docs`,
 // each with its declarations and bundled,
-// Lucide's icons, as `@blockr/ui/icons` (iconsEntry()),
+// Lucide's icons and iconMarkup(), as `@blockr/ui/icons` (iconsEntry()),
 // and the Tailwind half of the preset, as `@blockr/ui/preset.css`.
+// The package names the version of the R package blockr.ui, and holds blockr.ui's license file (types()).
+// A package's build that bundles code of `@blockr/ui`, as a vendor file bundles iconMarkup() from `@blockr/ui/icons`,
+// lists that code by the package's name and version, with the text of its license file,
+// as licenses() lists each package from node_modules.
 // The components bundle leaves React and React Aria imports, as blockr-ui.js does.
 // So the package names React and React Aria's three packages as its peers,
 // at the versions that blockr.ui's files hold.
@@ -562,6 +578,7 @@ function packageVersion(name: string): string {
 // so the package names neither.
 export const TYPES_PACKAGE = {
   name: "@blockr/ui",
+  version: descriptionVersion(),
   private: true,
   description:
     "The components of blockr.ui's client, Lucide's icons, the build preset with which a package builds its modules and its stylesheet against them, and the options with which a package writes its TypeScript reference, as the R package blockr.ui ships them.",
@@ -586,24 +603,33 @@ export const TYPES_PACKAGE = {
   },
 };
 
+// The source of iconMarkup(), which the types package bundles into a file of its own, beside its declarations,
+// for `@blockr/ui/icons` to offer it (iconsEntry()).
+// The bundle of the components holds the function too, but imports React, which this file does not.
+const MARKUP = { name: "icon/markup", source: join("icon", "markup.ts") };
+
 // The sources in srcts that the types package bundles, each as the entry that it names:
 // the components as `@blockr/ui`, the build preset as `@blockr/ui/build`,
 // the options of the reference as `@blockr/ui/docs`,
 // what blockr.ui ships for tests as `@blockr/ui/stubs`
-// and the setup of the tests as `@blockr/ui/stubs/setup`.
+// and the setup of the tests as `@blockr/ui/stubs/setup`,
+// and iconMarkup() as the file that `@blockr/ui/icons` offers it from (MARKUP).
 const BUNDLED = [
   { name: "index", source: "index.ts" },
   { name: "build/index", source: join("build", "index.ts") },
   { name: "docs/index", source: join("docs", "index.ts") },
   { name: "stubs/index", source: join("stubs", "index.ts") },
   { name: "stubs/setup", source: join("stubs", "setup.ts") },
+  MARKUP,
 ];
 
 // Writes inst/types: the declarations of the sources that BUNDLED names,
 // each file's beside where its source sits in srcts, those sources bundled,
 // the entry of Lucide's icons (iconsEntry()),
 // the Tailwind half of the build preset, srcts/build/preset.css, as it stands,
+// blockr.ui's license file, LICENSE.md, as it stands,
 // and the package.json that names them.
+// The license file and the package.json are blockr.ui's, from its repo, whatever `root` holds.
 // The declarations follow tsconfig.node.json, since the build preset runs in Node.
 export async function types(root: string): Promise<string[]> {
   const src = join(root, "srcts");
@@ -687,6 +713,11 @@ export async function types(root: string): Promise<string[]> {
     written.push(relative(root, join(dir, "preset.css")));
   }
 
+  // A package's build that bundles code of `@blockr/ui` lists the text of its license file,
+  // and fails where `@blockr/ui` holds no license file.
+  await copyFile(join(repo, "LICENSE.md"), join(dir, "LICENSE.md"));
+  written.push(relative(root, join(dir, "LICENSE.md")));
+
   const manifest = join(dir, "package.json");
   await writeJson(manifest, TYPES_PACKAGE);
   written.push(relative(root, manifest));
@@ -715,12 +746,18 @@ export async function iconNames(): Promise<string[]> {
 // A package's build bundles from lucide the icons that the package imports, through the preset (./preset.ts).
 // The entry names each icon on a line of its own,
 // so that the diff of a bump of lucide shows the icons that it adds, renames or drops.
+// The entry re-exports iconMarkup() as well, from the bundle of MARKUP, which imports nothing.
+// That bundle sits beside its declarations, so both files of the entry name one path.
+// Where srcts holds no source of iconMarkup(), as the package of a test may not, the entry offers the icons alone.
 async function iconsEntry(root: string, dir: string): Promise<string[]> {
   const header = `// Each icon of lucide ${packageVersion("lucide")}, as blockr.ui offers them as @blockr/ui/icons.\n`;
   const icons = `export {\n${(await iconNames()).map((name) => `  ${name},\n`).join("")}} from "lucide";\n`;
+  const markup = existsSync(join(dir, `${MARKUP.name}.js`))
+    ? `// The function iconMarkup() writes an icon as SVG markup, from a file that imports nothing.\nexport { iconMarkup } from "../${MARKUP.name}.js";\n`
+    : "";
   const files = {
-    "index.js": header + icons,
-    "index.d.ts": `${header}${icons}export type { IconNode } from "lucide";\n`,
+    "index.js": header + icons + markup,
+    "index.d.ts": `${header}${icons}${markup}export type { IconNode } from "lucide";\n`,
   };
 
   await mkdir(join(dir, "icons"), { recursive: true });

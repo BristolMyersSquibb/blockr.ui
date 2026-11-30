@@ -23,10 +23,3 @@ export interface IconProps {
  * Its stroke is 1.875 pixels wide on Lucide's grid, rather than Lucide's own 2.
  */
 export declare function Icon({ icon, size, label }: IconProps): ReactElement;
-/**
- * The drawing of `Icon` without a label, as SVG markup, which is what a board action's icon is
- * (https://github.com/BristolMyersSquibb/blockr/wiki/Rewrite-1.1.16#a-board-action).
- * The markup draws the icon's shape, from `@blockr/ui/icons`, `size` pixels wide and high,
- * 14 unless a caller gives another size.
- */
-export declare function iconMarkup(icon: IconNode, size?: number): string;

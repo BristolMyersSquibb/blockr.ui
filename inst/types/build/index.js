@@ -351,12 +351,19 @@ var vendorCheck = {
   setup(build) {
     build.initialOptions.metafile = true;
     build.onEnd((result) => ({
-      errors: bundledPackages(result.metafile).map(({ name, file }) => ({
-        text: name === "lucide" ? `The build put icons of @blockr/ui/icons into ${file}. Bundle the icons that the package imports into its vendor file instead, and import them from there.` : `The build put code of ${name}, from node_modules, into ${file}. Bundle ${name} into the package's vendor file instead, and import it from there.`
-      }))
+      errors: bundledPackages(result.metafile).map(({ name, file }) => ({ text: bundledError(name, file) }))
     }));
   }
 };
+function bundledError(name, file) {
+  if (name === "lucide") {
+    return `The build put icons of @blockr/ui/icons into ${file}. Bundle the icons that the package imports into its vendor file instead, and import them from there.`;
+  }
+  if (name === "@blockr/ui") {
+    return `The build put iconMarkup() of @blockr/ui/icons into ${file}. Bundle it into the package's vendor file instead, and import it from there.`;
+  }
+  return `The build put code of ${name}, from node_modules, into ${file}. Bundle ${name} into the package's vendor file instead, and import it from there.`;
+}
 function bundledPackages(metafile) {
   return Object.entries(metafile?.outputs ?? {}).flatMap(([file, output]) => {
     const names = new Set(

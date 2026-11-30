@@ -15,7 +15,7 @@ export declare function installedVersion(name: string, dir: string): string | un
  * The module leaves its imports of React's entry points, of blockr.ui's components and of React Aria's three packages imports,
  * which the page that R serves resolves through its import map.
  * So the module's bundle holds none of them.
- * The icons of `@blockr/ui/icons` are the exception, since the import map names no entry for them:
+ * The icons of `@blockr/ui/icons` and its `iconMarkup()` are the exception, since the import map names no entry for them:
  * the preset bundles those that the module imports.
  *
  * A package's build adds its entry points and where they go,

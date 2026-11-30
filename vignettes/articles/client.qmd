@@ -67,13 +67,14 @@ Core's [`install_js_types()`](https://bristolmyerssquibb.github.io/blockr.core/r
 | `@blockr/ui` | `srcts/index.ts`: its declarations, and a bundle |
 | `@blockr/ui/build` | `srcts/build/index.ts` |
 | `@blockr/ui/docs` | `srcts/docs/index.ts` |
-| `@blockr/ui/icons` | The icons of Lucide: a module that names each icon, and passes it on from Lucide |
+| `@blockr/ui/icons` | The icons of Lucide: a module that names each icon, and passes it on from Lucide, beside `iconMarkup()` from `icon/markup.js`, a bundle of `srcts/icon/markup.ts` |
 | `@blockr/ui/stubs` | `srcts/stubs/index.ts` |
 | `@blockr/ui/stubs/setup` | `srcts/stubs/setup.ts` |
 | `@blockr/ui/preset.css` | `srcts/build/preset.css`, as it stands |
 
 Its `package.json` names React and React Aria as its peers, at the versions that blockr.ui's files hold.
 It names Lucide and @internationalized/date as its dependencies.
+It names blockr.ui's version as well, and the package holds blockr.ui's `LICENSE.md`, since a package's build lists the code of `@blockr/ui` that it bundles, `iconMarkup()`, by both.
 Another script, `npm run docs`, writes the TypeScript reference into `vignettes/articles/typescript`, which git ignores.
 
 ## How the page gets the components
@@ -169,7 +170,7 @@ The build preset, `preset` of [`srcts/build/preset.ts`][preset-ts], holds the op
 Its plugin resolves each import of the module:
 
 1. It leaves an import of React's entry points, of `@blockr/ui` and of React Aria's packages as it is, for the page's import map.
-2. It resolves an import of `@blockr/ui/icons` to Lucide's icons, which the package's build bundles, since the import map names no entry for them.
+2. It resolves an import of `@blockr/ui/icons` to Lucide's icons and `iconMarkup()`, which the package's build bundles, since the import map names no entry for them.
 3. It resolves an import of the React Compiler's runtime to a module that reads the runtime from React.
 4. It fails the build on an import that would bundle a second copy of what the page holds once, with an error that names what to import instead.
    Such an import names an entry point of React that the import map lacks, a package under `@react-aria/` or `@react-stately/`, an entry point inside one of React Aria's packages, React Aria at other versions than blockr.ui's, or a package of Lucide's.
@@ -227,6 +228,7 @@ The reference page [Build preset](typescript/Build-preset.html) holds their sign
 ### The icon
 
 - **Entry point:** [`srcts/icon/index.ts`][icon].
+  The function `iconMarkup()` sits apart, in [`markup.ts`][markup-ts], which imports nothing at run time, so that `@blockr/ui/icons` offers it apart from React.
 - **Data:** none.
   An icon of `@blockr/ui/icons` is its shape as data, a list of SVG elements, which `Icon` draws with React and `iconMarkup()` writes as markup.
 - **Calls:** no other module.
@@ -273,6 +275,7 @@ The reference page [Build preset](typescript/Build-preset.html) holds their sign
 [gridlist]: https://github.com/BristolMyersSquibb/blockr.ui/tree/js-state/srcts/gridlist
 [dnd]: https://github.com/BristolMyersSquibb/blockr.ui/tree/js-state/srcts/dnd
 [icon]: https://github.com/BristolMyersSquibb/blockr.ui/tree/js-state/srcts/icon
+[markup-ts]: https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/srcts/icon/markup.ts
 [styles]: https://github.com/BristolMyersSquibb/blockr.ui/tree/js-state/srcts/styles
 [vendor]: https://github.com/BristolMyersSquibb/blockr.ui/tree/js-state/srcts/vendor
 [import-map]: https://github.com/BristolMyersSquibb/blockr.ui/tree/js-state/srcts/import-map

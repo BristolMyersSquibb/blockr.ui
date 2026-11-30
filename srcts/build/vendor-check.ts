@@ -20,21 +20,31 @@ import type { Metafile, Plugin } from "esbuild";
  * The code of Lucide's package lucide reaches a build only through `@blockr/ui/icons`,
  * since the preset fails a build that imports one of Lucide's packages itself.
  * So the check names that entry for lucide's code, since the package imported the entry.
+ * The only code of `@blockr/ui` that reaches a build is `iconMarkup()`, through that entry as well,
+ * since the preset leaves every other import of `@blockr/ui` to the page's import map.
+ * So the check names the entry and the function for that code,
+ * rather than tell the package to bundle `@blockr/ui`.
  */
 export const vendorCheck: Plugin = {
   name: "blockr.ui-vendor-check",
   setup(build) {
     build.initialOptions.metafile = true;
     build.onEnd((result) => ({
-      errors: bundledPackages(result.metafile).map(({ name, file }) => ({
-        text:
-          name === "lucide"
-            ? `The build put icons of @blockr/ui/icons into ${file}. Bundle the icons that the package imports into its vendor file instead, and import them from there.`
-            : `The build put code of ${name}, from node_modules, into ${file}. Bundle ${name} into the package's vendor file instead, and import it from there.`,
-      })),
+      errors: bundledPackages(result.metafile).map(({ name, file }) => ({ text: bundledError(name, file) })),
     }));
   },
 };
+
+// The error for the code of the npm package `name` in `file`.
+function bundledError(name: string, file: string): string {
+  if (name === "lucide") {
+    return `The build put icons of @blockr/ui/icons into ${file}. Bundle the icons that the package imports into its vendor file instead, and import them from there.`;
+  }
+  if (name === "@blockr/ui") {
+    return `The build put iconMarkup() of @blockr/ui/icons into ${file}. Bundle it into the package's vendor file instead, and import it from there.`;
+  }
+  return `The build put code of ${name}, from node_modules, into ${file}. Bundle ${name} into the package's vendor file instead, and import it from there.`;
+}
 
 // The npm packages whose code a build put into its files, each with the file,
 // by its path as the build gives it.

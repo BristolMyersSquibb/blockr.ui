@@ -15,5 +15,9 @@ import type { Plugin } from "esbuild";
  * The code of Lucide's package lucide reaches a build only through `@blockr/ui/icons`,
  * since the preset fails a build that imports one of Lucide's packages itself.
  * So the check names that entry for lucide's code, since the package imported the entry.
+ * The only code of `@blockr/ui` that reaches a build is `iconMarkup()`, through that entry as well,
+ * since the preset leaves every other import of `@blockr/ui` to the page's import map.
+ * So the check names the entry and the function for that code,
+ * rather than tell the package to bundle `@blockr/ui`.
  */
 export declare const vendorCheck: Plugin;
