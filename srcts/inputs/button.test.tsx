@@ -3,27 +3,21 @@
 // of its look.
 // The rest, such as how the button takes a press, is React Aria's.
 
-import { readFile } from "node:fs/promises";
-import { dirname, join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { createRef } from "react";
 import { createRoot } from "react-dom/client";
 import { expect, test } from "vitest";
 import { draw, pointTo, step } from "../stubs/index.ts";
 import { buttons } from "../styles/index.ts";
+import { addStylesheet } from "../testing/stylesheet.ts";
 import { Button } from "./index.ts";
 
-// The stylesheet that blockr.ui ships, which draws the looks of a button.
-const repo = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
-const shipped = join(repo, "inst", "js", "blockr-ui.css");
-
-// The rules of a stylesheet that set a fill and whose selectors match the
-// element, those inside an at-rule such as @media included.
+// The rules that set a fill and whose selectors match the element, those
+// inside an at-rule such as @media included.
 // The test of the hover reads these rules, not the fill that the element
 // computes.
 // The destructive look draws its hover with color-mix(), which happy-dom does
 // not compute.
-function fills(rules: CSSRuleList, el: Element): string[] {
+function fills(rules: Iterable<CSSRule>, el: Element): string[] {
   return [...rules].flatMap((rule) => {
     if (rule instanceof CSSStyleRule) {
       return rule.style.backgroundColor !== "" && el.matches(rule.selectorText) ? [rule.selectorText] : [];
@@ -51,10 +45,7 @@ test("gives its element to the ref given, until it unmounts", async () => {
 });
 
 test("draws a disabled button of each look at half its opacity, with the default cursor", async () => {
-  // The stylesheet goes on the page, which the setup empties after each test.
-  const style = document.createElement("style");
-  style.textContent = await readFile(shipped, "utf8");
-  document.body.append(style);
+  await addStylesheet();
   const looks = Object.keys(buttons) as (keyof typeof buttons)[];
   const { el } = draw(
     <>
@@ -76,8 +67,8 @@ test("draws a disabled button of each look at half its opacity, with the default
 });
 
 test("draws the hover of its look under the pointer, but not while disabled", async () => {
-  const sheet = new CSSStyleSheet();
-  sheet.replaceSync(await readFile(shipped, "utf8"));
+  await addStylesheet();
+  const rules = [...document.styleSheets].flatMap((sheet) => [...sheet.cssRules]);
   // The looks that draw a hover: all but "primary".
   const looks = ["secondary", "destructive", "quiet"] as const;
   const { el } = draw(
@@ -97,11 +88,11 @@ test("draws the hover of its look under the pointer, but not while disabled", as
   // As it moves onto a button, the button before is no longer hovered.
   const hovered: [string | null, boolean][] = [];
   for (const button of el.querySelectorAll("button")) {
-    const resting = fills(sheet.cssRules, button).length;
+    const resting = fills(rules, button).length;
     await step(() => {
       pointTo(button);
     });
-    hovered.push([button.textContent, fills(sheet.cssRules, button).length > resting]);
+    hovered.push([button.textContent, fills(rules, button).length > resting]);
   }
   expect(hovered).toEqual(looks.flatMap((look) => [[look, true], [`${look} disabled`, false]]));
 });
