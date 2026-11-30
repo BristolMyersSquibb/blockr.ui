@@ -2,7 +2,7 @@ export declare const styles: {
     readonly formLayout: "bk:grid bk:gap-3 bk:font-sans";
     readonly field: "bk:grid bk:gap-1 bk:font-sans";
     readonly label: "bk:text-sm bk:font-medium";
-    readonly box: "bk:min-w-0 bk:justify-self-stretch bk:rounded-md bk:border bk:border-input bk:bg-transparent bk:px-2 bk:py-1 bk:font-sans bk:text-sm bk:text-inherit bk:placeholder:text-muted-foreground bk:focus:outline-2 bk:focus:outline-offset-1 bk:focus:outline-ring bk:aria-invalid:border-destructive";
+    readonly box: "bk:min-w-0 bk:justify-self-stretch bk:rounded-md bk:border bk:border-input bk:bg-transparent bk:px-2 bk:py-1 bk:font-sans bk:text-sm bk:text-inherit bk:placeholder:text-muted-foreground bk:focus:outline-2 bk:focus:outline-offset-1 bk:focus:outline-ring bk:aria-invalid:border-destructive bk:data-disabled:opacity-50";
     readonly hint: "bk:m-0 bk:text-sm bk:text-muted-foreground";
     readonly alert: "bk:m-0 bk:text-sm bk:text-destructive-text bk:whitespace-pre-wrap";
 };

@@ -11,12 +11,14 @@
 // The build preset leaves out Tailwind's reset of the page, so a box fills
 // its label by stretching in the label's grid, border included, rather than
 // by its width.
+// A box draws at half its opacity while its field is disabled, as the boxes
+// of blockr.ui's other fields do.
 
 export const styles = {
   formLayout: "bk:grid bk:gap-3 bk:font-sans",
   field: "bk:grid bk:gap-1 bk:font-sans",
   label: "bk:text-sm bk:font-medium",
-  box: "bk:min-w-0 bk:justify-self-stretch bk:rounded-md bk:border bk:border-input bk:bg-transparent bk:px-2 bk:py-1 bk:font-sans bk:text-sm bk:text-inherit bk:placeholder:text-muted-foreground bk:focus:outline-2 bk:focus:outline-offset-1 bk:focus:outline-ring bk:aria-invalid:border-destructive",
+  box: "bk:min-w-0 bk:justify-self-stretch bk:rounded-md bk:border bk:border-input bk:bg-transparent bk:px-2 bk:py-1 bk:font-sans bk:text-sm bk:text-inherit bk:placeholder:text-muted-foreground bk:focus:outline-2 bk:focus:outline-offset-1 bk:focus:outline-ring bk:aria-invalid:border-destructive bk:data-disabled:opacity-50",
   hint: "bk:m-0 bk:text-sm bk:text-muted-foreground",
   alert: "bk:m-0 bk:text-sm bk:text-destructive-text bk:whitespace-pre-wrap",
 } as const;

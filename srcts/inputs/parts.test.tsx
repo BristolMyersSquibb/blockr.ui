@@ -1,7 +1,8 @@
 // The parts of blockr.ui that take no binding, React Aria's drawn with the theme
 // variables: the tags, the list box in place, which an Autocomplete narrows with a
-// search field, the form, the label, the description and the error of a field,
-// the drop zone and React Aria's FileTrigger, which a caller composes with a button.
+// search field, the form, the label, the box, the description and the error of
+// a field, the drop zone and React Aria's FileTrigger, which a caller composes
+// with a button.
 // The rest, such as the keys and the focus, is React Aria's.
 
 import { useState } from "react";
@@ -10,10 +11,12 @@ import { createRoot } from "react-dom/client";
 import { Group, Input, TextField as AriaTextField } from "react-aria-components";
 import { describe, expect, test } from "vitest";
 import { drop, find, labelled, picking, step, texts, type } from "../stubs/index.ts";
+import { addStylesheet } from "../testing/stylesheet.ts";
 import {
   Autocomplete,
   Button,
   Checkbox,
+  ColorField,
   Description,
   DropZone,
   FieldError,
@@ -222,6 +225,36 @@ describe("the parts of a field", () => {
 
     expect(el.ownerDocument.getElementById(group.getAttribute("aria-labelledby") ?? "")?.textContent).toBe("Colour");
     expect(classes(group, "label")).toEqual(classes(find(el, ".drawn"), "label"));
+  });
+
+  test("draw the box of a text field, a text area and a colour field at half its opacity while the field is disabled", async () => {
+    await addStylesheet();
+    const { el } = await draw(
+      <>
+        <TextField label="Title" />
+        <TextField label="Note" lines={3} />
+        <ColorField label="Fill" />
+        <TextField label="Disabled title" isDisabled />
+        <TextField label="Disabled note" lines={3} isDisabled />
+        <ColorField label="Disabled fill" isDisabled />
+      </>,
+    );
+
+    // In happy-dom, an opacity reads as the rule writes it, such as .5, and is
+    // empty where no rule sets one.
+    const drawn = [...el.querySelectorAll("input, textarea")].map((box) => [
+      el.ownerDocument.getElementById(box.getAttribute("aria-labelledby") ?? "")?.textContent,
+      box.tagName,
+      Number(getComputedStyle(box).opacity || 1),
+    ]);
+    expect(drawn).toEqual([
+      ["Title", "INPUT", 1],
+      ["Note", "TEXTAREA", 1],
+      ["Fill", "INPUT", 1],
+      ["Disabled title", "INPUT", 0.5],
+      ["Disabled note", "TEXTAREA", 0.5],
+      ["Disabled fill", "INPUT", 0.5],
+    ]);
   });
 });
 
