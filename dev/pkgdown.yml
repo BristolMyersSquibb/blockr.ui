@@ -1,0 +1,40 @@
+pandoc: 3.8.3
+pkgdown: 2.2.1
+pkgdown_sha: ~
+articles:
+  articles/typescript/Acting-on-fields: typescript/Acting-on-fields.html
+  articles/typescript/Acting-on-overlays: typescript/Acting-on-overlays.html
+  articles/typescript/Acting-on-rows: typescript/Acting-on-rows.html
+  articles/typescript/Acting-on-selects: typescript/Acting-on-selects.html
+  articles/typescript/Bound: typescript/Bound.html
+  articles/typescript/Build-preset: typescript/Build-preset.html
+  articles/typescript/Buttons: typescript/Buttons.html
+  articles/typescript/Choices: typescript/Choices.html
+  articles/client: client.html
+  articles/typescript/Colours: typescript/Colours.html
+  articles/typescript/Dates-and-times: typescript/Dates-and-times.html
+  design-system: design-system.html
+  articles/typescript/Dialogs: typescript/Dialogs.html
+  articles/typescript/Drag-and-drop: typescript/Drag-and-drop.html
+  articles/typescript/Drawing-and-acting: typescript/Drawing-and-acting.html
+  articles/typescript/Expected-messages: typescript/Expected-messages.html
+  articles/typescript/Fields-and-forms: typescript/Fields-and-forms.html
+  articles/typescript/Grid-lists: typescript/Grid-lists.html
+  articles/typescript/Icons: typescript/Icons.html
+  articles/typescript/index: typescript/index.html
+  articles/typescript/Layout: typescript/Layout.html
+  articles/typescript/Lists-and-tags: typescript/Lists-and-tags.html
+  articles/typescript/Menus: typescript/Menus.html
+  migration-notes: migration-notes.html
+  articles/typescript/Selects: typescript/Selects.html
+  articles/typescript/Stub-of-Bound: typescript/Stub-of-Bound.html
+  articles/typescript/Tables: typescript/Tables.html
+  articles/typescript/Test-setup: typescript/Test-setup.html
+  articles/typescript/Text-fields: typescript/Text-fields.html
+  articles/typescript/Tooltips-and-toasts: typescript/Tooltips-and-toasts.html
+  articles/typescript/Trees: typescript/Trees.html
+  articles/typescript/TypeDoc-options: typescript/TypeDoc-options.html
+last_built: 2026-12-01T21:02Z
+urls:
+  reference: https://bristolmyerssquibb.github.io/blockr.ui/reference
+  article: https://bristolmyerssquibb.github.io/blockr.ui/articles

@@ -1,0 +1,49 @@
+# blockr.ui
+
+User-interface primitives shared across the
+[blockr](https://blockr.site/) ecosystem.
+
+## Installation
+
+You can install the development version of blockr.ui from
+[GitHub](https://github.com/BristolMyersSquibb/blockr.ui) with:
+
+``` r
+
+# install.packages("pak")
+pak::pak("BristolMyersSquibb/blockr.ui")
+```
+
+## Code of Conduct
+
+Please note that the blockr.ui project is released with a [Contributor
+Code of
+Conduct](https://contributor-covenant.org/version/2/1/CODE_OF_CONDUCT.html).
+By contributing to this project, you agree to abide by its terms.
+
+# Package index
+
+## All functions
+
+- [`new_blockr_theme()`](https://bristolmyerssquibb.github.io/blockr.ui/dev/reference/new_blockr_theme.md)
+  [`is_blockr_theme()`](https://bristolmyerssquibb.github.io/blockr.ui/dev/reference/new_blockr_theme.md)
+  [`format(`*`<blockr_theme>`*`)`](https://bristolmyerssquibb.github.io/blockr.ui/dev/reference/new_blockr_theme.md)
+  : A theme of an app or of a frontend
+- [`theme_variables()`](https://bristolmyerssquibb.github.io/blockr.ui/dev/reference/theme_variables.md)
+  : The names of the theme variables
+- [`unset_variables()`](https://bristolmyerssquibb.github.io/blockr.ui/dev/reference/unset_variables.md)
+  : The theme variables that a theme sets no value for
+
+# Articles
+
+### All vignettes
+
+- [The design
+  system](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/design-system.md):
+- [Migration notes for app
+  scripts](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/migration-notes.md):
+
+### Client guides
+
+- [The client of
+  blockr.ui](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/client.md):
