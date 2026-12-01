@@ -17,11 +17,18 @@ export declare function texts(el: ParentNode, selector: string): string[];
 /**
  * Types the text into a text or number input as a user does, in place of what
  * it held, one keystroke at a time.
- * It focuses the input first.
- * Each keystroke sets the input's value through the setter of the input's
- * class, which React does not track as a value it set itself, and then fires
- * the event "input", as a browser does.
  * An empty text clears the input.
+ * It first focuses the input and selects what the input holds, as a user does
+ * to type over it.
+ * So a handler that reads the selection sees the change that a keystroke
+ * makes.
+ * Each keystroke fires the event "beforeinput", sets the input's value through
+ * the setter of the input's class, which React does not track as a value it
+ * set itself, and then fires the event "input", as a browser does.
+ * A handler can cancel the keystroke's "beforeinput", as in a browser.
+ * The input then keeps its value, and no "input" follows.
+ * React Aria's `Autocomplete` needs "beforeinput" to give the first item of its
+ * list the virtual focus as the user types, so that Enter picks that item.
  */
 export declare function type(input: HTMLInputElement | HTMLTextAreaElement, text: string): void;
 /**
@@ -45,7 +52,9 @@ export declare function numberSaid(text: string, { min, max, step }: {
 /**
  * Presses the key on the element, through the event "keydown" that a browser
  * fires, with what `init` adds to the event, such as `{ shiftKey: true }`.
- * The event bubbles.
+ * The event bubbles, and a handler can cancel it, unless `init` says otherwise.
+ * React Aria's `Autocomplete` needs that to run an item's action on Enter only
+ * once.
  * It fires no "keyup", which `pressAndRelease()` fires as well.
  */
 export declare function press(input: HTMLElement, key: string, init?: KeyboardEventInit): void;
