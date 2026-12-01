@@ -161,11 +161,21 @@ function texts(el, selector) {
 }
 function type(input, text) {
   input.focus();
-  const steps = text === "" ? [""] : Array.from({ length: text.length }, (_, i) => text.slice(0, i + 1));
-  for (const step2 of steps) {
-    setValue(input, step2);
-    input.dispatchEvent(new Event("input", { bubbles: true }));
+  input.select();
+  if (text === "") {
+    keystroke(input, "", { inputType: "deleteContentBackward", data: null });
+    return;
   }
+  let typed = "";
+  for (const character of text) {
+    if (keystroke(input, typed + character, { inputType: "insertText", data: character })) typed += character;
+  }
+}
+function keystroke(input, value, init) {
+  if (!input.dispatchEvent(new InputEvent("beforeinput", { ...init, bubbles: true, cancelable: true }))) return false;
+  setValue(input, value);
+  input.dispatchEvent(new InputEvent("input", { ...init, bubbles: true }));
+  return true;
 }
 function fieldError(el) {
   return el.querySelector('[slot="errorMessage"]')?.textContent ?? null;
@@ -180,7 +190,7 @@ function numberSaid(text, { min, max, step: step2 }) {
   return input.validationMessage === "" ? null : input.validationMessage;
 }
 function press(input, key, init = {}) {
-  input.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true, ...init }));
+  input.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true, ...init }));
 }
 function pressAndRelease(el, key) {
   el.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }));
