@@ -32,13 +32,19 @@ export const styles = {
 // `accent`, and its text, since muted text reads too faint on it.
 // A disabled button of each look draws at half its opacity,
 // with the default cursor.
+// A look draws its hover only while React Aria marks the button hovered,
+// with `data-hovered`, rather than under CSS's `:hover`.
+// CSS's `:hover` matches a disabled button too.
+// React Aria marks no disabled button hovered, and no button under a touch.
+// So a look draws its hover only on a button of React Aria, such as Button
+// and the buttons of a dialog.
 export const buttons = {
   primary:
     "bk:inline-flex bk:items-center bk:gap-1 bk:rounded-md bk:border bk:border-primary bk:bg-primary bk:px-2 bk:py-1 bk:font-sans bk:text-sm bk:text-primary-foreground bk:cursor-pointer bk:disabled:cursor-default bk:disabled:opacity-50",
   secondary:
-    "bk:inline-flex bk:items-center bk:gap-1 bk:rounded-md bk:border bk:border-border bk:bg-transparent bk:px-2 bk:py-1 bk:font-sans bk:text-sm bk:text-inherit bk:cursor-pointer bk:hover:bg-accent bk:hover:text-accent-foreground bk:disabled:cursor-default bk:disabled:opacity-50",
+    "bk:inline-flex bk:items-center bk:gap-1 bk:rounded-md bk:border bk:border-border bk:bg-transparent bk:px-2 bk:py-1 bk:font-sans bk:text-sm bk:text-inherit bk:cursor-pointer bk:data-hovered:bg-accent bk:data-hovered:text-accent-foreground bk:disabled:cursor-default bk:disabled:opacity-50",
   destructive:
-    "bk:inline-flex bk:items-center bk:gap-1 bk:rounded-md bk:border bk:border-destructive bk:bg-destructive bk:px-2 bk:py-1 bk:font-sans bk:text-sm bk:text-destructive-foreground bk:cursor-pointer bk:hover:bg-destructive/90 bk:disabled:cursor-default bk:disabled:opacity-50",
+    "bk:inline-flex bk:items-center bk:gap-1 bk:rounded-md bk:border bk:border-destructive bk:bg-destructive bk:px-2 bk:py-1 bk:font-sans bk:text-sm bk:text-destructive-foreground bk:cursor-pointer bk:data-hovered:bg-destructive/90 bk:disabled:cursor-default bk:disabled:opacity-50",
   quiet:
-    "bk:inline-flex bk:items-center bk:gap-1 bk:rounded-md bk:border-0 bk:bg-transparent bk:px-1.5 bk:py-0.5 bk:font-sans bk:text-xs bk:text-muted-foreground bk:cursor-pointer bk:hover:bg-accent bk:hover:text-accent-foreground bk:disabled:cursor-default bk:disabled:opacity-50",
+    "bk:inline-flex bk:items-center bk:gap-1 bk:rounded-md bk:border-0 bk:bg-transparent bk:px-1.5 bk:py-0.5 bk:font-sans bk:text-xs bk:text-muted-foreground bk:cursor-pointer bk:data-hovered:bg-accent bk:data-hovered:text-accent-foreground bk:disabled:cursor-default bk:disabled:opacity-50",
 } as const;

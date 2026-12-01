@@ -1424,26 +1424,6 @@
   display: none;
 }
 
-@media (hover: hover) {
-  .bk\:hover\:bg-accent:hover {
-    background-color: var(--bk-color-accent);
-  }
-
-  .bk\:hover\:bg-destructive\/90:hover {
-    background-color: var(--bk-color-destructive);
-  }
-
-  @supports (color: color-mix(in lab, red, red)) {
-    .bk\:hover\:bg-destructive\/90:hover {
-      background-color: color-mix(in oklab, var(--bk-color-destructive) 90%, transparent);
-    }
-  }
-
-  .bk\:hover\:text-accent-foreground:hover {
-    color: var(--bk-color-accent-foreground);
-  }
-}
-
 .bk\:focus\:outline-2:focus {
   outline-style: var(--tw-outline-style);
   outline-width: 2px;
@@ -1639,6 +1619,16 @@
 
 .bk\:data-hovered\:bg-accent[data-hovered] {
   background-color: var(--bk-color-accent);
+}
+
+.bk\:data-hovered\:bg-destructive\/90[data-hovered] {
+  background-color: var(--bk-color-destructive);
+}
+
+@supports (color: color-mix(in lab, red, red)) {
+  .bk\:data-hovered\:bg-destructive\/90[data-hovered] {
+    background-color: color-mix(in oklab, var(--bk-color-destructive) 90%, transparent);
+  }
 }
 
 .bk\:data-hovered\:text-accent-foreground[data-hovered] {
