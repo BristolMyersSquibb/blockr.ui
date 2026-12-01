@@ -51,6 +51,31 @@
 //   This is happy-dom's bug #2185
 //   (https://github.com/capricorn86/happy-dom/issues/2185), and this part
 //   goes once a release of happy-dom fires the event as browsers do.
+// - In happy-dom, an InputEvent has no method getTargetRanges(), which the
+//   InputEvent of every browser has.
+//   React Aria's NumberField and ColorField listen for beforeinput only where
+//   InputEvent has the method.
+//   There, they cancel the beforeinput of a keystroke that would make a value
+//   they do not take, such as a letter in a number.
+//   Without the method, they check the keystroke in React's onBeforeInput
+//   instead.
+//   React does not fire its onBeforeInput on a beforeinput.
+//   So in happy-dom, the input of such a keystroke goes through, and the
+//   field puts back the value it had.
+//   The stubs' type() builds the next keystroke on the value that the field
+//   refused, and the field refuses that keystroke as well.
+//   So typing 12a3 into a NumberField leaves 12, where a browser shows 123.
+//   This part gives every InputEvent a getTargetRanges() that returns no
+//   ranges, as a browser's does for an input or a textarea.
+//   The NumberField and the ColorField only check that the method is there.
+//   React Aria's TokenField calls the method on every beforeinput without
+//   checking that it is there.
+//   So without this part, the TokenField throws a TypeError on every
+//   beforeinput in happy-dom.
+//   With it, the TokenField takes the selection where it gets no range.
+//   The method comes with happy-dom's PR #2248
+//   (https://github.com/capricorn86/happy-dom/pull/2248), and this part goes
+//   once a release of happy-dom holds it.
 // Each part does no harm where it has done its work before, as where core's
 // stubs did the same, and outside happy-dom, none of them changes what the
 // DOM does.
@@ -96,4 +121,12 @@ if (typeof Selection !== "undefined") {
       },
     });
   }
+}
+
+if (typeof InputEvent !== "undefined" && !("getTargetRanges" in InputEvent.prototype)) {
+  Object.defineProperty(InputEvent.prototype, "getTargetRanges", {
+    value: (): StaticRange[] => [],
+    writable: true,
+    configurable: true,
+  });
 }
