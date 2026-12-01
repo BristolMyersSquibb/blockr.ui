@@ -56,7 +56,8 @@
 //   so that no code or font ships without its license.
 // - The components, srcts/index.ts, the build preset, srcts/build, and what blockr.ui ships for tests, srcts/stubs,
 //   go into inst/types, which a package's build and its tests resolve as `@blockr/ui`, `@blockr/ui/build` and `@blockr/ui/stubs`,
-//   with the setup of the tests, srcts/stubs/setup.ts, as `@blockr/ui/stubs/setup`:
+//   with the setup of the tests, srcts/stubs/setup.ts, as `@blockr/ui/stubs/setup`,
+//   and the options with which a package writes its TypeScript reference, srcts/docs, as `@blockr/ui/docs`:
 //   their declarations, each bundled, and the package.json that names them.
 //   The icons of Lucide's package lucide go there too, as `@blockr/ui/icons`:
 //   an ES module that re-exports each of them, and its declarations.
@@ -542,7 +543,8 @@ function descriptionVersion(): string {
 
 // The package that inst/types is: blockr.ui's components, as `@blockr/ui`,
 // the build preset, as `@blockr/ui/build`, what blockr.ui ships for tests, as `@blockr/ui/stubs`,
-// and the setup of the tests, as `@blockr/ui/stubs/setup`,
+// the setup of the tests, as `@blockr/ui/stubs/setup`,
+// and the options with which a package writes its TypeScript reference, as `@blockr/ui/docs`,
 // each with its declarations and bundled,
 // Lucide's icons and iconMarkup(), as `@blockr/ui/icons` (iconsEntry()),
 // and the Tailwind half of the preset, as `@blockr/ui/preset.css`.
@@ -571,16 +573,20 @@ function descriptionVersion(): string {
 // The setup gives happy-dom, the DOM that those tests run on, an element that happy-dom does not know.
 // So the bundle leaves happy-dom an import as well, which resolves to the happy-dom that the tests run on,
 // and the package names no happy-dom either.
+// The options of the reference run in TypeDoc, with typedoc-plugin-markdown.
+// The bundle leaves both imports, which resolve to those that the package installs to write its reference,
+// so the package names neither.
 export const TYPES_PACKAGE = {
   name: "@blockr/ui",
   version: descriptionVersion(),
   private: true,
   description:
-    "The components of blockr.ui's client, Lucide's icons, and the build preset with which a package builds its modules and its stylesheet against them, as the R package blockr.ui ships them.",
+    "The components of blockr.ui's client, Lucide's icons, the build preset with which a package builds its modules and its stylesheet against them, and the options with which a package writes its TypeScript reference, as the R package blockr.ui ships them.",
   type: "module",
   exports: {
     ".": { types: "./index.d.ts", default: "./index.js" },
     "./build": { types: "./build/index.d.ts", default: "./build/index.js" },
+    "./docs": { types: "./docs/index.d.ts", default: "./docs/index.js" },
     "./icons": { types: "./icons/index.d.ts", default: "./icons/index.js" },
     "./stubs": { types: "./stubs/index.d.ts", default: "./stubs/index.js" },
     "./stubs/setup": { types: "./stubs/setup.d.ts", default: "./stubs/setup.js" },
@@ -604,12 +610,14 @@ const MARKUP = { name: "icon/markup", source: join("icon", "markup.ts") };
 
 // The sources in srcts that the types package bundles, each as the entry that it names:
 // the components as `@blockr/ui`, the build preset as `@blockr/ui/build`,
+// the options of the reference as `@blockr/ui/docs`,
 // what blockr.ui ships for tests as `@blockr/ui/stubs`
 // and the setup of the tests as `@blockr/ui/stubs/setup`,
 // and iconMarkup() as the file that `@blockr/ui/icons` offers it from (MARKUP).
 const BUNDLED = [
   { name: "index", source: "index.ts" },
   { name: "build/index", source: join("build", "index.ts") },
+  { name: "docs/index", source: join("docs", "index.ts") },
   { name: "stubs/index", source: join("stubs", "index.ts") },
   { name: "stubs/setup", source: join("stubs", "setup.ts") },
   MARKUP,
@@ -677,8 +685,18 @@ export async function types(root: string): Promise<string[]> {
     // The peers and the dependencies that the package.json names stay imports,
     // with their subpaths, such as react/jsx-runtime.
     // So do Node's own modules, which the build preset reads, vitest, which the stubs act through,
-    // and happy-dom, whose list of elements the setup adds to.
-    external: [...imported, ...imported.map((name) => `${name}/*`), "node:*", "vitest", "happy-dom", "happy-dom/*"],
+    // happy-dom, whose list of elements the setup adds to,
+    // and TypeDoc and typedoc-plugin-markdown, in which the options of the reference run.
+    external: [
+      ...imported,
+      ...imported.map((name) => `${name}/*`),
+      "node:*",
+      "vitest",
+      "happy-dom",
+      "happy-dom/*",
+      "typedoc",
+      "typedoc-plugin-markdown",
+    ],
     logLevel: "warning",
     metafile: true,
   });

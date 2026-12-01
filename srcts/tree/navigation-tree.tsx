@@ -1,29 +1,6 @@
-// The navigation tree of blockr.ui: React Aria's NavigationTree,
-// NavigationTreeItem, NavigationTreeItemContent, NavigationTreeSection and
-// NavigationTreeHeader (https://react-aria.adobe.com/NavigationTree), drawn
-// with the theme variables, after the NavigationTree of React Aria's Tailwind
-// starter kit
-// (https://github.com/adobe/react-spectrum/blob/react-aria-components%401.22.1/starters/tailwind/src/NavigationTree.tsx),
+// The navigation tree of blockr.ui, React Aria's, drawn with the theme
+// variables, after the NavigationTree of React Aria's Tailwind starter kit,
 // with its NavigationTreeItemLink.
-// Each takes the props of its part of React Aria.
-// The tree also takes the starter kit's `renderLink`, and the link takes the
-// props of React Aria's Link.
-// It is a tree of links, such as to the pages of an app.
-// It draws no frame, so that it adds no frame inside the panel or the popover
-// that holds it.
-// It marks the item of the current page.
-// An item holds its content and the items below it.
-// The content holds the item's link.
-// The item shows the items below it while it is expanded, each indented by
-// its level.
-// An item with items below it ends with a button that expands it and
-// collapses it again.
-// A line at the left edge of the current item takes the brand colour.
-// A collapsed item above the current one shows a dot there, and the item
-// under the pointer shows a muted line.
-// A section groups items under its header.
-// A tree whose links lead within the page, as a router's links do, draws each
-// link through `renderLink`, which React Aria's Link takes as its `render`.
 
 import { createContext, useContext } from "react";
 import type { ReactElement, ReactNode } from "react";
@@ -46,7 +23,16 @@ import type {
 } from "react-aria-components";
 import { Chevron } from "./tree.tsx";
 
+/**
+ * The props of `NavigationTree`: those of React Aria's NavigationTree, and the
+ * one below.
+ */
 export interface NavigationTreeProps<T> extends AriaNavigationTreeProps<T> {
+  /**
+   * What draws each link of the tree, after the starter kit's prop of that
+   * name, for a tree whose links lead within the page, as a router's links do.
+   * React Aria's Link takes it as its `render`.
+   */
   readonly renderLink?: LinkProps["render"];
 }
 
@@ -57,6 +43,20 @@ type Indicator = "current" | "ancestor" | undefined;
 const IndicatorContext = createContext<Indicator>(undefined);
 const RenderLinkContext = createContext<LinkProps["render"]>(undefined);
 
+/**
+ * The navigation tree of blockr.ui, a tree of links, such as to the pages of an
+ * app: React Aria's NavigationTree
+ * (https://react-aria.adobe.com/NavigationTree), drawn with the theme
+ * variables, after the NavigationTree of React Aria's Tailwind starter kit
+ * (https://github.com/adobe/react-spectrum/blob/react-aria-components%401.22.1/starters/tailwind/src/NavigationTree.tsx).
+ * It takes the props of React Aria's NavigationTree, and the starter kit's
+ * `renderLink`.
+ * It holds its items, each a `NavigationTreeItem`, and its sections, each a
+ * `NavigationTreeSection`.
+ * It draws no frame, so that it adds no frame inside the panel or the popover
+ * that holds it.
+ * It marks the item of the current page.
+ */
 export function NavigationTree<T extends object>({ renderLink, ...props }: NavigationTreeProps<T>): ReactElement {
   return (
     <RenderLinkContext.Provider value={renderLink}>
@@ -65,10 +65,23 @@ export function NavigationTree<T extends object>({ renderLink, ...props }: Navig
   );
 }
 
+/**
+ * An item of a `NavigationTree`: React Aria's NavigationTreeItem, which takes
+ * the props of React Aria's.
+ * An item holds its `NavigationTreeItemContent` and the items below it.
+ * It shows the items below it while it is expanded, each indented by its level.
+ */
 export function NavigationTreeItem(props: NavigationTreeItemProps): ReactElement {
   return <AriaNavigationTreeItem {...props} className={composeRenderProps(props.className, (given) => `${ITEM} ${given ?? ""}`)} />;
 }
 
+/**
+ * The content of a `NavigationTreeItem`: React Aria's
+ * NavigationTreeItemContent, which holds the item's link, a
+ * `NavigationTreeItemLink`.
+ * The content of an item with items below it ends with a button that expands
+ * the item and collapses it again.
+ */
 export function NavigationTreeItemContent({ children }: { children?: ReactNode }): ReactElement {
   return (
     <AriaNavigationTreeItemContent>
@@ -87,18 +100,42 @@ export function NavigationTreeItemContent({ children }: { children?: ReactNode }
   );
 }
 
+/**
+ * A section of a `NavigationTree`, which groups items under its
+ * `NavigationTreeHeader`: React Aria's NavigationTreeSection, which takes the
+ * props of React Aria's.
+ */
 export function NavigationTreeSection<T extends object>(props: NavigationTreeSectionProps<T>): ReactElement {
   return <AriaNavigationTreeSection {...props} className="bk:not-first:mt-4" />;
 }
 
+/**
+ * The header of a `NavigationTreeSection`, in muted semibold text: React Aria's
+ * NavigationTreeHeader, which takes the props of React Aria's.
+ */
 export function NavigationTreeHeader(props: NavigationTreeHeaderProps): ReactElement {
   return <AriaNavigationTreeHeader {...props} className="bk:px-2 bk:py-1 bk:text-sm bk:font-semibold bk:text-muted-foreground" />;
 }
 
+/**
+ * The props of `NavigationTreeItemLink`: those of React Aria's Link, and the
+ * one below.
+ */
 export interface NavigationTreeItemLinkProps extends Omit<LinkProps, "children"> {
+  /** What the link shows, such as the title of its page. */
   readonly children?: ReactNode;
 }
 
+/**
+ * The link of a `NavigationTreeItem`, after the NavigationTreeItemLink of React
+ * Aria's Tailwind starter kit: React Aria's Link, which takes the props of
+ * React Aria's.
+ * It draws through the tree's `renderLink`, unless it is given a `render` of its
+ * own.
+ * It shows a line at its item's left edge: the brand colour on the current
+ * item, even under the pointer, a muted dot on a collapsed item above it, and a
+ * muted line on an item with a page under the pointer.
+ */
 export function NavigationTreeItemLink({ render, children, ...props }: NavigationTreeItemLinkProps): ReactElement {
   const indicator = useContext(IndicatorContext);
   const given = useContext(RenderLinkContext);

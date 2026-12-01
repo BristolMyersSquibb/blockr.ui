@@ -1,46 +1,5 @@
-// The number field of blockr.ui, which core's own UIs, frontends, the
-// UIs of plugins and those of blocks all draw with: React Aria's NumberField
-// (https://react-aria.adobe.com/NumberField), drawn with the theme variables.
-// It is drawn after the NumberField of React Aria's Tailwind starter kit
-// (https://github.com/adobe/react-spectrum/blob/react-aria-components%401.22.1/starters/tailwind/src/NumberField.tsx),
-// with its buttons that step the number up and down, and takes what that
-// takes: the props of React Aria's NumberField, such as minValue, maxValue,
-// step and formatOptions, and the label, the description, the error message
-// and the placeholder that the starter kit adds.
-// While it is `outdated`, as while the request that gives its maxValue asks
-// again, its maxValue may be for older data, so it takes none.
-//
-// Given `bound`, it shows and edits the number that its `bound` gives, as
-// blockr.ui's other inputs do (./inputs.tsx).
-// It submits the number as React Aria reports it: as the user presses Enter,
-// leaves the field or steps the number.
-// So it submits nothing as the user pauses, unlike blockr.ui's text field,
-// since the number passes through wrong ones as the user types, as 15 on the
-// way to 150.
-// A step of the number, by a button of the field or an arrow key, is a pick,
-// which gives way to the value of its `bound` again where the host refuses it.
-// It submits only a number in its range, and on its step where it has one.
-// A bound field takes React Aria's commitBehavior "validate" by default, so
-// that it keeps a number outside them as it is, rather than pull it in.
-// So it shows the value as the host holds it, outside the range too, as once
-// the largest number shrank, and marks such a number, as the user types it too.
-// It says why in the words of the browser's own number input.
-// On Enter and as the user leaves the field, a number that does not fit gives
-// way to the value of its `bound` again.
-// It says below itself why its last submit was refused, the `error` of its
-// `bound`.
-//
-// React Aria writes the number anew, in its format, whenever the value that
-// the field shows changes, which would move the text under the user's cursor.
-// So while the user types, the field keeps showing the value that it showed
-// as the user started, whatever the host announces, as a number that another
-// user set.
-// Once the user ends typing, the field submits the number that the user
-// typed, which replaces the number that the host announced meanwhile, as the
-// later of two edits.
-// Where the field unmounts while the user types, the edit goes with it, as
-// the picks of the select of several go with it where it unmounts while its
-// list is open (./combobox.tsx).
+// The number field of blockr.ui, React Aria's NumberField, drawn with the
+// theme variables, with its buttons that step the number up and down.
 
 import { useState } from "react";
 import type { ReactElement } from "react";
@@ -52,17 +11,73 @@ import { ChevronDown, ChevronUp } from "../vendor/index.ts";
 import type { Bound } from "./bound.ts";
 import { Description, FieldError, Label, Refusal } from "./inputs.tsx";
 
+/**
+ * The props of `NumberField`: those of React Aria's NumberField, such as
+ * `minValue`, `maxValue`, `step` and `formatOptions`, the label, the
+ * description, the error message and the placeholder that React Aria's
+ * Tailwind starter kit adds, and the ones below.
+ */
 export interface NumberFieldProps extends AriaNumberFieldProps {
-  // What the starter kit adds.
+  /** The label of the field, which it shows above its box. */
   readonly label?: string;
+  /** The description of the field, which it shows below its box in muted text. */
   readonly description?: string | null;
+  /**
+   * The message that the field shows below itself while it is invalid, or the
+   * function that writes the message from React Aria's validation.
+   */
   readonly errorMessage?: string | ((validation: ValidationResult) => string);
+  /** The text that the box shows while it is empty. */
   readonly placeholder?: string;
-  // The value that it shows and submits.
+  /** The value that the field shows and submits. */
   readonly bound?: Bound;
+  /**
+   * Whether its `maxValue` may be for older data, as while the request that
+   * gives the largest number asks again.
+   * While the field is outdated, it takes no `maxValue`.
+   */
   readonly outdated?: boolean;
 }
 
+/**
+ * The number field of blockr.ui, which core's own UIs, frontends, the UIs of
+ * plugins and those of blocks all draw with: React Aria's NumberField
+ * (https://react-aria.adobe.com/NumberField), drawn with the theme variables,
+ * after the NumberField of React Aria's Tailwind starter kit
+ * (https://github.com/adobe/react-spectrum/blob/react-aria-components%401.22.1/starters/tailwind/src/NumberField.tsx),
+ * with its buttons that step the number up and down.
+ *
+ * Given `bound`, it shows and edits the number that its `bound` gives, as
+ * blockr.ui's other inputs do.
+ * It submits the number as React Aria reports it: as the user presses Enter,
+ * leaves the field or steps the number.
+ * So it submits nothing as the user pauses, unlike `TextField`, since the
+ * number passes through wrong ones as the user types, as 15 on the way to 150.
+ * A step of the number, by a button of the field or an arrow key, is a pick,
+ * which gives way to the value of its `bound` again where the host refuses it.
+ * It submits only a number in its range, and on its step where it has one.
+ * A bound field takes React Aria's `commitBehavior` "validate" by default, so
+ * that it keeps a number outside them as it is, rather than pull it in.
+ * So it shows the value as the host holds it, outside the range too, as once
+ * the largest number shrank, and marks such a number, as the user types it too.
+ * It says why in the words of the browser's own number input.
+ * On Enter and as the user leaves the field, a number that does not fit gives
+ * way to the value of its `bound` again.
+ * It says below itself why its last submit was refused, the `error` of its
+ * `bound`.
+ *
+ * React Aria writes the number anew, in its format, whenever the value that
+ * the field shows changes, which would move the text under the user's cursor.
+ * So while the user types, the field keeps showing the value that it showed
+ * as the user started, whatever the host announces, as a number that another
+ * user set.
+ * Once the user ends typing, the field submits the number that the user
+ * typed, which replaces the number that the host announced meanwhile, as the
+ * later of two edits.
+ * Where the field unmounts while the user types, the edit goes with it, as
+ * the picks of a `ComboBox` of several go with it where it unmounts while its
+ * list is open.
+ */
 export function NumberField({ bound, outdated = false, maxValue, ...props }: NumberFieldProps): ReactElement {
   const largest = outdated ? undefined : maxValue;
   return bound === undefined ? (

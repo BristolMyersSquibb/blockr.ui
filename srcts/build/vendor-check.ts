@@ -1,26 +1,30 @@
 // The vendor check, a plugin of esbuild that blockr.ui ships to packages beside the build preset,
 // as `@blockr/ui/build`.
-// It fails a build that puts code from node_modules into one of the files that it writes,
-// naming each npm package and the file.
-// A package's own files hold its own code alone, unminified,
-// as the Conventions of State in JS ask (https://github.com/BristolMyersSquibb/blockr/wiki/Rewrite-1#conventions).
-// The libraries that it bundles go, minified, into its vendor file,
-// which its own files import them from.
-// So a package adds the check to the builds of its own files,
-// as in `esbuild.build({ ...preset, plugins: [...preset.plugins, vendorCheck], ... })`.
-// The preset's plugins leave it out, since a package builds its vendor file with the preset as well,
-// and the check would fail that build.
-// The code of Lucide's package lucide reaches a build only through @blockr/ui/icons,
-// since the preset fails a build that imports one of Lucide's packages itself.
-// So the check names that entry for lucide's code, since the package imported the entry.
-// The only code of @blockr/ui that reaches a build is iconMarkup(), through that entry as well,
-// since the preset leaves every other import of @blockr/ui to the page's import map.
-// So the check names the entry and the function for that code,
-// rather than tell the package to bundle @blockr/ui.
 // The file imports no npm package, as ./preset.ts does.
 
 import type { Metafile, Plugin } from "esbuild";
 
+/**
+ * The vendor check, a plugin of esbuild that blockr.ui ships to packages beside the build preset.
+ * It fails a build that puts code from node_modules into one of the files that it writes,
+ * naming each npm package and the file.
+ * A package's own files hold its own code alone, unminified,
+ * as the Conventions of State in JS ask (https://github.com/BristolMyersSquibb/blockr/wiki/Rewrite-1#conventions).
+ * The libraries that it bundles go, minified, into its vendor file,
+ * which its own files import them from.
+ *
+ * So a package adds the check to the builds of its own files,
+ * as in `esbuild.build({ ...preset, plugins: [...preset.plugins, vendorCheck], ... })`.
+ * The preset's plugins leave it out, since a package builds its vendor file with the preset as well,
+ * and the check would fail that build.
+ * The code of Lucide's package lucide reaches a build only through `@blockr/ui/icons`,
+ * since the preset fails a build that imports one of Lucide's packages itself.
+ * So the check names that entry for lucide's code, since the package imported the entry.
+ * The only code of `@blockr/ui` that reaches a build is `iconMarkup()`, through that entry as well,
+ * since the preset leaves every other import of `@blockr/ui` to the page's import map.
+ * So the check names the entry and the function for that code,
+ * rather than tell the package to bundle `@blockr/ui`.
+ */
 export const vendorCheck: Plugin = {
   name: "blockr.ui-vendor-check",
   setup(build) {

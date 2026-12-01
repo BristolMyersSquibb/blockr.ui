@@ -1,5 +1,17 @@
 # blockr.ui 0.2.0
 
+* Every export of `@blockr/ui`, `@blockr/ui/build`, `@blockr/ui/stubs` and
+  `@blockr/ui/stubs/setup` that blockr.ui declares has a documentation
+  comment, which an editor shows from the declarations in `inst/types` (#130).
+  The TypeScript reference on the package's site lays the comments out beside
+  the R reference, and links React Aria's documentation for the parts of
+  React Aria that `@blockr/ui` offers as they are.
+  Its client guide maps how blockr.ui's source makes the components, the
+  stylesheet and the build preset.
+  The new entry `@blockr/ui/docs` offers `typedocOptions()`, with which a
+  package writes such a reference into its own pkgdown site.
+  The package also exports `IconProps`, the props of `Icon`.
+
 * The vignette "The design system" describes the new kit for the authors of
   the UIs of blockr's packages and of frontends, in place of the design
   system's article that went with the widgets (#116).

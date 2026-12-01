@@ -1,19 +1,8 @@
 // What blockr.ui offers to drag the items of its Table, GridList and Tree, and
-// to drop onto them:
-// React Aria's useDragAndDrop and DropIndicator
-// (https://react-aria.adobe.com/dnd), the latter drawn with the theme
-// variables.
-// A caller hands what useDragAndDrop returns to the list as its
-// `dragAndDropHooks`.
-// The list then shows where a dragged item would land by a DropIndicator: a
-// line in the brand colour.
-// React Aria's own indicator has no style.
-// So useDragAndDrop draws blockr.ui's DropIndicator, unless the caller's
-// `renderDropIndicator` draws another.
-// Each item that drags starts with a button that drags it, which draws a grip,
-// Lucide's GripVertical, as in the starter kit.
-// This module gives that button to the Table, the GridList and the Tree.
-// A keyboard user drags the item from the button too.
+// to drop onto them: React Aria's useDragAndDrop and DropIndicator, the latter
+// drawn with the theme variables.
+// This module gives the button that drags an item to the Table, the GridList
+// and the Tree.
 
 import type { ReactElement } from "react";
 import { composeRenderProps, DropIndicator as AriaDropIndicator, useDragAndDrop as useAriaDragAndDrop } from "react-aria-components";
@@ -24,10 +13,33 @@ import { GripVertical } from "../vendor/index.ts";
 
 export type { DragAndDropHooks, DragAndDropOptions, DropIndicatorProps };
 
-export function useDragAndDrop<T = object>(options: DragAndDropOptions<T>): { dragAndDropHooks: DragAndDropHooks<T> } {
+/**
+ * What drags the items of blockr.ui's `Table`, `GridList` and `Tree`, and drops
+ * onto them: React Aria's useDragAndDrop (https://react-aria.adobe.com/dnd).
+ * It takes React Aria's options, and returns the hooks that a caller hands to
+ * the list as its `dragAndDropHooks`.
+ * The list then shows where a dragged item would land by a `DropIndicator`: a
+ * line in the brand colour.
+ * React Aria's own indicator has no style.
+ * So the hook draws blockr.ui's `DropIndicator`, unless the caller's
+ * `renderDropIndicator` draws another.
+ * Each item that drags starts with a button that drags it, which draws a grip,
+ * Lucide's GripVertical, as in the starter kit.
+ * A keyboard user drags the item from the button too.
+ */
+export function useDragAndDrop<T = object>(options: DragAndDropOptions<T>): {
+  /** The hooks that the caller hands to its list as its prop of that name. */
+  dragAndDropHooks: DragAndDropHooks<T>;
+} {
   return useAriaDragAndDrop<T>({ renderDropIndicator: (target) => <DropIndicator target={target} />, ...options });
 }
 
+/**
+ * The line that shows where a dragged item would land: React Aria's
+ * DropIndicator, drawn in the brand colour.
+ * React Aria lays it out between two items, and `useDragAndDrop()` draws it,
+ * unless the caller's `renderDropIndicator` draws another.
+ */
 export function DropIndicator(props: DropIndicatorProps): ReactElement {
   return <AriaDropIndicator {...props} className={composeRenderProps(props.className, (given) => `${INDICATOR} ${given ?? ""}`)} />;
 }

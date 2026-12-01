@@ -18,6 +18,7 @@
 @import "./build/preset.css";
 @source "./**/*.{ts,tsx}";
 @source not "./build";
+@source not "./docs";
 @source not "./stubs";
 @source not "./testing";
 @source not "./**/*.test.{ts,tsx}";

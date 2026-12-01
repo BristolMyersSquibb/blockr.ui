@@ -1,0 +1,105 @@
+import type { TypeDocOptions } from "typedoc";
+import type { PluginOptions } from "typedoc-plugin-markdown";
+/**
+ * A page of the reference, which documents related declarations of one entry,
+ * as a page of a package's R reference documents related functions.
+ */
+export interface Page {
+    /**
+     * The title of the page, which names the page's file as well, as
+     * `Core-API.Rmd` for the title Core API.
+     * No two pages of a reference share a title.
+     */
+    readonly title: string;
+    /**
+     * What the page documents, which opens the page and stands beside its title
+     * in the index.
+     */
+    readonly description: string;
+    /**
+     * The declarations that the page documents, by the names that its entry
+     * exports them under, in the order that the page lists them.
+     * A page that groups its declarations gives them under the heading of each
+     * group, which the page shows as a section.
+     * A heading must differ from the names of the page's declarations, since the
+     * section would otherwise take the anchor of the declaration of its name.
+     */
+    readonly members: readonly string[] | Readonly<Record<string, readonly string[]>>;
+}
+/**
+ * An entry of a package, which a module imports by the entry's name, as
+ * `@blockr/ui/build`.
+ *
+ * TypeDoc reads the entry's declarations from its source.
+ * The comment at the head of the source, which carries the tag `@module`,
+ * introduces the entry in the index.
+ *
+ * An entry that the package's build writes from another package, as blockr.ui
+ * writes `@blockr/ui/icons` from Lucide, has no source of its own.
+ * Its description then introduces it in the index, which lists no page for it.
+ */
+export type Entry = {
+    /** The file that TypeDoc reads the entry from, as `srcts/index.ts`. */
+    readonly source: string;
+    /**
+     * The pages of the entry, in the order that the index lists them.
+     * An entry with many pages gives them under the heading of each topic,
+     * which the index shows within the entry's section, so that each list of
+     * pages stays short.
+     */
+    readonly pages: readonly Page[] | Readonly<Record<string, readonly Page[]>>;
+} | {
+    /** What the entry offers, which introduces it in the index. */
+    readonly description: string;
+};
+/**
+ * The entries of a package, by their names, in the order that the index of the
+ * reference lists them.
+ */
+export type Reference = Readonly<Record<string, Entry>>;
+/** What a package gives {@link typedocOptions}. */
+export interface ReferenceOptions {
+    /** The entries of the package, with the pages of each. */
+    readonly reference: Reference;
+    /**
+     * The types that the exports of the entries refer to, but which no entry
+     * exports, so that the pages name them without a link.
+     * TypeDoc warns about any other such type, and about a name here that it no
+     * longer finds.
+     */
+    readonly intentionallyNotExported?: readonly string[];
+}
+/**
+ * The options of TypeDoc with which a package writes its TypeScript reference
+ * into `vignettes/articles/typescript`, as pages that pkgdown builds into
+ * articles of the package's site, beside its R reference.
+ *
+ * A package's `typedoc.config.ts` exports them as its default, and its npm
+ * script `docs` runs `typedoc --options typedoc.config.ts`.
+ * A package that needs another option sets it on what this returns.
+ *
+ * The reference is laid out as a package's R reference is:
+ *
+ * - The index has a section for each entry, which the entry's comment
+ *   introduces, and lists the entry's pages in a table, each beside its
+ *   description.
+ *   An entry with topics lists the pages of each topic under its heading.
+ * - Each page documents the declarations that the map gives it, each with its
+ *   comment, and its properties and parameters in tables.
+ * - The reference leaves the declarations of other packages to their own
+ *   documentation: those that an entry re-exports as they are, and the members
+ *   that a declaration inherits from one, as roxygen's page of re-exports
+ *   leaves an R package's re-exports to the help of their own package.
+ *   A type or a comment that names one links the page that TypeDoc's option
+ *   `externalSymbolLinkMappings` gives for it, which a package sets on what
+ *   this returns.
+ * - A name of a declaration in a comment links the declaration, as downlit
+ *   links the functions that an article names.
+ * - A declaration's anchor is its name, as `#blockhost`, and a member's is its
+ *   path on the page, as `#blockhostsubmit`.
+ *
+ * TypeDoc fails on a warning, such as for an export without a documentation
+ * comment, an export that no page holds, or a name in the map that its entry
+ * does not export.
+ */
+export declare function typedocOptions(options: ReferenceOptions): Partial<TypeDocOptions & PluginOptions>;

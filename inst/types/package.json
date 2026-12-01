@@ -2,7 +2,7 @@
   "name": "@blockr/ui",
   "version": "0.2.0",
   "private": true,
-  "description": "The components of blockr.ui's client, Lucide's icons, and the build preset with which a package builds its modules and its stylesheet against them, as the R package blockr.ui ships them.",
+  "description": "The components of blockr.ui's client, Lucide's icons, the build preset with which a package builds its modules and its stylesheet against them, and the options with which a package writes its TypeScript reference, as the R package blockr.ui ships them.",
   "type": "module",
   "exports": {
     ".": {
@@ -12,6 +12,10 @@
     "./build": {
       "types": "./build/index.d.ts",
       "default": "./build/index.js"
+    },
+    "./docs": {
+      "types": "./docs/index.d.ts",
+      "default": "./docs/index.js"
     },
     "./icons": {
       "types": "./icons/index.d.ts",

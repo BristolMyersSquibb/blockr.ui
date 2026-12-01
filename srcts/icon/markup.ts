@@ -27,10 +27,18 @@ export const VIEW_BOX = "0 0 24 24";
 // The attributes of an SVG element, by their names in SVG, as an icon's shape gives them.
 type Attributes = IconNode[number][1];
 
-// The drawing of Icon without a label, as SVG markup.
-// It writes the attributes of the svg element in the order that Icon gives them to React,
-// so that the markup reads as the element that Icon draws.
+/**
+ * The drawing of `Icon` without a label, as SVG markup, which is what a board action's icon is
+ * (https://github.com/BristolMyersSquibb/blockr/wiki/Rewrite-1.1.16#a-board-action).
+ * The markup draws the icon's shape, from `@blockr/ui/icons`, `size` pixels wide and high,
+ * 14 unless a caller gives another size.
+ * The entry `@blockr/ui/icons` offers the function as well, apart from React,
+ * so that a module that writes icons as it loads, such as core's runtime,
+ * loads neither React nor blockr.ui's components for it.
+ */
 export function iconMarkup(icon: IconNode, size: number = SIZE): string {
+  // The attributes of the svg element, in the order that Icon gives them to React,
+  // so that the markup reads as the element that Icon draws.
   const svg = attributeList({
     width: size,
     height: size,

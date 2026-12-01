@@ -1,23 +1,6 @@
-// The radio group of blockr.ui: React Aria's RadioGroup, and its
-// RadioField and RadioButton drawn as one radio
-// (https://react-aria.adobe.com/RadioGroup), drawn with the theme variables, after the
-// RadioGroup and the Radio of React Aria's Tailwind starter kit
-// (https://github.com/adobe/react-spectrum/blob/react-aria-components%401.22.1/starters/tailwind/src/RadioGroup.tsx).
-// They take what those take: the props of React Aria's parts, and the label,
-// the description and the error message that the starter kit adds.
-// A group holds its radios, each with the value that it picks and its label
-// as its children, one below the other, or side by side where its
-// orientation is "horizontal".
-//
-// Given `bound`, a group shows and edits the string that its `bound` gives, as
-// blockr.ui's other inputs do (./inputs.tsx), by the values of its radios.
-// It submits the user's pick at once.
-// Where none of its radios holds its value, it picks no radio, marks itself
-// invalid and says below itself that the value is not available, as the select
-// does (./combobox.tsx), but not while it is `outdated`.
-// The user drops the value by picking a radio.
-// It says below itself why its last submit was refused, the `error` of its
-// `bound`.
+// The radio group and the radio of blockr.ui: React Aria's RadioGroup, and its
+// RadioField and RadioButton drawn as one radio, drawn with the theme
+// variables.
 
 import { useRef } from "react";
 import type { ReactElement, ReactNode } from "react";
@@ -28,18 +11,50 @@ import { styles } from "../styles/index.ts";
 import { Description, FieldError, Label, NotAvailable, Refusal } from "./inputs.tsx";
 import { ItemsContext, lacking, useItem, useItems } from "./items.ts";
 
+/** The props of `RadioGroup`: those of React Aria's RadioGroup, and the ones below. */
 export interface RadioGroupProps extends Omit<AriaRadioGroupProps, "children"> {
-  // What the starter kit adds.
+  /** The label above the radios, which the starter kit adds. */
   readonly label?: string;
+  /** The description below the radios, which the starter kit adds. */
   readonly description?: string;
+  /**
+   * What the group says below itself while it is invalid, which the starter
+   * kit adds: a text, or a function that gives the text from React Aria's
+   * result of the validation.
+   */
   readonly errorMessage?: string | ((validation: ValidationResult) => string);
-  // Its radios.
+  /** The radios of the group, each a `Radio` with the `value` that it picks. */
   readonly children?: ReactNode;
-  // The value that it shows and submits.
+  /** The string that the group shows and submits, by the values of its radios. */
   readonly bound?: Bound;
+  /**
+   * Whether the radios may be for older data, as while the request that gives
+   * them asks again.
+   * A bound group then marks no value that its radios lack.
+   */
   readonly outdated?: boolean;
 }
 
+/**
+ * The radio group of blockr.ui: React Aria's RadioGroup
+ * (https://react-aria.adobe.com/RadioGroup), drawn with the theme variables,
+ * after the RadioGroup of React Aria's Tailwind starter kit
+ * (https://github.com/adobe/react-spectrum/blob/react-aria-components%401.22.1/starters/tailwind/src/RadioGroup.tsx).
+ * It holds its radios, each a `Radio` with the value that it picks and its
+ * label as its children.
+ * It shows them one below the other, or side by side where its `orientation`
+ * is "horizontal".
+ *
+ * Given `bound`, it shows and edits the string that its `bound` gives, as
+ * blockr.ui's other inputs do, by the values of its radios.
+ * It submits the user's pick at once.
+ * Where none of its radios holds its value, it picks no radio, marks itself
+ * invalid and says below itself that the value is not available, as
+ * `ComboBox` does, but not while it is `outdated`.
+ * The user drops the value by picking a radio.
+ * It says below itself why its last submit was refused, the `error` of its
+ * `bound`.
+ */
 export function RadioGroup({ bound, outdated = false, ...props }: RadioGroupProps): ReactElement {
   return bound === undefined ? <DrawnGroup {...props} /> : <BoundGroup {...props} bound={bound} outdated={outdated} />;
 }
@@ -90,17 +105,23 @@ function DrawnGroup({ label, description, errorMessage, children, className, ...
   );
 }
 
+/** The props of `Radio`: those of React Aria's RadioField, and the ones below. */
 export interface RadioProps extends Omit<RadioFieldProps, "children"> {
-  // Its label.
+  /** The label, which the radio shows beside its circle. */
   readonly children?: ReactNode;
-  // What the starter kit adds.
+  /** The description below the radio, which the starter kit adds. */
   readonly description?: string;
 }
 
-// The circle and the label, and the description, of a radio that tells its
-// group its value.
+/**
+ * A radio of a `RadioGroup`: React Aria's RadioField and RadioButton, drawn
+ * as one, after the Radio of React Aria's Tailwind starter kit.
+ * It shows its circle and its label, with its description below them.
+ * Inside its group, it picks the `value` that it holds.
+ */
 export function Radio({ children, description, className, ...props }: RadioProps): ReactElement {
   const ref = useRef<HTMLDivElement>(null);
+  // The radio tells its group its value.
   useItem(props.value, ref);
   return (
     <RadioField {...props} ref={ref} className="bk:grid bk:gap-1 bk:font-sans">

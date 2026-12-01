@@ -112,14 +112,38 @@ var imports = {
   }
 };
 var preset = {
+  /** Bundles what a module imports into the module's file, but for the imports that the plugins leave. */
   bundle: true,
+  /** Writes an ES module, which the page imports. */
   format: "esm",
+  /** Writes a module for the browser. */
   platform: "browser",
+  /** Writes the JavaScript of ES2022. */
   target: "es2022",
+  /** Writes the JSX of a module as calls of React's `react/jsx-runtime`, which the import map names. */
   jsx: "automatic",
-  // React and the libraries built on it read this,
-  // to leave out what they check only while an app is developed.
-  define: { "process.env.NODE_ENV": JSON.stringify("production") },
+  /** The names that the build replaces in the code with the values given. */
+  define: {
+    /**
+     * The mode of production, which React and the libraries built on it read,
+     * to leave out what they check only while an app is developed.
+     */
+    "process.env.NODE_ENV": JSON.stringify("production")
+  },
+  /**
+   * The plugin of the preset, which leaves each import that the page's import map names an import.
+   * It fails the build where a module imports an entry point of React that the import map does not name, such as
+   * `react-dom/server`.
+   * It fails the build where a module imports one of React Aria's packages, and node_modules holds that package at
+   * another version than blockr.ui's files hold.
+   * It fails the build where a module imports what lies inside React Aria's packages, such as
+   * `react-aria-components/Table` or `@react-aria/table`, which would bundle a second copy of React Aria.
+   * The error names the package to import instead.
+   * And it fails the build where a module imports one of Lucide's packages, such as `lucide` or `lucide-react`, in
+   * place of `@blockr/ui/icons`.
+   * It resolves an import of the React Compiler's runtime, `react-compiler-runtime` or `react/compiler-runtime`,
+   * to a module that reads the runtime of the one copy of React on the page.
+   */
   plugins: [imports]
 };
 
@@ -144,9 +168,11 @@ import { readFile } from "node:fs/promises";
 
 // srcts/build/theme-variables.ts
 var themeVariables = {
-  // The theme variables, as The theme variables lists them
-  // (https://github.com/BristolMyersSquibb/blockr/wiki/Rewrite-1.7.2#which-theme-variables-blockrui-declares):
-  // the colours by job, the faces, the sizes of text, the radius, the shadows, the spacing and the layer of the overlays.
+  /**
+   * The theme variables, as The theme variables lists them
+   * (https://github.com/BristolMyersSquibb/blockr/wiki/Rewrite-1.7.2#which-theme-variables-blockrui-declares):
+   * the colours by job, the faces, the sizes of text, the radius, the shadows, the spacing and the layer of the overlays.
+   */
   variables: [
     "--bk-color-background",
     "--bk-color-foreground",
@@ -188,12 +214,16 @@ var themeVariables = {
     "--bk-spacing",
     "--bk-z-index-overlay"
   ],
-  // The fonts whose faces blockr.ui's stylesheet writes, by their families.
-  // Open Sans is the default of --bk-font-sans, and the package ships its files.
+  /**
+   * The fonts whose faces blockr.ui's stylesheet writes, by their families.
+   * Open Sans is the default of `--bk-font-sans`, and the package ships its files.
+   */
   fonts: ["Open Sans"],
-  // The attribute on the page's root that holds the mode, `light` or `dark`.
-  // Core's board option dark_mode sets it, and the dark variant of the preset keys on it
-  // (https://github.com/BristolMyersSquibb/blockr/wiki/Rewrite-1.7.4#prefixes).
+  /**
+   * The attribute on the page's root that holds the mode, `light` or `dark`.
+   * Core's board option dark_mode sets it, and the dark variant of the preset keys on it
+   * (https://github.com/BristolMyersSquibb/blockr/wiki/Rewrite-1.7.4#prefixes).
+   */
   modeAttribute: "data-bk-mode"
 };
 

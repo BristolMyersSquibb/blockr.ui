@@ -1,24 +1,6 @@
-// The grid list of blockr.ui: React Aria's GridList, GridListItem,
-// GridListSection and GridListHeader (https://react-aria.adobe.com/GridList),
-// drawn with the theme variables, after the GridList of React Aria's Tailwind
-// starter kit
-// (https://github.com/adobe/react-spectrum/blob/react-aria-components%401.22.1/starters/tailwind/src/GridList.tsx).
-// Each takes the props of its part of React Aria.
-// A grid list shows its items one below the other, as core's lists of
-// entries looked before React Aria drew them in core's React SDK, from which
-// it came to blockr.ui.
-// It draws no frame, so that it adds no frame inside the card or the panel
-// that holds it.
-// Where its `orientation` is "horizontal", it shows its items side by side.
-// Where it has no item, it shows what `renderEmptyState` gives.
-// The user moves the focus through its items by the arrow keys.
-// A press or Enter runs the item's `onAction`, or the list's.
-// Where the list's `selectionMode` is "single" or "multiple", each item
-// starts with a checkbox that selects it.
-// Where the list's `dragAndDropHooks` let its items drag, each item starts
-// with a button that drags it.
-// A keyboard user drags the item from that button too.
-// A section groups items under the header that it holds.
+// The grid list of blockr.ui, React Aria's, drawn with the theme variables,
+// after the GridList of React Aria's Tailwind starter kit: the list, its
+// items, its sections and their headers.
 
 import type { HTMLAttributes, ReactElement } from "react";
 import {
@@ -34,10 +16,42 @@ import { Checkbox } from "../inputs/index.ts";
 
 export { GridListSection };
 
+/**
+ * The grid list of blockr.ui: React Aria's GridList
+ * (https://react-aria.adobe.com/GridList), drawn with the theme variables,
+ * after the GridList of React Aria's Tailwind starter kit
+ * (https://github.com/adobe/react-spectrum/blob/react-aria-components%401.22.1/starters/tailwind/src/GridList.tsx).
+ * It takes the props of React Aria's GridList, and holds its items, each a
+ * `GridListItem`, and its sections, each a `GridListSection`.
+ * A grid list shows its items one below the other, as core's lists of entries
+ * looked before React Aria drew them in core's React SDK, from which it came to
+ * blockr.ui.
+ * It draws no frame, so that it adds no frame inside the card or the panel
+ * that holds it.
+ * Where its `orientation` is "horizontal", it shows its items side by side.
+ * Where it has no item, it shows what `renderEmptyState` gives, in muted text.
+ * The user moves the focus through its items by the arrow keys.
+ * A press or Enter runs the item's `onAction`, or the list's.
+ * Where the list's `selectionMode` is "single" or "multiple", each item starts
+ * with a checkbox that selects it.
+ * Where the list's `dragAndDropHooks` let its items drag, each item starts with
+ * a button that drags it.
+ * A keyboard user drags the item from that button too.
+ */
 export function GridList<T extends object>(props: GridListProps<T>): ReactElement {
   return <AriaGridList {...props} className={composeRenderProps(props.className, (given) => `${LIST} ${given ?? ""}`)} />;
 }
 
+/**
+ * An item of a `GridList`: React Aria's GridListItem, which takes the props of
+ * React Aria's.
+ * It starts with the button that drags it, where the list's items drag, and
+ * with the checkbox that selects it, where the list selects items.
+ * The item under the pointer shows on the fill of a hover, and an item that the
+ * user selects in a tint of the brand colour.
+ * Where its children are a string, it takes them as its `textValue`, by which
+ * the user finds it by typing, unless it is given another.
+ */
 export function GridListItem({ children, ...props }: GridListItemProps): ReactElement {
   const textValue = props.textValue ?? (typeof children === "string" ? children : undefined);
   return (
@@ -53,6 +67,11 @@ export function GridListItem({ children, ...props }: GridListItemProps): ReactEl
   );
 }
 
+/**
+ * The header of a `GridListSection`, in the muted heading of a section of
+ * blockr.ui's `Menu`: React Aria's GridListHeader, which takes the props of an
+ * HTML element.
+ */
 export function GridListHeader({ className, ...props }: HTMLAttributes<HTMLElement>): ReactElement {
   return <AriaGridListHeader {...props} className={`${HEADER} ${className ?? ""}`} />;
 }

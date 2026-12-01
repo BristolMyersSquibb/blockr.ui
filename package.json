@@ -1,7 +1,7 @@
 {
   "name": "blockr.ui",
   "private": true,
-  "description": "Builds and checks the client of blockr.ui: TypeScript in srcts/, bundled into inst/js, with the build preset and the types in inst/types.",
+  "description": "Builds, checks and documents the client of blockr.ui: TypeScript in srcts/, bundled into inst/js, with the build preset and the types in inst/types, and its reference written into vignettes/articles/typescript for pkgdown.",
   "type": "module",
   "engines": {
     "node": "^22.18.0 || >=24"
@@ -10,7 +10,9 @@
     "typecheck": "tsc -b",
     "lint": "eslint .",
     "test": "vitest run",
-    "build": "node srcts/build/build.ts"
+    "build": "node srcts/build/build.ts",
+    "docs": "typedoc --options typedoc.config.ts",
+    "linkcheck": "linkinator \"**/articles/**/*.html\" --server-root docs --check-fragments --skip \"^https?://(?!127\\.0\\.0\\.1:|localhost:)\""
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -24,8 +26,11 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "happy-dom": "^21.0.4",
     "jiti": "^2.7.0",
+    "linkinator": "^8.1.0",
     "postcss": "^8.5.33",
     "tailwindcss": "4.3.3",
+    "typedoc": "^0.28.20",
+    "typedoc-plugin-markdown": "^4.14.1",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.72.1",
     "vitest": "^5.0.5"
