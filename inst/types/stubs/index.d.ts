@@ -12,6 +12,9 @@
  *   They know where React Aria draws each part, such as a select's list at
  *   the end of the page's body, so that a change to a component and the
  *   change to its helper ship in the same release of blockr.ui.
+ * - The helper `shownIcon()`, which reads the icon that an element shows as
+ *   the shape that an icon of `@blockr/ui/icons` holds, so that a test
+ *   compares the shape with the icon that the UI is to show.
  * - The helpers `expectedErrors()` and `expectedWarnings()`, with which a test
  *   takes the errors and the warnings that it sets off on purpose off the
  *   console.
@@ -28,6 +31,7 @@ import "./dom.ts";
 export { stubBound, useStubBound } from "./bound.ts";
 export type { StubBound } from "./bound.ts";
 export { expectedErrors, expectedWarnings } from "./console.ts";
+export { shownIcon } from "./icons.ts";
 export { choose, drop, fieldError, find, numberSaid, picking, press, pressAndRelease, texts, toggle, toggleButton, toggleGroup, toggles, type, } from "./inputs.ts";
 export { inert, itemDescribed, menuGroup, menuItem, menuItems, openDialog, openMenu, pointerPress, pointTo, shownTip, tipOnFocus, } from "./overlays.ts";
 export { draw, step } from "./react.ts";

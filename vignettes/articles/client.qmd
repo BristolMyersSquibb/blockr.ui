@@ -259,9 +259,9 @@ The reference page [Build preset](typescript/Build-preset.html) holds their sign
 - **Data:** a stub of `Bound` holds a value, and records each value that an input commits, types and flushes.
   The setup holds the messages that a test printed until the test ends.
 - **Calls:** the inputs, for the interface `Bound`, and Vitest and happy-dom, from the package that runs the tests.
-- **Tests:** [`bound.test.tsx`][bound-test], [`dom.test.ts`][dom-test] and [`setup.test.tsx`][setup-test].
+- **Tests:** [`bound.test.tsx`][bound-test], [`dom.test.ts`][dom-test], [`icons.test.tsx`][stubs-icons-test], [`inputs.test.tsx`][stubs-inputs-test] and [`setup.test.tsx`][setup-test].
   The tests of the components act on them through these helpers, so each helper changes with its component.
-- **Reference:** [Stub of Bound](typescript/Stub-of-Bound.html), [Drawing and acting](typescript/Drawing-and-acting.html), [Acting on fields](typescript/Acting-on-fields.html), [Acting on selects](typescript/Acting-on-selects.html), [Acting on overlays](typescript/Acting-on-overlays.html), [Acting on rows](typescript/Acting-on-rows.html), [Expected messages](typescript/Expected-messages.html) and [Test setup](typescript/Test-setup.html).
+- **Reference:** [Stub of Bound](typescript/Stub-of-Bound.html), [Drawing and acting](typescript/Drawing-and-acting.html), [Acting on fields](typescript/Acting-on-fields.html), [Acting on selects](typescript/Acting-on-selects.html), [Acting on overlays](typescript/Acting-on-overlays.html), [Acting on rows](typescript/Acting-on-rows.html), [Reading icons](typescript/Reading-icons.html), [Expected messages](typescript/Expected-messages.html) and [Test setup](typescript/Test-setup.html).
 
 [eslint]: https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/eslint.config.ts
 [typedoc-config]: https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/typedoc.config.ts
@@ -329,4 +329,6 @@ The reference page [Build preset](typescript/Build-preset.html) holds their sign
 [icon-test]: https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/srcts/icon/icon.test.tsx
 [bound-test]: https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/srcts/stubs/bound.test.tsx
 [dom-test]: https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/srcts/stubs/dom.test.ts
+[stubs-icons-test]: https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/srcts/stubs/icons.test.tsx
+[stubs-inputs-test]: https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/srcts/stubs/inputs.test.tsx
 [setup-test]: https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/srcts/stubs/setup.test.tsx

@@ -149,6 +149,14 @@ function expected(level, patterns) {
   return taken;
 }
 
+// srcts/stubs/icons.ts
+function shownIcon(el) {
+  if (el === null || el === void 0) throw new Error("Found no element to read an icon from.");
+  const svg = el.localName === "svg" ? el : el.querySelector("svg");
+  if (svg === null) throw new Error(`The element ${el.localName} shows no icon.`);
+  return [...svg.children].map((child) => [child.localName, Object.fromEntries([...child.attributes].map(({ name, value }) => [name, value]))]);
+}
+
 // srcts/stubs/inputs.ts
 import { vi } from "vitest";
 function find(el, selector, type2 = HTMLElement) {
@@ -518,6 +526,7 @@ export {
   rows,
   selectButton,
   selectShows,
+  shownIcon,
   shownTip,
   step,
   stubBound,

@@ -310,6 +310,11 @@ const reference: Reference = {
         members: ["rows", "rowOf", "rowTexts", "rowCheckbox"],
       },
       {
+        title: "Reading icons",
+        description: "The helper that reads the icon that an element shows, for a test to compare with an icon of `@blockr/ui/icons`.",
+        members: ["shownIcon"],
+      },
+      {
         title: "Expected messages",
         description: "The helpers with which a test takes the errors and the warnings that it sets off on purpose off the console.",
         members: ["expectedErrors", "expectedWarnings"],

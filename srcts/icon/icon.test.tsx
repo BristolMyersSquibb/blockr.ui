@@ -6,6 +6,7 @@ import { act } from "react";
 import type { ReactElement } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, expect, test, vi } from "vitest";
+import { shownIcon } from "../stubs/index.ts";
 import { Icon, iconMarkup } from "./index.ts";
 
 // React warns where a test draws outside act() unless this is set.
@@ -64,11 +65,11 @@ test("draws an icon's shape at 14 pixels on Lucide's grid, in the colour of the 
     "stroke-linejoin": "round",
     "aria-hidden": "true",
   });
-  expect([...svg.children].map((child) => [child.localName, attributes(child)])).toEqual(Pin);
+  expect(shownIcon(svg)).toEqual(Pin);
 
   // An icon with circles, rects and paths, and one whose shape fills a part, draw each element as Lucide gives it.
   for (const icon of [CircuitBoard, BrainCircuit]) {
-    expect([...draw(<Icon icon={icon} />).children].map((child) => [child.localName, attributes(child)])).toEqual(icon);
+    expect(shownIcon(draw(<Icon icon={icon} />))).toEqual(icon);
   }
   // React warns of no attribute and no element without a key.
   expect(error).not.toHaveBeenCalled();
