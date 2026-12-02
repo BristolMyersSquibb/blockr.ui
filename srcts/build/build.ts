@@ -45,14 +45,15 @@
 //   so that the browser fetches them at once,
 //   rather than each once the file that imports it has loaded.
 // - The licenses of what the files in inst/js hold from other projects go into LICENSES beside them.
+//   The build writes it with licenses() of ./licenses.ts, which blockr.ui ships to packages for their own LICENSES,
+//   from the npm packages that bundledPackages() of ./packages.ts gives for each file.
 //   It has a line for each package from node_modules, with its version,
 //   its author where its package.json names one, and the files that hold its code.
 //   Tailwind CSS counts as a package of the stylesheet, since it writes it.
-//   Each project whose work a directory of srcts holds gets a line too, as COPIED names it,
-//   such as Open Sans, whose files srcts/fonts holds.
+//   Open Sans gets a line too, as OPEN_SANS names it, since srcts/fonts holds its files.
 //   The text of a license follows the lines that share it.
 //   The build fails for a package that npm installs without a license file,
-//   and for a directory that COPIED names without its license file,
+//   and for the files of Open Sans without their license file,
 //   so that no code or font ships without its license.
 // - The components, srcts/index.ts, the build preset, srcts/build, and what blockr.ui ships for tests, srcts/stubs,
 //   go into inst/types, which a package's build and its tests resolve as `@blockr/ui`, `@blockr/ui/build` and `@blockr/ui/stubs`,
@@ -82,6 +83,9 @@ import * as esbuild from "esbuild";
 import postcss from "postcss";
 import ts from "typescript";
 import { COMPONENTS, IMPORTS, importFile, REACT_ARIA, REACT_ENTRIES } from "../import-map/index.ts";
+import { licenses, listing } from "./licenses.ts";
+import { bundledPackages } from "./packages.ts";
+import type { BundledPackage } from "./packages.ts";
 import { staticImports } from "./preload.ts";
 import { installedVersion, leaveReact, preset, VERSIONS } from "./preset.ts";
 import { themeError, themeProblems } from "./theme-check.ts";
@@ -152,12 +156,12 @@ export function checkVersions(dir: string): void {
 }
 
 // Bundles React and ReactDOM, minified, into React's file in `out`, as react-3f2a9c1d.js,
-// and returns its name and the directories of the packages that it holds.
+// and returns its name and the npm packages whose code it holds.
 // The name holds a hash of the content, so that no browser runs an old copy from its cache,
 // since React's entry points import the file by that name.
 // The file exports each of React's entry points as a namespace of its own,
 // entry0 for `react` and so on, which the ES modules of reactModules() read.
-async function reactFile(out: string): Promise<{ file: string; sources: string[] }> {
+async function reactFile(out: string): Promise<{ file: string; packages: BundledPackage[] }> {
   const result = await esbuild.build({
     ...vendorOptions(out),
     write: false,
@@ -170,7 +174,7 @@ async function reactFile(out: string): Promise<{ file: string; sources: string[]
   failOnWarnings(result);
 
   const file = await writeHashed(out, "react", result);
-  return { file, sources: [...licensedSources(result.metafile, repo).values()].flat() };
+  return { file, packages: [...bundledPackages(result.metafile, repo).values()].flat() };
 }
 
 // The names that each of React's entry points exports in production,
@@ -238,10 +242,10 @@ function vendorEntry(root: string): string {
 }
 
 // Bundles the libraries that srcts/vendor/index.ts names, minified, into blockr.ui's vendor file in `out`,
-// as vendor-3f2a9c1d.js, and returns its name, what it imports up front and what it holds from other projects.
+// as vendor-3f2a9c1d.js, and returns its name, what it imports up front and the npm packages whose code it holds.
 // The file leaves its imports of React's entry points imports, as React Aria's files do.
 // It writes nothing where srcts holds no such file.
-async function vendor(root: string, out: string): Promise<{ file: string; imports: string[]; sources: string[] } | undefined> {
+async function vendor(root: string, out: string): Promise<{ file: string; imports: string[]; packages: BundledPackage[] } | undefined> {
   const entry = vendorEntry(root);
   if (!existsSync(entry)) return undefined;
   const result = await esbuild.build({
@@ -257,7 +261,7 @@ async function vendor(root: string, out: string): Promise<{ file: string; import
   return {
     file,
     imports: Object.values(staticImports([result.metafile])).flat(),
-    sources: [...licensedSources(result.metafile, root).values()].flat(),
+    packages: [...bundledPackages(result.metafile, root).values()].flat(),
   };
 }
 
@@ -391,135 +395,27 @@ export async function build(root: string): Promise<string[]> {
   await writeJson(list, themeVariables);
   written.push(relative(root, list));
 
-  // What each file holds from other projects, by the file's path.
-  // Tailwind CSS counts for the stylesheet, which the Tailwind in blockr.ui's node_modules writes,
-  // and srcts/fonts for each file of Open Sans, which COPIED names.
-  const bundled = new Map<string, readonly string[]>([
-    [join(out, react.file), react.sources],
-    ...(lib === undefined ? [] : [[join(out, lib.file), lib.sources] as const]),
-    ...licensedSources(aria, repo),
-    ...(own === undefined ? [] : licensedSources(own, root)),
-    ...faces.map((file) => [file, [join(root, "srcts", "fonts")]] as const),
+  // The npm packages whose code each file holds, by the file's path.
+  // Tailwind CSS counts for the stylesheet, which the Tailwind in blockr.ui's node_modules writes.
+  const bundled = new Map<string, readonly BundledPackage[]>([
+    [join(out, react.file), react.packages],
+    ...(lib === undefined ? [] : [[join(out, lib.file), lib.packages] as const]),
+    ...bundledPackages(aria, repo),
+    ...(own === undefined ? [] : bundledPackages(own, root)),
   ]);
-  if (css !== undefined) bundled.set(css, [join(repo, "node_modules", "tailwindcss")]);
-  written.push(...(await licenses(root, out, bundled)));
+  if (css !== undefined) bundled.set(css, [{ name: "tailwindcss", dir: join(repo, "node_modules", "tailwindcss") }]);
+  // The files of Open Sans hold the work of the projects that OPEN_SANS names.
+  const openSans = { projects: OPEN_SANS.projects, license: join(root, "srcts", "fonts", OPEN_SANS.license), files: faces };
+  const listed = await licenses(out, bundled, { copied: [openSans] });
+  if (listed !== undefined) written.push(relative(root, listed));
   return written.sort();
 }
 
-// What each file of a build holds from other projects, by the file's path:
-// the directory of each package from node_modules whose code it holds.
-// The metafile gives each path from `dir`, the working directory of the build,
-// which may lead out of it, as ../../@internationalized/date/dist/import.mjs where `dir` sits inside node_modules.
-// So each path is read whole, and the package is the one in the last node_modules on it,
-// whose name starts with neither a dot nor a slash, as no npm package's does,
-// so that a directory such as node_modules/.tmp, which the tests build in, is no package.
-// An input whose code the build left out counts for none,
-// such as the empty module of client-only, which React Aria imports.
-function licensedSources(metafile: esbuild.Metafile, dir: string): Map<string, string[]> {
-  const bundled = new Map<string, string[]>();
-  for (const [output, { inputs }] of Object.entries(metafile.outputs)) {
-    const sources = new Set(
-      Object.entries(inputs).flatMap(([input, { bytesInOutput }]) => {
-        const found = /^(.*\/node_modules\/(?:@[^/]+\/)?[^./][^/]*)\//.exec(resolve(dir, input))?.[1];
-        return found === undefined || bytesInOutput === 0 ? [] : [found];
-      }),
-    );
-    if (sources.size > 0) bundled.set(resolve(dir, output), [...sources]);
-  }
-  return bundled;
-}
-
-// The parts of a package's package.json that LICENSES names.
-interface Manifest {
-  name: string;
-  version: string;
-  author?: string | { name?: string };
-}
-
-// The text of each license file in a package's directory, such as LICENSE or LICENSE.md,
-// or none where the directory holds none.
-async function licenseTexts(dir: string): Promise<string[]> {
-  const files = (await readdir(dir)).filter((file) => /^(licen[cs]e|copying)/i.test(file)).sort();
-  return Promise.all(files.map(async (file) => (await readFile(join(dir, file), "utf8")).replace(/\r\n/g, "\n").trimEnd()));
-}
-
-// The author that a package's package.json names, without an email or a URL.
-function authorName(manifest: Manifest): string | undefined {
-  const name = typeof manifest.author === "string" ? manifest.author.replace(/\s*[<(].*$/, "") : manifest.author?.name;
-  return name === undefined || name === "" ? undefined : name;
-}
-
-// A list in prose: "a", "a and b", "a, b and c".
-function listing(items: readonly string[]): string {
-  if (items.length <= 1) return items.join("");
-  return `${items.slice(0, -1).join(", ")} and ${items.at(-1) ?? ""}`;
-}
-
-// The directories of srcts that hold the work of other projects, by their paths in srcts.
-// For each, the lines that LICENSES names the projects by, and the file in the directory that holds their license.
+// The projects whose work srcts/fonts holds, by the lines that LICENSES names them by,
+// and the file in srcts/fonts that holds their license, by its name.
 // The files of Open Sans come from Google Fonts, under the SIL Open Font License,
 // which asks that its text ship with the fonts.
-const COPIED = new Map([["fonts", { projects: ["Open Sans, by The Open Sans Project Authors"], license: "OFL.txt" }]]);
-
-// Writes the licenses of what the files in `dir` hold from other projects into `dir`, as LICENSES,
-// and returns its path from `root`.
-// For each file, `bundled` gives what it holds, by the file's path:
-// the directories of packages from node_modules, and the directories of srcts that COPIED names.
-// It fails for a package whose directory holds no license file,
-// and for a directory of srcts that holds no file of the license that COPIED names.
-// Where the files hold nothing from other projects, it writes nothing.
-export async function licenses(
-  root: string,
-  dir: string,
-  bundled: ReadonlyMap<string, readonly string[]>,
-): Promise<string[]> {
-  const holders = new Map<string, string[]>();
-  for (const [file, sources] of bundled) {
-    for (const source of sources) holders.set(source, [...(holders.get(source) ?? []), relative(dir, file)]);
-  }
-  if (holders.size === 0) return [];
-
-  const src = join(root, "srcts");
-  const entries = await Promise.all(
-    [...holders].map(async ([source, files]) => {
-      const held = listing(files.sort());
-      const copied = COPIED.get(relative(src, source));
-      if (copied !== undefined) {
-        const license = join(source, copied.license);
-        if (!existsSync(license)) {
-          throw new Error(`${relative(root, source)} holds the work of other projects in ${held}, but no ${copied.license}, which would hold their license.`);
-        }
-        const text = (await readFile(license, "utf8")).replace(/\r\n/g, "\n").trimEnd();
-        return copied.projects.map((project) => ({ line: `${project}, in ${held}`, text }));
-      }
-      const manifest = JSON.parse(await readFile(join(source, "package.json"), "utf8")) as Manifest;
-      const texts = await licenseTexts(source);
-      if (texts.length === 0) {
-        throw new Error(`The code of ${manifest.name} in ${held} comes with no license: its directory in node_modules holds no license file.`);
-      }
-      const author = authorName(manifest);
-      return [
-        {
-          line: `${manifest.name} ${manifest.version}${author === undefined ? "" : `, by ${author}`}, in ${held}`,
-          text: texts.join("\n\n"),
-        },
-      ];
-    }),
-  );
-
-  // Each license once, after the lines of the packages and projects that share it,
-  // in the order of their names.
-  const byLicense = new Map<string, string[]>();
-  for (const { line, text } of entries.flat().sort((a, b) => (a.line < b.line ? -1 : 1))) {
-    byLicense.set(text, [...(byLicense.get(text) ?? []), line]);
-  }
-  const file = join(dir, "LICENSES");
-  await writeFile(
-    file,
-    [...byLicense].map(([text, lines]) => `${lines.join("\n")}\n\n${text}\n`).join(`\n${"-".repeat(78)}\n\n`),
-  );
-  return [relative(root, file)];
-}
+const OPEN_SANS = { projects: ["Open Sans, by The Open Sans Project Authors"], license: "OFL.txt" };
 
 async function writeJson(file: string, value: unknown): Promise<void> {
   await writeFile(file, `${JSON.stringify(value, null, 2)}\n`);
@@ -702,7 +598,8 @@ export async function types(root: string): Promise<string[]> {
   });
   failOnWarnings(result);
   written.push(...outputs(result.metafile, root).map((file) => relative(root, file)));
-  written.push(...(await licenses(root, dir, licensedSources(result.metafile, root))));
+  const listed = await licenses(dir, bundledPackages(result.metafile, root));
+  if (listed !== undefined) written.push(relative(root, listed));
   written.push(...(await iconsEntry(root, dir)));
 
   // A package's Tailwind compiles the preset's stylesheet with the package's own,

@@ -212,9 +212,12 @@ const reference: Reference = {
     pages: [
       {
         title: "Build preset",
-        description: "The build preset, with which a package bundles its modules, and the checks that a build runs.",
+        description:
+          "The build preset, with which a package bundles its modules, the checks that a build runs, " +
+          "and the npm packages whose code its files hold, whose licenses it writes beside them.",
         members: {
           Modules: ["preset", "vendorCheck", "staticImports"],
+          "Packages and licenses": ["bundledPackages", "BundledPackage", "inputPackage", "licenses", "LicenseOptions", "CopiedSource"],
           "Theme variables": ["themeVariables", "themeCheck"],
         },
       },

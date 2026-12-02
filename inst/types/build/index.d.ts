@@ -6,13 +6,19 @@
  * Beside it are the vendor check, which fails a build that puts a library into
  * a file of the package's own code, and what each file of a build imports up
  * front, which R names in the head of the page that it serves.
- * Beside them are the list of theme variables, and the check that a build's
+ * The entry also gives the npm packages whose code each file of a build holds,
+ * and writes their licenses into `LICENSES` beside the files.
+ * Beside these are the list of theme variables, and the check that a build's
  * stylesheets and code keep to it.
  * A package's stylesheet imports the Tailwind half of the preset as
  * `@blockr/ui/preset.css`.
  *
  * @module
  */
+export { licenses } from "./licenses.ts";
+export type { CopiedSource, LicenseOptions } from "./licenses.ts";
+export { bundledPackages, inputPackage } from "./packages.ts";
+export type { BundledPackage } from "./packages.ts";
 export { preset } from "./preset.ts";
 export { staticImports } from "./preload.ts";
 export { themeCheck } from "./theme-check.ts";

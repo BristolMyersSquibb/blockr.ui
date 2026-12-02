@@ -175,14 +175,20 @@ Its plugin resolves each import of the module:
 4. It fails the build on an import that would bundle a second copy of what the page holds once, with an error that names what to import instead.
    Such an import names an entry point of React that the import map lacks, a package under `@react-aria/` or `@react-stately/`, an entry point inside one of React Aria's packages, React Aria at other versions than blockr.ui's, or a package of Lucide's.
 
-Two more parts of `@blockr/ui/build` sit beside the preset:
+More parts of `@blockr/ui/build` sit beside the preset:
 
 - The plugin `vendorCheck` of [`srcts/build/vendor-check.ts`][vendor-check-ts] fails a build that puts code from `node_modules` into a file of the package's own code.
 - The function `staticImports()` of [`srcts/build/preload.ts`][preload-ts] lists what each file of a build imports up front, which a package writes into `inst/js/preload.json`.
+- The function `bundledPackages()` of [`srcts/build/packages.ts`][packages-ts] gives the npm packages whose code each file of a build holds, by their names and their directories.
+  The vendor check reads the names.
+  Beside it, `inputPackage()` gives the npm package of a path.
+- The function `licenses()` of [`srcts/build/licenses.ts`][licenses-ts] writes the licenses of those packages into `LICENSES` beside the files, with the projects whose work a package copied into its sources.
 
 The build of blockr.ui spreads the same preset into its call of esbuild for `blockr-ui.js`.
 It adds a plugin of its own, which leaves each import of `srcts/vendor/index.ts` an import of the vendor file.
+It writes `inst/js/LICENSES` with `licenses()`, as a package does, and names Open Sans there as work that blockr.ui copied, since `srcts/fonts` holds its files.
 The tests [`preset.test.ts`][preset-test] and [`preload.test.ts`][preload-test] build modules with the preset as a package does.
+The tests [`packages.test.ts`][packages-test] and [`licenses.test.ts`][licenses-test] read the packages of such builds and write their licenses.
 The design system's section [Building on blockr.ui](design-system.html#building-on-blockr-ui) shows how a package's build uses them.
 The reference page [Build preset](typescript/Build-preset.html) holds their signatures.
 
@@ -241,7 +247,7 @@ The reference page [Build preset](typescript/Build-preset.html) holds their sign
   The build of blockr.ui itself is [`build.ts`][build-ts], which no package imports.
 - **Data:** the versions of React Aria and of Tailwind CSS that blockr.ui is written for, `VERSIONS` in `preset.ts`, and the list of theme variables.
 - **Calls:** the import map's list.
-- **Tests:** [`build.test.ts`][build-test], [`bundle.test.ts`][bundle-test], [`types.test.ts`][types-test], [`preset.test.ts`][preset-test], [`preload.test.ts`][preload-test], [`stylesheet.test.ts`][stylesheet-test] and [`theme-check.test.ts`][theme-check-test].
+- **Tests:** [`build.test.ts`][build-test], [`bundle.test.ts`][bundle-test], [`types.test.ts`][types-test], [`preset.test.ts`][preset-test], [`preload.test.ts`][preload-test], [`packages.test.ts`][packages-test], [`licenses.test.ts`][licenses-test], [`stylesheet.test.ts`][stylesheet-test] and [`theme-check.test.ts`][theme-check-test].
 - **Reference:** [Build preset](typescript/Build-preset.html).
 
 ### The options of the reference
@@ -299,6 +305,8 @@ The reference page [Build preset](typescript/Build-preset.html) holds their sign
 [preset-css]: https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/srcts/build/preset.css
 [preload-ts]: https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/srcts/build/preload.ts
 [vendor-check-ts]: https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/srcts/build/vendor-check.ts
+[packages-ts]: https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/srcts/build/packages.ts
+[licenses-ts]: https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/srcts/build/licenses.ts
 [theme-check-ts]: https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/srcts/build/theme-check.ts
 [theme-variables-ts]: https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/srcts/build/theme-variables.ts
 [setup-ts]: https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/srcts/stubs/setup.ts
@@ -307,6 +315,8 @@ The reference page [Build preset](typescript/Build-preset.html) holds their sign
 [types-test]: https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/srcts/build/types.test.ts
 [preset-test]: https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/srcts/build/preset.test.ts
 [preload-test]: https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/srcts/build/preload.test.ts
+[packages-test]: https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/srcts/build/packages.test.ts
+[licenses-test]: https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/srcts/build/licenses.test.ts
 [stylesheet-test]: https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/srcts/build/stylesheet.test.ts
 [theme-check-test]: https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/srcts/build/theme-check.test.ts
 [docs-test]: https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/srcts/docs/docs.test.ts

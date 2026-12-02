@@ -22,6 +22,9 @@ Description: User-interface primitives shared across the 'blockr'
 URL: https://bristolmyerssquibb.github.io/blockr.ui/
 BugReports: https://github.com/BristolMyersSquibb/blockr.ui/issues
 License: GPL (>= 3)
+Copyright: Where inst/js or inst/types holds code or fonts from other
+    projects, the file LICENSES in that directory names the projects, their
+    copyright holders and their licenses.
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 Imports:

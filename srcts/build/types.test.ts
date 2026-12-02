@@ -18,7 +18,7 @@ import ts from "typescript";
 import { afterEach, beforeEach, expect, test } from "vitest";
 import { iconMarkup } from "../icon/index.ts";
 import type * as Build from "./index.ts";
-import { iconNames, licenses, types, TYPES_PACKAGE } from "./build.ts";
+import { iconNames, types, TYPES_PACKAGE } from "./build.ts";
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 
@@ -263,9 +263,12 @@ export const pin: string = iconMarkup(Pin, 16);
 `;
 
 // A package's build, which bundles the module with the preset and the vendor check,
-// and lists what each file imports up front.
+// lists what each file imports up front,
+// and writes the licenses of the npm packages whose code the files hold into LICENSES beside them.
+// The build runs in the current directory, from which the metafile gives each path.
 const build = `import * as esbuild from "esbuild";
-import { preset, staticImports, vendorCheck } from "@blockr/ui/build";
+import { bundledPackages, licenses, preset, staticImports, vendorCheck } from "@blockr/ui/build";
+import type { BundledPackage, CopiedSource } from "@blockr/ui/build";
 
 const result = await esbuild.build({
   ...preset,
@@ -276,6 +279,10 @@ const result = await esbuild.build({
 });
 
 export const imported: Record<string, string[]> = staticImports([result.metafile]);
+
+const bundled: Map<string, BundledPackage[]> = bundledPackages(result.metafile, ".");
+const fonts: CopiedSource = { projects: ["Open Sans, by The Open Sans Project Authors"], license: "srcts/fonts/OFL.txt", files: [] };
+export const listed: string | undefined = await licenses("inst/js", bundled, { kept: "srcts/build/licenses", copied: [fonts] });
 `;
 
 // Installs blockr.ui's types as a package installs them, with `npm install --no-save --install-links`:
@@ -522,13 +529,15 @@ test("names blockr.ui's version and holds its license file, by which a package's
 
   // A package's vendor file that holds iconMarkup() holds code from the package's copy of the types.
   // Its LICENSES names that code by the version and the license of the copy,
-  // as the build of blockr.ui names each package from node_modules in its own files.
+  // as the licenses() of that copy names each package from node_modules.
   const pkg = await mkdtemp(join(tmpdir(), "blockr-ui-package-"));
   try {
     await installTypes(pkg);
+    const { licenses } = (await import(pathToFileURL(join(pkg, "node_modules/@blockr/ui/build/index.js")).href)) as typeof Build;
     const out = join(pkg, "inst", "js");
     await mkdir(out, { recursive: true });
-    await licenses(pkg, out, new Map([[join(out, "vendor-0f1e2d3c.js"), [join(pkg, "node_modules", "@blockr", "ui")]]]));
+    const blockrUi = { name: "@blockr/ui", dir: join(pkg, "node_modules", "@blockr", "ui") };
+    await licenses(out, new Map([[join(out, "vendor-0f1e2d3c.js"), [blockrUi]]]));
 
     expect(await readFile(join(out, "LICENSES"), "utf8")).toBe(
       `@blockr/ui ${manifest.version}, in vendor-0f1e2d3c.js\n\n${license.replace(/\r\n/g, "\n").trimEnd()}\n`,
