@@ -167,6 +167,21 @@ describe("a bound colour field", () => {
     expect(stub.committed).toEqual([]);
   });
 
+  test("leaves out a character that is no hex digit, as in a browser, and takes the digits after it", async () => {
+    const { stub, el } = bound("#66c2a5", (b) => <ColorField bound={b} label="Fill" />);
+    const input = find(el, "input", HTMLInputElement);
+
+    await step(() => {
+      type(input, "#8da0zcb");
+    });
+    expect(input.value).toBe("#8da0cb");
+    await step(() => {
+      press(input, "Enter");
+    });
+
+    expect(stub.committed).toEqual(["#8DA0CB"]);
+  });
+
   test("shows the colour of its bound again where its submit was refused, and says why below itself", async () => {
     const { stub, el } = bound("#66c2a5", (b) => <ColorField bound={b} label="Fill" />);
     const input = find(el, "input", HTMLInputElement);

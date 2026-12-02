@@ -38,6 +38,13 @@ if (typeof Selection !== "undefined") {
     });
   }
 }
+if (typeof InputEvent !== "undefined" && !("getTargetRanges" in InputEvent.prototype)) {
+  Object.defineProperty(InputEvent.prototype, "getTargetRanges", {
+    value: () => [],
+    writable: true,
+    configurable: true
+  });
+}
 
 // srcts/stubs/bound.ts
 import { useSyncExternalStore } from "react";

@@ -321,6 +321,22 @@ describe("a number field's text as the user types", () => {
     expect(stub.flushed).toEqual([]);
     expect(input.value).toBe("30");
   });
+
+  test("leaves out a letter, as in a browser, and takes the digits after it", () => {
+    const stub = stubBound(25);
+    const { el } = draw(<Rows stub={stub} />);
+    const input = labelled(el, "Preview rows");
+
+    act(() => {
+      type(input, "12a3");
+    });
+    expect(input.value).toBe("123");
+
+    act(() => {
+      input.blur();
+    });
+    expect(stub.flushed).toEqual([123]);
+  });
 });
 
 // A number field of at least 1, as the UI of core's board option n_rows draws
