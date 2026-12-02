@@ -10,7 +10,7 @@ Import them from `@blockr/ui/stubs`.
 > **rows**(`el`): `HTMLElement`\[\]
 
 Defined in:
-[srcts/stubs/rows.ts:13](https://github.com/BristolMyersSquibb/blockr.ui/blob/a4aa443134f42bf1fc596214338f17cae0ca5d3e/srcts/stubs/rows.ts#L13)
+[srcts/stubs/rows.ts:13](https://github.com/BristolMyersSquibb/blockr.ui/blob/2d3e327c262544838a9426ba0e59259f0aff2fd9/srcts/stubs/rows.ts#L13)
 
 The rows of the items in `el`, in order. The row that holds what an
 empty list says is none of them, since React Aria marks only the row of
@@ -33,7 +33,7 @@ an item with the item’s id.
 > **rowOf**(`el`, `text`): `HTMLElement`
 
 Defined in:
-[srcts/stubs/rows.ts:26](https://github.com/BristolMyersSquibb/blockr.ui/blob/a4aa443134f42bf1fc596214338f17cae0ca5d3e/srcts/stubs/rows.ts#L26)
+[srcts/stubs/rows.ts:26](https://github.com/BristolMyersSquibb/blockr.ui/blob/2d3e327c262544838a9426ba0e59259f0aff2fd9/srcts/stubs/rows.ts#L26)
 
 The row of an item in `el` whose text is the one given. It throws where
 `el` holds no such row.
@@ -56,7 +56,7 @@ The row of an item in `el` whose text is the one given. It throws where
 > **rowTexts**(`el`): `string`\[\]
 
 Defined in:
-[srcts/stubs/rows.ts:18](https://github.com/BristolMyersSquibb/blockr.ui/blob/a4aa443134f42bf1fc596214338f17cae0ca5d3e/srcts/stubs/rows.ts#L18)
+[srcts/stubs/rows.ts:18](https://github.com/BristolMyersSquibb/blockr.ui/blob/2d3e327c262544838a9426ba0e59259f0aff2fd9/srcts/stubs/rows.ts#L18)
 
 The text of each row of an item in `el`, in order.
 
@@ -77,7 +77,7 @@ The text of each row of an item in `el`, in order.
 > **rowCheckbox**(`row`): `HTMLInputElement`
 
 Defined in:
-[srcts/stubs/rows.ts:37](https://github.com/BristolMyersSquibb/blockr.ui/blob/a4aa443134f42bf1fc596214338f17cae0ca5d3e/srcts/stubs/rows.ts#L37)
+[srcts/stubs/rows.ts:37](https://github.com/BristolMyersSquibb/blockr.ui/blob/2d3e327c262544838a9426ba0e59259f0aff2fd9/srcts/stubs/rows.ts#L37)
 
 The checkbox that selects the row, which React Aria hides but for
 assistive technology. It throws where the row holds no checkbox.
