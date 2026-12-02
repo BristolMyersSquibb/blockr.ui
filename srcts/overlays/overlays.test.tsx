@@ -143,13 +143,23 @@ describe("the tooltip", () => {
     expect(shownTip()).toBeNull();
   });
 
-  test("shows once the pointer rests on its trigger, and never for a disabled one", async () => {
+  test("shows once the pointer has rested on its trigger for the trigger's delay, 500 milliseconds by default, and never for a disabled trigger", async () => {
+    // A tooltip went in the test before.
+    // React Aria shows the next tooltip at once until half a second after that,
+    // so the test waits that half second out.
+    await new Promise((resolve) => {
+      setTimeout(resolve, 500);
+    });
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
     const el = await draw(
       <>
         <TooltipTrigger>
           <Button>Save</Button>
           <Tooltip>Save to Connect</Tooltip>
+        </TooltipTrigger>
+        <TooltipTrigger delay={1000}>
+          <Button>Load</Button>
+          <Tooltip>Load from Connect</Tooltip>
         </TooltipTrigger>
         <TooltipTrigger>
           <Button isDisabled>Share</Button>
@@ -165,13 +175,32 @@ describe("the tooltip", () => {
     expect(shownTip()).toBeNull();
     expect(await tipOnFocus(button(el, "Share"))).toBeNull();
 
-    // React Aria shows it after 1.5 seconds, or at once where another tooltip
-    // has just shown, as in the test before.
     await step(() => {
       pointTo(button(el, "Save"));
-      vi.advanceTimersByTime(1500);
+      vi.advanceTimersByTime(499);
+    });
+    expect(shownTip()).toBeNull();
+    await step(() => {
+      vi.advanceTimersByTime(1);
     });
     expect(shownTip()).toBe("Save to Connect");
+
+    // Half a second after the pointer leaves, the tooltip has gone, and React
+    // Aria no longer shows the next one at once.
+    await step(() => {
+      button(el, "Save").dispatchEvent(new PointerEvent("pointerout", { bubbles: true, pointerType: "mouse" }));
+      vi.advanceTimersByTime(500);
+    });
+    expect(shownTip()).toBeNull();
+    await step(() => {
+      pointTo(button(el, "Load"));
+      vi.advanceTimersByTime(999);
+    });
+    expect(shownTip()).toBeNull();
+    await step(() => {
+      vi.advanceTimersByTime(1);
+    });
+    expect(shownTip()).toBe("Load from Connect");
   });
 
   test("takes an element of a UI's own for its trigger through Focusable, which keeps the element's place in the order of the focus", async () => {

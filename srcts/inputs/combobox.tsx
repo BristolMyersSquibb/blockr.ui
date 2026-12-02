@@ -526,7 +526,7 @@ function PlainChip({ text, gone }: { text: string; gone: boolean }): ReactElemen
 // The text follows the pointer itself, since React Aria counts a chip as
 // hovered only where the select's chips can be picked or act.
 // The tooltip opens and closes as the state of a TooltipTrigger has it, with
-// React Aria's delays: after the pointer rests a while, at once while another
+// the trigger's delays: after the pointer rests a while, at once while another
 // tooltip shows, and at once on the focus.
 // The chip's own name holds the text whole for assistive technology, so the
 // tooltip names nothing to it.

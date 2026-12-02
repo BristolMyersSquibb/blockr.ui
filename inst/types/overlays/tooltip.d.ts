@@ -1,5 +1,5 @@
 import type { ReactElement, ReactNode } from "react";
-import type { TooltipProps as AriaTooltipProps } from "react-aria-components";
+import type { TooltipProps as AriaTooltipProps, TooltipTriggerComponentProps as AriaTooltipTriggerProps } from "react-aria-components";
 /** The props of `Tooltip`: those of React Aria's Tooltip, and the one below. */
 export interface TooltipProps extends Omit<AriaTooltipProps, "children"> {
     /** What the tooltip says. */
@@ -14,9 +14,10 @@ export interface TooltipProps extends Omit<AriaTooltipProps, "children"> {
  * That element takes the focus, as a `Button` or a `Link` of blockr.ui does, or
  * a child of React Aria's `Focusable`, which has a role such as "button", so
  * that the user reaches the tooltip with the keyboard as well.
- * React Aria shows the tooltip as the pointer rests on the element, after 1.5
- * seconds, at once while another tooltip shows or has just gone, and at once as
- * the element takes the focus from the keyboard.
+ * React Aria shows the tooltip as the pointer rests on the element, after the
+ * `delay` of the `TooltipTrigger`, 500 milliseconds by default.
+ * It shows the tooltip at once while another tooltip shows or has just gone,
+ * and as the element takes the focus from the keyboard.
  * It hides the tooltip as the pointer or the focus leaves, on Escape and as the
  * user presses the element.
  * It shows no tooltip for a disabled element, which takes neither the pointer
@@ -34,3 +35,23 @@ export interface TooltipProps extends Omit<AriaTooltipProps, "children"> {
  * the page, `shadow-md`.
  */
 export declare function Tooltip({ children, className, style, offset, ...props }: TooltipProps): ReactElement;
+/**
+ * The props of `TooltipTrigger`: those of React Aria's TooltipTrigger, with
+ * another default for the one below.
+ */
+export interface TooltipTriggerProps extends AriaTooltipTriggerProps {
+    /**
+     * How long the pointer rests on the element before the tooltip shows, in
+     * milliseconds: 500 by default, in place of React Aria's 1500.
+     */
+    readonly delay?: number;
+}
+/**
+ * The trigger of a tooltip of blockr.ui: React Aria's TooltipTrigger
+ * (https://react-aria.adobe.com/Tooltip#tooltiptrigger).
+ * It holds the element that the tooltip names and the `Tooltip`.
+ * It shows the tooltip once the pointer has rested on the element for 500
+ * milliseconds, in place of React Aria's 1.5 seconds, unless its `delay` gives
+ * another wait.
+ */
+export declare function TooltipTrigger({ delay, ...props }: TooltipTriggerProps): ReactElement;

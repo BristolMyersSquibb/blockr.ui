@@ -1,10 +1,11 @@
 // The tooltip of blockr.ui, React Aria's, drawn with the theme variables, after
 // the Tooltip of React Aria's Tailwind starter kit.
 // It stacks at the z-index of the overlays (./stacking.ts).
+// Its trigger is React Aria's TooltipTrigger, with a shorter default delay.
 
 import type { ReactElement, ReactNode } from "react";
-import { composeRenderProps, OverlayArrow, Tooltip as AriaTooltip } from "react-aria-components";
-import type { TooltipProps as AriaTooltipProps } from "react-aria-components";
+import { composeRenderProps, OverlayArrow, Tooltip as AriaTooltip, TooltipTrigger as AriaTooltipTrigger } from "react-aria-components";
+import type { TooltipProps as AriaTooltipProps, TooltipTriggerComponentProps as AriaTooltipTriggerProps } from "react-aria-components";
 import { overlayStyle } from "./stacking.ts";
 
 /** The props of `Tooltip`: those of React Aria's Tooltip, and the one below. */
@@ -22,9 +23,10 @@ export interface TooltipProps extends Omit<AriaTooltipProps, "children"> {
  * That element takes the focus, as a `Button` or a `Link` of blockr.ui does, or
  * a child of React Aria's `Focusable`, which has a role such as "button", so
  * that the user reaches the tooltip with the keyboard as well.
- * React Aria shows the tooltip as the pointer rests on the element, after 1.5
- * seconds, at once while another tooltip shows or has just gone, and at once as
- * the element takes the focus from the keyboard.
+ * React Aria shows the tooltip as the pointer rests on the element, after the
+ * `delay` of the `TooltipTrigger`, 500 milliseconds by default.
+ * It shows the tooltip at once while another tooltip shows or has just gone,
+ * and as the element takes the focus from the keyboard.
  * It hides the tooltip as the pointer or the focus leaves, on Escape and as the
  * user presses the element.
  * It shows no tooltip for a disabled element, which takes neither the pointer
@@ -65,3 +67,32 @@ const TOOLTIP =
 // at the element wherever else the tooltip sits.
 const ARROW =
   "bk:block bk:fill-popover bk:stroke-border bk:forced-colors:fill-[Canvas] bk:forced-colors:stroke-[ButtonBorder] bk:group-data-[placement=bottom]:rotate-180 bk:group-data-[placement=left]:-rotate-90 bk:group-data-[placement=right]:rotate-90";
+
+/**
+ * The props of `TooltipTrigger`: those of React Aria's TooltipTrigger, with
+ * another default for the one below.
+ */
+export interface TooltipTriggerProps extends AriaTooltipTriggerProps {
+  /**
+   * How long the pointer rests on the element before the tooltip shows, in
+   * milliseconds: 500 by default, in place of React Aria's 1500.
+   */
+  readonly delay?: number;
+}
+
+/**
+ * The trigger of a tooltip of blockr.ui: React Aria's TooltipTrigger
+ * (https://react-aria.adobe.com/Tooltip#tooltiptrigger).
+ * It holds the element that the tooltip names and the `Tooltip`.
+ * It shows the tooltip once the pointer has rested on the element for 500
+ * milliseconds, in place of React Aria's 1.5 seconds, unless its `delay` gives
+ * another wait.
+ */
+export function TooltipTrigger({ delay = DELAY, ...props }: TooltipTriggerProps): ReactElement {
+  return <AriaTooltipTrigger {...props} delay={delay} />;
+}
+
+// The default delay of a tooltip, in milliseconds.
+// React Aria waits 1.5 seconds, longer than other libraries do, such as Base UI
+// with 600 milliseconds and Radix with 700.
+const DELAY = 500;

@@ -47,6 +47,14 @@
   A `DropZone` draws the `Text` in its slot "label", which names the zone, as a
   field's label.
 
+* The package's `TooltipTrigger` shows its tooltip once the pointer has rested
+  on its element for 500 milliseconds, in place of the 1.5 seconds of React
+  Aria's `TooltipTrigger` (#150).
+  A trigger that gives its own `delay` keeps it.
+  A tooltip still shows at once while another tooltip shows or has just gone,
+  as React Aria has it.
+  The package exports the props of the trigger, `TooltipTriggerProps`.
+
 * An input takes the value that it shows and submits through its prop `bound`,
   of the interface `Bound`, which `@blockr/ui` exports with the type `Json`
   (#114).
