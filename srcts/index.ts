@@ -149,6 +149,7 @@ export type {
   QueuedToast,
   SheetProps,
   TooltipProps,
+  TooltipTriggerProps,
 } from "./overlays/index.ts";
 export {
   Breadcrumb,

@@ -1071,7 +1071,7 @@ var TOAST = "bk:pointer-events-auto bk:box-border bk:flex bk:items-start bk:gap-
 var FADE = "bk:toast-fade bk:group-data-hovered/toasts:[animation-play-state:paused] bk:group-focus-within/toasts:[animation-play-state:paused]";
 
 // srcts/overlays/tooltip.tsx
-import { composeRenderProps as composeRenderProps13, OverlayArrow, Tooltip as AriaTooltip } from "react-aria-components";
+import { composeRenderProps as composeRenderProps13, OverlayArrow, Tooltip as AriaTooltip, TooltipTrigger as AriaTooltipTrigger } from "react-aria-components";
 import { jsx as jsx14, jsxs as jsxs10 } from "react/jsx-runtime";
 function Tooltip({ children, className, style, offset = 8, ...props }) {
   return /* @__PURE__ */ jsxs10(
@@ -1090,9 +1090,13 @@ function Tooltip({ children, className, style, offset = 8, ...props }) {
 }
 var TOOLTIP = "bk:group bk:box-border bk:max-w-80 bk:rounded-md bk:border bk:border-border bk:bg-popover bk:px-2 bk:py-1 bk:font-sans bk:text-xs bk:text-popover-foreground bk:shadow-md bk:outline-none bk:will-change-transform";
 var ARROW = "bk:block bk:fill-popover bk:stroke-border bk:forced-colors:fill-[Canvas] bk:forced-colors:stroke-[ButtonBorder] bk:group-data-[placement=bottom]:rotate-180 bk:group-data-[placement=left]:-rotate-90 bk:group-data-[placement=right]:rotate-90";
+function TooltipTrigger({ delay = DELAY, ...props }) {
+  return /* @__PURE__ */ jsx14(AriaTooltipTrigger, { ...props, delay });
+}
+var DELAY = 500;
 
 // srcts/overlays/index.ts
-import { DialogTrigger, Focusable, Heading as Heading2, Keyboard, TooltipTrigger } from "react-aria-components";
+import { DialogTrigger, Focusable, Heading as Heading2, Keyboard } from "react-aria-components";
 
 // srcts/inputs/colorswatches.tsx
 import { useContext as useContext4 } from "react";

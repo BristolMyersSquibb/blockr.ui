@@ -469,13 +469,13 @@ describe("a select of several items", () => {
     expect([several?.tabIndex, one?.tabIndex]).toEqual([-1, -1]);
     await step(() => {
       if (several !== null) pointTo(several);
-      vi.advanceTimersByTime(1500);
+      vi.advanceTimersByTime(500);
     });
     expect(shownTip()).toBe("Clear every pick");
     await step(() => {
       several?.dispatchEvent(new PointerEvent("pointerout", { bubbles: true, pointerType: "mouse" }));
       if (one !== null) pointTo(one);
-      vi.advanceTimersByTime(1500);
+      vi.advanceTimersByTime(500);
     });
     expect(shownTip()).toBe("Clear the pick");
   });
@@ -509,13 +509,13 @@ describe("a select of several items", () => {
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
     await step(() => {
       pointTo(text("Apple"));
-      vi.advanceTimersByTime(1500);
+      vi.advanceTimersByTime(500);
     });
     expect(shownTip()).toBeNull();
     await step(() => {
       text("Apple").dispatchEvent(new PointerEvent("pointerout", { bubbles: true, pointerType: "mouse" }));
       pointTo(text("Banana"));
-      vi.advanceTimersByTime(1500);
+      vi.advanceTimersByTime(500);
     });
     expect(shownTip()).toBe("Banana");
   });

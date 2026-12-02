@@ -133,10 +133,10 @@ const reference: Reference = {
         {
           title: "Tooltips and toasts",
           description:
-            "The tooltip, which React Aria's `TooltipTrigger` and `Focusable` attach to an element, " +
+            "The tooltip, which `TooltipTrigger` and React Aria's `Focusable` attach to an element, " +
             "and the toasts, which React Aria's `ToastQueue` holds, with the `ToastContent` that holds what each says.",
           members: {
-            Tooltips: ["Tooltip", "TooltipProps"],
+            Tooltips: ["Tooltip", "TooltipProps", "TooltipTrigger", "TooltipTriggerProps"],
             Toasts: ["ToastRegion", "Toast"],
           },
         },
@@ -348,7 +348,6 @@ const externalSymbolLinkMappings = {
     DialogTrigger: `${reactAria}/Modal#dialogtrigger`,
     Heading: `${reactAria}/Modal`,
     Keyboard: `${reactAria}/Menu#text-slots`,
-    TooltipTrigger: `${reactAria}/Tooltip#tooltiptrigger`,
     DisclosureGroup: `${reactAria}/DisclosureGroup#disclosuregroup`,
     ToastContent: `${reactAria}/Toast#toastcontent`,
     GridListSection: `${reactAria}/GridList#gridlistsection`,
