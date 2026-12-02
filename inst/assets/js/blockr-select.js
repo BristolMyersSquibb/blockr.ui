@@ -19,7 +19,9 @@
  * the caller accepts: None is disabled where it would leave fewer, the last
  * picks do not untick, and `minHint` says why. Options may carry a `group`,
  * which heads the rest of the list, and `keywords`, which the filter matches
- * with the value, the shown text and the label.
+ * with the value, the shown text and the label. An option with `count: 0`
+ * is ruled out (a caller's other picks leave it no rows): it stays listed,
+ * but the count in the head leaves it out and All does not pick it.
  *
  * A multi comes in three placements of the one list. A field (`multi`) and a
  * word (`menu` with `mode: 'multi'`) open the list under them and report the
@@ -48,6 +50,8 @@
   const optLabel = (o) => (typeof o === 'object' && o !== null ? (o.label || '') : '');
   /** @param {BlockrSelectOption} o @returns {string} */
   const optGroup = (o) => (typeof o === 'object' && o !== null ? (o.group || '') : '');
+  /** Whether an option is ruled out: listed, but not counted or picked by All. */
+  const ruledOut = (o) => typeof o === 'object' && o !== null && o.count === 0;
   /** @param {BlockrSelectOption[]} opts @param {string} val */
   const findOpt = (opts, val) => opts.find((o) => optValue(o) === val);
   /** @param {string[]} a @param {string[]} b */
@@ -776,14 +780,16 @@
       return hay.some((t) => t != null && String(t).toLowerCase().indexOf(q) >= 0);
     };
     // Picks the options do not hold (not loaded yet, or gone from the data)
-    // still count, so the head never reads "2 of 1".
+    // or that are ruled out still count, so the head never reads "2 of 1".
+    // Ruled-out options that are not picked do not.
     const total = () => (st.serverSearch && st.serverTotal) ||
-      st.options.length + st.selected.filter((v) => !find(v)).length;
+      st.options.filter((o) => !ruledOut(o)).length +
+        st.selected.filter((v) => { const o = find(v); return !o || ruledOut(o); }).length;
     // The count the field may show: none while a pick is missing from the
     // options (not loaded yet, or gone from the data), where the total would
     // be a guess.
     const knownTotal = () => (st.serverSearch && st.serverTotal) ||
-      (st.selected.every((v) => !!find(v)) ? st.options.length : null);
+      (st.selected.every((v) => !!find(v)) ? total() : null);
 
     /**
      * The two groups the list shows: the picks (in pick order, each from the
@@ -1120,10 +1126,10 @@
     };
 
     // Every matching option, not only the rows shown (the list stops at
-    // MAX_ROWS).
+    // MAX_ROWS), but not the ruled-out ones.
     const pickAll = () => {
       const add = st.options
-        .filter((o) => st.selected.indexOf(optValue(o)) < 0 && matches(o))
+        .filter((o) => st.selected.indexOf(optValue(o)) < 0 && matches(o) && !ruledOut(o))
         .map(optValue);
       repick(st.selected.concat(add), null);
     };

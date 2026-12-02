@@ -90,6 +90,32 @@ test('All ticks every option and a dropdown reports it once, on close', () => {
   assert.deepStrictEqual(p.changes, [['PD', 'CR', 'NE', 'PR', 'SD']]);
 });
 
+test('ruled-out options (count 0) are listed but not counted, and All skips them', () => {
+  const opts = [
+    { value: 'Week 1', count: 12 },
+    { value: 'Week 2', count: 9 },
+    { value: 'Unscheduled 1', count: 0 },
+    { value: 'Unscheduled 2', count: 0 }
+  ];
+  const p = mount('multi', { options: opts, selected: [] });
+  p.open();
+  assert.ok(p.row('Unscheduled 1'), 'a ruled-out option stays listed');
+  assert.match(p.count(), /^0 of 2 /);
+  p.all();
+  assert.deepStrictEqual(p.value(), ['Week 1', 'Week 2']);
+  assert.match(p.count(), /^2 of 2 /);
+});
+
+test('a ruled-out pick still counts, so the head never reads more picks than total', () => {
+  const opts = [
+    { value: 'Week 1', count: 12 },
+    { value: 'Unscheduled 1', count: 0 }
+  ];
+  const p = mount('multi', { options: opts, selected: ['Unscheduled 1'] });
+  p.open();
+  assert.match(p.count(), /^1 of 2 /);
+});
+
 test('None in place empties the list and reports [] after the pause', () => {
   const p = mount('list', { options: OPTS, selected: OPTS.slice() });
   p.none();

@@ -1,5 +1,10 @@
 # blockr.ui (development version)
 
+* `Blockr.Select.multi()`: an option with `count: 0` is ruled out (the
+  caller's other picks leave it no rows). It stays listed, but the count in
+  the list head and the field's "5 of 48" leave it out, and All does not
+  pick it. A ruled-out pick still counts, so the head never reads "2 of 1".
+
 * `Blockr.Select.multi()` shows each pick once. The field shows the picks
   as text instead of tags: one or two by name ("Placebo, Xanomeline High
   Dose"), more as "5 of 48" with the names muted, and its tooltip lists

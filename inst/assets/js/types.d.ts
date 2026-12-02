@@ -21,6 +21,9 @@ type BlockrSelectOption = string | {
   display?: string;
   group?: string;
   keywords?: string;
+  /** Rows the value has under the caller's other picks; 0 rules it out:
+   *  listed, but not counted in the head nor picked by All. */
+  count?: number;
 };
 
 interface BlockrSelectConfigBase {
