@@ -26,6 +26,7 @@ articles:
   articles/typescript/Lists-and-tags: typescript/Lists-and-tags.html
   articles/typescript/Menus: typescript/Menus.html
   migration-notes: migration-notes.html
+  articles/typescript/Reading-icons: typescript/Reading-icons.html
   articles/typescript/Selects: typescript/Selects.html
   articles/typescript/Stub-of-Bound: typescript/Stub-of-Bound.html
   articles/typescript/Tables: typescript/Tables.html
@@ -34,7 +35,7 @@ articles:
   articles/typescript/Tooltips-and-toasts: typescript/Tooltips-and-toasts.html
   articles/typescript/Trees: typescript/Trees.html
   articles/typescript/TypeDoc-options: typescript/TypeDoc-options.html
-last_built: 2026-12-02T12:48Z
+last_built: 2026-12-02T20:24Z
 urls:
   reference: https://bristolmyerssquibb.github.io/blockr.ui/reference
   article: https://bristolmyerssquibb.github.io/blockr.ui/articles

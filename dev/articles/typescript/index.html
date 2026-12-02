@@ -356,6 +356,10 @@ draw through React’s act(). They know where React Aria draws each part,
 such as a select’s list at the end of the page’s body, so that a change
 to a component and the change to its helper ship in the same release of
 blockr.ui.</li>
+<li>The helper <a href="Reading-icons.html#shownicon"><code>shownIcon()</code></a>, which
+reads the icon that an element shows as the shape that an icon of
+<code>@blockr/ui/icons</code> holds, so that a test compares the shape
+with the icon that the UI is to show.</li>
 <li>The helpers <a href="Expected-messages.html#expectederrors"><code>expectedErrors()</code></a>
 and <a href="Expected-messages.html#expectedwarnings"><code>expectedWarnings()</code></a>,
 with which a test takes the errors and the warnings that it sets off on
@@ -407,6 +411,11 @@ does.</td>
 and their parts.</td>
 </tr>
 <tr class="odd">
+<td><a href="Reading-icons.html">Reading icons</a></td>
+<td>The helper that reads the icon that an element shows, for a test to
+compare with an icon of <code>@blockr/ui/icons</code>.</td>
+</tr>
+<tr class="even">
 <td><a href="Expected-messages.html">Expected messages</a></td>
 <td>The helpers with which a test takes the errors and the warnings that
 it sets off on purpose off the console.</td>

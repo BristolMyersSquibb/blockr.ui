@@ -101,6 +101,16 @@
   setup gives happy-dom the element `search`, which happy-dom does not
   know, so that React warns of no unknown element.
 
+- The entry `@blockr/ui/stubs` offers `shownIcon()`, which reads the
+  icon that an element shows
+  ([\#152](https://github.com/BristolMyersSquibb/blockr.ui/issues/152)).
+  It gives the shape of the first svg in the element, or of the element
+  itself where it is an svg, as an icon of `@blockr/ui/icons` holds its
+  shape. So a test compares the shape with the icon that the UI is to
+  show, as `expect(shownIcon(button)).toEqual(Pin)`. It throws where
+  there is no element or the element shows no icon, so that a test can
+  hand it what `querySelector()` returns.
+
 - The build writes blockr.ui’s vendor file, `vendor-<hash>.js`, with
   what its components draw with beside React and React Aria: functions
   of `@internationalized/date` and the icons of Lucide that they draw

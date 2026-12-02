@@ -451,7 +451,9 @@ holds their signatures.
   happy-dom, from the package that runs the tests.
 - **Tests:**
   [`bound.test.tsx`](https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/srcts/stubs/bound.test.tsx),
-  [`dom.test.ts`](https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/srcts/stubs/dom.test.ts)
+  [`dom.test.ts`](https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/srcts/stubs/dom.test.ts),
+  [`icons.test.tsx`](https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/srcts/stubs/icons.test.tsx),
+  [`inputs.test.tsx`](https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/srcts/stubs/inputs.test.tsx)
   and
   [`setup.test.tsx`](https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/srcts/stubs/setup.test.tsx).
   The tests of the components act on them through these helpers, so each
@@ -468,6 +470,8 @@ holds their signatures.
   overlays](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Acting-on-overlays.md),
   [Acting on
   rows](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Acting-on-rows.md),
+  [Reading
+  icons](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Reading-icons.md),
   [Expected
   messages](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Expected-messages.md)
   and [Test

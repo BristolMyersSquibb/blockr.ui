@@ -129,6 +129,11 @@ as core ships its stubs of the hosts as `@blockr/core/stubs`
   draws each part, such as a select’s list at the end of the page’s
   body, so that a change to a component and the change to its helper
   ship in the same release of blockr.ui.
+- The helper
+  [`shownIcon()`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Reading-icons.html#shownicon),
+  which reads the icon that an element shows as the shape that an icon
+  of `@blockr/ui/icons` holds, so that a test compares the shape with
+  the icon that the UI is to show.
 - The helpers
   [`expectedErrors()`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Expected-messages.html#expectederrors)
   and
@@ -150,6 +155,7 @@ loading the stubs sets up nothing.
 | [Acting on selects](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Acting-on-selects.md) | The helpers that find the parts of a select and act on them as a user does. |
 | [Acting on overlays](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Acting-on-overlays.md) | The helpers that open the overlays and find their parts, as a user does. |
 | [Acting on rows](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Acting-on-rows.md) | The helpers that find the rows of a table, a tree or a grid list, and their parts. |
+| [Reading icons](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Reading-icons.md) | The helper that reads the icon that an element shows, for a test to compare with an icon of `@blockr/ui/icons`. |
 | [Expected messages](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Expected-messages.md) | The helpers with which a test takes the errors and the warnings that it sets off on purpose off the console. |
 
 ## @blockr/ui/stubs/setup

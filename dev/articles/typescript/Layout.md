@@ -14,7 +14,7 @@ Import them from `@blockr/ui`.
 > **Disclosure**(`props`): `ReactElement`
 
 Defined in:
-[srcts/layout/disclosure.tsx:34](https://github.com/BristolMyersSquibb/blockr.ui/blob/0c74167fe3aa4c4b131461f200b52c20efe92267/srcts/layout/disclosure.tsx#L34)
+[srcts/layout/disclosure.tsx:34](https://github.com/BristolMyersSquibb/blockr.ui/blob/a4aa443134f42bf1fc596214338f17cae0ca5d3e/srcts/layout/disclosure.tsx#L34)
 
 The disclosure of blockr.ui, which shows and hides a panel under its
 header: React Aria’s Disclosure
@@ -49,7 +49,7 @@ keeps one of its disclosures expanded at a time, unless it
 > **DisclosureHeader**(`props`): `ReactElement`
 
 Defined in:
-[srcts/layout/disclosure.tsx:61](https://github.com/BristolMyersSquibb/blockr.ui/blob/0c74167fe3aa4c4b131461f200b52c20efe92267/srcts/layout/disclosure.tsx#L61)
+[srcts/layout/disclosure.tsx:61](https://github.com/BristolMyersSquibb/blockr.ui/blob/a4aa443134f42bf1fc596214338f17cae0ca5d3e/srcts/layout/disclosure.tsx#L61)
 
 The header of a [`Disclosure`](#disclosure), after the DisclosureHeader
 of React Aria’s Tailwind starter kit: a heading, which holds the button
@@ -75,7 +75,7 @@ the heading’s face, in semibold at text-base, or in what the header’s
 ### DisclosureHeaderProps
 
 Defined in:
-[srcts/layout/disclosure.tsx:39](https://github.com/BristolMyersSquibb/blockr.ui/blob/0c74167fe3aa4c4b131461f200b52c20efe92267/srcts/layout/disclosure.tsx#L39)
+[srcts/layout/disclosure.tsx:39](https://github.com/BristolMyersSquibb/blockr.ui/blob/a4aa443134f42bf1fc596214338f17cae0ca5d3e/srcts/layout/disclosure.tsx#L39)
 
 The props of [`DisclosureHeader`](#disclosureheader).
 
@@ -83,9 +83,9 @@ The props of [`DisclosureHeader`](#disclosureheader).
 
 | Property | Modifier | Type | Description | Defined in |
 |----|----|----|----|----|
-|  `children` | `readonly` | `ReactNode` | The title of the disclosure, which the header’s button holds. | [srcts/layout/disclosure.tsx:41](https://github.com/BristolMyersSquibb/blockr.ui/blob/0c74167fe3aa4c4b131461f200b52c20efe92267/srcts/layout/disclosure.tsx#L41) |
-|  `level?` | `readonly` | `number` | The level of the header’s heading, 3 by default, as for an h3. | [srcts/layout/disclosure.tsx:43](https://github.com/BristolMyersSquibb/blockr.ui/blob/0c74167fe3aa4c4b131461f200b52c20efe92267/srcts/layout/disclosure.tsx#L43) |
-|  `className?` | `readonly` | `string` | The classes of the heading, in place of its face, semibold at text-base, which the button takes as well. | [srcts/layout/disclosure.tsx:48](https://github.com/BristolMyersSquibb/blockr.ui/blob/0c74167fe3aa4c4b131461f200b52c20efe92267/srcts/layout/disclosure.tsx#L48) |
+|  `children` | `readonly` | `ReactNode` | The title of the disclosure, which the header’s button holds. | [srcts/layout/disclosure.tsx:41](https://github.com/BristolMyersSquibb/blockr.ui/blob/a4aa443134f42bf1fc596214338f17cae0ca5d3e/srcts/layout/disclosure.tsx#L41) |
+|  `level?` | `readonly` | `number` | The level of the header’s heading, 3 by default, as for an h3. | [srcts/layout/disclosure.tsx:43](https://github.com/BristolMyersSquibb/blockr.ui/blob/a4aa443134f42bf1fc596214338f17cae0ca5d3e/srcts/layout/disclosure.tsx#L43) |
+|  `className?` | `readonly` | `string` | The classes of the heading, in place of its face, semibold at text-base, which the button takes as well. | [srcts/layout/disclosure.tsx:48](https://github.com/BristolMyersSquibb/blockr.ui/blob/a4aa443134f42bf1fc596214338f17cae0ca5d3e/srcts/layout/disclosure.tsx#L48) |
 
 ------------------------------------------------------------------------
 
@@ -94,7 +94,7 @@ The props of [`DisclosureHeader`](#disclosureheader).
 > **DisclosurePanel**(`props`): `ReactElement`
 
 Defined in:
-[srcts/layout/disclosure.tsx:84](https://github.com/BristolMyersSquibb/blockr.ui/blob/0c74167fe3aa4c4b131461f200b52c20efe92267/srcts/layout/disclosure.tsx#L84)
+[srcts/layout/disclosure.tsx:84](https://github.com/BristolMyersSquibb/blockr.ui/blob/a4aa443134f42bf1fc596214338f17cae0ca5d3e/srcts/layout/disclosure.tsx#L84)
 
 The panel of a [`Disclosure`](#disclosure), which shows while the
 disclosure is expanded: React Aria’s DisclosurePanel, which takes the
@@ -122,7 +122,7 @@ its own.
 > **Tabs**(`props`): `ReactElement`
 
 Defined in:
-[srcts/layout/tabs.tsx:29](https://github.com/BristolMyersSquibb/blockr.ui/blob/0c74167fe3aa4c4b131461f200b52c20efe92267/srcts/layout/tabs.tsx#L29)
+[srcts/layout/tabs.tsx:29](https://github.com/BristolMyersSquibb/blockr.ui/blob/a4aa443134f42bf1fc596214338f17cae0ca5d3e/srcts/layout/tabs.tsx#L29)
 
 The tabs of blockr.ui: React Aria’s Tabs
 (<https://react-aria.adobe.com/Tabs>), drawn with the theme variables,
@@ -153,7 +153,7 @@ tabs, and pick the tab that they move to, unless the tabs’
 > **TabList**\<`T`\>(`props`): `ReactElement`
 
 Defined in:
-[srcts/layout/tabs.tsx:44](https://github.com/BristolMyersSquibb/blockr.ui/blob/0c74167fe3aa4c4b131461f200b52c20efe92267/srcts/layout/tabs.tsx#L44)
+[srcts/layout/tabs.tsx:44](https://github.com/BristolMyersSquibb/blockr.ui/blob/a4aa443134f42bf1fc596214338f17cae0ca5d3e/srcts/layout/tabs.tsx#L44)
 
 The list of the tabs: React Aria’s TabList, which takes the props of
 React Aria’s. It lays the tabs out in a row, or in a column where the
@@ -182,7 +182,7 @@ tabs’ `orientation` is “vertical”, and scrolls where they outgrow it.
 > **Tab**(`props`): `ReactElement`
 
 Defined in:
-[srcts/layout/tabs.tsx:59](https://github.com/BristolMyersSquibb/blockr.ui/blob/0c74167fe3aa4c4b131461f200b52c20efe92267/srcts/layout/tabs.tsx#L59)
+[srcts/layout/tabs.tsx:59](https://github.com/BristolMyersSquibb/blockr.ui/blob/a4aa443134f42bf1fc596214338f17cae0ca5d3e/srcts/layout/tabs.tsx#L59)
 
 A tab of a [`TabList`](#tablist): React Aria’s Tab, which takes the
 props of React Aria’s. The picked tab shows on a pill in the brand
@@ -206,7 +206,7 @@ user prefers reduced motion.
 > **TabPanel**(`props`): `ReactElement`
 
 Defined in:
-[srcts/layout/tabs.tsx:77](https://github.com/BristolMyersSquibb/blockr.ui/blob/0c74167fe3aa4c4b131461f200b52c20efe92267/srcts/layout/tabs.tsx#L77)
+[srcts/layout/tabs.tsx:77](https://github.com/BristolMyersSquibb/blockr.ui/blob/a4aa443134f42bf1fc596214338f17cae0ca5d3e/srcts/layout/tabs.tsx#L77)
 
 The panel of a [`Tab`](#tab): React Aria’s TabPanel, which takes the
 props of React Aria’s. It shows while the tab of its `id` is the one
@@ -229,7 +229,7 @@ picked.
 > **Toolbar**(`props`): `ReactElement`
 
 Defined in:
-[srcts/layout/toolbar.tsx:27](https://github.com/BristolMyersSquibb/blockr.ui/blob/0c74167fe3aa4c4b131461f200b52c20efe92267/srcts/layout/toolbar.tsx#L27)
+[srcts/layout/toolbar.tsx:27](https://github.com/BristolMyersSquibb/blockr.ui/blob/a4aa443134f42bf1fc596214338f17cae0ca5d3e/srcts/layout/toolbar.tsx#L27)
 
 The toolbar of blockr.ui: React Aria’s Toolbar
 (<https://react-aria.adobe.com/Toolbar>), drawn with the theme
@@ -260,7 +260,7 @@ controls, as the starter kit has it.
 > **Separator**(`props`): `ReactElement`
 
 Defined in:
-[srcts/layout/toolbar.tsx:47](https://github.com/BristolMyersSquibb/blockr.ui/blob/0c74167fe3aa4c4b131461f200b52c20efe92267/srcts/layout/toolbar.tsx#L47)
+[srcts/layout/toolbar.tsx:47](https://github.com/BristolMyersSquibb/blockr.ui/blob/a4aa443134f42bf1fc596214338f17cae0ca5d3e/srcts/layout/toolbar.tsx#L47)
 
 The separator of blockr.ui: React Aria’s Separator, drawn with the theme
 variables, after the Separator of React Aria’s Tailwind starter kit
@@ -287,7 +287,7 @@ row.
 > **Breadcrumbs**\<`T`\>(`props`): `ReactElement`
 
 Defined in:
-[srcts/layout/breadcrumbs.tsx:27](https://github.com/BristolMyersSquibb/blockr.ui/blob/0c74167fe3aa4c4b131461f200b52c20efe92267/srcts/layout/breadcrumbs.tsx#L27)
+[srcts/layout/breadcrumbs.tsx:27](https://github.com/BristolMyersSquibb/blockr.ui/blob/a4aa443134f42bf1fc596214338f17cae0ca5d3e/srcts/layout/breadcrumbs.tsx#L27)
 
 The breadcrumbs of blockr.ui: React Aria’s Breadcrumbs
 (<https://react-aria.adobe.com/Breadcrumbs>), drawn with the theme
@@ -325,7 +325,7 @@ which names what they lead through, as in
 > **Breadcrumb**(`props`): `ReactElement`
 
 Defined in:
-[srcts/layout/breadcrumbs.tsx:45](https://github.com/BristolMyersSquibb/blockr.ui/blob/0c74167fe3aa4c4b131461f200b52c20efe92267/srcts/layout/breadcrumbs.tsx#L45)
+[srcts/layout/breadcrumbs.tsx:45](https://github.com/BristolMyersSquibb/blockr.ui/blob/a4aa443134f42bf1fc596214338f17cae0ca5d3e/srcts/layout/breadcrumbs.tsx#L45)
 
 A breadcrumb of [`Breadcrumbs`](#breadcrumbs): React Aria’s Breadcrumb,
 which draws its text in blockr.ui’s [`Link`](#link), in the colour of
@@ -352,7 +352,7 @@ of one id on the page do not share an id there.
 > `"id"`\>
 
 Defined in:
-[srcts/layout/breadcrumbs.tsx:36](https://github.com/BristolMyersSquibb/blockr.ui/blob/0c74167fe3aa4c4b131461f200b52c20efe92267/srcts/layout/breadcrumbs.tsx#L36)
+[srcts/layout/breadcrumbs.tsx:36](https://github.com/BristolMyersSquibb/blockr.ui/blob/a4aa443134f42bf1fc596214338f17cae0ca5d3e/srcts/layout/breadcrumbs.tsx#L36)
 
 The props of [`Breadcrumb`](#breadcrumb): those of React Aria’s
 Breadcrumb, such as its `id`, and those of blockr.ui’s [`Link`](#link),
@@ -365,7 +365,7 @@ such as its `href`, but not its `variant`.
 > **Link**(`props`): `ReactElement`
 
 Defined in:
-[srcts/layout/link.tsx:29](https://github.com/BristolMyersSquibb/blockr.ui/blob/0c74167fe3aa4c4b131461f200b52c20efe92267/srcts/layout/link.tsx#L29)
+[srcts/layout/link.tsx:29](https://github.com/BristolMyersSquibb/blockr.ui/blob/a4aa443134f42bf1fc596214338f17cae0ca5d3e/srcts/layout/link.tsx#L29)
 
 The link of blockr.ui: React Aria’s Link
 (<https://react-aria.adobe.com/Link>), drawn with the theme variables,
@@ -392,7 +392,7 @@ underlined, and does nothing.
 ### LinkProps
 
 Defined in:
-[srcts/layout/link.tsx:9](https://github.com/BristolMyersSquibb/blockr.ui/blob/0c74167fe3aa4c4b131461f200b52c20efe92267/srcts/layout/link.tsx#L9)
+[srcts/layout/link.tsx:9](https://github.com/BristolMyersSquibb/blockr.ui/blob/a4aa443134f42bf1fc596214338f17cae0ca5d3e/srcts/layout/link.tsx#L9)
 
 The props of [`Link`](#link): those of React Aria’s Link, and the one
 below.
@@ -405,7 +405,7 @@ below.
 
 | Property | Modifier | Type | Description | Defined in |
 |----|----|----|----|----|
-|  `variant?` | `readonly` | `"primary"` \| `"secondary"` | The look of the link, after the starter kit’s `variant`: “primary”, the default, in the text of the brand colour, `primary-text`, the colour of a link, or “secondary”, in the colour of the text around it. | [srcts/layout/link.tsx:15](https://github.com/BristolMyersSquibb/blockr.ui/blob/0c74167fe3aa4c4b131461f200b52c20efe92267/srcts/layout/link.tsx#L15) |
+|  `variant?` | `readonly` | `"primary"` \| `"secondary"` | The look of the link, after the starter kit’s `variant`: “primary”, the default, in the text of the brand colour, `primary-text`, the colour of a link, or “secondary”, in the colour of the text around it. | [srcts/layout/link.tsx:15](https://github.com/BristolMyersSquibb/blockr.ui/blob/a4aa443134f42bf1fc596214338f17cae0ca5d3e/srcts/layout/link.tsx#L15) |
 
 ## Meters
 
@@ -414,7 +414,7 @@ below.
 > **Meter**(`props`): `ReactElement`
 
 Defined in:
-[srcts/layout/meter.tsx:30](https://github.com/BristolMyersSquibb/blockr.ui/blob/0c74167fe3aa4c4b131461f200b52c20efe92267/srcts/layout/meter.tsx#L30)
+[srcts/layout/meter.tsx:30](https://github.com/BristolMyersSquibb/blockr.ui/blob/a4aa443134f42bf1fc596214338f17cae0ca5d3e/srcts/layout/meter.tsx#L30)
 
 The meter of blockr.ui, which shows how much of something is taken, such
 as storage: React Aria’s Meter (<https://react-aria.adobe.com/Meter>),
@@ -442,7 +442,7 @@ text turns red as well and shows a warning sign.
 ### MeterProps
 
 Defined in:
-[srcts/layout/meter.tsx:13](https://github.com/BristolMyersSquibb/blockr.ui/blob/0c74167fe3aa4c4b131461f200b52c20efe92267/srcts/layout/meter.tsx#L13)
+[srcts/layout/meter.tsx:13](https://github.com/BristolMyersSquibb/blockr.ui/blob/a4aa443134f42bf1fc596214338f17cae0ca5d3e/srcts/layout/meter.tsx#L13)
 
 The props of [`Meter`](#meter): those of React Aria’s Meter, and the one
 below.
@@ -455,7 +455,7 @@ below.
 
 | Property | Modifier | Type | Description | Defined in |
 |----|----|----|----|----|
-|  `label?` | `readonly` | `string` | The label of the meter, which it shows above its bar, after the starter kit’s prop of that name. | [srcts/layout/meter.tsx:15](https://github.com/BristolMyersSquibb/blockr.ui/blob/0c74167fe3aa4c4b131461f200b52c20efe92267/srcts/layout/meter.tsx#L15) |
+|  `label?` | `readonly` | `string` | The label of the meter, which it shows above its bar, after the starter kit’s prop of that name. | [srcts/layout/meter.tsx:15](https://github.com/BristolMyersSquibb/blockr.ui/blob/a4aa443134f42bf1fc596214338f17cae0ca5d3e/srcts/layout/meter.tsx#L15) |
 
 ------------------------------------------------------------------------
 
@@ -464,7 +464,7 @@ below.
 > **ProgressBar**(`props`): `ReactElement`
 
 Defined in:
-[srcts/layout/meter.tsx:71](https://github.com/BristolMyersSquibb/blockr.ui/blob/0c74167fe3aa4c4b131461f200b52c20efe92267/srcts/layout/meter.tsx#L71)
+[srcts/layout/meter.tsx:71](https://github.com/BristolMyersSquibb/blockr.ui/blob/a4aa443134f42bf1fc596214338f17cae0ca5d3e/srcts/layout/meter.tsx#L71)
 
 The progress bar of blockr.ui, which shows how far a task has come:
 React Aria’s ProgressBar (<https://react-aria.adobe.com/ProgressBar>),
@@ -493,7 +493,7 @@ while the user prefers reduced motion.
 ### ProgressBarProps
 
 Defined in:
-[srcts/layout/meter.tsx:52](https://github.com/BristolMyersSquibb/blockr.ui/blob/0c74167fe3aa4c4b131461f200b52c20efe92267/srcts/layout/meter.tsx#L52)
+[srcts/layout/meter.tsx:52](https://github.com/BristolMyersSquibb/blockr.ui/blob/a4aa443134f42bf1fc596214338f17cae0ca5d3e/srcts/layout/meter.tsx#L52)
 
 The props of [`ProgressBar`](#progressbar): those of React Aria’s
 ProgressBar, and the one below.
@@ -506,4 +506,4 @@ ProgressBar, and the one below.
 
 | Property | Modifier | Type | Description | Defined in |
 |----|----|----|----|----|
-|  `label?` | `readonly` | `string` | The label of the progress bar, which it shows above its bar, after the starter kit’s prop of that name. | [srcts/layout/meter.tsx:54](https://github.com/BristolMyersSquibb/blockr.ui/blob/0c74167fe3aa4c4b131461f200b52c20efe92267/srcts/layout/meter.tsx#L54) |
+|  `label?` | `readonly` | `string` | The label of the progress bar, which it shows above its bar, after the starter kit’s prop of that name. | [srcts/layout/meter.tsx:54](https://github.com/BristolMyersSquibb/blockr.ui/blob/a4aa443134f42bf1fc596214338f17cae0ca5d3e/srcts/layout/meter.tsx#L54) |
