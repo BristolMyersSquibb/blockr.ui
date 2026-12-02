@@ -82,8 +82,8 @@
 
     
     
-<p>The tooltip, which React Aria’s <a href="https://react-aria.adobe.com/Tooltip#tooltiptrigger" class="external-link"><code>TooltipTrigger</code></a>
-and <a href="https://react-aria.adobe.com/Tooltip#custom-trigger" class="external-link"><code>Focusable</code></a>
+<p>The tooltip, which <a href="#tooltiptrigger"><code>TooltipTrigger</code></a> and React Aria’s
+<a href="https://react-aria.adobe.com/Tooltip#custom-trigger" class="external-link"><code>Focusable</code></a>
 attach to an element, and the toasts, which React Aria’s <a href="https://react-aria.adobe.com/Toast#toastqueue" class="external-link"><code>ToastQueue</code></a>
 holds, with the <a href="https://react-aria.adobe.com/Toast#toastcontent" class="external-link"><code>ToastContent</code></a>
 that holds what each says.</p>
@@ -98,26 +98,27 @@ that holds what each says.</p>
 <p><strong>Tooltip</strong>(<code>props</code>):
 <code>ReactElement</code></p>
 </blockquote>
-<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/928ca87319547a5c9719a33516d1fdeff6402751/srcts/overlays/tooltip.tsx#L44" class="external-link">srcts/overlays/tooltip.tsx:44</a></p>
+<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/0c74167fe3aa4c4b131461f200b52c20efe92267/srcts/overlays/tooltip.tsx#L46" class="external-link">srcts/overlays/tooltip.tsx:46</a></p>
 <p>The tooltip of blockr.ui: React Aria’s Tooltip (<a href="https://react-aria.adobe.com/Tooltip" class="external-link uri">https://react-aria.adobe.com/Tooltip</a>), drawn with the
 theme variables, after the Tooltip of React Aria’s Tailwind starter kit
 (<a href="https://github.com/adobe/react-spectrum/blob/react-aria-components%401.22.1/starters/tailwind/src/Tooltip.tsx" class="external-link uri">https://github.com/adobe/react-spectrum/blob/react-aria-components%401.22.1/starters/tailwind/src/Tooltip.tsx</a>).
-A <a href="https://react-aria.adobe.com/Tooltip#tooltiptrigger" class="external-link"><code>TooltipTrigger</code></a>
-holds the element that the tooltip names and the tooltip. That element
-takes the focus, as a <a href="Buttons.html#button"><code>Button</code></a> or a <a href="Layout.html#link"><code>Link</code></a> of blockr.ui does, or a
+A <a href="#tooltiptrigger"><code>TooltipTrigger</code></a> holds the
+element that the tooltip names and the tooltip. That element takes the
+focus, as a <a href="Buttons.html#button"><code>Button</code></a> or a <a href="Layout.html#link"><code>Link</code></a> of blockr.ui does, or a
 child of React Aria’s <a href="https://react-aria.adobe.com/Tooltip#custom-trigger" class="external-link"><code>Focusable</code></a>,
 which has a role such as “button”, so that the user reaches the tooltip
 with the keyboard as well. React Aria shows the tooltip as the pointer
-rests on the element, after 1.5 seconds, at once while another tooltip
-shows or has just gone, and at once as the element takes the focus from
-the keyboard. It hides the tooltip as the pointer or the focus leaves,
-on Escape and as the user presses the element. It shows no tooltip for a
-disabled element, which takes neither the pointer nor the focus, nor for
-a touch, which has no hover, so a UI says what the user must know in
-another way as well. React Aria draws the tooltip in a portal at the end
-of the page’s body, above the element where the window has room, with an
-arrow that points at the element. The tooltip hangs 8 pixels away from
-the element, unless its <code>offset</code> gives another distance. It
+rests on the element, after the <code>delay</code> of the <a href="#tooltiptrigger"><code>TooltipTrigger</code></a>, 500 milliseconds
+by default. It shows the tooltip at once while another tooltip shows or
+has just gone, and as the element takes the focus from the keyboard. It
+hides the tooltip as the pointer or the focus leaves, on Escape and as
+the user presses the element. It shows no tooltip for a disabled
+element, which takes neither the pointer nor the focus, nor for a touch,
+which has no hover, so a UI says what the user must know in another way
+as well. React Aria draws the tooltip in a portal at the end of the
+page’s body, above the element where the window has room, with an arrow
+that points at the element. The tooltip hangs 8 pixels away from the
+element, unless its <code>offset</code> gives another distance. It
 stacks at the z-index of the overlays, –bk-z-index-overlay, in place of
 the one that React Aria writes on it. It draws in the colours of an
 overlay, <code>popover</code> and <code>popover-foreground</code>, with
@@ -147,7 +148,7 @@ floats over the page, <code>shadow-md</code>.</p>
 <div class="section level3">
 <h3 id="tooltipprops">TooltipProps<a class="anchor" aria-label="anchor" href="#tooltipprops"></a>
 </h3>
-<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/928ca87319547a5c9719a33516d1fdeff6402751/srcts/overlays/tooltip.tsx#L11" class="external-link">srcts/overlays/tooltip.tsx:11</a></p>
+<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/0c74167fe3aa4c4b131461f200b52c20efe92267/srcts/overlays/tooltip.tsx#L12" class="external-link">srcts/overlays/tooltip.tsx:12</a></p>
 <p>The props of <a href="#tooltip"><code>Tooltip</code></a>: those of
 React Aria’s Tooltip, and the one below.</p>
 <div class="section level4">
@@ -185,7 +186,91 @@ React Aria’s Tooltip, and the one below.</p>
 <td><code>readonly</code></td>
 <td><code>ReactNode</code></td>
 <td>What the tooltip says.</td>
-<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/928ca87319547a5c9719a33516d1fdeff6402751/srcts/overlays/tooltip.tsx#L13" class="external-link">srcts/overlays/tooltip.tsx:13</a></td>
+<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/0c74167fe3aa4c4b131461f200b52c20efe92267/srcts/overlays/tooltip.tsx#L14" class="external-link">srcts/overlays/tooltip.tsx:14</a></td>
+</tr></tbody>
+</table>
+<hr>
+</div>
+</div>
+<div class="section level3">
+<h3 id="tooltiptrigger">TooltipTrigger()<a class="anchor" aria-label="anchor" href="#tooltiptrigger"></a>
+</h3>
+<blockquote>
+<p><strong>TooltipTrigger</strong>(<code>props</code>):
+<code>ReactElement</code></p>
+</blockquote>
+<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/0c74167fe3aa4c4b131461f200b52c20efe92267/srcts/overlays/tooltip.tsx#L91" class="external-link">srcts/overlays/tooltip.tsx:91</a></p>
+<p>The trigger of a tooltip of blockr.ui: React Aria’s TooltipTrigger
+(<a href="https://react-aria.adobe.com/Tooltip#tooltiptrigger" class="external-link uri">https://react-aria.adobe.com/Tooltip#tooltiptrigger</a>). It
+holds the element that the tooltip names and the <a href="#tooltip"><code>Tooltip</code></a>. It shows the tooltip once the
+pointer has rested on the element for 500 milliseconds, in place of
+React Aria’s 1.5 seconds, unless its <code>delay</code> gives another
+wait.</p>
+<div class="section level4">
+<h4 id="parameters-1">Parameters<a class="anchor" aria-label="anchor" href="#parameters-1"></a>
+</h4>
+<table class="table">
+<thead><tr class="header">
+<th>Parameter</th>
+<th>Type</th>
+</tr></thead>
+<tbody><tr class="odd">
+<td><code>props</code></td>
+<td><a href="#tooltiptriggerprops"><code>TooltipTriggerProps</code></a></td>
+</tr></tbody>
+</table>
+</div>
+<div class="section level4">
+<h4 id="returns-1">Returns<a class="anchor" aria-label="anchor" href="#returns-1"></a>
+</h4>
+<p><code>ReactElement</code></p>
+<hr>
+</div>
+</div>
+<div class="section level3">
+<h3 id="tooltiptriggerprops">TooltipTriggerProps<a class="anchor" aria-label="anchor" href="#tooltiptriggerprops"></a>
+</h3>
+<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/0c74167fe3aa4c4b131461f200b52c20efe92267/srcts/overlays/tooltip.tsx#L75" class="external-link">srcts/overlays/tooltip.tsx:75</a></p>
+<p>The props of <a href="#tooltiptrigger"><code>TooltipTrigger</code></a>: those of React
+Aria’s TooltipTrigger, with another default for the one below.</p>
+<div class="section level4">
+<h4 id="extends-1">Extends<a class="anchor" aria-label="anchor" href="#extends-1"></a>
+</h4>
+<ul>
+<li><code>TooltipTriggerComponentProps</code></li>
+</ul>
+</div>
+<div class="section level4">
+<h4 id="properties-1">Properties<a class="anchor" aria-label="anchor" href="#properties-1"></a>
+</h4>
+<table style="width:100%;" class="table">
+<colgroup>
+<col width="16%">
+<col width="16%">
+<col width="16%">
+<col width="16%">
+<col width="16%">
+<col width="16%">
+</colgroup>
+<thead><tr class="header">
+<th>Property</th>
+<th>Modifier</th>
+<th>Type</th>
+<th>Description</th>
+<th>Overrides</th>
+<th>Defined in</th>
+</tr></thead>
+<tbody><tr class="odd">
+<td>
+<a id="property-tooltiptriggerpropsdelay"></a>
+<code>delay?</code>
+</td>
+<td><code>readonly</code></td>
+<td><code>number</code></td>
+<td>How long the pointer rests on the element before the tooltip shows,
+in milliseconds: 500 by default, in place of React Aria’s 1500.</td>
+<td><code>AriaTooltipTriggerProps.delay</code></td>
+<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/0c74167fe3aa4c4b131461f200b52c20efe92267/srcts/overlays/tooltip.tsx#L80" class="external-link">srcts/overlays/tooltip.tsx:80</a></td>
 </tr></tbody>
 </table>
 </div>
@@ -201,7 +286,7 @@ React Aria’s Tooltip, and the one below.</p>
 <p><strong>ToastRegion</strong>&lt;<code>T</code>&gt;(<code>props</code>):
 <code>ReactElement</code></p>
 </blockquote>
-<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/928ca87319547a5c9719a33516d1fdeff6402751/srcts/overlays/toast.tsx#L42" class="external-link">srcts/overlays/toast.tsx:42</a></p>
+<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/0c74167fe3aa4c4b131461f200b52c20efe92267/srcts/overlays/toast.tsx#L42" class="external-link">srcts/overlays/toast.tsx:42</a></p>
 <p>The region that draws the toasts of a <a href="https://react-aria.adobe.com/Toast#toastqueue" class="external-link"><code>ToastQueue</code></a>:
 React Aria’s ToastRegion (<a href="https://react-aria.adobe.com/Toast" class="external-link uri">https://react-aria.adobe.com/Toast</a>), drawn with the
 theme variables, after the Toast of React Aria’s Tailwind starter kit
@@ -238,7 +323,7 @@ unstable, so a minor release of React Aria may change them.</p>
 </table>
 </div>
 <div class="section level4">
-<h4 id="parameters-1">Parameters<a class="anchor" aria-label="anchor" href="#parameters-1"></a>
+<h4 id="parameters-2">Parameters<a class="anchor" aria-label="anchor" href="#parameters-2"></a>
 </h4>
 <table class="table">
 <thead><tr class="header">
@@ -253,7 +338,7 @@ unstable, so a minor release of React Aria may change them.</p>
 </table>
 </div>
 <div class="section level4">
-<h4 id="returns-1">Returns<a class="anchor" aria-label="anchor" href="#returns-1"></a>
+<h4 id="returns-2">Returns<a class="anchor" aria-label="anchor" href="#returns-2"></a>
 </h4>
 <p><code>ReactElement</code></p>
 <hr>
@@ -266,7 +351,7 @@ unstable, so a minor release of React Aria may change them.</p>
 <p><strong>Toast</strong>&lt;<code>T</code>&gt;(<code>props</code>):
 <code>ReactElement</code></p>
 </blockquote>
-<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/928ca87319547a5c9719a33516d1fdeff6402751/srcts/overlays/toast.tsx#L60" class="external-link">srcts/overlays/toast.tsx:60</a></p>
+<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/0c74167fe3aa4c4b131461f200b52c20efe92267/srcts/overlays/toast.tsx#L60" class="external-link">srcts/overlays/toast.tsx:60</a></p>
 <p>A toast of a <a href="#toastregion"><code>ToastRegion</code></a>:
 React Aria’s Toast, drawn with the theme variables. It takes the props
 of React Aria’s Toast, among them its <code>toast</code>, the <a href="https://react-aria.adobe.com/Toast#toastqueue" class="external-link"><code>QueuedToast</code></a>
@@ -294,7 +379,7 @@ floats over the page, <code>shadow-md</code>.</p>
 </table>
 </div>
 <div class="section level4">
-<h4 id="parameters-2">Parameters<a class="anchor" aria-label="anchor" href="#parameters-2"></a>
+<h4 id="parameters-3">Parameters<a class="anchor" aria-label="anchor" href="#parameters-3"></a>
 </h4>
 <table class="table">
 <thead><tr class="header">
@@ -309,7 +394,7 @@ floats over the page, <code>shadow-md</code>.</p>
 </table>
 </div>
 <div class="section level4">
-<h4 id="returns-2">Returns<a class="anchor" aria-label="anchor" href="#returns-2"></a>
+<h4 id="returns-3">Returns<a class="anchor" aria-label="anchor" href="#returns-3"></a>
 </h4>
 <p><code>ReactElement</code></p>
 </div>

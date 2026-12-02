@@ -1,8 +1,7 @@
 # Tooltips and toasts
 
-The tooltip, which React Aria’s
-[`TooltipTrigger`](https://react-aria.adobe.com/Tooltip#tooltiptrigger)
-and [`Focusable`](https://react-aria.adobe.com/Tooltip#custom-trigger)
+The tooltip, which [`TooltipTrigger`](#tooltiptrigger) and React Aria’s
+[`Focusable`](https://react-aria.adobe.com/Tooltip#custom-trigger)
 attach to an element, and the toasts, which React Aria’s
 [`ToastQueue`](https://react-aria.adobe.com/Toast#toastqueue) holds,
 with the
@@ -18,16 +17,14 @@ Import them from `@blockr/ui`.
 > **Tooltip**(`props`): `ReactElement`
 
 Defined in:
-[srcts/overlays/tooltip.tsx:44](https://github.com/BristolMyersSquibb/blockr.ui/blob/928ca87319547a5c9719a33516d1fdeff6402751/srcts/overlays/tooltip.tsx#L44)
+[srcts/overlays/tooltip.tsx:46](https://github.com/BristolMyersSquibb/blockr.ui/blob/0c74167fe3aa4c4b131461f200b52c20efe92267/srcts/overlays/tooltip.tsx#L46)
 
 The tooltip of blockr.ui: React Aria’s Tooltip
 (<https://react-aria.adobe.com/Tooltip>), drawn with the theme
 variables, after the Tooltip of React Aria’s Tailwind starter kit
 (<https://github.com/adobe/react-spectrum/blob/react-aria-components%401.22.1/starters/tailwind/src/Tooltip.tsx>).
-A
-[`TooltipTrigger`](https://react-aria.adobe.com/Tooltip#tooltiptrigger)
-holds the element that the tooltip names and the tooltip. That element
-takes the focus, as a
+A [`TooltipTrigger`](#tooltiptrigger) holds the element that the tooltip
+names and the tooltip. That element takes the focus, as a
 [`Button`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Buttons.html#button)
 or a
 [`Link`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Layout.html#link)
@@ -35,20 +32,22 @@ of blockr.ui does, or a child of React Aria’s
 [`Focusable`](https://react-aria.adobe.com/Tooltip#custom-trigger),
 which has a role such as “button”, so that the user reaches the tooltip
 with the keyboard as well. React Aria shows the tooltip as the pointer
-rests on the element, after 1.5 seconds, at once while another tooltip
-shows or has just gone, and at once as the element takes the focus from
-the keyboard. It hides the tooltip as the pointer or the focus leaves,
-on Escape and as the user presses the element. It shows no tooltip for a
-disabled element, which takes neither the pointer nor the focus, nor for
-a touch, which has no hover, so a UI says what the user must know in
-another way as well. React Aria draws the tooltip in a portal at the end
-of the page’s body, above the element where the window has room, with an
-arrow that points at the element. The tooltip hangs 8 pixels away from
-the element, unless its `offset` gives another distance. It stacks at
-the z-index of the overlays, –bk-z-index-overlay, in place of the one
-that React Aria writes on it. It draws in the colours of an overlay,
-`popover` and `popover-foreground`, with the edge of an outline,
-`border`, and the shadow of what floats over the page, `shadow-md`.
+rests on the element, after the `delay` of the
+[`TooltipTrigger`](#tooltiptrigger), 500 milliseconds by default. It
+shows the tooltip at once while another tooltip shows or has just gone,
+and as the element takes the focus from the keyboard. It hides the
+tooltip as the pointer or the focus leaves, on Escape and as the user
+presses the element. It shows no tooltip for a disabled element, which
+takes neither the pointer nor the focus, nor for a touch, which has no
+hover, so a UI says what the user must know in another way as well.
+React Aria draws the tooltip in a portal at the end of the page’s body,
+above the element where the window has room, with an arrow that points
+at the element. The tooltip hangs 8 pixels away from the element, unless
+its `offset` gives another distance. It stacks at the z-index of the
+overlays, –bk-z-index-overlay, in place of the one that React Aria
+writes on it. It draws in the colours of an overlay, `popover` and
+`popover-foreground`, with the edge of an outline, `border`, and the
+shadow of what floats over the page, `shadow-md`.
 
 #### Parameters
 
@@ -65,7 +64,7 @@ that React Aria writes on it. It draws in the colours of an overlay,
 ### TooltipProps
 
 Defined in:
-[srcts/overlays/tooltip.tsx:11](https://github.com/BristolMyersSquibb/blockr.ui/blob/928ca87319547a5c9719a33516d1fdeff6402751/srcts/overlays/tooltip.tsx#L11)
+[srcts/overlays/tooltip.tsx:12](https://github.com/BristolMyersSquibb/blockr.ui/blob/0c74167fe3aa4c4b131461f200b52c20efe92267/srcts/overlays/tooltip.tsx#L12)
 
 The props of [`Tooltip`](#tooltip): those of React Aria’s Tooltip, and
 the one below.
@@ -78,7 +77,53 @@ the one below.
 
 | Property | Modifier | Type | Description | Defined in |
 |----|----|----|----|----|
-|  `children` | `readonly` | `ReactNode` | What the tooltip says. | [srcts/overlays/tooltip.tsx:13](https://github.com/BristolMyersSquibb/blockr.ui/blob/928ca87319547a5c9719a33516d1fdeff6402751/srcts/overlays/tooltip.tsx#L13) |
+|  `children` | `readonly` | `ReactNode` | What the tooltip says. | [srcts/overlays/tooltip.tsx:14](https://github.com/BristolMyersSquibb/blockr.ui/blob/0c74167fe3aa4c4b131461f200b52c20efe92267/srcts/overlays/tooltip.tsx#L14) |
+
+------------------------------------------------------------------------
+
+### TooltipTrigger()
+
+> **TooltipTrigger**(`props`): `ReactElement`
+
+Defined in:
+[srcts/overlays/tooltip.tsx:91](https://github.com/BristolMyersSquibb/blockr.ui/blob/0c74167fe3aa4c4b131461f200b52c20efe92267/srcts/overlays/tooltip.tsx#L91)
+
+The trigger of a tooltip of blockr.ui: React Aria’s TooltipTrigger
+(<https://react-aria.adobe.com/Tooltip#tooltiptrigger>). It holds the
+element that the tooltip names and the [`Tooltip`](#tooltip). It shows
+the tooltip once the pointer has rested on the element for 500
+milliseconds, in place of React Aria’s 1.5 seconds, unless its `delay`
+gives another wait.
+
+#### Parameters
+
+| Parameter | Type                                          |
+|-----------|-----------------------------------------------|
+| `props`   | [`TooltipTriggerProps`](#tooltiptriggerprops) |
+
+#### Returns
+
+`ReactElement`
+
+------------------------------------------------------------------------
+
+### TooltipTriggerProps
+
+Defined in:
+[srcts/overlays/tooltip.tsx:75](https://github.com/BristolMyersSquibb/blockr.ui/blob/0c74167fe3aa4c4b131461f200b52c20efe92267/srcts/overlays/tooltip.tsx#L75)
+
+The props of [`TooltipTrigger`](#tooltiptrigger): those of React Aria’s
+TooltipTrigger, with another default for the one below.
+
+#### Extends
+
+- `TooltipTriggerComponentProps`
+
+#### Properties
+
+| Property | Modifier | Type | Description | Overrides | Defined in |
+|----|----|----|----|----|----|
+|  `delay?` | `readonly` | `number` | How long the pointer rests on the element before the tooltip shows, in milliseconds: 500 by default, in place of React Aria’s 1500. | `AriaTooltipTriggerProps.delay` | [srcts/overlays/tooltip.tsx:80](https://github.com/BristolMyersSquibb/blockr.ui/blob/0c74167fe3aa4c4b131461f200b52c20efe92267/srcts/overlays/tooltip.tsx#L80) |
 
 ## Toasts
 
@@ -87,7 +132,7 @@ the one below.
 > **ToastRegion**\<`T`\>(`props`): `ReactElement`
 
 Defined in:
-[srcts/overlays/toast.tsx:42](https://github.com/BristolMyersSquibb/blockr.ui/blob/928ca87319547a5c9719a33516d1fdeff6402751/srcts/overlays/toast.tsx#L42)
+[srcts/overlays/toast.tsx:42](https://github.com/BristolMyersSquibb/blockr.ui/blob/0c74167fe3aa4c4b131461f200b52c20efe92267/srcts/overlays/toast.tsx#L42)
 
 The region that draws the toasts of a
 [`ToastQueue`](https://react-aria.adobe.com/Toast#toastqueue): React
@@ -136,7 +181,7 @@ release of React Aria may change them.
 > **Toast**\<`T`\>(`props`): `ReactElement`
 
 Defined in:
-[srcts/overlays/toast.tsx:60](https://github.com/BristolMyersSquibb/blockr.ui/blob/928ca87319547a5c9719a33516d1fdeff6402751/srcts/overlays/toast.tsx#L60)
+[srcts/overlays/toast.tsx:60](https://github.com/BristolMyersSquibb/blockr.ui/blob/0c74167fe3aa4c4b131461f200b52c20efe92267/srcts/overlays/toast.tsx#L60)
 
 A toast of a [`ToastRegion`](#toastregion): React Aria’s Toast, drawn
 with the theme variables. It takes the props of React Aria’s Toast,
