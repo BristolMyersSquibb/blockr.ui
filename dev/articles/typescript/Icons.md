@@ -10,7 +10,7 @@ Import them from `@blockr/ui`.
 > **Icon**(`props`): `ReactElement`
 
 Defined in:
-[srcts/icon/icon.tsx:33](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/icon/icon.tsx#L33)
+[srcts/icon/icon.tsx:33](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/icon/icon.tsx#L33)
 
 Draws an icon of Lucide’s, which a module takes from `@blockr/ui/icons`
 (<https://github.com/BristolMyersSquibb/blockr/wiki/Rewrite-1.7.3#the-icons>).
@@ -35,7 +35,7 @@ rather than Lucide’s own 2.
 ## IconProps
 
 Defined in:
-[srcts/icon/icon.tsx:11](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/icon/icon.tsx#L11)
+[srcts/icon/icon.tsx:11](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/icon/icon.tsx#L11)
 
 The props of [`Icon`](#icon).
 
@@ -43,9 +43,9 @@ The props of [`Icon`](#icon).
 
 | Property | Type | Description | Defined in |
 |----|----|----|----|
-|  `icon` | `IconNode` | The icon’s shape, from `@blockr/ui/icons`. | [srcts/icon/icon.tsx:13](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/icon/icon.tsx#L13) |
-|  `size?` | `number` | Its width and height in pixels, 14 unless a caller gives another size. | [srcts/icon/icon.tsx:15](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/icon/icon.tsx#L15) |
-|  `label?` | `string` | What a screen reader says for the icon. Without one, a screen reader skips the icon, since what holds an icon names what it does, as a button’s label does. | [srcts/icon/icon.tsx:21](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/icon/icon.tsx#L21) |
+|  `icon` | `IconNode` | The icon’s shape, from `@blockr/ui/icons`. | [srcts/icon/icon.tsx:13](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/icon/icon.tsx#L13) |
+|  `size?` | `number` | Its width and height in pixels, 14 unless a caller gives another size. | [srcts/icon/icon.tsx:15](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/icon/icon.tsx#L15) |
+|  `label?` | `string` | What a screen reader says for the icon. Without one, a screen reader skips the icon, since what holds an icon names what it does, as a button’s label does. | [srcts/icon/icon.tsx:21](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/icon/icon.tsx#L21) |
 
 ------------------------------------------------------------------------
 
@@ -54,7 +54,7 @@ The props of [`Icon`](#icon).
 > **iconMarkup**(`icon`, `size?`): `string`
 
 Defined in:
-[srcts/icon/markup.ts:39](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/icon/markup.ts#L39)
+[srcts/icon/markup.ts:39](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/icon/markup.ts#L39)
 
 The drawing of [`Icon`](#icon) without a label, as SVG markup, which is
 what a board action’s icon is

@@ -13,7 +13,7 @@ Import them from `@blockr/ui/build`.
 > `const` **preset**: `object`
 
 Defined in:
-[srcts/build/preset.ts:236](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/build/preset.ts#L236)
+[srcts/build/preset.ts:236](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/build/preset.ts#L236)
 
 The build preset, with which blockr.ui’s build bundles its components,
 and which blockr.ui ships to packages, so that every package builds its
@@ -37,14 +37,14 @@ out.
 
 | Name | Type | Default value | Description | Defined in |
 |----|----|----|----|----|
-|  `bundle` | `true` | `true` | Bundles what a module imports into the module’s file, but for the imports that the plugins leave. | [srcts/build/preset.ts:238](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/build/preset.ts#L238) |
-|  `format` | `"esm"` | `"esm"` | Writes an ES module, which the page imports. | [srcts/build/preset.ts:240](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/build/preset.ts#L240) |
-|  `platform` | `"browser"` | `"browser"` | Writes a module for the browser. | [srcts/build/preset.ts:242](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/build/preset.ts#L242) |
-|  `target` | `string` | `"es2022"` | Writes the JavaScript of ES2022. | [srcts/build/preset.ts:244](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/build/preset.ts#L244) |
-|  `jsx` | `"automatic"` | `"automatic"` | Writes the JSX of a module as calls of React’s `react/jsx-runtime`, which the import map names. | [srcts/build/preset.ts:246](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/build/preset.ts#L246) |
-|  `define` | `object` | \- | The names that the build replaces in the code with the values given. | [srcts/build/preset.ts:248](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/build/preset.ts#L248) |
-| `define.process.env.NODE_ENV` | `string` | \- | The mode of production, which React and the libraries built on it read, to leave out what they check only while an app is developed. | [srcts/build/preset.ts:253](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/build/preset.ts#L253) |
-|  `plugins` | `Plugin`\[\] | \- | The plugin of the preset, which leaves each import that the page’s import map names an import. It fails the build where a module imports an entry point of React that the import map does not name, such as `react-dom/server`. It fails the build where a module imports one of React Aria’s packages, and node_modules holds that package at another version than blockr.ui’s files hold. It fails the build where a module imports what lies inside React Aria’s packages, such as `react-aria-components/Table` or `@react-aria/table`, which would bundle a second copy of React Aria. The error names the package to import instead. And it fails the build where a module imports one of Lucide’s packages, such as `lucide` or `lucide-react`, in place of `@blockr/ui/icons`. It resolves an import of the React Compiler’s runtime, `react-compiler-runtime` or `react/compiler-runtime`, to a module that reads the runtime of the one copy of React on the page. | [srcts/build/preset.ts:269](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/build/preset.ts#L269) |
+|  `bundle` | `true` | `true` | Bundles what a module imports into the module’s file, but for the imports that the plugins leave. | [srcts/build/preset.ts:238](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/build/preset.ts#L238) |
+|  `format` | `"esm"` | `"esm"` | Writes an ES module, which the page imports. | [srcts/build/preset.ts:240](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/build/preset.ts#L240) |
+|  `platform` | `"browser"` | `"browser"` | Writes a module for the browser. | [srcts/build/preset.ts:242](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/build/preset.ts#L242) |
+|  `target` | `string` | `"es2022"` | Writes the JavaScript of ES2022. | [srcts/build/preset.ts:244](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/build/preset.ts#L244) |
+|  `jsx` | `"automatic"` | `"automatic"` | Writes the JSX of a module as calls of React’s `react/jsx-runtime`, which the import map names. | [srcts/build/preset.ts:246](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/build/preset.ts#L246) |
+|  `define` | `object` | \- | The names that the build replaces in the code with the values given. | [srcts/build/preset.ts:248](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/build/preset.ts#L248) |
+| `define.process.env.NODE_ENV` | `string` | \- | The mode of production, which React and the libraries built on it read, to leave out what they check only while an app is developed. | [srcts/build/preset.ts:253](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/build/preset.ts#L253) |
+|  `plugins` | `Plugin`\[\] | \- | The plugin of the preset, which leaves each import that the page’s import map names an import. It fails the build where a module imports an entry point of React that the import map does not name, such as `react-dom/server`. It fails the build where a module imports one of React Aria’s packages, and node_modules holds that package at another version than blockr.ui’s files hold. It fails the build where a module imports what lies inside React Aria’s packages, such as `react-aria-components/Table` or `@react-aria/table`, which would bundle a second copy of React Aria. The error names the package to import instead. And it fails the build where a module imports one of Lucide’s packages, such as `lucide` or `lucide-react`, in place of `@blockr/ui/icons`. It resolves an import of the React Compiler’s runtime, `react-compiler-runtime` or `react/compiler-runtime`, to a module that reads the runtime of the one copy of React on the page. | [srcts/build/preset.ts:269](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/build/preset.ts#L269) |
 
 ------------------------------------------------------------------------
 
@@ -53,7 +53,7 @@ out.
 > `const` **vendorCheck**: `Plugin`
 
 Defined in:
-[srcts/build/vendor-check.ts:31](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/build/vendor-check.ts#L31)
+[srcts/build/vendor-check.ts:31](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/build/vendor-check.ts#L31)
 
 The vendor check, a plugin of esbuild that blockr.ui ships to packages
 beside the build preset. It fails a build that puts code from
@@ -84,7 +84,7 @@ that code, rather than tell the package to bundle `@blockr/ui`.
 > **staticImports**(`metafiles`): `Record`\<`string`, `string`\[\]\>
 
 Defined in:
-[srcts/build/preload.ts:27](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/build/preload.ts#L27)
+[srcts/build/preload.ts:27](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/build/preload.ts#L27)
 
 The static imports of each file that the builds of the metafiles given
 wrote, by the file’s name, of the files that import any. A build writes
@@ -122,7 +122,7 @@ the file from the metafiles of its builds, as in
 > [`BundledPackage`](#bundledpackage)\[\]\>
 
 Defined in:
-[srcts/build/packages.ts:37](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/build/packages.ts#L37)
+[srcts/build/packages.ts:37](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/build/packages.ts#L37)
 
 The npm packages whose code each file of a build holds, by the file’s
 path. The metafile of the build gives each path from the build’s working
@@ -160,7 +160,7 @@ metafiles of its builds, as in
 ### BundledPackage
 
 Defined in:
-[srcts/build/packages.ts:11](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/build/packages.ts#L11)
+[srcts/build/packages.ts:11](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/build/packages.ts#L11)
 
 An npm package whose code a file of a build holds.
 
@@ -168,8 +168,8 @@ An npm package whose code a file of a build holds.
 
 | Property | Modifier | Type | Description | Defined in |
 |----|----|----|----|----|
-|  `name` | `readonly` | `string` | The package’s name, as `@preact/signals-core`. | [srcts/build/packages.ts:13](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/build/packages.ts#L13) |
-|  `dir` | `readonly` | `string` | The package’s directory in `node_modules`, by its path. | [srcts/build/packages.ts:15](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/build/packages.ts#L15) |
+|  `name` | `readonly` | `string` | The package’s name, as `@preact/signals-core`. | [srcts/build/packages.ts:13](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/build/packages.ts#L13) |
+|  `dir` | `readonly` | `string` | The package’s directory in `node_modules`, by its path. | [srcts/build/packages.ts:15](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/build/packages.ts#L15) |
 
 ------------------------------------------------------------------------
 
@@ -178,7 +178,7 @@ An npm package whose code a file of a build holds.
 > **inputPackage**(`path`): `string` \| `undefined`
 
 Defined in:
-[srcts/build/packages.ts:68](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/build/packages.ts#L68)
+[srcts/build/packages.ts:68](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/build/packages.ts#L68)
 
 The npm package of a path, by its name, as `@preact/signals-core` for
 `node_modules/@preact/signals-core/dist/signals-core.module.js`. The
@@ -206,7 +206,7 @@ esbuild puts in front of the path, such as `(disabled):`. A path outside
 > `undefined`\>
 
 Defined in:
-[srcts/build/licenses.ts:57](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/build/licenses.ts#L57)
+[srcts/build/licenses.ts:57](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/build/licenses.ts#L57)
 
 Writes the licenses of what the files of a build hold from other
 projects into `LICENSES`, in `out`, the directory that holds the files.
@@ -246,7 +246,7 @@ not exist, so that no code ships without its license.
 ### LicenseOptions
 
 Defined in:
-[srcts/build/licenses.ts:27](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/build/licenses.ts#L27)
+[srcts/build/licenses.ts:27](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/build/licenses.ts#L27)
 
 What [licenses](#licenses) takes beside the npm packages of the files.
 
@@ -254,15 +254,15 @@ What [licenses](#licenses) takes beside the npm packages of the files.
 
 | Property | Modifier | Type | Description | Defined in |
 |----|----|----|----|----|
-|  `kept?` | `readonly` | `string` | A directory of kept license files, for the packages that npm installs without one, such as `srcts/build/licenses`. It holds the license files of each such package in a directory of the package’s name, as `srcts/build/licenses/@cfworker/json-schema/LICENSE.md`. | [srcts/build/licenses.ts:33](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/build/licenses.ts#L33) |
-|  `copied?` | `readonly` | readonly [`CopiedSource`](#copiedsource)\[\] | The sources that the package copied from other projects. | [srcts/build/licenses.ts:35](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/build/licenses.ts#L35) |
+|  `kept?` | `readonly` | `string` | A directory of kept license files, for the packages that npm installs without one, such as `srcts/build/licenses`. It holds the license files of each such package in a directory of the package’s name, as `srcts/build/licenses/@cfworker/json-schema/LICENSE.md`. | [srcts/build/licenses.ts:33](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/build/licenses.ts#L33) |
+|  `copied?` | `readonly` | readonly [`CopiedSource`](#copiedsource)\[\] | The sources that the package copied from other projects. | [srcts/build/licenses.ts:35](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/build/licenses.ts#L35) |
 
 ------------------------------------------------------------------------
 
 ### CopiedSource
 
 Defined in:
-[srcts/build/licenses.ts:14](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/build/licenses.ts#L14)
+[srcts/build/licenses.ts:14](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/build/licenses.ts#L14)
 
 Work that a package copied from other projects into its sources, such as
 fonts or word lists, with the files of a build that hold it.
@@ -271,9 +271,9 @@ fonts or word lists, with the files of a build that hold it.
 
 | Property | Modifier | Type | Description | Defined in |
 |----|----|----|----|----|
-|  `projects` | `readonly` | readonly `string`\[\] | The lines that `LICENSES` names the projects by, each with a project and its authors, as `"Open Sans, by The Open Sans Project Authors"`. | [srcts/build/licenses.ts:19](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/build/licenses.ts#L19) |
-|  `license` | `readonly` | `string` | The file that holds the license of the projects, by its path. | [srcts/build/licenses.ts:21](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/build/licenses.ts#L21) |
-|  `files` | `readonly` | readonly `string`\[\] | The files of the build that hold the work, by their paths. | [srcts/build/licenses.ts:23](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/build/licenses.ts#L23) |
+|  `projects` | `readonly` | readonly `string`\[\] | The lines that `LICENSES` names the projects by, each with a project and its authors, as `"Open Sans, by The Open Sans Project Authors"`. | [srcts/build/licenses.ts:19](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/build/licenses.ts#L19) |
+|  `license` | `readonly` | `string` | The file that holds the license of the projects, by its path. | [srcts/build/licenses.ts:21](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/build/licenses.ts#L21) |
+|  `files` | `readonly` | readonly `string`\[\] | The files of the build that hold the work, by their paths. | [srcts/build/licenses.ts:23](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/build/licenses.ts#L23) |
 
 ## Theme variables
 
@@ -282,7 +282,7 @@ fonts or word lists, with the files of a build that hold it.
 > `const` **themeVariables**: `object`
 
 Defined in:
-[srcts/build/theme-variables.ts:22](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/build/theme-variables.ts#L22)
+[srcts/build/theme-variables.ts:22](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/build/theme-variables.ts#L22)
 
 The list of theme variables: what blockr.ui’s stylesheet provides every
 other package
@@ -305,9 +305,9 @@ removing or renaming takes a major.
 
 | Name | Type | Default value | Description | Defined in |
 |----|----|----|----|----|
-|  `variables` | readonly \$\$\`"--bk-color-background"\`, \`"--bk-color-foreground"\`, \`"--bk-color-card"\`, \`"--bk-color-card-foreground"\`, \`"--bk-color-popover"\`, \`"--bk-color-popover-foreground"\`, \`"--bk-color-primary"\`, \`"--bk-color-primary-foreground"\`, \`"--bk-color-primary-text"\`, \`"--bk-color-secondary"\`, \`"--bk-color-secondary-foreground"\`, \`"--bk-color-muted"\`, \`"--bk-color-muted-foreground"\`, \`"--bk-color-accent"\`, \`"--bk-color-accent-foreground"\`, \`"--bk-color-destructive"\`, \`"--bk-color-destructive-foreground"\`, \`"--bk-color-destructive-text"\`, \`"--bk-color-warning"\`, \`"--bk-color-warning-foreground"\`, \`"--bk-color-warning-text"\`, \`"--bk-color-success"\`, \`"--bk-color-success-foreground"\`, \`"--bk-color-success-text"\`, \`"--bk-color-border"\`, \`"--bk-color-input"\`, \`"--bk-color-ring"\`, \`"--bk-font-sans"\`, \`"--bk-font-mono"\`, \`"--bk-text-xs"\`, \`"--bk-text-sm"\`, \`"--bk-text-base"\`, \`"--bk-text-lg"\`, \`"--bk-radius"\`, \`"--bk-shadow-sm"\`, \`"--bk-shadow-md"\`, \`"--bk-shadow-lg"\`, \`"--bk-spacing"\`, \`"--bk-z-index-overlay"\`\$\$ | \- | The theme variables, as The theme variables lists them (<https://github.com/BristolMyersSquibb/blockr/wiki/Rewrite-1.7.2#which-theme-variables-blockrui-declares>): the colours by job, the faces, the sizes of text, the radius, the shadows, the spacing and the layer of the overlays. | [srcts/build/theme-variables.ts:28](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/build/theme-variables.ts#L28) |
-|  `fonts` | readonly \$\$\`"Open Sans"\`\$\$ | \- | The fonts whose faces blockr.ui’s stylesheet writes, by their families. Open Sans is the default of `--bk-font-sans`, and the package ships its files. | [srcts/build/theme-variables.ts:73](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/build/theme-variables.ts#L73) |
-|  `modeAttribute` | `"data-bk-mode"` | `"data-bk-mode"` | The attribute on the page’s root that holds the mode, `light` or `dark`. Core’s board option dark_mode sets it, and the dark variant of the preset keys on it (<https://github.com/BristolMyersSquibb/blockr/wiki/Rewrite-1.7.4#prefixes>). | [srcts/build/theme-variables.ts:79](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/build/theme-variables.ts#L79) |
+|  `variables` | readonly \[`"--bk-color-background"`, `"--bk-color-foreground"`, `"--bk-color-card"`, `"--bk-color-card-foreground"`, `"--bk-color-popover"`, `"--bk-color-popover-foreground"`, `"--bk-color-primary"`, `"--bk-color-primary-foreground"`, `"--bk-color-primary-text"`, `"--bk-color-secondary"`, `"--bk-color-secondary-foreground"`, `"--bk-color-muted"`, `"--bk-color-muted-foreground"`, `"--bk-color-accent"`, `"--bk-color-accent-foreground"`, `"--bk-color-destructive"`, `"--bk-color-destructive-foreground"`, `"--bk-color-destructive-text"`, `"--bk-color-warning"`, `"--bk-color-warning-foreground"`, `"--bk-color-warning-text"`, `"--bk-color-success"`, `"--bk-color-success-foreground"`, `"--bk-color-success-text"`, `"--bk-color-border"`, `"--bk-color-input"`, `"--bk-color-ring"`, `"--bk-font-sans"`, `"--bk-font-mono"`, `"--bk-text-xs"`, `"--bk-text-sm"`, `"--bk-text-base"`, `"--bk-text-lg"`, `"--bk-radius"`, `"--bk-shadow-sm"`, `"--bk-shadow-md"`, `"--bk-shadow-lg"`, `"--bk-spacing"`, `"--bk-z-index-overlay"`\] | \- | The theme variables, as The theme variables lists them (<https://github.com/BristolMyersSquibb/blockr/wiki/Rewrite-1.7.2#which-theme-variables-blockrui-declares>): the colours by job, the faces, the sizes of text, the radius, the shadows, the spacing and the layer of the overlays. | [srcts/build/theme-variables.ts:28](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/build/theme-variables.ts#L28) |
+|  `fonts` | readonly \[`"Open Sans"`\] | \- | The fonts whose faces blockr.ui’s stylesheet writes, by their families. Open Sans is the default of `--bk-font-sans`, and the package ships its files. | [srcts/build/theme-variables.ts:73](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/build/theme-variables.ts#L73) |
+|  `modeAttribute` | `"data-bk-mode"` | `"data-bk-mode"` | The attribute on the page’s root that holds the mode, `light` or `dark`. Core’s board option dark_mode sets it, and the dark variant of the preset keys on it (<https://github.com/BristolMyersSquibb/blockr/wiki/Rewrite-1.7.4#prefixes>). | [srcts/build/theme-variables.ts:79](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/build/theme-variables.ts#L79) |
 
 ------------------------------------------------------------------------
 
@@ -316,7 +316,7 @@ removing or renaming takes a major.
 > **themeCheck**(`files`): `Promise`\<`void`\>
 
 Defined in:
-[srcts/build/theme-check.ts:229](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/build/theme-check.ts#L229)
+[srcts/build/theme-check.ts:229](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/build/theme-check.ts#L229)
 
 Fails a package’s build where its stylesheets or its code fail one of
 the checks of the Tailwind half of the build preset

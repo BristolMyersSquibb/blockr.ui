@@ -14,7 +14,7 @@ Import them from `@blockr/ui`.
 > **Menu**\<`T`\>(`props`): `ReactElement`
 
 Defined in:
-[srcts/overlays/menu.tsx:95](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/overlays/menu.tsx#L95)
+[srcts/overlays/menu.tsx:95](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/overlays/menu.tsx#L95)
 
 The menu of blockr.ui: React Aria’s Menu
 (<https://react-aria.adobe.com/Menu>), drawn with the theme variables,
@@ -48,7 +48,7 @@ It takes the props of React Aria’s Menu. It holds its items, each a
 > **MenuItem**(`props`): `ReactElement`
 
 Defined in:
-[srcts/overlays/menu.tsx:114](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/overlays/menu.tsx#L114)
+[srcts/overlays/menu.tsx:114](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/overlays/menu.tsx#L114)
 
 An item of a menu: React Aria’s MenuItem, drawn with the theme
 variables, which takes the props of React Aria’s. An item holds its
@@ -83,7 +83,7 @@ another.
 > **MenuSection**\<`T`\>(`props`): `ReactElement`
 
 Defined in:
-[srcts/overlays/menu.tsx:149](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/overlays/menu.tsx#L149)
+[srcts/overlays/menu.tsx:149](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/overlays/menu.tsx#L149)
 
 A section of a menu: React Aria’s MenuSection, which groups items under
 its `title`. It holds its items as its children, or draws each of its
@@ -110,7 +110,7 @@ its `title`. It holds its items as its children, or draws each of its
 ### MenuSectionProps
 
 Defined in:
-[srcts/overlays/menu.tsx:136](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/overlays/menu.tsx#L136)
+[srcts/overlays/menu.tsx:136](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/overlays/menu.tsx#L136)
 
 The props of [`MenuSection`](#menusection): those of React Aria’s
 MenuSection, and the ones below.
@@ -129,9 +129,9 @@ MenuSection, and the ones below.
 
 | Property | Modifier | Type | Description | Overrides | Defined in |
 |----|----|----|----|----|----|
-|  `title?` | `readonly` | `string` | The title of the section, which it shows above its items. | \- | [srcts/overlays/menu.tsx:138](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/overlays/menu.tsx#L138) |
-|  `items?` | `readonly` | `Iterable`\<`T`, `any`, `any`\> | Item objects in the section. | `AriaMenuSectionProps.items` | [srcts/overlays/menu.tsx:139](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/overlays/menu.tsx#L139) |
-|  `children?` | `readonly` | `ReactNode` \| ((`item`) =\> `ReactElement`) | Static child items or a function to render children. | `AriaMenuSectionProps.children` | [srcts/overlays/menu.tsx:140](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/overlays/menu.tsx#L140) |
+|  `title?` | `readonly` | `string` | The title of the section, which it shows above its items. | \- | [srcts/overlays/menu.tsx:138](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/overlays/menu.tsx#L138) |
+|  `items?` | `readonly` | `Iterable`\<`T`, `any`, `any`\> | Item objects in the section. | `AriaMenuSectionProps.items` | [srcts/overlays/menu.tsx:139](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/overlays/menu.tsx#L139) |
+|  `children?` | `readonly` | `ReactNode` \| ((`item`) =\> `ReactElement`) | Static child items or a function to render children. | `AriaMenuSectionProps.children` | [srcts/overlays/menu.tsx:140](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/overlays/menu.tsx#L140) |
 
 ------------------------------------------------------------------------
 
@@ -140,7 +140,7 @@ MenuSection, and the ones below.
 > **MenuTrigger**(`props`): `ReactElement`
 
 Defined in:
-[srcts/overlays/menu.tsx:50](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/overlays/menu.tsx#L50)
+[srcts/overlays/menu.tsx:50](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/overlays/menu.tsx#L50)
 
 The trigger of a menu of blockr.ui: React Aria’s MenuTrigger
 (<https://react-aria.adobe.com/Menu>), after the MenuTrigger of React
@@ -169,7 +169,7 @@ items by the arrow keys.
 ### MenuTriggerProps
 
 Defined in:
-[srcts/overlays/menu.tsx:30](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/overlays/menu.tsx#L30)
+[srcts/overlays/menu.tsx:30](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/overlays/menu.tsx#L30)
 
 The props of [`MenuTrigger`](#menutrigger): those of React Aria’s
 MenuTrigger, and the one below.
@@ -182,7 +182,7 @@ MenuTrigger, and the one below.
 
 | Property | Modifier | Type | Description | Defined in |
 |----|----|----|----|----|
-|  `placement?` | `readonly` | `Placement` | Where the menu opens beside the button, as the `placement` of React Aria’s Popover gives it, such as “bottom start”, after the starter kit’s prop of that name. | [srcts/overlays/menu.tsx:36](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/overlays/menu.tsx#L36) |
+|  `placement?` | `readonly` | `Placement` | Where the menu opens beside the button, as the `placement` of React Aria’s Popover gives it, such as “bottom start”, after the starter kit’s prop of that name. | [srcts/overlays/menu.tsx:36](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/overlays/menu.tsx#L36) |
 
 ------------------------------------------------------------------------
 
@@ -191,7 +191,7 @@ MenuTrigger, and the one below.
 > **SubmenuTrigger**(`props`): `ReactElement`
 
 Defined in:
-[srcts/overlays/menu.tsx:72](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/overlays/menu.tsx#L72)
+[srcts/overlays/menu.tsx:72](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/overlays/menu.tsx#L72)
 
 The trigger of a submenu: React Aria’s SubmenuTrigger, which takes the
 props of React Aria’s. Its first child is an item of a menu, a
@@ -219,7 +219,7 @@ the menu. The item shows a chevron, Lucide’s ChevronRight, at its right.
 > **CommandPalette**\<`T`\>(`props`): `ReactElement`
 
 Defined in:
-[srcts/overlays/palette.tsx:52](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/overlays/palette.tsx#L52)
+[srcts/overlays/palette.tsx:52](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/overlays/palette.tsx#L52)
 
 The command palette of blockr.ui, after the CommandPalette of React
 Aria’s Tailwind starter kit
@@ -262,7 +262,7 @@ the end of the page’s body, as every overlay of blockr.ui.
 ### CommandPaletteProps
 
 Defined in:
-[srcts/overlays/palette.tsx:15](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/overlays/palette.tsx#L15)
+[srcts/overlays/palette.tsx:15](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/overlays/palette.tsx#L15)
 
 The props of [`CommandPalette`](#commandpalette): those of React Aria’s
 Autocomplete and of its Menu, and the ones below.
@@ -282,6 +282,6 @@ Autocomplete and of its Menu, and the ones below.
 
 | Property | Modifier | Type | Description | Defined in |
 |----|----|----|----|----|
-|  `isOpen` | `readonly` | `boolean` | Whether the palette is open, which its caller holds. | [srcts/overlays/palette.tsx:17](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/overlays/palette.tsx#L17) |
-|  `onOpenChange` | `readonly` | (`isOpen`) =\> `void` | What the palette calls with false where it closes: on Escape, once its search field holds no text, on a press outside it, and as the user runs a command, unless `shouldCloseOnSelect` is false. | [srcts/overlays/palette.tsx:23](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/overlays/palette.tsx#L23) |
-|  `placeholder?` | `readonly` | `string` | What the search field says while it is empty, “Search commands” by default. It names the search field and the palette as well. | [srcts/overlays/palette.tsx:29](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/overlays/palette.tsx#L29) |
+|  `isOpen` | `readonly` | `boolean` | Whether the palette is open, which its caller holds. | [srcts/overlays/palette.tsx:17](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/overlays/palette.tsx#L17) |
+|  `onOpenChange` | `readonly` | (`isOpen`) =\> `void` | What the palette calls with false where it closes: on Escape, once its search field holds no text, on a press outside it, and as the user runs a command, unless `shouldCloseOnSelect` is false. | [srcts/overlays/palette.tsx:23](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/overlays/palette.tsx#L23) |
+|  `placeholder?` | `readonly` | `string` | What the search field says while it is empty, “Search commands” by default. It names the search field and the palette as well. | [srcts/overlays/palette.tsx:29](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/overlays/palette.tsx#L29) |
