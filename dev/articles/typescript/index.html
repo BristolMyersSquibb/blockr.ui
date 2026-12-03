@@ -293,9 +293,11 @@ against blockr.ui, as blockr.ui bundles its own components (<a href="https://git
 Beside it are the vendor check, which fails a build that puts a library
 into a file of the package’s own code, and what each file of a build
 imports up front, which R names in the head of the page that it serves.
-Beside them are the list of theme variables, and the check that a
-build’s stylesheets and code keep to it. A package’s stylesheet imports
-the Tailwind half of the preset as
+The entry also gives the npm packages whose code each file of a build
+holds, and writes their licenses into <code>LICENSES</code> beside the
+files. Beside these are the list of theme variables, and the check that
+a build’s stylesheets and code keep to it. A package’s stylesheet
+imports the Tailwind half of the preset as
 <code>@blockr/ui/preset.css</code>.</p>
 <table class="table">
 <colgroup>
@@ -308,8 +310,9 @@ the Tailwind half of the preset as
 </tr></thead>
 <tbody><tr class="odd">
 <td><a href="Build-preset.html">Build preset</a></td>
-<td>The build preset, with which a package bundles its modules, and the
-checks that a build runs.</td>
+<td>The build preset, with which a package bundles its modules, the
+checks that a build runs, and the npm packages whose code its files
+hold, whose licenses it writes beside them.</td>
 </tr></tbody>
 </table>
 </div>

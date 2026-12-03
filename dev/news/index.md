@@ -155,6 +155,23 @@
   since a package’s build lists the code of `@blockr/ui` that it bundles
   by both.
 
+- The entry `@blockr/ui/build` offers `licenses()`, which writes the
+  licenses of what the files of a build hold from other projects into
+  `LICENSES` beside them
+  ([\#154](https://github.com/BristolMyersSquibb/blockr.ui/issues/154)).
+  It has a line for each npm package whose code the files hold, with its
+  version, its author and the files that hold its code, and the text of
+  each license follows the lines that share it. The function
+  `bundledPackages()` gives it those packages from the metafile of a
+  build, and `inputPackage()` gives the npm package of a path. A package
+  counts for a file only where some of its code reached the file, as in
+  the vendor check, which now reads the same packages. The function also
+  takes a directory of kept license files, for an npm package that comes
+  without one, and the work that a package copied from other projects
+  into its sources, such as the fonts of blockr.ui. The build of
+  blockr.ui writes its own `LICENSES` with it, and the `DESCRIPTION`
+  names that file in a `Copyright:` field.
+
 - The vignette “Migration notes for app scripts” lists each change that
   an app script of blockr.ui 0.0.1 needs to run on version 0.2.0
   ([\#117](https://github.com/BristolMyersSquibb/blockr.ui/issues/117)).

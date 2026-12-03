@@ -826,7 +826,7 @@ A package that builds on core spreads core’s preset,
 `@blockr/core/build`, in place of blockr.ui’s. Core’s preset extends
 blockr.ui’s with core’s own entries, such as `@blockr/core/react`.
 
-Beside the preset, `@blockr/ui/build` holds two more parts of every
+Beside the preset, `@blockr/ui/build` holds more parts of every
 package’s build, whichever preset the package spreads:
 
 - The vendor check, `vendorCheck`, is a plugin of esbuild. It fails a
@@ -839,6 +839,30 @@ package’s build, whichever preset the package spreads:
   up front. The package writes that list into `inst/js/preload.json`. R
   names those files in the head of the page, so that the browser fetches
   them as the page loads.
+- The function `licenses()` writes the file `LICENSES` beside the files
+  of a build. It names each npm package whose code the files hold, with
+  its version, its author and the files that hold its code. The text of
+  each license follows. The function `bundledPackages()` reads those
+  packages from the metafile of a build.
+- The function `inputPackage()` gives the npm package of a path in a
+  metafile, such as the path of a module that a file imports.
+
+A package that bundles libraries into its vendor file writes their
+licenses beside it:
+
+``` ts
+import * as esbuild from "esbuild";
+import { bundledPackages, licenses, preset } from "@blockr/ui/build";
+
+const result = await esbuild.build({ ...preset, entryPoints: ["srcts/vendor.ts"], outdir: "inst/js", minify: true, metafile: true });
+await licenses("inst/js", bundledPackages(result.metafile, process.cwd()));
+```
+
+The function fails for an npm package that comes without a license file,
+unless the package keeps that license in a directory of its own. The
+option `kept` names that directory, such as `srcts/build/licenses`. The
+option `copied` names the work that the package copied from other
+projects into its sources, such as fonts, with the files that hold it.
 
 ### The Tailwind half
 

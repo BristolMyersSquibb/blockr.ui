@@ -947,45 +947,55 @@ test("submits the number as the user presses Enter, and the end as the user pick
 <li>One of Lucide’s packages, such as <code>lucide</code> or <code>lucide-react</code>.</li>
 </ul>
 <p>A package that builds on core spreads core’s preset, <code>@blockr/core/build</code>, in place of blockr.ui’s. Core’s preset extends blockr.ui’s with core’s own entries, such as <code>@blockr/core/react</code>.</p>
-<p>Beside the preset, <code>@blockr/ui/build</code> holds two more parts of every package’s build, whichever preset the package spreads:</p>
+<p>Beside the preset, <code>@blockr/ui/build</code> holds more parts of every package’s build, whichever preset the package spreads:</p>
 <ul>
 <li>The vendor check, <code>vendorCheck</code>, is a plugin of esbuild. It fails a build that puts code from <code>node_modules</code> into one of the package’s own files. A package’s own files hold its own code alone, unminified. The libraries that it bundles, such as the icons that it draws, go minified into a vendor file of its own. Its own files import them from there.</li>
 <li>The function <code>staticImports()</code> lists what each file of a build imports up front. The package writes that list into <code>inst/js/preload.json</code>. R names those files in the head of the page, so that the browser fetches them as the page loads.</li>
-</ul></section><section class="level3"><h3 id="the-tailwind-half">The Tailwind half<a class="anchor" aria-label="anchor" href="#the-tailwind-half"></a>
+<li>The function <code>licenses()</code> writes the file <code>LICENSES</code> beside the files of a build. It names each npm package whose code the files hold, with its version, its author and the files that hold its code. The text of each license follows. The function <code>bundledPackages()</code> reads those packages from the metafile of a build.</li>
+<li>The function <code>inputPackage()</code> gives the npm package of a path in a metafile, such as the path of a module that a file imports.</li>
+</ul>
+<p>A package that bundles libraries into its vendor file writes their licenses beside it:</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode ts"><code class="sourceCode typescript"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> <span class="op">*</span> <span class="im">as</span> esbuild <span class="im">from</span> <span class="st">"esbuild"</span><span class="op">;</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { bundledPackages<span class="op">,</span> licenses<span class="op">,</span> preset } <span class="im">from</span> <span class="st">"@blockr/ui/build"</span><span class="op">;</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> result <span class="op">=</span> <span class="cf">await</span> esbuild<span class="op">.</span><span class="fu">build</span>({ <span class="op">...</span>preset<span class="op">,</span> entryPoints<span class="op">:</span> [<span class="st">"srcts/vendor.ts"</span>]<span class="op">,</span> outdir<span class="op">:</span> <span class="st">"inst/js"</span><span class="op">,</span> minify<span class="op">:</span> <span class="kw">true</span><span class="op">,</span> metafile<span class="op">:</span> <span class="kw">true</span> })<span class="op">;</span></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="cf">await</span> <span class="fu">licenses</span>(<span class="st">"inst/js"</span><span class="op">,</span> <span class="fu">bundledPackages</span>(result<span class="op">.</span><span class="at">metafile</span><span class="op">,</span> <span class="bu">process</span><span class="op">.</span><span class="fu">cwd</span>()))<span class="op">;</span></span></code></pre></div>
+<p>The function fails for an npm package that comes without a license file, unless the package keeps that license in a directory of its own. The option <code>kept</code> names that directory, such as <code>srcts/build/licenses</code>. The option <code>copied</code> names the work that the package copied from other projects into its sources, such as fonts, with the files that hold it.</p>
+</section><section class="level3"><h3 id="the-tailwind-half">The Tailwind half<a class="anchor" aria-label="anchor" href="#the-tailwind-half"></a>
 </h3>
 <p>A package that writes classes builds them with Tailwind CSS, under a prefix of its own (<a href="#prefixes">Prefixes</a>). Its stylesheet imports Tailwind’s theme and utilities under that prefix, and then the stylesheet of the preset, as core’s stylesheet does under <code>bc</code>:</p>
-<div class="sourceCode" id="cb18"><pre class="sourceCode css"><code class="sourceCode css"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="im">@layer</span> theme<span class="op">;</span></span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="im">@import</span> <span class="st">"tailwindcss/theme.css"</span> layer<span class="fu">(</span><span class="dv">theme</span><span class="fu">)</span> prefix<span class="fu">(</span><span class="dv">bc</span><span class="fu">)</span><span class="op">;</span></span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="im">@import</span> <span class="st">"tailwindcss/utilities.css"</span> source<span class="fu">(</span><span class="dv">none</span><span class="fu">)</span><span class="op">;</span></span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="im">@import</span> <span class="st">"@blockr/ui/preset.css"</span><span class="op">;</span></span>
-<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="im">@source</span> <span class="st">"./**/*.{ts,tsx}"</span><span class="op">;</span></span></code></pre></div>
+<div class="sourceCode" id="cb19"><pre class="sourceCode css"><code class="sourceCode css"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="im">@layer</span> theme<span class="op">;</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="im">@import</span> <span class="st">"tailwindcss/theme.css"</span> layer<span class="fu">(</span><span class="dv">theme</span><span class="fu">)</span> prefix<span class="fu">(</span><span class="dv">bc</span><span class="fu">)</span><span class="op">;</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="im">@import</span> <span class="st">"tailwindcss/utilities.css"</span> source<span class="fu">(</span><span class="dv">none</span><span class="fu">)</span><span class="op">;</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="im">@import</span> <span class="st">"@blockr/ui/preset.css"</span><span class="op">;</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="im">@source</span> <span class="st">"./**/*.{ts,tsx}"</span><span class="op">;</span></span></code></pre></div>
 <p>The stylesheet of the preset maps each name of Tailwind’s theme that has a theme variable onto that variable. So the package’s classes compile to reads of the theme variables. Take a count of rows in a muted pill, written with core’s prefix:</p>
 <pre class="tsx"><code>&lt;p className="bc:m-0 bc:rounded-md bc:bg-muted bc:px-2 bc:text-sm bc:text-muted-foreground"&gt;{rows} rows&lt;/p&gt;</code></pre>
 <p>For it, Tailwind writes these rules:</p>
-<div class="sourceCode" id="cb20"><pre class="sourceCode css"><code class="sourceCode css"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">.bc\:m-0</span> {</span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">margin</span><span class="ch">:</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a><span class="fu">.bc\:rounded-md</span> {</span>
-<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>  <span class="kw">border-radius</span><span class="ch">:</span> <span class="fu">calc(var(</span><span class="va">--bk-radius</span><span class="fu">)</span> <span class="op">*</span> <span class="dv">.8</span><span class="fu">)</span><span class="op">;</span></span>
-<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a><span class="fu">.bc\:bg-muted</span> {</span>
-<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>  <span class="kw">background-color</span><span class="ch">:</span> <span class="fu">var(</span><span class="va">--bk-color-muted</span><span class="fu">)</span><span class="op">;</span></span>
-<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a><span class="fu">.bc\:px-2</span> {</span>
-<span id="cb20-14"><a href="#cb20-14" aria-hidden="true" tabindex="-1"></a>  <span class="kw">padding-inline</span><span class="ch">:</span> <span class="fu">calc(var(</span><span class="va">--bk-spacing</span><span class="fu">)</span> <span class="op">*</span> <span class="dv">2</span><span class="fu">)</span><span class="op">;</span></span>
-<span id="cb20-15"><a href="#cb20-15" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb20-16"><a href="#cb20-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-17"><a href="#cb20-17" aria-hidden="true" tabindex="-1"></a><span class="fu">.bc\:text-sm</span> {</span>
-<span id="cb20-18"><a href="#cb20-18" aria-hidden="true" tabindex="-1"></a>  <span class="kw">font-size</span><span class="ch">:</span> <span class="fu">var(</span><span class="va">--bk-text-sm</span><span class="fu">)</span><span class="op">;</span></span>
-<span id="cb20-19"><a href="#cb20-19" aria-hidden="true" tabindex="-1"></a>  <span class="kw">line-height</span><span class="ch">:</span> <span class="fu">var(</span><span class="va">--tw-leading</span><span class="op">,</span> <span class="fu">calc(</span><span class="dv">1.25</span> <span class="op">/</span> <span class="dv">.875</span><span class="fu">))</span><span class="op">;</span></span>
-<span id="cb20-20"><a href="#cb20-20" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb20-21"><a href="#cb20-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-22"><a href="#cb20-22" aria-hidden="true" tabindex="-1"></a><span class="fu">.bc\:text-muted-foreground</span> {</span>
-<span id="cb20-23"><a href="#cb20-23" aria-hidden="true" tabindex="-1"></a>  <span class="kw">color</span><span class="ch">:</span> <span class="fu">var(</span><span class="va">--bk-color-muted-foreground</span><span class="fu">)</span><span class="op">;</span></span>
-<span id="cb20-24"><a href="#cb20-24" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<div class="sourceCode" id="cb21"><pre class="sourceCode css"><code class="sourceCode css"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">.bc\:m-0</span> {</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">margin</span><span class="ch">:</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="fu">.bc\:rounded-md</span> {</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>  <span class="kw">border-radius</span><span class="ch">:</span> <span class="fu">calc(var(</span><span class="va">--bk-radius</span><span class="fu">)</span> <span class="op">*</span> <span class="dv">.8</span><span class="fu">)</span><span class="op">;</span></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a><span class="fu">.bc\:bg-muted</span> {</span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>  <span class="kw">background-color</span><span class="ch">:</span> <span class="fu">var(</span><span class="va">--bk-color-muted</span><span class="fu">)</span><span class="op">;</span></span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a><span class="fu">.bc\:px-2</span> {</span>
+<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a>  <span class="kw">padding-inline</span><span class="ch">:</span> <span class="fu">calc(var(</span><span class="va">--bk-spacing</span><span class="fu">)</span> <span class="op">*</span> <span class="dv">2</span><span class="fu">)</span><span class="op">;</span></span>
+<span id="cb21-15"><a href="#cb21-15" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb21-16"><a href="#cb21-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-17"><a href="#cb21-17" aria-hidden="true" tabindex="-1"></a><span class="fu">.bc\:text-sm</span> {</span>
+<span id="cb21-18"><a href="#cb21-18" aria-hidden="true" tabindex="-1"></a>  <span class="kw">font-size</span><span class="ch">:</span> <span class="fu">var(</span><span class="va">--bk-text-sm</span><span class="fu">)</span><span class="op">;</span></span>
+<span id="cb21-19"><a href="#cb21-19" aria-hidden="true" tabindex="-1"></a>  <span class="kw">line-height</span><span class="ch">:</span> <span class="fu">var(</span><span class="va">--tw-leading</span><span class="op">,</span> <span class="fu">calc(</span><span class="dv">1.25</span> <span class="op">/</span> <span class="dv">.875</span><span class="fu">))</span><span class="op">;</span></span>
+<span id="cb21-20"><a href="#cb21-20" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb21-21"><a href="#cb21-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-22"><a href="#cb21-22" aria-hidden="true" tabindex="-1"></a><span class="fu">.bc\:text-muted-foreground</span> {</span>
+<span id="cb21-23"><a href="#cb21-23" aria-hidden="true" tabindex="-1"></a>  <span class="kw">color</span><span class="ch">:</span> <span class="fu">var(</span><span class="va">--bk-color-muted-foreground</span><span class="fu">)</span><span class="op">;</span></span>
+<span id="cb21-24"><a href="#cb21-24" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
 <p>The stylesheet of the preset does four more things:</p>
 <ul>
 <li>It drops Tailwind’s palette, but for black and white. It also drops the steps of the faces, the sizes of text, the radii and the shadows that the theme variables lack. Tailwind writes nothing for a class that it does not know, without a warning. So the check fails such a class (<a href="#the-checks">The checks</a>).</li>
@@ -1015,24 +1025,24 @@ test("submits the number as the user presses Enter, and the end as the user pick
 <li>The code names a class under <code>bk:</code>.</li>
 </ul>
 <p>A package’s build compiles its stylesheet with Tailwind’s plugin for PostCSS, as core’s and blockr.ui’s builds do. It then runs the check on the stylesheet and on the files that Tailwind scanned for classes:</p>
-<div class="sourceCode" id="cb21"><pre class="sourceCode ts"><code class="sourceCode typescript"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { readFile<span class="op">,</span> writeFile } <span class="im">from</span> <span class="st">"node:fs/promises"</span><span class="op">;</span></span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> tailwindcss <span class="im">from</span> <span class="st">"@tailwindcss/postcss"</span><span class="op">;</span></span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> <span class="op">*</span> <span class="im">as</span> esbuild <span class="im">from</span> <span class="st">"esbuild"</span><span class="op">;</span></span>
-<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> postcss <span class="im">from</span> <span class="st">"postcss"</span><span class="op">;</span></span>
-<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { preset<span class="op">,</span> themeCheck } <span class="im">from</span> <span class="st">"@blockr/ui/build"</span><span class="op">;</span></span>
-<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a><span class="cf">await</span> esbuild<span class="op">.</span><span class="fu">build</span>({ <span class="op">...</span>preset<span class="op">,</span> entryPoints<span class="op">:</span> [<span class="st">"srcts/controls.tsx"</span>]<span class="op">,</span> outdir<span class="op">:</span> <span class="st">"inst/js"</span> })<span class="op">;</span></span>
-<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> <span class="im">from</span> <span class="op">=</span> <span class="st">"srcts/index.css"</span><span class="op">;</span></span>
-<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> result <span class="op">=</span> <span class="cf">await</span> <span class="fu">postcss</span>([<span class="fu">tailwindcss</span>({ optimize<span class="op">:</span> { minify<span class="op">:</span> <span class="kw">false</span> } })])<span class="op">.</span><span class="fu">process</span>(<span class="cf">await</span> <span class="fu">readFile</span>(<span class="im">from</span><span class="op">,</span> <span class="st">"utf8"</span>)<span class="op">,</span> { <span class="im">from</span> })<span class="op">;</span></span>
-<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a><span class="cf">await</span> <span class="fu">writeFile</span>(<span class="st">"inst/js/controls.css"</span><span class="op">,</span> result<span class="op">.</span><span class="at">css</span>)<span class="op">;</span></span>
-<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a><span class="co">// Tailwind tells PostCSS of each file that it scanned for classes, as a dependency of the stylesheet.</span></span>
-<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> scanned <span class="op">=</span> result<span class="op">.</span><span class="at">messages</span><span class="op">.</span><span class="fu">flatMap</span>((message) <span class="kw">=&gt;</span></span>
-<span id="cb21-15"><a href="#cb21-15" aria-hidden="true" tabindex="-1"></a>  message<span class="op">.</span><span class="at">type</span> <span class="op">===</span> <span class="st">"dependency"</span> <span class="op">&amp;&amp;</span> <span class="kw">typeof</span> message<span class="op">.</span><span class="at">file</span> <span class="op">===</span> <span class="st">"string"</span> <span class="op">&amp;&amp;</span> <span class="op">!</span>message<span class="op">.</span><span class="at">file</span><span class="op">.</span><span class="fu">endsWith</span>(<span class="st">".css"</span>) <span class="op">?</span> [message<span class="op">.</span><span class="at">file</span>] <span class="op">:</span> []<span class="op">,</span></span>
-<span id="cb21-16"><a href="#cb21-16" aria-hidden="true" tabindex="-1"></a>)<span class="op">;</span></span>
-<span id="cb21-17"><a href="#cb21-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-18"><a href="#cb21-18" aria-hidden="true" tabindex="-1"></a><span class="cf">await</span> <span class="fu">themeCheck</span>({ stylesheets<span class="op">:</span> [<span class="st">"inst/js/controls.css"</span>]<span class="op">,</span> code<span class="op">:</span> scanned })<span class="op">;</span></span></code></pre></div>
+<div class="sourceCode" id="cb22"><pre class="sourceCode ts"><code class="sourceCode typescript"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { readFile<span class="op">,</span> writeFile } <span class="im">from</span> <span class="st">"node:fs/promises"</span><span class="op">;</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> tailwindcss <span class="im">from</span> <span class="st">"@tailwindcss/postcss"</span><span class="op">;</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> <span class="op">*</span> <span class="im">as</span> esbuild <span class="im">from</span> <span class="st">"esbuild"</span><span class="op">;</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> postcss <span class="im">from</span> <span class="st">"postcss"</span><span class="op">;</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { preset<span class="op">,</span> themeCheck } <span class="im">from</span> <span class="st">"@blockr/ui/build"</span><span class="op">;</span></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a><span class="cf">await</span> esbuild<span class="op">.</span><span class="fu">build</span>({ <span class="op">...</span>preset<span class="op">,</span> entryPoints<span class="op">:</span> [<span class="st">"srcts/controls.tsx"</span>]<span class="op">,</span> outdir<span class="op">:</span> <span class="st">"inst/js"</span> })<span class="op">;</span></span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> <span class="im">from</span> <span class="op">=</span> <span class="st">"srcts/index.css"</span><span class="op">;</span></span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> result <span class="op">=</span> <span class="cf">await</span> <span class="fu">postcss</span>([<span class="fu">tailwindcss</span>({ optimize<span class="op">:</span> { minify<span class="op">:</span> <span class="kw">false</span> } })])<span class="op">.</span><span class="fu">process</span>(<span class="cf">await</span> <span class="fu">readFile</span>(<span class="im">from</span><span class="op">,</span> <span class="st">"utf8"</span>)<span class="op">,</span> { <span class="im">from</span> })<span class="op">;</span></span>
+<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a><span class="cf">await</span> <span class="fu">writeFile</span>(<span class="st">"inst/js/controls.css"</span><span class="op">,</span> result<span class="op">.</span><span class="at">css</span>)<span class="op">;</span></span>
+<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-13"><a href="#cb22-13" aria-hidden="true" tabindex="-1"></a><span class="co">// Tailwind tells PostCSS of each file that it scanned for classes, as a dependency of the stylesheet.</span></span>
+<span id="cb22-14"><a href="#cb22-14" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> scanned <span class="op">=</span> result<span class="op">.</span><span class="at">messages</span><span class="op">.</span><span class="fu">flatMap</span>((message) <span class="kw">=&gt;</span></span>
+<span id="cb22-15"><a href="#cb22-15" aria-hidden="true" tabindex="-1"></a>  message<span class="op">.</span><span class="at">type</span> <span class="op">===</span> <span class="st">"dependency"</span> <span class="op">&amp;&amp;</span> <span class="kw">typeof</span> message<span class="op">.</span><span class="at">file</span> <span class="op">===</span> <span class="st">"string"</span> <span class="op">&amp;&amp;</span> <span class="op">!</span>message<span class="op">.</span><span class="at">file</span><span class="op">.</span><span class="fu">endsWith</span>(<span class="st">".css"</span>) <span class="op">?</span> [message<span class="op">.</span><span class="at">file</span>] <span class="op">:</span> []<span class="op">,</span></span>
+<span id="cb22-16"><a href="#cb22-16" aria-hidden="true" tabindex="-1"></a>)<span class="op">;</span></span>
+<span id="cb22-17"><a href="#cb22-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-18"><a href="#cb22-18" aria-hidden="true" tabindex="-1"></a><span class="cf">await</span> <span class="fu">themeCheck</span>({ stylesheets<span class="op">:</span> [<span class="st">"inst/js/controls.css"</span>]<span class="op">,</span> code<span class="op">:</span> scanned })<span class="op">;</span></span></code></pre></div>
 <p>For a stylesheet and a file of code that break the check, the error names each problem by its file and line:</p>
 <pre><code>The build fails themeCheck() of @blockr/ui/build:
 bad.css:1: The stylesheet reads --bk-color-blue, which the list of theme variables lacks. Read one of the variables that themeVariables in @blockr/ui/build lists.
@@ -1053,7 +1063,7 @@ srcts/bad.tsx:1: bc:shadow-2xl names a step of the shadows that the theme variab
 <p>Nothing derives the values of other jobs from the brand colour as the page draws. So a theme holds every value that the page draws, where its author sees and checks it. A package that makes themes, such as blockr.theme, may compute such values as it makes a theme.</p>
 <p>The function <code><a href="../reference/new_blockr_theme.html">new_blockr_theme()</a></code> makes the theme, from values for theme variables and the files of any fonts that the theme brings:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb23"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb24"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">theme</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/new_blockr_theme.html">new_blockr_theme</a></span><span class="op">(</span></span>
 <span>  light <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>    <span class="st">"--bk-color-primary"</span> <span class="op">=</span> <span class="st">"#be2bbb"</span>,</span>
@@ -1080,21 +1090,21 @@ srcts/bad.tsx:1: bc:shadow-2xl names a step of the shadows that the theme variab
 <p>The theme’s <code>light</code> and <code>dark</code> hold the values of each mode, each under the full name of its theme variable. Each value holds in its own mode alone. So a theme with values for light mode alone leaves dark mode to the frontend. A value is any CSS value, which R writes into the page as it is. Its <code>fonts</code> hold a face for each file of a font, with the font’s <code>family</code>, the path of its <code>file</code>, and the <code>weight</code> and the <code>style</code> of the face. The weight and the style default to <code>normal</code>, as they do for a face in CSS.</p>
 <p>The function refuses a name that <code><a href="../reference/theme_variables.html">theme_variables()</a></code> lacks, and names it:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb24"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb25"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/new_blockr_theme.html">new_blockr_theme</a></span><span class="op">(</span>light <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="st">"--bk-color-primay"</span> <span class="op">=</span> <span class="st">"#be2bbb"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Error:</span></span>
 <span><span class="co">#&gt; ! The argument `light` names "--bk-color-primay", which `theme_variables()` lacks.</span></span></code></pre></div>
 </div>
 <p>So a misspelt name, or a name that a later version of blockr.ui drops, stops the app as it starts. The function also refuses a value that holds <code>}</code> or <code>&lt;</code>, either of which would end the rule or the element that holds it.</p>
 <p>An app gives its theme to core’s <code>serve()</code>, whose argument <code>theme</code> defaults to the blockr option <code>theme</code>:</p>
-<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://bristolmyerssquibb.github.io/blockr.core/" class="external-link">blockr.core</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">serve</span><span class="op">(</span><span class="fu">new_board</span><span class="op">(</span><span class="op">)</span>, theme <span class="op">=</span> <span class="va">theme</span><span class="op">)</span></span></code></pre></div>
 <p>An app’s script may set the R option <code>blockr.theme</code> instead, as <code>options(blockr.theme = theme)</code> does. A site-wide R profile, <code>Rprofile.site</code>, can set the option too, for every app that runs on its installation of R. An app’s script overrides it. The theme is an R object, so no environment variable can give it. The function <code>serve()</code> refuses a theme that <code><a href="../reference/new_blockr_theme.html">new_blockr_theme()</a></code> did not make, such as a string. Where nothing sets it, the page draws with the frontend’s values and blockr.ui’s defaults. Each method of <code>serve()</code> takes the theme, so a block that <code>serve()</code> serves alone draws in it too.</p>
 <p>Core writes the theme’s rules into the page’s head, after the frontend’s, with the method of <code><a href="https://rdrr.io/r/base/format.html" class="external-link">format()</a></code>:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb26"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb27"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/format.html" class="external-link">format</a></span><span class="op">(</span><span class="va">theme</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; :root:root[data-bk-mode="light"] {</span></span>
 <span><span class="co">#&gt;   --bk-color-primary: #be2bbb;</span></span>

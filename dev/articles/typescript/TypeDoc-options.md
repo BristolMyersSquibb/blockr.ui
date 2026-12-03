@@ -11,7 +11,7 @@ Import them from `@blockr/ui/docs`.
 > `PluginOptions`\>
 
 Defined in:
-[srcts/docs/options.ts:117](https://github.com/BristolMyersSquibb/blockr.ui/blob/2d3e327c262544838a9426ba0e59259f0aff2fd9/srcts/docs/options.ts#L117)
+[srcts/docs/options.ts:117](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/docs/options.ts#L117)
 
 The options of TypeDoc with which a package writes its TypeScript
 reference into `vignettes/articles/typescript`, as pages that pkgdown
@@ -60,7 +60,7 @@ map that its entry does not export.
 ## ReferenceOptions
 
 Defined in:
-[srcts/docs/options.ts:72](https://github.com/BristolMyersSquibb/blockr.ui/blob/2d3e327c262544838a9426ba0e59259f0aff2fd9/srcts/docs/options.ts#L72)
+[srcts/docs/options.ts:72](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/docs/options.ts#L72)
 
 What a package gives [typedocOptions](#typedocoptions).
 
@@ -68,8 +68,8 @@ What a package gives [typedocOptions](#typedocoptions).
 
 | Property | Modifier | Type | Description | Defined in |
 |----|----|----|----|----|
-|  `reference` | `readonly` | [`Reference`](#reference) | The entries of the package, with the pages of each. | [srcts/docs/options.ts:74](https://github.com/BristolMyersSquibb/blockr.ui/blob/2d3e327c262544838a9426ba0e59259f0aff2fd9/srcts/docs/options.ts#L74) |
-|  `intentionallyNotExported?` | `readonly` | readonly `string`\[\] | The types that the exports of the entries refer to, but which no entry exports, so that the pages name them without a link. TypeDoc warns about any other such type, and about a name here that it no longer finds. | [srcts/docs/options.ts:81](https://github.com/BristolMyersSquibb/blockr.ui/blob/2d3e327c262544838a9426ba0e59259f0aff2fd9/srcts/docs/options.ts#L81) |
+|  `reference` | `readonly` | [`Reference`](#reference) | The entries of the package, with the pages of each. | [srcts/docs/options.ts:74](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/docs/options.ts#L74) |
+|  `intentionallyNotExported?` | `readonly` | readonly `string`\[\] | The types that the exports of the entries refer to, but which no entry exports, so that the pages name them without a link. TypeDoc warns about any other such type, and about a name here that it no longer finds. | [srcts/docs/options.ts:81](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/docs/options.ts#L81) |
 
 ------------------------------------------------------------------------
 
@@ -78,7 +78,7 @@ What a package gives [typedocOptions](#typedocoptions).
 > **Reference** = `Readonly`\<`Record`\<`string`, [`Entry`](#entry)\>\>
 
 Defined in:
-[srcts/docs/options.ts:69](https://github.com/BristolMyersSquibb/blockr.ui/blob/2d3e327c262544838a9426ba0e59259f0aff2fd9/srcts/docs/options.ts#L69)
+[srcts/docs/options.ts:69](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/docs/options.ts#L69)
 
 The entries of a package, by their names, in the order that the index of
 the reference lists them.
@@ -92,7 +92,7 @@ the reference lists them.
 > [`Page`](#page)\[\]\>\>; } \| { `description`: `string`; }
 
 Defined in:
-[srcts/docs/options.ts:48](https://github.com/BristolMyersSquibb/blockr.ui/blob/2d3e327c262544838a9426ba0e59259f0aff2fd9/srcts/docs/options.ts#L48)
+[srcts/docs/options.ts:48](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/docs/options.ts#L48)
 
 An entry of a package, which a module imports by the entry’s name, as
 `@blockr/ui/build`.
@@ -115,8 +115,8 @@ page for it.
 
 | Name | Type | Description | Defined in |
 |----|----|----|----|
-| `source` | `string` | The file that TypeDoc reads the entry from, as `srcts/index.ts`. | [srcts/docs/options.ts:51](https://github.com/BristolMyersSquibb/blockr.ui/blob/2d3e327c262544838a9426ba0e59259f0aff2fd9/srcts/docs/options.ts#L51) |
-| `pages` | readonly [`Page`](#page)\[\] \| `Readonly`\<`Record`\<`string`, readonly [`Page`](#page)\[\]\>\> | The pages of the entry, in the order that the index lists them. An entry with many pages gives them under the heading of each topic, which the index shows within the entry’s section, so that each list of pages stays short. | [srcts/docs/options.ts:58](https://github.com/BristolMyersSquibb/blockr.ui/blob/2d3e327c262544838a9426ba0e59259f0aff2fd9/srcts/docs/options.ts#L58) |
+| `source` | `string` | The file that TypeDoc reads the entry from, as `srcts/index.ts`. | [srcts/docs/options.ts:51](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/docs/options.ts#L51) |
+| `pages` | readonly [`Page`](#page)\[\] \| `Readonly`\<`Record`\<`string`, readonly [`Page`](#page)\[\]\>\> | The pages of the entry, in the order that the index lists them. An entry with many pages gives them under the heading of each topic, which the index shows within the entry’s section, so that each list of pages stays short. | [srcts/docs/options.ts:58](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/docs/options.ts#L58) |
 
 ------------------------------------------------------------------------
 
@@ -126,14 +126,14 @@ page for it.
 
 | Name | Type | Description | Defined in |
 |----|----|----|----|
-| `description` | `string` | What the entry offers, which introduces it in the index. | [srcts/docs/options.ts:62](https://github.com/BristolMyersSquibb/blockr.ui/blob/2d3e327c262544838a9426ba0e59259f0aff2fd9/srcts/docs/options.ts#L62) |
+| `description` | `string` | What the entry offers, which introduces it in the index. | [srcts/docs/options.ts:62](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/docs/options.ts#L62) |
 
 ------------------------------------------------------------------------
 
 ## Page
 
 Defined in:
-[srcts/docs/options.ts:13](https://github.com/BristolMyersSquibb/blockr.ui/blob/2d3e327c262544838a9426ba0e59259f0aff2fd9/srcts/docs/options.ts#L13)
+[srcts/docs/options.ts:13](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/docs/options.ts#L13)
 
 A page of the reference, which documents related declarations of one
 entry, as a page of a package’s R reference documents related functions.
@@ -142,6 +142,6 @@ entry, as a page of a package’s R reference documents related functions.
 
 | Property | Modifier | Type | Description | Defined in |
 |----|----|----|----|----|
-|  `title` | `readonly` | `string` | The title of the page, which names the page’s file as well, as `Core-API.Rmd` for the title Core API. No two pages of a reference share a title. | [srcts/docs/options.ts:19](https://github.com/BristolMyersSquibb/blockr.ui/blob/2d3e327c262544838a9426ba0e59259f0aff2fd9/srcts/docs/options.ts#L19) |
-|  `description` | `readonly` | `string` | What the page documents, which opens the page and stands beside its title in the index. | [srcts/docs/options.ts:24](https://github.com/BristolMyersSquibb/blockr.ui/blob/2d3e327c262544838a9426ba0e59259f0aff2fd9/srcts/docs/options.ts#L24) |
-|  `members` | `readonly` | readonly `string`\[\] \| `Readonly`\<`Record`\<`string`, readonly `string`\[\]\>\> | The declarations that the page documents, by the names that its entry exports them under, in the order that the page lists them. A page that groups its declarations gives them under the heading of each group, which the page shows as a section. A heading must differ from the names of the page’s declarations, since the section would otherwise take the anchor of the declaration of its name. | [srcts/docs/options.ts:33](https://github.com/BristolMyersSquibb/blockr.ui/blob/2d3e327c262544838a9426ba0e59259f0aff2fd9/srcts/docs/options.ts#L33) |
+|  `title` | `readonly` | `string` | The title of the page, which names the page’s file as well, as `Core-API.Rmd` for the title Core API. No two pages of a reference share a title. | [srcts/docs/options.ts:19](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/docs/options.ts#L19) |
+|  `description` | `readonly` | `string` | What the page documents, which opens the page and stands beside its title in the index. | [srcts/docs/options.ts:24](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/docs/options.ts#L24) |
+|  `members` | `readonly` | readonly `string`\[\] \| `Readonly`\<`Record`\<`string`, readonly `string`\[\]\>\> | The declarations that the page documents, by the names that its entry exports them under, in the order that the page lists them. A page that groups its declarations gives them under the heading of each group, which the page shows as a section. A heading must differ from the names of the page’s declarations, since the section would otherwise take the anchor of the declaration of its name. | [srcts/docs/options.ts:33](https://github.com/BristolMyersSquibb/blockr.ui/blob/1291cbc9c93db824b88f3f1a0758b9aa54b7ea0f/srcts/docs/options.ts#L33) |

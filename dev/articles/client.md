@@ -256,7 +256,7 @@ import of the module:
     packages, React Aria at other versions than blockr.ui’s, or a
     package of Lucide’s.
 
-Two more parts of `@blockr/ui/build` sit beside the preset:
+More parts of `@blockr/ui/build` sit beside the preset:
 
 - The plugin `vendorCheck` of
   [`srcts/build/vendor-check.ts`](https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/srcts/build/vendor-check.ts)
@@ -266,16 +266,31 @@ Two more parts of `@blockr/ui/build` sit beside the preset:
   [`srcts/build/preload.ts`](https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/srcts/build/preload.ts)
   lists what each file of a build imports up front, which a package
   writes into `inst/js/preload.json`.
+- The function `bundledPackages()` of
+  [`srcts/build/packages.ts`](https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/srcts/build/packages.ts)
+  gives the npm packages whose code each file of a build holds, by their
+  names and their directories. The vendor check reads the names. Beside
+  it, `inputPackage()` gives the npm package of a path.
+- The function `licenses()` of
+  [`srcts/build/licenses.ts`](https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/srcts/build/licenses.ts)
+  writes the licenses of those packages into `LICENSES` beside the
+  files, with the projects whose work a package copied into its sources.
 
 The build of blockr.ui spreads the same preset into its call of esbuild
 for `blockr-ui.js`. It adds a plugin of its own, which leaves each
-import of `srcts/vendor/index.ts` an import of the vendor file. The
-tests
+import of `srcts/vendor/index.ts` an import of the vendor file. It
+writes `inst/js/LICENSES` with `licenses()`, as a package does, and
+names Open Sans there as work that blockr.ui copied, since `srcts/fonts`
+holds its files. The tests
 [`preset.test.ts`](https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/srcts/build/preset.test.ts)
 and
 [`preload.test.ts`](https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/srcts/build/preload.test.ts)
-build modules with the preset as a package does. The design system’s
-section [Building on
+build modules with the preset as a package does. The tests
+[`packages.test.ts`](https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/srcts/build/packages.test.ts)
+and
+[`licenses.test.ts`](https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/srcts/build/licenses.test.ts)
+read the packages of such builds and write their licenses. The design
+system’s section [Building on
 blockr.ui](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/design-system.html#building-on-blockr-ui)
 shows how a package’s build uses them. The reference page [Build
 preset](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Build-preset.md)
@@ -414,6 +429,8 @@ holds their signatures.
   [`types.test.ts`](https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/srcts/build/types.test.ts),
   [`preset.test.ts`](https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/srcts/build/preset.test.ts),
   [`preload.test.ts`](https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/srcts/build/preload.test.ts),
+  [`packages.test.ts`](https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/srcts/build/packages.test.ts),
+  [`licenses.test.ts`](https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/srcts/build/licenses.test.ts),
   [`stylesheet.test.ts`](https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/srcts/build/stylesheet.test.ts)
   and
   [`theme-check.test.ts`](https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/srcts/build/theme-check.test.ts).
