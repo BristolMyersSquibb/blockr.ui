@@ -1,8 +1,11 @@
 // The vendor check, a plugin of esbuild that blockr.ui ships to packages beside the build preset,
 // as `@blockr/ui/build`.
+// It reads the npm packages of each file that a build writes with bundledPackages() of ./packages.ts.
 // The file imports no npm package, as ./preset.ts does.
 
-import type { Metafile, Plugin } from "esbuild";
+import { relative } from "node:path";
+import type { Plugin } from "esbuild";
+import { bundledPackages } from "./packages.ts";
 
 /**
  * The vendor check, a plugin of esbuild that blockr.ui ships to packages beside the build preset.
@@ -29,8 +32,16 @@ export const vendorCheck: Plugin = {
   name: "blockr.ui-vendor-check",
   setup(build) {
     build.initialOptions.metafile = true;
+    // The working directory of the build, from which the metafile gives each path.
+    // Esbuild takes the current directory where the build names none.
+    const dir = build.initialOptions.absWorkingDir ?? process.cwd();
+    // The check gives an error for each npm package whose code a file holds.
+    // The error names the file by its path from the working directory, as the build gives it.
+    // Two copies of a package in one file get one error.
     build.onEnd((result) => ({
-      errors: bundledPackages(result.metafile).map(({ name, file }) => ({ text: bundledError(name, file) })),
+      errors: [...bundledPackages(result.metafile, dir)].flatMap(([file, packages]) =>
+        [...new Set(packages.map(({ name }) => name))].map((name) => ({ text: bundledError(name, relative(dir, file)) })),
+      ),
     }));
   },
 };
@@ -44,29 +55,4 @@ function bundledError(name: string, file: string): string {
     return `The build put iconMarkup() of @blockr/ui/icons into ${file}. Bundle it into the package's vendor file instead, and import it from there.`;
   }
   return `The build put code of ${name}, from node_modules, into ${file}. Bundle ${name} into the package's vendor file instead, and import it from there.`;
-}
-
-// The npm packages whose code a build put into its files, each with the file,
-// by its path as the build gives it.
-// An input whose code the build left out, such as one that tree shaking dropped, counts for none.
-function bundledPackages(metafile: Metafile | undefined): { name: string; file: string }[] {
-  return Object.entries(metafile?.outputs ?? {}).flatMap(([file, output]) => {
-    const names = new Set(
-      Object.entries(output.inputs).flatMap(([input, { bytesInOutput }]) => {
-        const name = inputPackage(input);
-        return name === undefined || bytesInOutput === 0 ? [] : [name];
-      }),
-    );
-    return [...names].map((name) => ({ name, file }));
-  });
-}
-
-// The npm package of an input from node_modules,
-// as @preact/signals-core for node_modules/@preact/signals-core/dist/signals-core.module.js,
-// or undefined for an input from elsewhere.
-function inputPackage(input: string): string | undefined {
-  const at = input.lastIndexOf("node_modules/");
-  if (at === -1) return undefined;
-  const [first = "", second = ""] = input.slice(at + "node_modules/".length).split("/");
-  return first.startsWith("@") ? `${first}/${second}` : first;
 }

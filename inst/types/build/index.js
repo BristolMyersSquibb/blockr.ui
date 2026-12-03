@@ -1,6 +1,102 @@
+// srcts/build/licenses.ts
+import { existsSync } from "node:fs";
+import { readdir, readFile, writeFile } from "node:fs/promises";
+import { join, relative } from "node:path";
+async function licenses(out, bundled, options = {}) {
+  const { kept, copied = [] } = options;
+  const holders = /* @__PURE__ */ new Map();
+  for (const [file2, packages] of bundled) {
+    for (const { dir } of packages) {
+      const files = holders.get(dir) ?? /* @__PURE__ */ new Set();
+      holders.set(dir, files.add(relative(out, file2)));
+    }
+  }
+  const works = copied.filter(({ files }) => files.length > 0);
+  if (holders.size === 0 && works.length === 0) return void 0;
+  const lines = await Promise.all([
+    ...[...holders].map(([dir, files]) => packageLines(dir, listing([...files].sort()), kept)),
+    ...works.map((work) => copiedLines(work, listing(work.files.map((file2) => relative(out, file2)).sort())))
+  ]);
+  const byLicense = /* @__PURE__ */ new Map();
+  for (const { line, text } of lines.flat().sort((a, b) => a.line < b.line ? -1 : 1)) {
+    byLicense.set(text, [...byLicense.get(text) ?? [], line]);
+  }
+  const file = join(out, "LICENSES");
+  await writeFile(
+    file,
+    [...byLicense].map(([text, shared]) => `${shared.join("\n")}
+
+${text}
+`).join(`
+${"-".repeat(78)}
+
+`)
+  );
+  return file;
+}
+async function packageLines(dir, held, kept) {
+  const manifest = JSON.parse(await readFile(join(dir, "package.json"), "utf8"));
+  const own = await licenseTexts(dir);
+  const texts = own.length > 0 || kept === void 0 ? own : await licenseTexts(join(kept, manifest.name));
+  if (texts.length === 0) {
+    const searched = kept === void 0 ? "its directory in node_modules holds no license file" : `neither its directory in node_modules nor ${join(kept, manifest.name)} holds a license file`;
+    throw new Error(`The code of ${manifest.name} in ${held} comes with no license: ${searched}.`);
+  }
+  const author = authorName(manifest);
+  const line = `${manifest.name} ${manifest.version}${author === void 0 ? "" : `, by ${author}`}, in ${held}`;
+  return [{ line, text: texts.join("\n\n") }];
+}
+async function copiedLines({ projects, license }, held) {
+  if (!existsSync(license)) {
+    throw new Error(`The work of other projects in ${held} comes with no license: ${license} does not exist.`);
+  }
+  const text = (await readFile(license, "utf8")).replace(/\r\n/g, "\n").trimEnd();
+  return projects.map((project) => ({ line: `${project}, in ${held}`, text }));
+}
+async function licenseTexts(dir) {
+  if (!existsSync(dir)) return [];
+  const files = (await readdir(dir)).filter((file) => /^(licen[cs]e|copying)/i.test(file)).sort();
+  return Promise.all(files.map(async (file) => (await readFile(join(dir, file), "utf8")).replace(/\r\n/g, "\n").trimEnd()));
+}
+function authorName(manifest) {
+  const name = typeof manifest.author === "string" ? manifest.author.replace(/\s*[<(].*$/, "") : manifest.author?.name;
+  return name === void 0 || name === "" ? void 0 : name;
+}
+function listing(items) {
+  if (items.length <= 1) return items.join("");
+  return `${items.slice(0, -1).join(", ")} and ${items.at(-1) ?? ""}`;
+}
+
+// srcts/build/packages.ts
+import { resolve } from "node:path";
+function bundledPackages(metafile, dir) {
+  const bundled = /* @__PURE__ */ new Map();
+  for (const [output, { inputs }] of Object.entries(metafile?.outputs ?? {})) {
+    const packages = /* @__PURE__ */ new Map();
+    for (const [input, { bytesInOutput }] of Object.entries(inputs)) {
+      if (bytesInOutput === 0) continue;
+      const path = resolve(dir, input.replace(/^\(disabled\):/, ""));
+      const name = inputPackage(path);
+      if (name === void 0) continue;
+      const at = path.lastIndexOf("node_modules/") + "node_modules/".length;
+      const pkg = path.slice(0, at + name.length);
+      packages.set(pkg, { name, dir: pkg });
+    }
+    if (packages.size > 0) bundled.set(resolve(dir, output), [...packages.values()]);
+  }
+  return bundled;
+}
+function inputPackage(path) {
+  const at = path.lastIndexOf("node_modules/");
+  if (at === -1) return void 0;
+  const [first = "", second = ""] = path.slice(at + "node_modules/".length).split("/");
+  if (first === "" || first.startsWith(".")) return void 0;
+  return first.startsWith("@") ? `${first}/${second}` : first;
+}
+
 // srcts/build/preset.ts
-import { existsSync, readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { existsSync as existsSync2, readFileSync } from "node:fs";
+import { dirname, join as join2 } from "node:path";
 
 // srcts/import-map/index.ts
 var REACT_ENTRIES = ["react", "react/jsx-runtime", "react-dom", "react-dom/client"];
@@ -51,8 +147,8 @@ export { default } from ${name};
 }
 function installedVersion(name, dir) {
   for (let at = dir; ; at = dirname(at)) {
-    const manifest = join(at, "node_modules", name, "package.json");
-    if (existsSync(manifest)) return JSON.parse(readFileSync(manifest, "utf8")).version;
+    const manifest = join2(at, "node_modules", name, "package.json");
+    if (existsSync2(manifest)) return JSON.parse(readFileSync(manifest, "utf8")).version;
     if (dirname(at) === at) return void 0;
   }
 }
@@ -148,14 +244,14 @@ var preset = {
 };
 
 // srcts/build/preload.ts
-import { dirname as dirname2, relative } from "node:path/posix";
+import { dirname as dirname2, relative as relative2 } from "node:path/posix";
 function staticImports(metafiles) {
   const files = [];
   for (const metafile of metafiles) {
     for (const [path, output] of Object.entries(metafile?.outputs ?? {})) {
       const imports2 = output.imports.flatMap((entry) => {
         if (entry.kind !== "import-statement" && entry.kind !== "import-rule") return [];
-        return [entry.external === true ? entry.path : `./${relative(dirname2(path), entry.path)}`];
+        return [entry.external === true ? entry.path : `./${relative2(dirname2(path), entry.path)}`];
       });
       if (imports2.length > 0) files.push([path.slice(path.lastIndexOf("/") + 1), [...new Set(imports2)]]);
     }
@@ -164,7 +260,7 @@ function staticImports(metafiles) {
 }
 
 // srcts/build/theme-check.ts
-import { readFile } from "node:fs/promises";
+import { readFile as readFile2 } from "node:fs/promises";
 
 // srcts/build/theme-variables.ts
 var themeVariables = {
@@ -340,18 +436,22 @@ function themeError(problems) {
 ${lines.join("\n")}`);
 }
 async function themeCheck(files) {
-  const read = (paths = []) => Promise.all(paths.map(async (name) => ({ name, text: await readFile(name, "utf8") })));
+  const read = (paths = []) => Promise.all(paths.map(async (name) => ({ name, text: await readFile2(name, "utf8") })));
   const problems = themeProblems(await read(files.stylesheets), await read(files.code), false);
   if (problems.length > 0) throw themeError(problems);
 }
 
 // srcts/build/vendor-check.ts
+import { relative as relative3 } from "node:path";
 var vendorCheck = {
   name: "blockr.ui-vendor-check",
   setup(build) {
     build.initialOptions.metafile = true;
+    const dir = build.initialOptions.absWorkingDir ?? process.cwd();
     build.onEnd((result) => ({
-      errors: bundledPackages(result.metafile).map(({ name, file }) => ({ text: bundledError(name, file) }))
+      errors: [...bundledPackages(result.metafile, dir)].flatMap(
+        ([file, packages]) => [...new Set(packages.map(({ name }) => name))].map((name) => ({ text: bundledError(name, relative3(dir, file)) }))
+      )
     }));
   }
 };
@@ -364,24 +464,10 @@ function bundledError(name, file) {
   }
   return `The build put code of ${name}, from node_modules, into ${file}. Bundle ${name} into the package's vendor file instead, and import it from there.`;
 }
-function bundledPackages(metafile) {
-  return Object.entries(metafile?.outputs ?? {}).flatMap(([file, output]) => {
-    const names = new Set(
-      Object.entries(output.inputs).flatMap(([input, { bytesInOutput }]) => {
-        const name = inputPackage(input);
-        return name === void 0 || bytesInOutput === 0 ? [] : [name];
-      })
-    );
-    return [...names].map((name) => ({ name, file }));
-  });
-}
-function inputPackage(input) {
-  const at = input.lastIndexOf("node_modules/");
-  if (at === -1) return void 0;
-  const [first = "", second = ""] = input.slice(at + "node_modules/".length).split("/");
-  return first.startsWith("@") ? `${first}/${second}` : first;
-}
 export {
+  bundledPackages,
+  inputPackage,
+  licenses,
   preset,
   staticImports,
   themeCheck,

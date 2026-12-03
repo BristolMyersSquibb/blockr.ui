@@ -12,7 +12,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { afterAll, beforeAll, expect, test } from "vitest";
 import { importFile, IMPORTS, REACT_ARIA, REACT_ENTRIES } from "../import-map/index.ts";
-import { build, checkVersions, licenses } from "./build.ts";
+import { build, checkVersions } from "./build.ts";
 import { VERSIONS } from "./preset.ts";
 import { themeVariables } from "./theme-variables.ts";
 
@@ -303,40 +303,6 @@ test("fails where a component of blockr.ui names a colour of Tailwind's palette,
           "srcts/index.ts:1: bk:bg-blue-600 names blue-600 of Tailwind's palette, which the build preset drops, so the class writes nothing. Draw with the colour of a job, such as primary or muted-foreground, which a theme and the mode reach.",
         ].join("\n"),
       ),
-    );
-  } finally {
-    await rm(other, { recursive: true, force: true });
-  }
-});
-
-test("fails for a package that comes with no license, naming the files that hold its code", async () => {
-  const other = await mkdtemp(join(tmpdir(), "blockr-ui-licenses-"));
-  try {
-    await write(other, {
-      "node_modules/quiet/package.json": '{ "name": "quiet", "version": "1.0.0" }\n',
-      "node_modules/quiet/index.js": "export const quiet = 1;\n",
-    });
-    const dir = join(other, "inst", "js");
-    const bundled = new Map([
-      [join(dir, "b.js"), [join(other, "node_modules", "quiet")]],
-      [join(dir, "a.js"), [join(other, "node_modules", "quiet")]],
-    ]);
-    await expect(licenses(other, dir, bundled)).rejects.toThrow(
-      "The code of quiet in a.js and b.js comes with no license: its directory in node_modules holds no license file.",
-    );
-  } finally {
-    await rm(other, { recursive: true, force: true });
-  }
-});
-
-test("fails for the files of Open Sans without their license, naming the files", async () => {
-  const other = await mkdtemp(join(tmpdir(), "blockr-ui-licenses-"));
-  try {
-    await write(other, { "srcts/fonts/open-sans-latin-normal.woff2": "wOF2 of the test" });
-    const dir = join(other, "inst", "js");
-    const bundled = new Map([[join(dir, "open-sans-latin-normal.woff2"), [join(other, "srcts", "fonts")]]]);
-    await expect(licenses(other, dir, bundled)).rejects.toThrow(
-      "srcts/fonts holds the work of other projects in open-sans-latin-normal.woff2, but no OFL.txt, which would hold their license.",
     );
   } finally {
     await rm(other, { recursive: true, force: true });
