@@ -10,6 +10,15 @@ title: ${JSON.stringify(context.partials.pageTitle())}
   renderer.on(MarkdownPageEvent.BEGIN, (page) => {
     page.filename = page.filename.replace(/\.md$/, ".Rmd");
   });
+  renderer.on(MarkdownPageEvent.END, (page) => {
+    page.contents = encodeBrackets(page.contents);
+  });
+}
+function encodeBrackets(markdown) {
+  return markdown.replace(
+    /(`+)[\s\S]*?\1|\\([\s\S])/g,
+    (match, _backticks, escaped) => escaped === "[" ? "&#91;" : escaped === "]" ? "&#93;" : match
+  );
 }
 
 // srcts/docs/pages.ts
