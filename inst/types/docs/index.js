@@ -22,6 +22,7 @@ function encodeBrackets(markdown) {
 }
 
 // srcts/docs/pages.ts
+import { basename, dirname } from "node:path";
 import {
   Comment,
   Converter,
@@ -36,7 +37,8 @@ import { MarkdownTheme, ModuleRouter } from "typedoc-plugin-markdown";
 // srcts/docs/links.ts
 import { ReflectionKind } from "typedoc";
 var FOREIGN = /\b[A-Z][\w.-]*'s\s+$/;
-function linkNames(project, exported, entries, sections, external) {
+function linkNames(project, exported, entries, introduced, external) {
+  const pages = new Set(project.children);
   const within = (owner, target) => {
     for (let reflection = owner; reflection; reflection = reflection.parent) {
       if (reflection === target) return true;
@@ -52,7 +54,7 @@ function linkNames(project, exported, entries, sections, external) {
   };
   const documented = (owner) => {
     for (let reflection = owner; reflection; reflection = reflection.parent) {
-      if (reflection.parent && entries.has(reflection.parent)) return reflection;
+      if (reflection.parent && pages.has(reflection.parent)) return reflection;
     }
     return void 0;
   };
@@ -107,19 +109,19 @@ function linkNames(project, exported, entries, sections, external) {
     owner.comment.summary = link(owner.comment.summary, owner, entry);
     for (const tag of owner.comment.blockTags) tag.content = link(tag.content, owner, entry);
   }
-  for (const section of sections) {
+  for (const section of introduced) {
     if (section.description) section.description = link(section.description, void 0, section.title);
   }
 }
 
 // srcts/docs/pages.ts
 var REFERENCE = "reference";
-function referencePages(reference) {
+function referencePages(reference, modules) {
   return function layOutReference(app) {
     app.converter.on(
       Converter.EVENT_RESOLVE_END,
       (context) => {
-        layOut(app, context.project, reference);
+        layOut(app, context.project, reference, modules);
       },
       // After TypeDoc's own steps, the last of which resolves the links.
       -400
@@ -129,53 +131,54 @@ function referencePages(reference) {
     app.internationalization.addTranslations("en", { kind_module: "Page" });
   };
 }
-function layOut(app, project, reference) {
+var moduleOf = /* @__PURE__ */ new WeakMap();
+function layOut(app, project, reference, modules) {
   const warn = (message) => {
     app.logger.warn(message);
   };
   nameProps(project);
   const named = Object.entries(reference).flatMap(([name, entry]) => "source" in entry ? [name] : []);
+  const resolved = app.options.getValue("entryPoints");
   const read = /* @__PURE__ */ new Map();
-  const modules = (project.children ?? []).filter((child) => child.kindOf(ReflectionKind2.Module));
-  const gone = [];
-  if (named.length === 1 && modules.length === 0) {
-    read.set(named[0] ?? "", { declarations: project.children ?? [], comment: project.comment });
-    delete project.comment;
-  } else {
-    const resolved = app.options.getValue("entryPoints");
-    for (const module of modules) {
-      const name = named[resolved.indexOf(module.sources?.[0]?.fullFileName ?? "")];
-      if (name === void 0) {
-        warn(`The reference names no entry for the entry point ${module.name}.`);
-        gone.push(module);
-        continue;
-      }
-      read.set(name, { declarations: module.children ?? [], comment: module.comment });
-      gone.push(module);
+  const found = /* @__PURE__ */ new Map();
+  const gone = (project.children ?? []).filter((child) => child.kindOf(ReflectionKind2.Module));
+  for (const reflection of gone) {
+    const file = reflection.sources?.[0]?.fullFileName ?? "";
+    const name = named[resolved.indexOf(file)];
+    const contents = { declarations: reflection.children ?? [], comment: reflection.comment };
+    if (name !== void 0) {
+      read.set(name, contents);
+    } else if (modules !== void 0) {
+      found.set(basename(dirname(file)), contents);
+    } else {
+      warn(`The reference names no entry for the entry point ${reflection.name}.`);
     }
   }
   const pages = [];
   const entries = /* @__PURE__ */ new Map();
   const exported = /* @__PURE__ */ new Map();
   const titles = /* @__PURE__ */ new Set();
+  const titled = (title) => {
+    if (titles.has(title)) warn(`Two pages of the reference are titled ${title}.`);
+    titles.add(title);
+  };
   const sections = Object.entries(reference).map(([name, entry]) => {
     const section = new ReflectionGroup(name, project);
     if (!("source" in entry)) {
       section.description = displayParts(entry.description);
       return section;
     }
-    const module = read.get(name);
-    if (module === void 0) {
+    const contents = read.get(name);
+    if (contents === void 0) {
       warn(`The reference names ${entry.source} as the source of ${name}, but TypeDoc read no entry point from there.`);
       return section;
     }
-    section.description = module.comment?.summary;
-    const declarations = new Map(module.declarations.map((child) => [child.name, child]));
+    section.description = contents.comment?.summary;
+    const declarations = new Map(contents.declarations.map((child) => [child.name, child]));
     exported.set(name, declarations);
     const placed = /* @__PURE__ */ new Set();
     const write = (page) => {
-      if (titles.has(page.title)) warn(`Two pages of the reference are titled ${page.title}.`);
-      titles.add(page.title);
+      titled(page.title);
       const reflection = pageOf(project, page, name, declarations, placed, warn);
       entries.set(reflection, name);
       section.children.push(reflection);
@@ -198,7 +201,29 @@ function layOut(app, project, reference) {
     }
     return section;
   });
-  for (const module of gone) project.removeReflection(module);
+  const held = /* @__PURE__ */ new Set();
+  const moduleSections = [];
+  const modulePages = (modules ?? []).map((page) => {
+    titled(page.title);
+    const reflection = modulesPageOf(project, page, found, held, warn);
+    moduleSections.push(...reflection.categories ?? []);
+    pages.push(reflection);
+    return reflection;
+  });
+  for (const [name, contents] of found) {
+    if (!held.has(name)) {
+      warn(`No page of the reference holds the module ${name}.`);
+      continue;
+    }
+    exported.set(name, new Map(contents.declarations.map((child) => [child.name, child])));
+    for (const child of contents.declarations) entries.set(child, name);
+  }
+  if (modulePages.length > 0) {
+    const section = new ReflectionGroup("Modules", project);
+    section.children = modulePages;
+    sections.push(section);
+  }
+  for (const reflection of gone) project.removeReflection(reflection);
   project.children = pages;
   project.childrenIncludingDocuments = pages;
   delete project.categories;
@@ -206,47 +231,70 @@ function layOut(app, project, reference) {
   const external = new Map(
     Object.values(app.options.getValue("externalSymbolLinkMappings")).flatMap((names) => Object.entries(names)).filter(([name]) => name !== "*")
   );
-  linkNames(project, exported, entries, sections, external);
+  linkNames(project, exported, entries, [...sections, ...moduleSections], external);
 }
 function pageOf(project, page, entry, declarations, placed, warn) {
-  const reflection = new DeclarationReflection(page.title, ReflectionKind2.Module, project);
-  project.registerReflection(reflection, void 0, void 0);
-  const place = (name) => {
+  const named = (names) => names.flatMap((name) => {
     const member = declarations.get(name);
     if (member === void 0) {
       warn(`The page ${page.title} of the reference names ${name}, which ${entry} does not export.`);
       return [];
     }
-    member.parent = reflection;
-    reflection.addChild(member);
     placed.add(member);
     return [member];
-  };
+  });
   const { members } = page;
-  if (isList(members)) {
-    for (const name of members) place(name);
-  } else {
-    reflection.categories = Object.entries(members).map(([heading, names]) => {
-      const category = new ReflectionCategory(heading);
-      category.children = names.flatMap(place);
-      return category;
-    });
-    const anchors = new Set(reflection.children?.map((child) => child.name.toLowerCase()));
-    for (const heading of Object.keys(members)) {
-      if (anchors.has(heading.toLowerCase().replace(/\s+/g, "-"))) {
-        warn(`The section ${heading} of the page ${page.title} takes the anchor of a declaration of the same name; give the section another heading.`);
-      }
-    }
-  }
   const count = isList(members) ? members.length : Object.values(members).flat().length;
-  reflection.comment = new Comment([
+  const description = [
     ...displayParts(page.description),
     { kind: "text", text: `
 
 Import ${count === 1 ? "it" : "them"} from ` },
     { kind: "code", text: `\`${entry}\`` },
     { kind: "text", text: "." }
-  ]);
+  ];
+  if (isList(members)) return newPage(project, page.title, description, { members: named(members) });
+  const sections = Object.entries(members).map(([heading, names]) => ({ heading, members: named(names) }));
+  const anchors = new Set(sections.flatMap((section) => section.members.map((member) => member.name.toLowerCase())));
+  for (const { heading } of sections) {
+    if (anchors.has(heading.toLowerCase().replace(/\s+/g, "-"))) {
+      warn(`The section ${heading} of the page ${page.title} takes the anchor of a declaration of the same name; give the section another heading.`);
+    }
+  }
+  return newPage(project, page.title, description, { sections });
+}
+function modulesPageOf(project, page, found, held, warn) {
+  const sections = page.modules.flatMap((name) => {
+    const contents = found.get(name);
+    if (contents === void 0) {
+      warn(`The page ${page.title} of the reference names the module ${name}, which TypeDoc did not find in srcts/modules.`);
+      return [];
+    }
+    held.add(name);
+    for (const member of contents.declarations) moduleOf.set(member, name);
+    return [{ heading: name, description: contents.comment?.summary, members: contents.declarations }];
+  });
+  return newPage(project, page.title, displayParts(page.description), { sections });
+}
+function newPage(project, title, description, contents) {
+  const reflection = new DeclarationReflection(title, ReflectionKind2.Module, project);
+  project.registerReflection(reflection, void 0, void 0);
+  const place = (member) => {
+    member.parent = reflection;
+    reflection.addChild(member);
+    return member;
+  };
+  if ("sections" in contents) {
+    reflection.categories = contents.sections.map((section) => {
+      const category = new ReflectionCategory(section.heading);
+      category.description = section.description;
+      category.children = section.members.map(place);
+      return category;
+    });
+  } else {
+    for (const member of contents.members) place(member);
+  }
+  reflection.comment = new Comment(description);
   return reflection;
 }
 function displayParts(text) {
@@ -267,7 +315,18 @@ function nameProps(project) {
 var ReferenceRouter = class extends ModuleRouter {
   buildAnchors(target, pageTarget) {
     if (pageTarget instanceof Reflection && !this.hasOwnDocument(pageTarget)) return;
-    super.buildAnchors(target, pageTarget);
+    const module = target instanceof Reflection ? moduleOf.get(target) : void 0;
+    if (!(target instanceof Reflection) || module === void 0) {
+      super.buildAnchors(target, pageTarget);
+      return;
+    }
+    const name = target.name;
+    target.name = `${module}-${name}`;
+    try {
+      super.buildAnchors(target, pageTarget);
+    } finally {
+      target.name = name;
+    }
   }
 };
 var ReferenceTheme = class extends MarkdownTheme {
@@ -281,9 +340,17 @@ var ReferenceTheme = class extends MarkdownTheme {
 
 // srcts/docs/options.ts
 function typedocOptions(options) {
-  const { reference, intentionallyNotExported = [] } = options;
+  const { reference, modules, intentionallyNotExported = [] } = options;
   return {
-    entryPoints: Object.values(reference).flatMap((entry) => "source" in entry ? [entry.source] : []),
+    // The sources of the entries, in the order of the reference, and then the
+    // sources of the modules, which TypeDoc finds through a glob.
+    entryPoints: [
+      ...Object.values(reference).flatMap((entry) => "source" in entry ? [entry.source] : []),
+      ...modules === void 0 ? [] : ["srcts/modules/*/index.{ts,tsx}"]
+    ],
+    // TypeDoc reads each entry point into a module of its own, even the only
+    // one, as of a package with one module and no entry.
+    alwaysCreateEntryPointModule: true,
     // The solution file of a package, which references the projects of its
     // client and of its build.
     // TypeDoc compiles each project that it references, and takes each entry
@@ -294,7 +361,7 @@ function typedocOptions(options) {
     // The pages name the file of each declaration by its path in the package,
     // as srcts/index.ts, rather than from the directory that its sources share.
     displayBasePath: ".",
-    plugin: ["typedoc-plugin-markdown", referencePages(reference), pkgdownArticles],
+    plugin: ["typedoc-plugin-markdown", referencePages(reference, modules), pkgdownArticles],
     // The theme and the router that referencePages defines, and the order of
     // the source for the members of each declaration.
     theme: REFERENCE,

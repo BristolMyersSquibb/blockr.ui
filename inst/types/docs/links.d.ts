@@ -1,2 +1,2 @@
-import type { DeclarationReflection, ProjectReflection, Reflection, ReflectionGroup } from "typedoc";
-export declare function linkNames(project: ProjectReflection, exported: ReadonlyMap<string, ReadonlyMap<string, DeclarationReflection>>, entries: ReadonlyMap<Reflection, string>, sections: readonly ReflectionGroup[], external: ReadonlyMap<string, string>): void;
+import type { DeclarationReflection, ProjectReflection, Reflection, ReflectionCategory, ReflectionGroup } from "typedoc";
+export declare function linkNames(project: ProjectReflection, exported: ReadonlyMap<string, ReadonlyMap<string, DeclarationReflection>>, entries: ReadonlyMap<Reflection, string>, introduced: readonly (ReflectionGroup | ReflectionCategory)[], external: ReadonlyMap<string, string>): void;

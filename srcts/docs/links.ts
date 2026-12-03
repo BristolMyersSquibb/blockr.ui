@@ -1,7 +1,14 @@
 // Links the names of declarations in the comments of the reference.
 
 import { ReflectionKind } from "typedoc";
-import type { CommentDisplayPart, DeclarationReflection, ProjectReflection, Reflection, ReflectionGroup } from "typedoc";
+import type {
+  CommentDisplayPart,
+  DeclarationReflection,
+  ProjectReflection,
+  Reflection,
+  ReflectionCategory,
+  ReflectionGroup,
+} from "typedoc";
 
 // The end of a text that names another package's declaration next: the
 // possessive of a name in capitals, as "React Aria's " or "Lucide's ".
@@ -18,10 +25,11 @@ const FOREIGN = /\b[A-Z][\w.-]*'s\s+$/;
 // A name in code looks first among the members of the declaration that the
 // comment documents, as `type()` in the comment of Bound names Bound.type(),
 // and `bound` in the comment of ComboBoxProps names its prop `bound`.
-// It looks next among the declarations of the comment's own entry, and then
-// among those of the other entries, where one of them exports the name.
+// It looks next among the declarations of the comment's own entry or module,
+// and then among those of the other entries and modules, where one of them
+// exports the name.
 // So where two entries export a name, a comment links the declaration of its
-// own entry.
+// own entry, as the comment of a module links the module's own `api`.
 // A name in lower case of another entry, as `type()` of `@blockr/ui/stubs`,
 // may name a member or a variable of the comment's own, so it links only with
 // a member, as `preset.plugins`.
@@ -36,17 +44,22 @@ const FOREIGN = /\b[A-Z][\w.-]*'s\s+$/;
 // A name after the possessive of another package, as React Aria's ComboBox,
 // names that package's declaration, and links only such a page.
 //
-// The map `exported` gives the declarations of each entry by their names, and
-// the map `entries` gives the entry of each page.
-// The sections of the index, one for each entry, are introduced by the comment
-// of their entry, which links in the same way.
+// The map `exported` gives the declarations of each entry and of each module
+// by their names.
+// The map `entries` gives the entry of each page of an entry, and the module of
+// each declaration that a page of modules holds.
+// Each section in `introduced` opens with the comment of the entry or the
+// module that its title names, which links in the same way.
+// These are the sections of the index, one for each entry, and those of the
+// pages of modules, one for each module.
 export function linkNames(
   project: ProjectReflection,
   exported: ReadonlyMap<string, ReadonlyMap<string, DeclarationReflection>>,
   entries: ReadonlyMap<Reflection, string>,
-  sections: readonly ReflectionGroup[],
+  introduced: readonly (ReflectionGroup | ReflectionCategory)[],
   external: ReadonlyMap<string, string>,
 ): void {
+  const pages = new Set<Reflection>(project.children);
   const within = (owner: Reflection | undefined, target: Reflection): boolean => {
     for (let reflection = owner; reflection; reflection = reflection.parent) {
       if (reflection === target) return true;
@@ -63,7 +76,7 @@ export function linkNames(
   // The declaration of a page that holds `owner`, or is `owner`.
   const documented = (owner: Reflection | undefined): Reflection | undefined => {
     for (let reflection = owner; reflection; reflection = reflection.parent) {
-      if (reflection.parent && entries.has(reflection.parent)) return reflection;
+      if (reflection.parent && pages.has(reflection.parent)) return reflection;
     }
     return undefined;
   };
@@ -121,7 +134,7 @@ export function linkNames(
     owner.comment.summary = link(owner.comment.summary, owner, entry);
     for (const tag of owner.comment.blockTags) tag.content = link(tag.content, owner, entry);
   }
-  for (const section of sections) {
+  for (const section of introduced) {
     if (section.description) section.description = link(section.description, undefined, section.title);
   }
 }
