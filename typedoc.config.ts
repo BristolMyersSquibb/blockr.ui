@@ -151,7 +151,7 @@ const reference: Reference = {
           title: "Trees",
           description: "The tree, and the navigation tree, which lists the places that a user goes to.",
           members: {
-            Trees: ["Tree", "TreeItem", "TreeItemProps"],
+            Trees: ["Tree", "TreeItem", "TreeItemProps", "TreeItemContent"],
             "Navigation trees": [
               "NavigationTree",
               "NavigationTreeProps",

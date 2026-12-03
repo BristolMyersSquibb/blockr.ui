@@ -55,6 +55,17 @@
   as React Aria has it.
   The package exports the props of the trigger, `TooltipTriggerProps`.
 
+* The package exports `TreeItemContent`, so that the row of a `TreeItem` can
+  hold a field and buttons (#159).
+  It wraps React Aria's `TreeItemContent`.
+  It starts the row with what a `TreeItem` with a `title` draws before its
+  title, and then shows its children.
+  A `TreeItem` without a `title` takes React Aria's `textValue`, and holds its
+  `TreeItemContent` and the items below it, as React Aria's `TreeItem` does.
+  A `TreeItem` with a `title` stays as it was.
+  A field in such a row keeps its keys only where the tree's
+  `keyboardNavigationBehavior` is "tab".
+
 * An input takes the value that it shows and submits through its prop `bound`,
   of the interface `Bound`, which `@blockr/ui` exports with the type `Json`
   (#114).

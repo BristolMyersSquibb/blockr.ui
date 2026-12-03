@@ -1,5 +1,6 @@
 // The tree of blockr.ui, React Aria's, drawn with the theme variables, after
-// the Tree of React Aria's Tailwind starter kit: the tree and its items.
+// the Tree of React Aria's Tailwind starter kit: the tree, its items and the
+// content of their rows.
 // The starter kit's GridList and Table draw the button that drags an item,
 // while its Tree does not.
 
@@ -9,9 +10,9 @@ import {
   composeRenderProps,
   Tree as AriaTree,
   TreeItem as AriaTreeItem,
-  TreeItemContent,
+  TreeItemContent as AriaTreeItemContent,
 } from "react-aria-components";
-import type { TreeItemProps as AriaTreeItemProps, TreeProps } from "react-aria-components";
+import type { TreeItemContentProps, TreeItemProps as AriaTreeItemProps, TreeProps } from "react-aria-components";
 import { DragButton } from "../dnd/index.ts";
 import { Icon } from "../icon/index.ts";
 import { Checkbox } from "../inputs/index.ts";
@@ -36,53 +37,112 @@ export function Tree<T extends object>(props: TreeProps<T>): ReactElement {
   return <AriaTree {...props} className={composeRenderProps(props.className, (given) => `${TREE} ${given ?? ""}`)} />;
 }
 
-/** The props of `TreeItem`: those of React Aria's TreeItem, and the one below. */
-export interface TreeItemProps extends Partial<AriaTreeItemProps> {
-  /**
-   * The text that the item shows, after the starter kit's prop of that name.
-   * It is the item's `textValue` as well, unless the item is given another.
-   */
-  readonly title: string;
-}
+/**
+ * The props of `TreeItem`, in one of two forms.
+ * An item with a `title` takes the props of React Aria's TreeItem, but none of
+ * them is required.
+ * Its `title` is the text that the item shows, after the starter kit's prop of
+ * that name.
+ * The title is the item's `textValue` as well, unless the item is given
+ * another.
+ * An item without a `title` takes the props of React Aria's TreeItem, which
+ * require its `textValue` and its children.
+ */
+export type TreeItemProps =
+  | (AriaTreeItemProps & {
+      /** No title, since the item's `TreeItemContent` shows what its row holds. */
+      readonly title?: undefined;
+    })
+  | (Partial<AriaTreeItemProps> & {
+      /**
+       * The text that the item shows, after the starter kit's prop of that
+       * name.
+       * It is the item's `textValue` as well, unless the item is given another.
+       */
+      readonly title: string;
+    });
 
 /**
- * An item of a `Tree`: React Aria's TreeItem, which shows its `title`.
- * An item holds the items below it as its children.
- * It shows them while it is expanded, each indented by its level.
- * An item with items below it starts with a button that expands it and
- * collapses it again, as the right and left arrow keys do.
+ * An item of a `Tree`: React Aria's TreeItem.
+ * An item with a `title` shows its title, and holds the items below it as its
+ * children.
+ * An item without a `title` holds its `TreeItemContent` and the items below it
+ * as its children, as React Aria's TreeItem does.
+ * Its `TreeItemContent` shows what its row holds, such as a field and buttons.
+ * Its `textValue` is the name that a screen reader reads for its row, and the
+ * text by which the user finds it by typing.
+ * The two kinds of item draw the same row, since an item with a `title` shows
+ * its title through a `TreeItemContent` of its own.
+ * An item shows the items below it while it is expanded, each indented by its
+ * level.
  * The item under the pointer shows on the fill of a hover, and an item that
  * the user selects in a tint of the brand colour.
  */
-export function TreeItem({ title, children, ...props }: TreeItemProps): ReactElement {
+export function TreeItem(props: TreeItemProps): ReactElement {
+  const className = composeRenderProps(props.className, (given) => `${ITEM} ${given ?? ""}`);
+  if (props.title === undefined) return <AriaTreeItem {...props} className={className} />;
+  const { title, children, ...rest } = props;
   return (
-    <AriaTreeItem textValue={title} {...props} className={composeRenderProps(props.className, (given) => `${ITEM} ${given ?? ""}`)}>
+    <AriaTreeItem textValue={title} {...rest} className={className}>
       <TreeItemContent>
-        {({ selectionMode, selectionBehavior, hasChildItems, isExpanded, allowsDragging }) => (
-          <div className="bk:flex bk:min-w-0 bk:flex-1 bk:items-center bk:gap-1">
-            {allowsDragging && <DragButton />}
-            {selectionMode !== "none" && selectionBehavior === "toggle" && <Checkbox slot="selection" />}
-            <div className={INDENT} />
-            {hasChildItems ? (
-              <Button slot="chevron" className={EXPAND}>
-                <Chevron expanded={isExpanded} />
-              </Button>
-            ) : (
-              <div className="bk:size-6 bk:shrink-0" />
-            )}
-            <span className="bk:min-w-0 bk:truncate">{title}</span>
-          </div>
-        )}
+        <span className="bk:min-w-0 bk:truncate">{title}</span>
       </TreeItemContent>
       {children}
     </AriaTreeItem>
   );
 }
 
+/**
+ * The content of a `TreeItem` without a `title`: React Aria's
+ * TreeItemContent, which takes the props of React Aria's.
+ * It shows what the item's row holds, such as a name, a field and buttons.
+ * Its row starts as the row of an item with a `title` does:
+ *
+ * 1. The button that drags the item, where the tree's `dragAndDropHooks` let
+ *    its items drag.
+ * 2. The checkbox that selects the item, where the tree's `selectionMode` is
+ *    "single" or "multiple".
+ * 3. The indent of the item's level.
+ * 4. The button that expands the item and collapses it again, where the item
+ *    holds items below it.
+ *    While the row has the focus, the right and left arrow keys do the same.
+ *
+ * Its children follow them.
+ *
+ * A field in the row keeps its keys only where the tree's
+ * `keyboardNavigationBehavior` is "tab".
+ * Under the default, "arrow", a letter typed into the field moves the focus to
+ * the next row whose `textValue` starts with that letter.
+ * The left and right arrow keys move the focus out of the field.
+ * Under "tab", React Aria stops every key but Tab that starts inside the row's
+ * content before the key reaches the tree.
+ */
+export function TreeItemContent({ children }: TreeItemContentProps): ReactElement {
+  return (
+    <AriaTreeItemContent>
+      {composeRenderProps(children, (children, { selectionMode, selectionBehavior, hasChildItems, isExpanded, allowsDragging }) => (
+        <div className="bk:flex bk:min-w-0 bk:flex-1 bk:items-center bk:gap-1">
+          {allowsDragging && <DragButton />}
+          {selectionMode !== "none" && selectionBehavior === "toggle" && <Checkbox slot="selection" />}
+          <div className={INDENT} />
+          {hasChildItems ? (
+            <Button slot="chevron" className={EXPAND}>
+              <Chevron expanded={isExpanded} />
+            </Button>
+          ) : (
+            <div className="bk:size-6 bk:shrink-0" />
+          )}
+          {children}
+        </div>
+      ))}
+    </AriaTreeItemContent>
+  );
+}
+
 // The chevron of an item that holds other items, Lucide's ChevronRight, as in
 // the starter kit.
-// It points at the item's title while the item is collapsed, and down while
-// the item is expanded.
+// It points right while the item is collapsed, and down while the item is
+// expanded.
 export function Chevron({ expanded }: { expanded: boolean }): ReactElement {
   return (
     <span
