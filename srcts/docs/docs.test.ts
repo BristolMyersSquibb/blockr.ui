@@ -11,6 +11,7 @@ import { dirname, join } from "node:path";
 import { Application, Logger, LogLevel } from "typedoc";
 import type { TypeDocOptions } from "typedoc";
 import { afterEach, beforeEach, expect, test } from "vitest";
+import { encodeBrackets } from "./articles.ts";
 import { typedocOptions } from "./index.ts";
 import type { Reference } from "./index.ts";
 
@@ -278,6 +279,74 @@ export function makeThing(name: string): string {
   expect(things).toContain("which [`check()`](#thingpropscheck) checks with its [`name`](#property-thingpropsname), but not `makeThing`.");
   expect(things).toContain("as `makeThing()` and [`Thing`](#thing) do.");
 }, 60_000);
+
+test("writes the brackets of a type as HTML entities, which pandoc reads as no TeX math, and leaves those in code as they are", async () => {
+  await write({
+    "srcts/index.ts": `/**
+ * The things of the fixture, which \`Spare\` sits beside.
+ *
+ * @module
+ */
+
+export { Thing, makeThing } from "./thing.ts";
+export type { ThingProps } from "./thing.ts";
+export type { Json, Name, Names } from "./json.ts";
+`,
+    "srcts/json.ts": `import type { ThingProps } from "./thing.ts";
+
+/**
+ * A value as JSON.
+ * The pattern \`/\\[(\\d+)\\]/\` finds an index in its path, as does this one:
+ *
+ * \`\`\`ts
+ * const index = /\\[(\\d+)\\]/;
+ * \`\`\`
+ */
+export type Json = null | string | readonly Json[] | { [key: string]: Json };
+
+/** The name of a thing. */
+export type Name = ThingProps["name"];
+
+/** Two names. */
+export type Names = readonly [string, string];
+`,
+  });
+  const { pages, warnings } = await run({
+    ...reference,
+    "@fixture": {
+      source: "srcts/index.ts",
+      pages: [
+        { title: "Things", description: "The things.", members: ["Thing", "ThingProps", "makeThing"] },
+        { title: "JSON", description: "The values as JSON.", members: ["Json", "Name", "Names"] },
+      ],
+    },
+  });
+
+  expect(warnings).toEqual([]);
+  const json = pages["JSON.Rmd"] ?? "";
+  // An index signature, an indexed access type and a tuple.
+  expect(json).toContain("\\{&#91;`key`: `string`&#93;: [`Json`](#json); \\}");
+  expect(json).toContain('[`ThingProps`](Things.md#thingprops)&#91;`"name"`&#93;');
+  expect(json).toContain("readonly &#91;`string`, `string`&#93;");
+  // The code of the comment keeps its escaped brackets, and they are the only
+  // ones on the page.
+  expect(json).toContain("`/\\[(\\d+)\\]/`");
+  expect(json).toContain("const index = /\\[(\\d+)\\]/;");
+  expect(json.match(/\\[[\]]/g)).toHaveLength(4);
+}, 60_000);
+
+test("writes an escaped bracket as an HTML entity, but no bracket in code and no other escape", () => {
+  expect(encodeBrackets('Block\\[`"state"`\\]')).toBe('Block&#91;`"state"`&#93;');
+  // An escaped backslash escapes no bracket after it.
+  expect(encodeBrackets("a\\\\[b]")).toBe("a\\\\[b]");
+  expect(encodeBrackets("\\{\\_\\*\\}")).toBe("\\{\\_\\*\\}");
+  // A backslash escapes nothing in a code span, of one backtick or of two, or
+  // in a block fenced with backticks.
+  // An escaped bracket after the code becomes an entity again.
+  for (const code of ["`a\\[0\\]`", "`` `a\\[0\\]` ``", "```ts\nconst a = /\\[0\\]/;\n```"]) {
+    expect(encodeBrackets(`${code} \\[`)).toBe(`${code} &#91;`);
+  }
+});
 
 test("warns about an export that no page holds, and about a name that its entry does not export", async () => {
   await write({ "srcts/spare/index.ts": "/** The spare parts. @module */\n\nexport const Spare = 1;\n\nexport const Bare = 2;\n" });
