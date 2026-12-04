@@ -318,7 +318,7 @@ function Known({ onKnown }: { onKnown: (ids: readonly string[]) => void }): null
 // where it holds a value that its items lack.
 // The placeholder takes the muted colour.
 const TRIGGER =
-  "bk:flex bk:min-h-7.5 bk:w-full bk:min-w-0 bk:cursor-pointer bk:items-center bk:gap-2 bk:justify-self-stretch bk:rounded-md bk:border bk:border-input bk:bg-transparent bk:py-1 bk:pr-1.5 bk:pl-2 bk:text-left bk:font-sans bk:text-sm bk:text-inherit bk:outline-none bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-offset-1 bk:data-focus-visible:outline-ring bk:group-data-invalid:border-destructive bk:data-disabled:cursor-default bk:data-disabled:opacity-50";
+  "bk:flex bk:min-h-7.5 bk:w-full bk:min-w-0 bk:cursor-pointer bk:items-center bk:gap-2 bk:justify-self-stretch bk:rounded-md bk:border bk:border-input bk:bg-transparent bk:py-1 bk:pr-1.5 bk:pl-2 bk:text-left bk:font-sans bk:text-sm bk:text-inherit bk:outline-none bk:data-focus-visible:outline-solid bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-offset-1 bk:data-focus-visible:outline-ring bk:group-data-invalid:border-destructive bk:data-disabled:cursor-default bk:data-disabled:opacity-50";
 const VALUE = "bk:min-w-0 bk:flex-1 bk:truncate bk:group-data-invalid:text-destructive-text";
 const PLACEHOLDER = "bk:text-muted-foreground";
 // The chevron of the button that opens the list, in the muted colour of the

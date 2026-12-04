@@ -80,7 +80,7 @@ function Button({ variant = "primary", className, "aria-keyshortcuts": shortcuts
 function FieldButton({ className, ...props }) {
   return /* @__PURE__ */ jsx2(AriaButton, { ...props, className: composeRenderProps(className, (given) => `${FIELD_BUTTON} ${given ?? ""}`) });
 }
-var FIELD_BUTTON = "bk:flex bk:size-5 bk:shrink-0 bk:cursor-pointer bk:items-center bk:justify-center bk:rounded-sm bk:border-0 bk:bg-transparent bk:p-0 bk:text-muted-foreground bk:outline-none bk:data-hovered:bg-accent bk:data-hovered:text-accent-foreground bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring bk:data-disabled:cursor-default bk:data-disabled:opacity-50";
+var FIELD_BUTTON = "bk:flex bk:size-5 bk:shrink-0 bk:cursor-pointer bk:items-center bk:justify-center bk:rounded-sm bk:border-0 bk:bg-transparent bk:p-0 bk:text-muted-foreground bk:outline-none bk:data-hovered:bg-accent bk:data-hovered:text-accent-foreground bk:data-focus-visible:outline-solid bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring bk:data-disabled:cursor-default bk:data-disabled:opacity-50";
 
 // srcts/inputs/calendar.tsx
 import {
@@ -410,7 +410,7 @@ var HEADING = "bk:m-0 bk:flex-1 bk:text-center bk:text-sm bk:font-semibold";
 var PAGE = "bk:size-7 bk:justify-center bk:px-0 bk:text-inherit";
 var GRID = "bk:border-collapse bk:border-spacing-0";
 var WEEKDAY = "bk:size-8 bk:p-0 bk:text-xs bk:font-medium bk:text-muted-foreground";
-var CELL = "bk:flex bk:size-8 bk:cursor-pointer bk:items-center bk:justify-center bk:rounded-full bk:text-sm bk:tabular-nums bk:outline-none bk:data-hovered:bg-accent bk:data-hovered:text-accent-foreground bk:data-pressed:bg-accent bk:data-selected:bg-primary bk:data-selected:text-primary-foreground bk:data-today:font-semibold bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-offset-1 bk:data-focus-visible:outline-ring bk:data-disabled:cursor-default bk:data-disabled:opacity-40 bk:data-unavailable:cursor-default bk:data-unavailable:line-through bk:data-unavailable:opacity-40 bk:data-invalid:data-selected:bg-destructive";
+var CELL = "bk:flex bk:size-8 bk:cursor-pointer bk:items-center bk:justify-center bk:rounded-full bk:text-sm bk:tabular-nums bk:outline-none bk:data-hovered:bg-accent bk:data-hovered:text-accent-foreground bk:data-pressed:bg-accent bk:data-selected:bg-primary bk:data-selected:text-primary-foreground bk:data-today:font-semibold bk:data-focus-visible:outline-solid bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-offset-1 bk:data-focus-visible:outline-ring bk:data-disabled:cursor-default bk:data-disabled:opacity-40 bk:data-unavailable:cursor-default bk:data-unavailable:line-through bk:data-unavailable:opacity-40 bk:data-invalid:data-selected:bg-destructive";
 var RANGE_CELL = "bk:group bk:size-8 bk:cursor-pointer bk:text-sm bk:tabular-nums bk:outline-none bk:data-selected:bg-primary/15 bk:data-selection-start:rounded-s-full bk:data-selection-end:rounded-e-full bk:[td:first-child_&]:rounded-s-full bk:[td:last-child_&]:rounded-e-full bk:data-disabled:cursor-default bk:data-disabled:opacity-40 bk:data-unavailable:cursor-default bk:data-unavailable:line-through bk:data-unavailable:opacity-40 bk:data-invalid:data-selected:bg-destructive/15";
 var DAY = "bk:flex bk:size-full bk:items-center bk:justify-center bk:rounded-full bk:group-data-today:font-semibold bk:group-data-focus-visible:outline-2 bk:group-data-focus-visible:outline-offset-1 bk:group-data-focus-visible:outline-ring";
 var END = "bk:bg-primary bk:text-primary-foreground bk:group-data-invalid:bg-destructive";
@@ -1066,8 +1066,8 @@ function Toast({ className, style, ...props }) {
     }
   );
 }
-var REGION = "bk:group/toasts bk:pointer-events-none bk:fixed bk:right-2 bk:bottom-2 bk:z-[calc(var(--bk-z-index-overlay)+1)] bk:m-0 bk:box-border bk:flex bk:max-h-[calc(100dvh-(--spacing(4)))] bk:w-84 bk:max-w-[calc(100vw-(--spacing(4)))] bk:flex-col-reverse bk:gap-2 bk:overflow-y-auto bk:p-2 bk:font-sans bk:outline-none bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring";
-var TOAST = "bk:pointer-events-auto bk:box-border bk:flex bk:items-start bk:gap-2 bk:rounded-md bk:border bk:border-border bk:bg-popover bk:px-3 bk:py-2 bk:text-sm bk:text-popover-foreground bk:shadow-md bk:outline-none bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-offset-2 bk:data-focus-visible:outline-ring";
+var REGION = "bk:group/toasts bk:pointer-events-none bk:fixed bk:right-2 bk:bottom-2 bk:z-[calc(var(--bk-z-index-overlay)+1)] bk:m-0 bk:box-border bk:flex bk:max-h-[calc(100dvh-(--spacing(4)))] bk:w-84 bk:max-w-[calc(100vw-(--spacing(4)))] bk:flex-col-reverse bk:gap-2 bk:overflow-y-auto bk:p-2 bk:font-sans bk:outline-none bk:data-focus-visible:outline-solid bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring";
+var TOAST = "bk:pointer-events-auto bk:box-border bk:flex bk:items-start bk:gap-2 bk:rounded-md bk:border bk:border-border bk:bg-popover bk:px-3 bk:py-2 bk:text-sm bk:text-popover-foreground bk:shadow-md bk:outline-none bk:data-focus-visible:outline-solid bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-offset-2 bk:data-focus-visible:outline-ring";
 var FADE = "bk:toast-fade bk:group-data-hovered/toasts:[animation-play-state:paused] bk:group-focus-within/toasts:[animation-play-state:paused]";
 
 // srcts/overlays/tooltip.tsx
@@ -1162,7 +1162,7 @@ function ColorSwatchPickerItem({ className, ...props }) {
 var SWATCH = "bk:box-border bk:size-8 bk:shrink-0 bk:rounded-md bk:border bk:border-border";
 var CHECKERBOARD2 = "repeating-conic-gradient(#ccc 0% 25%, white 0% 50%) 50% / 16px 16px";
 var PICKER = "bk:flex bk:gap-1";
-var ITEM2 = "bk:relative bk:cursor-pointer bk:rounded-sm bk:outline-none bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-offset-2 bk:data-focus-visible:outline-ring bk:data-disabled:cursor-default bk:data-disabled:opacity-50";
+var ITEM2 = "bk:relative bk:cursor-pointer bk:rounded-sm bk:outline-none bk:data-focus-visible:outline-solid bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-offset-2 bk:data-focus-visible:outline-ring bk:data-disabled:cursor-default bk:data-disabled:opacity-50";
 var SELECTED = "bk:absolute bk:top-0 bk:left-0 bk:box-border bk:size-full bk:rounded-md bk:border-2 bk:border-black bk:outline-2 bk:-outline-offset-4 bk:outline-white bk:dark:border-white bk:dark:outline-black bk:forced-color-adjust-none";
 
 // srcts/inputs/colorpicker.tsx
@@ -1200,7 +1200,7 @@ function Drawn3({ label, children, isDisabled, ...props }) {
     ] }) }) })
   ] }) });
 }
-var BUTTON = "bk:flex bk:cursor-pointer bk:items-center bk:gap-2 bk:rounded-sm bk:border-0 bk:bg-transparent bk:p-0 bk:font-sans bk:text-sm bk:text-inherit bk:outline-none bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-offset-2 bk:data-focus-visible:outline-ring bk:data-disabled:cursor-default bk:data-disabled:opacity-50";
+var BUTTON = "bk:flex bk:cursor-pointer bk:items-center bk:gap-2 bk:rounded-sm bk:border-0 bk:bg-transparent bk:p-0 bk:font-sans bk:text-sm bk:text-inherit bk:outline-none bk:data-focus-visible:outline-solid bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-offset-2 bk:data-focus-visible:outline-ring bk:data-disabled:cursor-default bk:data-disabled:opacity-50";
 
 // srcts/inputs/combobox.tsx
 import { useContext as useContext5, useEffect, useEffectEvent, useLayoutEffect as useLayoutEffect2, useMemo as useMemo2, useRef as useRef4, useState as useState6 } from "react";
@@ -1546,14 +1546,14 @@ var VALUES = "bk:flex bk:min-w-0 bk:flex-1 bk:flex-wrap bk:items-center bk:gap-1
 var CHEVRON = "bk:flex bk:shrink-0 bk:text-muted-foreground bk:transition-transform bk:group-data-open:rotate-180";
 var INPUT = "bk:min-w-16 bk:flex-1 bk:border-0 bk:bg-transparent bk:p-0 bk:font-sans bk:text-sm bk:text-inherit bk:outline-none bk:placeholder:text-muted-foreground bk:disabled:cursor-default";
 var OPENER = "bk:ml-auto bk:flex bk:size-6 bk:shrink-0 bk:cursor-pointer bk:items-center bk:justify-center bk:rounded-sm bk:border-0 bk:bg-transparent bk:p-0 bk:text-inherit bk:data-disabled:cursor-default";
-var CHIP = "bk:inline-flex bk:max-w-full bk:min-w-0 bk:items-center bk:gap-0.5 bk:rounded-sm bk:border bk:border-border bk:bg-muted bk:py-0 bk:pr-1.5 bk:pl-1.5 bk:data-allows-removing:pr-0.5 bk:text-xs bk:leading-5 bk:outline-none bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring bk:data-missing:border-destructive bk:data-missing:text-destructive-text";
+var CHIP = "bk:inline-flex bk:max-w-full bk:min-w-0 bk:items-center bk:gap-0.5 bk:rounded-sm bk:border bk:border-border bk:bg-muted bk:py-0 bk:pr-1.5 bk:pl-1.5 bk:data-allows-removing:pr-0.5 bk:text-xs bk:leading-5 bk:outline-none bk:data-focus-visible:outline-solid bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring bk:data-missing:border-destructive bk:data-missing:text-destructive-text";
 var CHIP_REMOVE = "bk:flex bk:size-4 bk:shrink-0 bk:cursor-pointer bk:items-center bk:justify-center bk:rounded-sm bk:border-0 bk:bg-transparent bk:p-0 bk:text-muted-foreground bk:data-hovered:bg-accent bk:data-hovered:text-accent-foreground";
 var SPACING = 4;
 var PROBE = "bk:pointer-events-none bk:invisible bk:absolute bk:h-0";
 var LIST = "bk:box-border bk:w-(--trigger-width) bk:overflow-hidden bk:rounded-lg bk:bg-popover bk:font-sans bk:text-sm bk:text-popover-foreground bk:shadow-md bk:outline-none";
 var LISTBOX = "bk:box-border bk:max-h-[inherit] bk:overflow-y-auto bk:rounded-lg bk:border bk:border-border bk:outline-none";
 var HEADING3 = "bk:box-border bk:h-7 bk:bg-popover bk:px-2.5 bk:pt-2 bk:pb-1 bk:text-xs bk:font-semibold bk:uppercase bk:tracking-wider bk:text-muted-foreground";
-var ROW = "bk:box-border bk:flex bk:h-8 bk:cursor-pointer bk:items-center bk:gap-2 bk:rounded-sm bk:px-2.5 bk:text-sm bk:outline-none bk:data-hovered:bg-accent bk:data-hovered:text-accent-foreground bk:data-focused:bg-accent bk:data-focused:text-accent-foreground bk:data-focus-visible:outline bk:data-focus-visible:outline-1 bk:data-focus-visible:outline-ring bk:data-disabled:cursor-default bk:data-disabled:opacity-50 bk:[&_[slot=description]]:min-w-0 bk:[&_[slot=description]]:flex-1 bk:[&_[slot=description]]:truncate bk:[&_[slot=description]]:text-sm bk:[&_[slot=description]]:text-muted-foreground bk:data-hovered:[&_[slot=description]]:text-accent-foreground bk:data-focused:[&_[slot=description]]:text-accent-foreground";
+var ROW = "bk:box-border bk:flex bk:h-8 bk:cursor-pointer bk:items-center bk:gap-2 bk:rounded-sm bk:px-2.5 bk:text-sm bk:outline-none bk:data-hovered:bg-accent bk:data-hovered:text-accent-foreground bk:data-focused:bg-accent bk:data-focused:text-accent-foreground bk:data-focus-visible:outline-solid bk:data-focus-visible:outline-1 bk:data-focus-visible:outline-ring bk:data-disabled:cursor-default bk:data-disabled:opacity-50 bk:[&_[slot=description]]:min-w-0 bk:[&_[slot=description]]:flex-1 bk:[&_[slot=description]]:truncate bk:[&_[slot=description]]:text-sm bk:[&_[slot=description]]:text-muted-foreground bk:data-hovered:[&_[slot=description]]:text-accent-foreground bk:data-focused:[&_[slot=description]]:text-accent-foreground";
 var NOTE2 = "bk:m-0 bk:px-2.5 bk:py-2 bk:text-center bk:text-sm bk:italic bk:text-muted-foreground";
 
 // srcts/inputs/datefield.tsx
@@ -1941,7 +1941,7 @@ function Labelled({ children }) {
   const label = useSlottedContext(TextContext, "label");
   return /* @__PURE__ */ jsx20(TextContext, { value: { ...label, className: styles.label }, children });
 }
-var ZONE = "bk:box-border bk:flex bk:min-h-20 bk:flex-col bk:items-center bk:justify-center bk:gap-2 bk:rounded-lg bk:border bk:border-dashed bk:border-input bk:p-4 bk:text-center bk:font-sans bk:text-sm bk:outline-none bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-offset-1 bk:data-focus-visible:outline-ring bk:data-drop-target:border-solid bk:data-drop-target:border-primary bk:data-drop-target:bg-accent bk:data-drop-target:text-accent-foreground bk:data-disabled:opacity-50";
+var ZONE = "bk:box-border bk:flex bk:min-h-20 bk:flex-col bk:items-center bk:justify-center bk:gap-2 bk:rounded-lg bk:border bk:border-dashed bk:border-input bk:p-4 bk:text-center bk:font-sans bk:text-sm bk:outline-none bk:data-focus-visible:outline-solid bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-offset-1 bk:data-focus-visible:outline-ring bk:data-drop-target:border-solid bk:data-drop-target:border-primary bk:data-drop-target:bg-accent bk:data-drop-target:text-accent-foreground bk:data-disabled:opacity-50";
 
 // srcts/inputs/form.tsx
 import { Form as AriaForm } from "react-aria-components";
@@ -1959,7 +1959,7 @@ function ListBox2({ className, ...props }) {
 function ListBoxItem2(props) {
   return /* @__PURE__ */ jsx22(ComboBoxItem, { ...props });
 }
-var LISTBOX2 = "bk:box-border bk:grid bk:min-w-0 bk:content-start bk:overflow-y-auto bk:rounded-md bk:border bk:border-input bk:p-1 bk:font-sans bk:text-sm bk:outline-none bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-offset-1 bk:data-focus-visible:outline-ring bk:data-empty:px-2.5 bk:data-empty:py-2 bk:data-empty:italic bk:data-empty:text-muted-foreground";
+var LISTBOX2 = "bk:box-border bk:grid bk:min-w-0 bk:content-start bk:overflow-y-auto bk:rounded-md bk:border bk:border-input bk:p-1 bk:font-sans bk:text-sm bk:outline-none bk:data-focus-visible:outline-solid bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-offset-1 bk:data-focus-visible:outline-ring bk:data-empty:px-2.5 bk:data-empty:py-2 bk:data-empty:italic bk:data-empty:text-muted-foreground";
 
 // srcts/inputs/numberfield.tsx
 import { useState as useState7 } from "react";
@@ -2319,7 +2319,7 @@ function Known({ onKnown }) {
   });
   return null;
 }
-var TRIGGER = "bk:flex bk:min-h-7.5 bk:w-full bk:min-w-0 bk:cursor-pointer bk:items-center bk:gap-2 bk:justify-self-stretch bk:rounded-md bk:border bk:border-input bk:bg-transparent bk:py-1 bk:pr-1.5 bk:pl-2 bk:text-left bk:font-sans bk:text-sm bk:text-inherit bk:outline-none bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-offset-1 bk:data-focus-visible:outline-ring bk:group-data-invalid:border-destructive bk:data-disabled:cursor-default bk:data-disabled:opacity-50";
+var TRIGGER = "bk:flex bk:min-h-7.5 bk:w-full bk:min-w-0 bk:cursor-pointer bk:items-center bk:gap-2 bk:justify-self-stretch bk:rounded-md bk:border bk:border-input bk:bg-transparent bk:py-1 bk:pr-1.5 bk:pl-2 bk:text-left bk:font-sans bk:text-sm bk:text-inherit bk:outline-none bk:data-focus-visible:outline-solid bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-offset-1 bk:data-focus-visible:outline-ring bk:group-data-invalid:border-destructive bk:data-disabled:cursor-default bk:data-disabled:opacity-50";
 var VALUE = "bk:min-w-0 bk:flex-1 bk:truncate bk:group-data-invalid:text-destructive-text";
 var PLACEHOLDER = "bk:text-muted-foreground";
 var CHEVRON2 = "bk:flex bk:shrink-0 bk:text-muted-foreground bk:transition-transform bk:group-data-open:rotate-180";
@@ -2523,7 +2523,7 @@ function Tag2({ children, color, className, ...props }) {
     }
   );
 }
-var TAG = "bk:inline-flex bk:max-w-full bk:min-w-0 bk:cursor-default bk:items-center bk:gap-0.5 bk:rounded-sm bk:border bk:px-1.5 bk:py-0 bk:font-sans bk:text-xs bk:leading-5 bk:outline-none bk:data-allows-removing:pr-0.5 bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring bk:data-selected:border-primary bk:data-selected:bg-primary bk:data-selected:text-primary-foreground bk:data-disabled:opacity-50";
+var TAG = "bk:inline-flex bk:max-w-full bk:min-w-0 bk:cursor-default bk:items-center bk:gap-0.5 bk:rounded-sm bk:border bk:px-1.5 bk:py-0 bk:font-sans bk:text-xs bk:leading-5 bk:outline-none bk:data-allows-removing:pr-0.5 bk:data-focus-visible:outline-solid bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring bk:data-selected:border-primary bk:data-selected:bg-primary bk:data-selected:text-primary-foreground bk:data-disabled:opacity-50";
 var REMOVE = "bk:flex bk:size-4 bk:shrink-0 bk:cursor-pointer bk:items-center bk:justify-center bk:rounded-sm bk:border-0 bk:bg-transparent bk:p-0 bk:text-inherit bk:data-hovered:bg-accent bk:data-hovered:text-accent-foreground";
 
 // srcts/inputs/textfield.tsx
@@ -2678,7 +2678,7 @@ function DrawnGroup3({ label, description, invalid = false, children, className,
   ] });
 }
 var GROUP = "bk:flex bk:w-fit bk:max-w-full bk:flex-wrap bk:gap-0.5 bk:rounded-md bk:border bk:border-border bk:p-0.5 bk:font-sans bk:data-[orientation=vertical]:flex-col bk:data-invalid:border-destructive";
-var TOGGLE = "bk:inline-flex bk:min-h-6 bk:cursor-pointer bk:items-center bk:justify-center bk:gap-1 bk:rounded-sm bk:border-0 bk:bg-transparent bk:px-2 bk:py-0.5 bk:font-sans bk:text-sm bk:text-inherit bk:outline-none bk:data-hovered:bg-accent bk:data-hovered:text-accent-foreground bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-offset-1 bk:data-focus-visible:outline-ring bk:data-selected:bg-primary bk:data-selected:text-primary-foreground bk:data-disabled:cursor-default bk:data-disabled:opacity-50";
+var TOGGLE = "bk:inline-flex bk:min-h-6 bk:cursor-pointer bk:items-center bk:justify-center bk:gap-1 bk:rounded-sm bk:border-0 bk:bg-transparent bk:px-2 bk:py-0.5 bk:font-sans bk:text-sm bk:text-inherit bk:outline-none bk:data-hovered:bg-accent bk:data-hovered:text-accent-foreground bk:data-focus-visible:outline-solid bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-offset-1 bk:data-focus-visible:outline-ring bk:data-selected:bg-primary bk:data-selected:text-primary-foreground bk:data-disabled:cursor-default bk:data-disabled:opacity-50";
 var ALONE = "bk:rounded-md bk:border bk:border-solid bk:border-border bk:data-selected:border-primary";
 
 // srcts/inputs/tokenfield.tsx
@@ -2701,7 +2701,7 @@ function TokenField({
 function Token({ className, ...props }) {
   return /* @__PURE__ */ jsx32(AriaToken, { ...props, className: composeRenderProps29(className, (given) => `${TOKEN} ${given ?? ""}`) });
 }
-var INPUT4 = "bk:box-border bk:min-h-7.5 bk:w-full bk:rounded-md bk:border bk:border-input bk:bg-transparent bk:px-2 bk:py-1 bk:font-sans bk:text-sm bk:outline-none bk:data-focused:outline-2 bk:data-focused:outline-offset-1 bk:data-focused:outline-ring bk:data-disabled:opacity-50";
+var INPUT4 = "bk:box-border bk:min-h-7.5 bk:w-full bk:rounded-md bk:border bk:border-input bk:bg-transparent bk:px-2 bk:py-1 bk:font-sans bk:text-sm bk:outline-none bk:data-focused:outline-solid bk:data-focused:outline-2 bk:data-focused:outline-offset-1 bk:data-focused:outline-ring bk:data-disabled:opacity-50";
 var TOKEN = "bk:mx-0.5 bk:inline-flex bk:h-5 bk:cursor-default bk:items-center bk:whitespace-nowrap bk:rounded-sm bk:border bk:border-primary bk:bg-muted bk:px-1.5 bk:text-xs bk:data-selected:bg-primary bk:data-selected:text-primary-foreground";
 
 // srcts/inputs/index.ts
@@ -2716,7 +2716,7 @@ import { jsx as jsx33 } from "react/jsx-runtime";
 function Link({ variant = "primary", className, ...props }) {
   return /* @__PURE__ */ jsx33(AriaLink, { ...props, className: composeRenderProps30(className, (given) => `${LINK} ${VARIANTS[variant]} ${given ?? ""}`) });
 }
-var LINK = "bk:cursor-pointer bk:rounded-sm bk:underline bk:outline-none bk:transition bk:[-webkit-tap-highlight-color:transparent] bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-offset-2 bk:data-focus-visible:outline-ring bk:data-disabled:cursor-default bk:data-disabled:no-underline bk:forced-colors:data-disabled:text-[GrayText]";
+var LINK = "bk:cursor-pointer bk:rounded-sm bk:underline bk:outline-none bk:transition bk:[-webkit-tap-highlight-color:transparent] bk:data-focus-visible:outline-solid bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-offset-2 bk:data-focus-visible:outline-ring bk:data-disabled:cursor-default bk:data-disabled:no-underline bk:forced-colors:data-disabled:text-[GrayText]";
 var VARIANTS = {
   primary: "bk:text-primary-text bk:decoration-primary-text/60 bk:data-hovered:decoration-primary-text",
   secondary: "bk:text-inherit bk:decoration-current/50 bk:data-hovered:decoration-current"
@@ -2766,7 +2766,7 @@ function Marker({ expanded }) {
 var DISCLOSURE = "bk:font-sans";
 var HEADING4 = "bk:m-0 bk:font-sans";
 var FACE = "bk:text-base bk:font-semibold";
-var TRIGGER2 = "bk:flex bk:w-full bk:cursor-pointer bk:items-center bk:gap-1.5 bk:rounded-sm bk:border-0 bk:bg-transparent bk:p-0 bk:text-left bk:text-inherit bk:[font:inherit] bk:outline-none bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-offset-2 bk:data-focus-visible:outline-ring bk:data-disabled:cursor-default bk:data-disabled:opacity-50";
+var TRIGGER2 = "bk:flex bk:w-full bk:cursor-pointer bk:items-center bk:gap-1.5 bk:rounded-sm bk:border-0 bk:bg-transparent bk:p-0 bk:text-left bk:text-inherit bk:[font:inherit] bk:outline-none bk:data-focus-visible:outline-solid bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-offset-2 bk:data-focus-visible:outline-ring bk:data-disabled:cursor-default bk:data-disabled:opacity-50";
 var PANEL = "bk:h-(--disclosure-panel-height) bk:overflow-clip bk:motion-safe:transition-[height]";
 
 // srcts/layout/meter.tsx
@@ -2853,9 +2853,9 @@ var TABS = "bk:flex bk:max-w-full bk:gap-4 bk:font-sans";
 var ORIENTED = { horizontal: "bk:flex-col", vertical: "bk:flex-row" };
 var LIST3 = "bk:-m-1 bk:flex bk:max-w-full bk:overflow-x-auto bk:overflow-y-clip bk:p-1 bk:[scrollbar-width:none]";
 var LISTED = { horizontal: "bk:flex-row", vertical: "bk:flex-col bk:items-start" };
-var TAB = "bk:relative bk:isolate bk:flex bk:cursor-default bk:items-center bk:rounded-full bk:px-3 bk:py-1.5 bk:font-sans bk:text-sm bk:font-medium bk:text-muted-foreground bk:outline-none bk:transition-colors bk:forced-color-adjust-none bk:[-webkit-tap-highlight-color:transparent] bk:data-hovered:text-inherit bk:data-selected:text-primary-foreground bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-offset-2 bk:data-focus-visible:outline-ring bk:data-disabled:cursor-default bk:data-disabled:opacity-50 bk:forced-colors:data-selected:text-[HighlightText]";
+var TAB = "bk:relative bk:isolate bk:flex bk:cursor-default bk:items-center bk:rounded-full bk:px-3 bk:py-1.5 bk:font-sans bk:text-sm bk:font-medium bk:text-muted-foreground bk:outline-none bk:transition-colors bk:forced-color-adjust-none bk:[-webkit-tap-highlight-color:transparent] bk:data-hovered:text-inherit bk:data-selected:text-primary-foreground bk:data-focus-visible:outline-solid bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-offset-2 bk:data-focus-visible:outline-ring bk:data-disabled:cursor-default bk:data-disabled:opacity-50 bk:forced-colors:data-selected:text-[HighlightText]";
 var PILL = "bk:absolute bk:inset-0 bk:-z-1 bk:rounded-full bk:bg-primary bk:motion-safe:transition-[translate,width,height] bk:forced-colors:bg-[Highlight]";
-var PANEL2 = "bk:box-border bk:flex-1 bk:rounded-sm bk:p-4 bk:font-sans bk:text-sm bk:outline-none bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring";
+var PANEL2 = "bk:box-border bk:flex-1 bk:rounded-sm bk:p-4 bk:font-sans bk:text-sm bk:outline-none bk:data-focus-visible:outline-solid bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring";
 
 // srcts/layout/toolbar.tsx
 import {
@@ -2925,8 +2925,8 @@ function GridListItem({ children, ...props }) {
 function GridListHeader({ className, ...props }) {
   return /* @__PURE__ */ jsx40(AriaGridListHeader, { ...props, className: `${HEADER2} ${className ?? ""}` });
 }
-var LIST4 = `bk:grid bk:content-start bk:gap-0.5 bk:overflow-auto bk:font-sans bk:outline-none bk:data-[orientation=horizontal]:flex bk:data-[orientation=horizontal]:flex-row bk:data-[orientation=horizontal]:flex-nowrap bk:data-empty:px-2 bk:data-empty:py-0.5 bk:data-empty:text-sm bk:data-empty:text-muted-foreground bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring ${DROP_TARGET}`;
-var ITEM3 = `bk:flex bk:shrink-0 bk:cursor-pointer bk:select-none bk:items-center bk:gap-2 bk:rounded-sm bk:px-2 bk:py-0.5 bk:text-sm bk:outline-none bk:-outline-offset-2 bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring bk:data-hovered:bg-accent bk:data-hovered:text-accent-foreground bk:data-pressed:bg-accent bk:data-selected:bg-primary/10 bk:data-disabled:cursor-default bk:data-disabled:opacity-50 ${DRAGGING} ${DROP_TARGET}`;
+var LIST4 = `bk:grid bk:content-start bk:gap-0.5 bk:overflow-auto bk:font-sans bk:outline-none bk:data-[orientation=horizontal]:flex bk:data-[orientation=horizontal]:flex-row bk:data-[orientation=horizontal]:flex-nowrap bk:data-empty:px-2 bk:data-empty:py-0.5 bk:data-empty:text-sm bk:data-empty:text-muted-foreground bk:data-focus-visible:outline-solid bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring ${DROP_TARGET}`;
+var ITEM3 = `bk:flex bk:shrink-0 bk:cursor-pointer bk:select-none bk:items-center bk:gap-2 bk:rounded-sm bk:px-2 bk:py-0.5 bk:text-sm bk:outline-none bk:-outline-offset-2 bk:data-focus-visible:outline-solid bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring bk:data-hovered:bg-accent bk:data-hovered:text-accent-foreground bk:data-pressed:bg-accent bk:data-selected:bg-primary/10 bk:data-disabled:cursor-default bk:data-disabled:opacity-50 ${DRAGGING} ${DROP_TARGET}`;
 var HEADER2 = "bk:block bk:px-2 bk:pt-1 bk:text-xs bk:font-semibold bk:text-muted-foreground";
 
 // srcts/table/table.tsx
@@ -2985,12 +2985,12 @@ function Arrow2({ down }) {
 }
 var BOX3 = "bk:min-w-0 bk:overflow-auto bk:font-sans";
 var TABLE = `bk:w-full bk:border-separate bk:border-spacing-0 bk:text-left bk:text-sm ${DROP_TARGET}`;
-var COLUMN = "bk:border-b bk:border-border bk:px-2 bk:py-1 bk:align-bottom bk:font-semibold bk:whitespace-nowrap bk:outline-none bk:-outline-offset-2 bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring bk:data-allows-sorting:cursor-pointer";
+var COLUMN = "bk:border-b bk:border-border bk:px-2 bk:py-1 bk:align-bottom bk:font-semibold bk:whitespace-nowrap bk:outline-none bk:-outline-offset-2 bk:data-focus-visible:outline-solid bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring bk:data-allows-sorting:cursor-pointer";
 var HEADING5 = "bk:flex bk:items-end bk:gap-1";
 var PART = "bk:w-px bk:border-b bk:border-border bk:px-2 bk:py-1";
 var BODY = "bk:data-empty:text-center bk:data-empty:text-sm bk:data-empty:italic bk:data-empty:text-muted-foreground";
-var ROW2 = `bk:outline-none bk:-outline-offset-2 bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring bk:data-hovered:bg-accent bk:data-hovered:text-accent-foreground bk:data-pressed:bg-accent bk:data-selected:bg-primary/10 bk:data-disabled:opacity-50 bk:data-selection-mode:select-none ${DRAGGING} ${DROP_TARGET}`;
-var CELL2 = "bk:border-b bk:border-border/60 bk:px-2 bk:py-1 bk:whitespace-nowrap bk:outline-none bk:-outline-offset-2 bk:[-webkit-tap-highlight-color:transparent] bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring";
+var ROW2 = `bk:outline-none bk:-outline-offset-2 bk:data-focus-visible:outline-solid bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring bk:data-hovered:bg-accent bk:data-hovered:text-accent-foreground bk:data-pressed:bg-accent bk:data-selected:bg-primary/10 bk:data-disabled:opacity-50 bk:data-selection-mode:select-none ${DRAGGING} ${DROP_TARGET}`;
+var CELL2 = "bk:border-b bk:border-border/60 bk:px-2 bk:py-1 bk:whitespace-nowrap bk:outline-none bk:-outline-offset-2 bk:[-webkit-tap-highlight-color:transparent] bk:data-focus-visible:outline-solid bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring";
 
 // srcts/tree/navigation-tree.tsx
 import { createContext as createContext5, useContext as useContext11 } from "react";
@@ -3038,10 +3038,10 @@ function Chevron({ expanded }) {
     }
   );
 }
-var TREE = `bk:grid bk:content-start bk:gap-0.5 bk:overflow-auto bk:font-sans bk:outline-none bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring ${DROP_TARGET}`;
-var ITEM4 = `bk:group bk:relative bk:flex bk:cursor-default bk:items-center bk:rounded-sm bk:px-1 bk:font-sans bk:text-sm bk:select-none bk:outline-none bk:-outline-offset-2 bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring bk:data-hovered:bg-accent bk:data-hovered:text-accent-foreground bk:data-pressed:bg-accent bk:data-selected:bg-primary/10 bk:data-disabled:opacity-50 ${DRAGGING} ${DROP_TARGET}`;
+var TREE = `bk:grid bk:content-start bk:gap-0.5 bk:overflow-auto bk:font-sans bk:outline-none bk:data-focus-visible:outline-solid bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring ${DROP_TARGET}`;
+var ITEM4 = `bk:group bk:relative bk:flex bk:cursor-default bk:items-center bk:rounded-sm bk:px-1 bk:font-sans bk:text-sm bk:select-none bk:outline-none bk:-outline-offset-2 bk:data-focus-visible:outline-solid bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring bk:data-hovered:bg-accent bk:data-hovered:text-accent-foreground bk:data-pressed:bg-accent bk:data-selected:bg-primary/10 bk:data-disabled:opacity-50 ${DRAGGING} ${DROP_TARGET}`;
 var INDENT = "bk:w-[calc((var(--tree-item-level)_-_1)_*_var(--bk-spacing)_*_3)] bk:shrink-0";
-var EXPAND = "bk:flex bk:size-6 bk:shrink-0 bk:cursor-default bk:items-center bk:justify-center bk:rounded-sm bk:border-0 bk:bg-transparent bk:p-0 bk:text-inherit bk:outline-none bk:[-webkit-tap-highlight-color:transparent] bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring bk:data-disabled:opacity-50";
+var EXPAND = "bk:flex bk:size-6 bk:shrink-0 bk:cursor-default bk:items-center bk:justify-center bk:rounded-sm bk:border-0 bk:bg-transparent bk:p-0 bk:text-inherit bk:[-webkit-tap-highlight-color:transparent] bk:data-disabled:opacity-50";
 
 // srcts/tree/navigation-tree.tsx
 import { Fragment as Fragment25, jsx as jsx43, jsxs as jsxs33 } from "react/jsx-runtime";
@@ -3075,10 +3075,10 @@ function NavigationTreeItemLink({ render, children, ...props }) {
   ] }) });
 }
 var TREE2 = "bk:flex bk:flex-col bk:gap-0.5 bk:overflow-auto bk:font-sans bk:outline-none";
-var ITEM5 = "bk:group bk:relative bk:flex bk:cursor-default bk:items-center bk:rounded-md bk:font-sans bk:select-none bk:outline-none bk:-outline-offset-2 bk:[-webkit-tap-highlight-color:transparent] bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring bk:data-disabled:opacity-50";
+var ITEM5 = "bk:group bk:relative bk:flex bk:cursor-default bk:items-center bk:rounded-md bk:font-sans bk:select-none bk:outline-none bk:-outline-offset-2 bk:[-webkit-tap-highlight-color:transparent] bk:data-focus-visible:outline-solid bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring bk:data-disabled:opacity-50";
 var LINK2 = "bk:relative bk:flex bk:min-w-0 bk:flex-1 bk:cursor-pointer bk:items-center bk:gap-2 bk:px-2 bk:py-1.5 bk:text-sm bk:text-current bk:no-underline bk:outline-none bk:group-[:not([data-href])]:cursor-default bk:data-disabled:cursor-default";
 var MARK = "bk:absolute bk:start-0.5 bk:top-1/2 bk:h-[1lh] bk:w-0.5 bk:-translate-y-1/2 bk:rounded-full bk:forced-color-adjust-none bk:group-data-href:data-[indicator=hover]:bg-muted-foreground bk:data-[indicator=current]:bg-primary bk:data-[indicator=ancestor]:size-1 bk:data-[indicator=ancestor]:bg-muted-foreground bk:forced-colors:data-indicator:bg-[Highlight]";
-var EXPAND2 = "bk:flex bk:size-6 bk:shrink-0 bk:cursor-default bk:items-center bk:justify-center bk:rounded-md bk:border-0 bk:bg-transparent bk:p-0 bk:text-inherit bk:outline-none bk:-outline-offset-2 bk:[-webkit-tap-highlight-color:transparent] bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring";
+var EXPAND2 = "bk:flex bk:size-6 bk:shrink-0 bk:cursor-default bk:items-center bk:justify-center bk:rounded-md bk:border-0 bk:bg-transparent bk:p-0 bk:text-inherit bk:[-webkit-tap-highlight-color:transparent]";
 export {
   AlertDialog,
   Autocomplete2 as Autocomplete,

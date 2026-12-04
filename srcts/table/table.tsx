@@ -198,7 +198,7 @@ const TABLE = `bk:w-full bk:border-separate bk:border-spacing-0 bk:text-left bk:
 // A column's header holds its heading, at the bottom, and the arrow of its
 // sort.
 const COLUMN =
-  "bk:border-b bk:border-border bk:px-2 bk:py-1 bk:align-bottom bk:font-semibold bk:whitespace-nowrap bk:outline-none bk:-outline-offset-2 bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring bk:data-allows-sorting:cursor-pointer";
+  "bk:border-b bk:border-border bk:px-2 bk:py-1 bk:align-bottom bk:font-semibold bk:whitespace-nowrap bk:outline-none bk:-outline-offset-2 bk:data-focus-visible:outline-solid bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring bk:data-allows-sorting:cursor-pointer";
 // The heading is a box of its own, rather than a line of text, which would
 // add the space below a line to the header's height.
 // Turned round, it starts at the right edge.
@@ -210,6 +210,6 @@ const BODY = "bk:data-empty:text-center bk:data-empty:text-sm bk:data-empty:ital
 // user selects in a tint of the brand colour.
 // Where a press selects a row, the row's text cannot be selected.
 const ROW =
-  `bk:outline-none bk:-outline-offset-2 bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring bk:data-hovered:bg-accent bk:data-hovered:text-accent-foreground bk:data-pressed:bg-accent bk:data-selected:bg-primary/10 bk:data-disabled:opacity-50 bk:data-selection-mode:select-none ${DRAGGING} ${DROP_TARGET}`;
+  `bk:outline-none bk:-outline-offset-2 bk:data-focus-visible:outline-solid bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring bk:data-hovered:bg-accent bk:data-hovered:text-accent-foreground bk:data-pressed:bg-accent bk:data-selected:bg-primary/10 bk:data-disabled:opacity-50 bk:data-selection-mode:select-none ${DRAGGING} ${DROP_TARGET}`;
 const CELL =
-  "bk:border-b bk:border-border/60 bk:px-2 bk:py-1 bk:whitespace-nowrap bk:outline-none bk:-outline-offset-2 bk:[-webkit-tap-highlight-color:transparent] bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring";
+  "bk:border-b bk:border-border/60 bk:px-2 bk:py-1 bk:whitespace-nowrap bk:outline-none bk:-outline-offset-2 bk:[-webkit-tap-highlight-color:transparent] bk:data-focus-visible:outline-solid bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring";

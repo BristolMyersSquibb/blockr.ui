@@ -1,8 +1,8 @@
 // The parts of blockr.ui that take no binding, React Aria's drawn with the theme
 // variables: the tags, the list box in place, which an Autocomplete narrows with a
 // search field, the form, the label, the box, the description and the error of
-// a field, the drop zone and React Aria's FileTrigger, which a caller composes
-// with a button.
+// a field, the drop zone, React Aria's FileTrigger, which a caller composes
+// with a button, and the field of tokens.
 // The rest, such as the keys and the focus, is React Aria's.
 
 import { useState } from "react";
@@ -11,7 +11,8 @@ import { createRoot } from "react-dom/client";
 import { Group, Input, TextField as AriaTextField } from "react-aria-components";
 import { describe, expect, test } from "vitest";
 import { drop, find, labelled, picking, step, texts, type } from "../stubs/index.ts";
-import { addStylesheet } from "../testing/stylesheet.ts";
+import { RING, tabTo } from "../testing/focus.ts";
+import { addStylesheet, outline } from "../testing/stylesheet.ts";
 import {
   Autocomplete,
   Button,
@@ -30,6 +31,8 @@ import {
   TagGroup,
   Text,
   TextField,
+  Token,
+  TokenField,
   useFilter,
 } from "./index.ts";
 
@@ -98,9 +101,37 @@ describe("the tags", () => {
 
     expect(texts(list, '[role="row"]')).toEqual(["Apple", "Cherry"]);
   });
+
+  test("draw the focus ring around the tag that the keyboard focuses", async () => {
+    await addStylesheet();
+    const { el } = await draw(
+      <TagGroup label="Fruits" items={fruits}>
+        {(fruit) => <Tag id={fruit.id}>{fruit.name}</Tag>}
+      </TagGroup>,
+    );
+    const tag = find(el, '[role="row"]');
+
+    expect(outline(tag)).toBe("none");
+    await tabTo(tag);
+    expect(outline(tag)).toBe(RING);
+  });
 });
 
 describe("the list box", () => {
+  test("draws the focus ring around its box as the keyboard focuses it while it holds no row", async () => {
+    await addStylesheet();
+    const { el } = await draw(
+      <ListBox aria-label="Fruits" items={[]} renderEmptyState={() => "No fruit"}>
+        {(fruit: { id: string; name: string }) => <ListBoxItem id={fruit.id}>{fruit.name}</ListBoxItem>}
+      </ListBox>,
+    );
+    const box = find(el, '[role="listbox"]');
+
+    expect(outline(box)).toBe("none");
+    await tabTo(box);
+    expect(outline(box)).toBe(RING);
+  });
+
   test("shows its rows in place, and picks one, or several, where its selectionMode does", async () => {
     const { el } = await draw(
       <>
@@ -302,6 +333,32 @@ describe("the drop zone", () => {
     const label = classes(el, "label");
 
     expect([classes(el, '.plain [slot="label"]'), classes(el, '.given [slot="label"]')]).toEqual([label, [...label, "bk:sr-only"]]);
+  });
+
+  test("draws the focus ring around itself while its button has the keyboard's focus", async () => {
+    await addStylesheet();
+    const { el } = await draw(
+      <DropZone>
+        <Text slot="label">Drop a file</Text>
+      </DropZone>,
+    );
+    const zone = find(el, ".bk\\:border-dashed");
+
+    expect(outline(zone)).toBe("none");
+    await tabTo(find(zone, "button"));
+    expect(outline(zone)).toBe(RING);
+  });
+});
+
+describe("the field of tokens", () => {
+  test("draws the focus ring around its box while it has the focus", async () => {
+    await addStylesheet();
+    const { el } = await draw(<TokenField label="Formula">{(token) => <Token>{String(token.value)}</Token>}</TokenField>);
+    const box = find(el, '[contenteditable="true"]');
+
+    expect(outline(box)).toBe("none");
+    await tabTo(box);
+    expect(outline(box)).toBe(RING);
   });
 });
 

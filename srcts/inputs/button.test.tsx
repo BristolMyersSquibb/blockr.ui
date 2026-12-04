@@ -1,15 +1,16 @@
 // The button of blockr.ui, React Aria's Button drawn with the theme variables: the ref
 // that it takes, how each look draws a disabled button, and when it draws the hover
-// of its look.
+// of its look, and the focus ring of the button of a field.
 // The rest, such as how the button takes a press, is React Aria's.
 
 import { createRef } from "react";
 import { createRoot } from "react-dom/client";
 import { expect, test } from "vitest";
-import { draw, pointTo, step } from "../stubs/index.ts";
+import { draw, find, pointTo, step } from "../stubs/index.ts";
 import { buttons } from "../styles/index.ts";
-import { addStylesheet } from "../testing/stylesheet.ts";
-import { Button } from "./index.ts";
+import { RING, tabTo } from "../testing/focus.ts";
+import { addStylesheet, outline } from "../testing/stylesheet.ts";
+import { Button, FieldButton } from "./index.ts";
 
 // The rules that set a fill and whose selectors match the element, those
 // inside an at-rule such as @media included.
@@ -95,4 +96,14 @@ test("draws the hover of its look under the pointer, but not while disabled", as
     hovered.push([button.textContent, fills(rules, button).length > resting]);
   }
   expect(hovered).toEqual(looks.flatMap((look) => [[look, true], [`${look} disabled`, false]]));
+});
+
+test("draws the focus ring around the button of a field as the keyboard focuses it", async () => {
+  await addStylesheet();
+  const { el } = draw(<FieldButton aria-label="Clear">×</FieldButton>);
+  const button = find(el, "button");
+
+  expect(outline(button)).toBe("none");
+  await tabTo(button);
+  expect(outline(button)).toBe(RING);
 });

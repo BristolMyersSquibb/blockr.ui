@@ -93,6 +93,12 @@
   Before, its class `outline-none` set the style of the line to none, so no
   browser drew it.
 
+* The package's components draw the focus ring around each part that the
+  keyboard focuses, such as an item of `Tree`, a row of `Table`, the button of
+  `Select`, a `Link` or a `Toast` (#164).
+  Before, the class `outline-none` set the style of the ring to none in 19
+  components, so no browser drew it.
+
 * An input takes the value that it shows and submits through its prop `bound`,
   of the interface `Bound`, which `@blockr/ui` exports with the type `Json`
   (#114).

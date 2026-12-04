@@ -10,7 +10,8 @@ import type { Key } from "react-aria-components";
 import { useDragAndDrop } from "../dnd/index.ts";
 import { Button, TextField } from "../inputs/index.ts";
 import { draw, find, press, pressAndRelease, rowCheckbox, rowOf, rows, rowTexts, step } from "../stubs/index.ts";
-import { addStylesheet, dragMarks } from "../testing/stylesheet.ts";
+import { RING, tabTo, waitAfterDrop } from "../testing/focus.ts";
+import { addStylesheet, dragMarks, outline } from "../testing/stylesheet.ts";
 import {
   NavigationTree,
   NavigationTreeHeader,
@@ -180,20 +181,22 @@ describe("the tree", () => {
     const { el } = draw(<Trees />);
     const tree = el.querySelector('[aria-label="Views"]');
     if (tree === null) throw new Error("Found no tree of views.");
-    const drag = async (text: string): Promise<void> => {
-      const grip = rowOf(el, text).querySelector<HTMLButtonElement>('button[slot="drag"]');
-      if (grip === null) throw new Error(`Found no button that drags ${text}.`);
-      await step(() => {
-        grip.focus();
-      });
-      await step(() => {
-        pressAndRelease(grip, "Enter");
-      });
-    };
     const pressKey = async (key: string): Promise<void> => {
       await step(() => {
         pressAndRelease(document.activeElement as HTMLElement, key);
       });
+    };
+    // The user starts a drag from the keyboard: Tab to the row, the right arrow
+    // key to the button that drags it, and Enter there.
+    // So the row does not hold the focus as the drag starts.
+    // While a drag goes on, React Aria stops the events of the focus on every
+    // element but that button.
+    // A row that held the focus as the drag started would not hear it leave, and
+    // would keep its focus ring through the drag.
+    const drag = async (text: string): Promise<void> => {
+      await tabTo(rowOf(el, text));
+      await pressKey("ArrowRight");
+      await pressKey("Enter");
     };
     const marks = (): unknown[] => [tree, ...["Overview", "Safety"].map((text) => rowOf(el, text))].map(dragMarks);
     const plain = { opacity: 1, outline: "none", fill: "none" };
@@ -205,6 +208,7 @@ describe("the tree", () => {
     expect(document.activeElement?.getAttribute("aria-label")).toBe("Drop on Safety");
     expect(marks()).toEqual([plain, { ...plain, opacity: 0.4 }, ring]);
     await pressKey("Enter");
+    await waitAfterDrop();
 
     // The user drags a view in from the archive, and moves by Home to the
     // first place where it would land: the tree of views as a whole.
@@ -213,6 +217,28 @@ describe("the tree", () => {
     expect(marks()).toEqual([ring, plain, plain]);
     await pressKey("Enter");
     expect(drops).toEqual(["on safety", "on the tree"]);
+  });
+
+  test("draws the focus ring around an item that the keyboard focuses, and around the tree itself while it holds no item", async () => {
+    await addStylesheet();
+    const { el } = draw(<Views />);
+    const archive = draw(
+      <Tree aria-label="Archive" items={[]} renderEmptyState={() => "No views"}>
+        {(view: { id: string; name: string }) => (
+          <TreeItem id={view.id} textValue={view.name}>
+            <TreeItemContent>{view.name}</TreeItemContent>
+          </TreeItem>
+        )}
+      </Tree>,
+    );
+    const tree = find(archive.el, '[aria-label="Archive"]');
+    const rings = (): string[] => [rowOf(el, "Safety"), tree].map(outline);
+
+    expect(rings()).toEqual(["none", "none"]);
+    await tabTo(rowOf(el, "Safety"));
+    expect(rings()).toEqual([RING, "none"]);
+    await tabTo(tree);
+    expect(rings()).toEqual(["none", RING]);
   });
 
   test("shows the children of an item's TreeItemContent after the button that drags the item, its checkbox and its expand button", async () => {
@@ -332,6 +358,16 @@ describe("the navigation tree", () => {
     expect([indicator(rowOf(el, "Safety")), indicator(rowOf(el, "Labs"))]).toEqual([null, "current"]);
     expect(rowOf(el, "Labs").querySelector("a")?.getAttribute("aria-current")).toBe("page");
     expect(rowOf(el, "Overview").querySelector("a")?.getAttribute("href")).toBe("/overview");
+  });
+
+  test("draws the focus ring around the row of an item whose link the keyboard focuses", async () => {
+    await addStylesheet();
+    const { el } = draw(<Pages />);
+    const overview = rowOf(el, "Overview");
+
+    expect(outline(overview)).toBe("none");
+    await tabTo(find(overview, "a"));
+    expect(outline(overview)).toBe(RING);
   });
 
   test("draws each link through renderLink", () => {

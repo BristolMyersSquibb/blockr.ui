@@ -31,7 +31,7 @@ export function Link({ variant = "primary", className, ...props }: LinkProps): R
 }
 
 const LINK =
-  "bk:cursor-pointer bk:rounded-sm bk:underline bk:outline-none bk:transition bk:[-webkit-tap-highlight-color:transparent] bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-offset-2 bk:data-focus-visible:outline-ring bk:data-disabled:cursor-default bk:data-disabled:no-underline bk:forced-colors:data-disabled:text-[GrayText]";
+  "bk:cursor-pointer bk:rounded-sm bk:underline bk:outline-none bk:transition bk:[-webkit-tap-highlight-color:transparent] bk:data-focus-visible:outline-solid bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-offset-2 bk:data-focus-visible:outline-ring bk:data-disabled:cursor-default bk:data-disabled:no-underline bk:forced-colors:data-disabled:text-[GrayText]";
 // A primary link draws in the text of the brand colour, `primary-text`, the
 // colour of a link, which reaches the 4.5:1 that WCAG's level AA asks of text
 // on every surface (https://github.com/BristolMyersSquibb/blockr/wiki/Rewrite-1.7.2#colours).

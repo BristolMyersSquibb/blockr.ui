@@ -110,4 +110,4 @@ function Drawn({ label, children, isDisabled, ...props }: Omit<ColorPickerProps,
 // The button draws no box of its own, and the outline of the focus of the
 // keyboard around the swatch and the label.
 const BUTTON =
-  "bk:flex bk:cursor-pointer bk:items-center bk:gap-2 bk:rounded-sm bk:border-0 bk:bg-transparent bk:p-0 bk:font-sans bk:text-sm bk:text-inherit bk:outline-none bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-offset-2 bk:data-focus-visible:outline-ring bk:data-disabled:cursor-default bk:data-disabled:opacity-50";
+  "bk:flex bk:cursor-pointer bk:items-center bk:gap-2 bk:rounded-sm bk:border-0 bk:bg-transparent bk:p-0 bk:font-sans bk:text-sm bk:text-inherit bk:outline-none bk:data-focus-visible:outline-solid bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-offset-2 bk:data-focus-visible:outline-ring bk:data-disabled:cursor-default bk:data-disabled:opacity-50";

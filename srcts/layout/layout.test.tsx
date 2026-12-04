@@ -9,6 +9,8 @@ import { createRoot } from "react-dom/client";
 import { describe, expect, test, vi } from "vitest";
 import { Button, ToggleButton, ToggleButtonGroup } from "../inputs/index.ts";
 import { find, press, step, texts } from "../stubs/index.ts";
+import { RING, tabTo } from "../testing/focus.ts";
+import { addStylesheet, outline } from "../testing/stylesheet.ts";
 import {
   Breadcrumb,
   Breadcrumbs,
@@ -75,6 +77,23 @@ describe("the disclosure", () => {
     expect(state(el, "Filters")).toEqual(["Filters", true]);
     await click(trigger);
     expect(state(el, "Filters")).toEqual(["Filters", false]);
+  });
+
+  test("draws the focus ring around the button of its header as the keyboard focuses it", async () => {
+    await addStylesheet();
+    const el = await draw(
+      <Disclosure>
+        <DisclosureHeader>Filters</DisclosureHeader>
+        <DisclosurePanel>
+          <p>Rows where</p>
+        </DisclosurePanel>
+      </Disclosure>,
+    );
+    const trigger = find(el, "h3 > button");
+
+    expect(outline(trigger)).toBe("none");
+    await tabTo(trigger);
+    expect(outline(trigger)).toBe(RING);
   });
 
   test("follows its caller where the caller keeps whether it is expanded, and takes the heading's level and classes", async () => {
@@ -170,6 +189,19 @@ describe("the tabs", () => {
       press(plot, "ArrowLeft");
     });
     expect(texts(el, '[role="tabpanel"]')).toEqual(["The table"]);
+  });
+
+  test("draw the focus ring around the tab or the panel that the keyboard focuses", async () => {
+    await addStylesheet();
+    const el = await draw(tabs());
+    const tab = find(el, '[role="tab"]');
+    const panel = find(el, '[role="tabpanel"]');
+
+    expect([outline(tab), outline(panel)]).toEqual(["none", "none"]);
+    await tabTo(tab);
+    expect([outline(tab), outline(panel)]).toEqual([RING, "none"]);
+    await tabTo(panel);
+    expect([outline(tab), outline(panel)]).toEqual(["none", RING]);
   });
 
   test("lay out their list in a row, or in a column where they are vertical", async () => {
@@ -271,6 +303,16 @@ describe("the link", () => {
     expect(details.className).toContain("bk:text-inherit");
     await click(details);
     expect(onPress).toHaveBeenCalledTimes(1);
+  });
+
+  test("draws the focus ring around itself as the keyboard focuses it", async () => {
+    await addStylesheet();
+    const el = await draw(<Link href="https://example.com">Docs</Link>);
+    const link = find(el, "a");
+
+    expect(outline(link)).toBe("none");
+    await tabTo(link);
+    expect(outline(link)).toBe(RING);
   });
 });
 

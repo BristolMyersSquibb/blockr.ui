@@ -7,8 +7,9 @@ import type { ReactElement } from "react";
 import { describe, expect, test } from "vitest";
 import type { Key, SortDescriptor } from "react-aria-components";
 import { useDragAndDrop } from "../dnd/index.ts";
-import { draw, pressAndRelease, rowCheckbox, rowOf, rowTexts, step } from "../stubs/index.ts";
-import { addStylesheet, dragMarks } from "../testing/stylesheet.ts";
+import { draw, find, pressAndRelease, rowCheckbox, rowOf, rowTexts, step } from "../stubs/index.ts";
+import { RING, tabTo, waitAfterDrop } from "../testing/focus.ts";
+import { addStylesheet, dragMarks, outline } from "../testing/stylesheet.ts";
 import { Cell, Column, Row, Table, TableBody, TableHeader } from "./index.ts";
 import type { TableProps } from "./index.ts";
 
@@ -135,6 +136,23 @@ test("lines the heading of a column that aligns at its end up at its right edge,
   expect(arrow(header(el, "Count"))).toBe("up");
 });
 
+test("draws the focus ring around the header of a column, a row or a cell that the keyboard focuses", async () => {
+  await addStylesheet();
+  const { el } = draw(<Animals />);
+  const legs = header(el, "Legs");
+  const ant = rowOf(el, "Ant6many");
+  const cell = find(ant, '[role="gridcell"]');
+  const rings = (): string[] => [legs, ant, cell].map(outline);
+
+  expect(rings()).toEqual(["none", "none", "none"]);
+  await tabTo(legs);
+  expect(rings()).toEqual([RING, "none", "none"]);
+  await tabTo(ant);
+  expect(rings()).toEqual(["none", RING, "none"]);
+  await tabTo(cell);
+  expect(rings()).toEqual(["none", "none", RING]);
+});
+
 test("draws no frame, and no bar that resizes a column, since the board would not keep the widths", () => {
   const { el } = draw(<Animals />);
 
@@ -242,20 +260,22 @@ test("marks the row being dragged, and what a drop would land on: a row, or the 
   const { el } = draw(<Tables />);
   const table = el.querySelector('[aria-label="Animals"]');
   if (table === null) throw new Error("Found no table of animals.");
-  const drag = async (text: string): Promise<void> => {
-    const grip = rowOf(el, text).querySelector<HTMLButtonElement>('button[slot="drag"]');
-    if (grip === null) throw new Error(`Found no button that drags ${text}.`);
-    await step(() => {
-      grip.focus();
-    });
-    await step(() => {
-      pressAndRelease(grip, "Enter");
-    });
-  };
   const press = async (key: string): Promise<void> => {
     await step(() => {
       pressAndRelease(document.activeElement as HTMLElement, key);
     });
+  };
+  // The user starts a drag from the keyboard: Tab to the row, the right arrow
+  // key to the button that drags it, and Enter there.
+  // So the row does not hold the focus as the drag starts.
+  // While a drag goes on, React Aria stops the events of the focus on every
+  // element but that button.
+  // A row that held the focus as the drag started would not hear it leave, and
+  // would keep its focus ring through the drag.
+  const drag = async (text: string): Promise<void> => {
+    await tabTo(rowOf(el, text));
+    await press("ArrowRight");
+    await press("Enter");
   };
   const marks = (): unknown[] => [table, ...["Heron2", "Ant6many", "Cat4"].map((text) => rowOf(el, text))].map(dragMarks);
   const plain = { opacity: 1, outline: "none", fill: "none" };
@@ -267,6 +287,7 @@ test("marks the row being dragged, and what a drop would land on: a row, or the 
   expect(document.activeElement?.getAttribute("aria-label")).toBe("Drop on Ant");
   expect(marks()).toEqual([plain, { ...plain, opacity: 0.4 }, ring, plain]);
   await press("Enter");
+  await waitAfterDrop();
 
   // The user drags the moth in from the zoo, and moves by Home to the first
   // place where it would land: the table of animals as a whole.

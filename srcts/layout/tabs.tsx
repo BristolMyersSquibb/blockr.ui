@@ -85,8 +85,8 @@ const LISTED = { horizontal: "bk:flex-row", vertical: "bk:flex-col bk:items-star
 // A tab sets up a stacking context of its own, so that the pill sits behind
 // its text and above what the tab sits on.
 const TAB =
-  "bk:relative bk:isolate bk:flex bk:cursor-default bk:items-center bk:rounded-full bk:px-3 bk:py-1.5 bk:font-sans bk:text-sm bk:font-medium bk:text-muted-foreground bk:outline-none bk:transition-colors bk:forced-color-adjust-none bk:[-webkit-tap-highlight-color:transparent] bk:data-hovered:text-inherit bk:data-selected:text-primary-foreground bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-offset-2 bk:data-focus-visible:outline-ring bk:data-disabled:cursor-default bk:data-disabled:opacity-50 bk:forced-colors:data-selected:text-[HighlightText]";
+  "bk:relative bk:isolate bk:flex bk:cursor-default bk:items-center bk:rounded-full bk:px-3 bk:py-1.5 bk:font-sans bk:text-sm bk:font-medium bk:text-muted-foreground bk:outline-none bk:transition-colors bk:forced-color-adjust-none bk:[-webkit-tap-highlight-color:transparent] bk:data-hovered:text-inherit bk:data-selected:text-primary-foreground bk:data-focus-visible:outline-solid bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-offset-2 bk:data-focus-visible:outline-ring bk:data-disabled:cursor-default bk:data-disabled:opacity-50 bk:forced-colors:data-selected:text-[HighlightText]";
 const PILL =
   "bk:absolute bk:inset-0 bk:-z-1 bk:rounded-full bk:bg-primary bk:motion-safe:transition-[translate,width,height] bk:forced-colors:bg-[Highlight]";
 const PANEL =
-  "bk:box-border bk:flex-1 bk:rounded-sm bk:p-4 bk:font-sans bk:text-sm bk:outline-none bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring";
+  "bk:box-border bk:flex-1 bk:rounded-sm bk:p-4 bk:font-sans bk:text-sm bk:outline-none bk:data-focus-visible:outline-solid bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring";

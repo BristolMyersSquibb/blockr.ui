@@ -8,8 +8,9 @@ import type { ReactElement } from "react";
 import { expect, test } from "vitest";
 import type { Key } from "react-aria-components";
 import { useDragAndDrop } from "../dnd/index.ts";
-import { draw, pressAndRelease, rowCheckbox, rowOf, rowTexts, step } from "../stubs/index.ts";
-import { addStylesheet, dragMarks } from "../testing/stylesheet.ts";
+import { draw, find, pressAndRelease, rowCheckbox, rowOf, rowTexts, step } from "../stubs/index.ts";
+import { RING, tabTo, waitAfterDrop } from "../testing/focus.ts";
+import { addStylesheet, dragMarks, outline } from "../testing/stylesheet.ts";
 import { GridList, GridListHeader, GridListItem, GridListSection } from "./index.ts";
 
 const fruits = [
@@ -71,6 +72,28 @@ test("groups items under the header of their section, and says what renderEmptyS
   );
   const grid = empty.el.querySelector('[role="grid"]');
   expect([grid?.textContent, grid?.hasAttribute("data-empty")]).toEqual(["No fruit", true]);
+});
+
+test("draws the focus ring around an item that the keyboard focuses, and around the list itself while it holds no item", async () => {
+  await addStylesheet();
+  const { el } = draw(
+    <GridList aria-label="Fruits" items={fruits}>
+      {(fruit) => <GridListItem id={fruit.id}>{fruit.name}</GridListItem>}
+    </GridList>,
+  );
+  const basket = draw(
+    <GridList aria-label="Basket" items={[]} renderEmptyState={() => "No fruit"}>
+      {(fruit: { id: string; name: string }) => <GridListItem id={fruit.id}>{fruit.name}</GridListItem>}
+    </GridList>,
+  );
+  const list = find(basket.el, '[role="grid"]');
+  const rings = (): string[] => [rowOf(el, "Pear"), list].map(outline);
+
+  expect(rings()).toEqual(["none", "none"]);
+  await tabTo(rowOf(el, "Pear"));
+  expect(rings()).toEqual([RING, "none"]);
+  await tabTo(list);
+  expect(rings()).toEqual(["none", RING]);
 });
 
 test("starts each item with a checkbox that selects it where the list selects items", async () => {
@@ -193,20 +216,22 @@ test("marks the item being dragged, and what a drop would land on: an item, or t
   const { el } = draw(<Lists />);
   const list = el.querySelector('[aria-label="Fruits"]');
   if (list === null) throw new Error("Found no list of fruits.");
-  const drag = async (text: string): Promise<void> => {
-    const grip = rowOf(el, text).querySelector<HTMLButtonElement>('button[slot="drag"]');
-    if (grip === null) throw new Error(`Found no button that drags ${text}.`);
-    await step(() => {
-      grip.focus();
-    });
-    await step(() => {
-      pressAndRelease(grip, "Enter");
-    });
-  };
   const press = async (key: string): Promise<void> => {
     await step(() => {
       pressAndRelease(document.activeElement as HTMLElement, key);
     });
+  };
+  // The user starts a drag from the keyboard: Tab to the row, the right arrow
+  // key to the button that drags it, and Enter there.
+  // So the row does not hold the focus as the drag starts.
+  // While a drag goes on, React Aria stops the events of the focus on every
+  // element but that button.
+  // A row that held the focus as the drag started would not hear it leave, and
+  // would keep its focus ring through the drag.
+  const drag = async (text: string): Promise<void> => {
+    await tabTo(rowOf(el, text));
+    await press("ArrowRight");
+    await press("Enter");
   };
   const marks = (): unknown[] => [list, ...["Apple", "Pear", "Plum"].map((text) => rowOf(el, text))].map(dragMarks);
   const plain = { opacity: 1, outline: "none", fill: "none" };
@@ -218,6 +243,7 @@ test("marks the item being dragged, and what a drop would land on: an item, or t
   expect(document.activeElement?.getAttribute("aria-label")).toBe("Drop on Pear");
   expect(marks()).toEqual([plain, { ...plain, opacity: 0.4 }, ring, plain]);
   await press("Enter");
+  await waitAfterDrop();
 
   // The user drags Fig in from the basket, and moves by Home to the first
   // place where it would land: the list of fruits as a whole.
