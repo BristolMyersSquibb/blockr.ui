@@ -3005,24 +3005,24 @@ import {
   composeRenderProps as composeRenderProps39,
   Tree as AriaTree,
   TreeItem as AriaTreeItem,
-  TreeItemContent
+  TreeItemContent as AriaTreeItemContent
 } from "react-aria-components";
 import { ChevronRight as ChevronRight5 } from "./vendor-723651e1.js";
 import { jsx as jsx42, jsxs as jsxs32 } from "react/jsx-runtime";
 function Tree(props) {
   return /* @__PURE__ */ jsx42(AriaTree, { ...props, className: composeRenderProps39(props.className, (given) => `${TREE} ${given ?? ""}`) });
 }
-function TreeItem({ title, children, ...props }) {
-  return /* @__PURE__ */ jsxs32(AriaTreeItem, { textValue: title, ...props, className: composeRenderProps39(props.className, (given) => `${ITEM4} ${given ?? ""}`), children: [
-    /* @__PURE__ */ jsx42(TreeItemContent, { children: ({ selectionMode, selectionBehavior, hasChildItems, isExpanded, allowsDragging }) => /* @__PURE__ */ jsxs32("div", { className: "bk:flex bk:min-w-0 bk:flex-1 bk:items-center bk:gap-1", children: [
-      allowsDragging && /* @__PURE__ */ jsx42(DragButton, {}),
-      selectionMode !== "none" && selectionBehavior === "toggle" && /* @__PURE__ */ jsx42(Checkbox, { slot: "selection" }),
-      /* @__PURE__ */ jsx42("div", { className: INDENT }),
-      hasChildItems ? /* @__PURE__ */ jsx42(Button9, { slot: "chevron", className: EXPAND, children: /* @__PURE__ */ jsx42(Chevron, { expanded: isExpanded }) }) : /* @__PURE__ */ jsx42("div", { className: "bk:size-6 bk:shrink-0" }),
-      /* @__PURE__ */ jsx42("span", { className: "bk:min-w-0 bk:truncate", children: title })
-    ] }) }),
-    children
-  ] });
+function TreeItem(props) {
+  return /* @__PURE__ */ jsx42(AriaTreeItem, { ...props, className: composeRenderProps39(props.className, (given) => `${ITEM4} ${given ?? ""}`) });
+}
+function TreeItemContent({ children }) {
+  return /* @__PURE__ */ jsx42(AriaTreeItemContent, { children: composeRenderProps39(children, (children2, { selectionMode, selectionBehavior, hasChildItems, isExpanded, allowsDragging }) => /* @__PURE__ */ jsxs32("div", { className: "bk:flex bk:min-w-0 bk:flex-1 bk:items-center bk:gap-1", children: [
+    allowsDragging && /* @__PURE__ */ jsx42(DragButton, {}),
+    selectionMode !== "none" && selectionBehavior === "toggle" && /* @__PURE__ */ jsx42(Checkbox, { slot: "selection" }),
+    /* @__PURE__ */ jsx42("div", { className: INDENT }),
+    hasChildItems ? /* @__PURE__ */ jsx42(Button9, { slot: "chevron", className: EXPAND, children: /* @__PURE__ */ jsx42(Chevron, { expanded: isExpanded }) }) : /* @__PURE__ */ jsx42("div", { className: "bk:size-6 bk:shrink-0" }),
+    children2
+  ] })) });
 }
 function Chevron({ expanded }) {
   return /* @__PURE__ */ jsx42(
@@ -3181,6 +3181,7 @@ export {
   TooltipTrigger,
   Tree,
   TreeItem,
+  TreeItemContent,
   iconMarkup,
   useDragAndDrop,
   useFilter2 as useFilter
