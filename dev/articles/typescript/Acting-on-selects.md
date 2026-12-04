@@ -10,7 +10,7 @@ Import them from `@blockr/ui/stubs`.
 > **Act** = (`fn`) =\> `Promise`\<`void`\>
 
 Defined in:
-[srcts/stubs/select.ts:17](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/stubs/select.ts#L17)
+[srcts/stubs/select.ts:17](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/stubs/select.ts#L17)
 
 What lets React draw what the user did, as
 [`step()`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Drawing-and-acting.html#step)
@@ -34,7 +34,7 @@ takes one, and acts through it.
 > **selectButton**(`el`, `label`): `HTMLButtonElement`
 
 Defined in:
-[srcts/stubs/select.ts:72](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/stubs/select.ts#L72)
+[srcts/stubs/select.ts:72](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/stubs/select.ts#L72)
 
 The button of the
 [`Select`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Selects.html#select)
@@ -60,7 +60,7 @@ select.
 > **listFromField**(`field`): `HTMLElement` \| `null`
 
 Defined in:
-[srcts/stubs/select.ts:107](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/stubs/select.ts#L107)
+[srcts/stubs/select.ts:107](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/stubs/select.ts#L107)
 
 The list of the select’s rows while its list is open, and null while it
 is closed. React Aria draws the list in a portal at the end of the
@@ -84,7 +84,7 @@ the list is open.
 > **listed**(`field`, `act`): `Promise`\<`string`\[\]\>
 
 Defined in:
-[srcts/stubs/select.ts:25](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/stubs/select.ts#L25)
+[srcts/stubs/select.ts:25](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/stubs/select.ts#L25)
 
 The labels of the rows of the select’s list, which it opens by a click
 of the field and closes again by Escape. Its `field` is a
@@ -111,7 +111,7 @@ button, as [`selectButton()`](#selectbutton) finds it.
 > **optionLabels**(`field`): `string`\[\]
 
 Defined in:
-[srcts/stubs/select.ts:120](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/stubs/select.ts#L120)
+[srcts/stubs/select.ts:120](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/stubs/select.ts#L120)
 
 The labels of the rows that the open list shows, by section where it has
 sections, as “section: label”. A row’s label is what its slot “label”
@@ -136,7 +136,7 @@ holds none.
 > **optionFromLabel**(`field`, `label`): `HTMLElement`
 
 Defined in:
-[srcts/stubs/select.ts:136](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/stubs/select.ts#L136)
+[srcts/stubs/select.ts:136](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/stubs/select.ts#L136)
 
 The row of the label given in the open list. It throws where the list
 holds no such row, or is closed.
@@ -159,7 +159,7 @@ holds no such row, or is closed.
 > **markedLabel**(`field`): `string` \| `null`
 
 Defined in:
-[srcts/stubs/select.ts:159](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/stubs/select.ts#L159)
+[srcts/stubs/select.ts:159](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/stubs/select.ts#L159)
 
 The label of the row that the keyboard marks, as the field names it in
 aria-activedescendant, or null where the keyboard marks none.
@@ -181,7 +181,7 @@ aria-activedescendant, or null where the keyboard marks none.
 > **labelled**(`el`, `label`): `HTMLInputElement`
 
 Defined in:
-[srcts/stubs/select.ts:94](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/stubs/select.ts#L94)
+[srcts/stubs/select.ts:94](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/stubs/select.ts#L94)
 
 The text field that the label of the text given names, through its for
 attribute or by holding it, in `el`, such as the field of a select. It
@@ -205,7 +205,7 @@ throws where `el` holds no such field.
 > **picked**(`field`, `act`, …`labels`): `Promise`\<`void`\>
 
 Defined in:
-[srcts/stubs/select.ts:43](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/stubs/select.ts#L43)
+[srcts/stubs/select.ts:43](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/stubs/select.ts#L43)
 
 Opens the select’s list and clicks the rows of the labels given, as a
 user picks them, and closes the list of several again, as it submits its
@@ -235,7 +235,7 @@ the list holds no row of a label given.
 > **pickedLabels**(`field`): `string`\[\]
 
 Defined in:
-[srcts/stubs/select.ts:143](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/stubs/select.ts#L143)
+[srcts/stubs/select.ts:143](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/stubs/select.ts#L143)
 
 The labels of the rows that the open list ticks or shows as the pick.
 
@@ -256,7 +256,7 @@ The labels of the rows that the open list ticks or shows as the pick.
 > **chipLabels**(`field`): `string`\[\]
 
 Defined in:
-[srcts/stubs/select.ts:170](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/stubs/select.ts#L170)
+[srcts/stubs/select.ts:170](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/stubs/select.ts#L170)
 
 The labels of the chips in the field of a select of several. The chips
 are the rows of the tag group that React Aria draws, or the items of the
@@ -279,7 +279,7 @@ plain list that a disabled select draws.
 > **chipFromLabel**(`field`, `label`): `HTMLElement`
 
 Defined in:
-[srcts/stubs/select.ts:178](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/stubs/select.ts#L178)
+[srcts/stubs/select.ts:178](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/stubs/select.ts#L178)
 
 The chip of the label given in the field of a select of several. It
 throws where the field holds no such chip.
@@ -302,7 +302,7 @@ throws where the field holds no such chip.
 > **removeChip**(`field`, `act`, `label`): `Promise`\<`void`\>
 
 Defined in:
-[srcts/stubs/select.ts:189](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/stubs/select.ts#L189)
+[srcts/stubs/select.ts:189](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/stubs/select.ts#L189)
 
 Clicks the button that removes the chip of the label given. It throws
 where the chip shows no such button, as on a disabled or read-only
@@ -327,7 +327,7 @@ select.
 > **clearButton**(`field`): `HTMLButtonElement` \| `null`
 
 Defined in:
-[srcts/stubs/select.ts:201](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/stubs/select.ts#L201)
+[srcts/stubs/select.ts:201](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/stubs/select.ts#L201)
 
 The button of the field that clears the pick, or every pick, where the
 field offers it, and null otherwise.
@@ -349,7 +349,7 @@ field offers it, and null otherwise.
 > **cleared**(`field`, `act`): `Promise`\<`void`\>
 
 Defined in:
-[srcts/stubs/select.ts:210](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/stubs/select.ts#L210)
+[srcts/stubs/select.ts:210](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/stubs/select.ts#L210)
 
 Clicks the button that clears the pick, or every pick. It throws where
 the field offers no such button.
@@ -372,7 +372,7 @@ the field offers no such button.
 > **notAvailable**(`el`): `string`\[\]
 
 Defined in:
-[srcts/stubs/select.ts:247](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/stubs/select.ts#L247)
+[srcts/stubs/select.ts:247](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/stubs/select.ts#L247)
 
 What the lines below the inputs in `el` say of the values that their
 items lack, as “Not available: wt”, in their order.
@@ -394,7 +394,7 @@ items lack, as “Not available: wt”, in their order.
 > **listNote**(`field`): `string` \| `null`
 
 Defined in:
-[srcts/stubs/select.ts:151](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/stubs/select.ts#L151)
+[srcts/stubs/select.ts:151](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/stubs/select.ts#L151)
 
 What the open list says where it shows no row, such as that no item
 matches, or null where it says nothing.
@@ -416,7 +416,7 @@ matches, or null where it says nothing.
 > **selectShows**(`button`): `string`
 
 Defined in:
-[srcts/stubs/select.ts:84](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/stubs/select.ts#L84)
+[srcts/stubs/select.ts:84](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/stubs/select.ts#L84)
 
 What the
 [`Select`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Selects.html#select)’s

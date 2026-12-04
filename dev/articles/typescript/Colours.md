@@ -15,7 +15,7 @@ Import them from `@blockr/ui`.
 > **ColorField**(`props`): `ReactElement`
 
 Defined in:
-[srcts/inputs/colorfield.tsx:57](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/inputs/colorfield.tsx#L57)
+[srcts/inputs/colorfield.tsx:57](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/inputs/colorfield.tsx#L57)
 
 The colour field of blockr.ui: React Aria’s ColorField
 (<https://react-aria.adobe.com/ColorField>), drawn with the theme
@@ -56,7 +56,7 @@ picker submits.
 ### ColorFieldProps
 
 Defined in:
-[srcts/inputs/colorfield.tsx:18](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/inputs/colorfield.tsx#L18)
+[srcts/inputs/colorfield.tsx:18](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/inputs/colorfield.tsx#L18)
 
 The props of [`ColorField`](#colorfield): those of React Aria’s
 ColorField, the label, the description and the error message that React
@@ -70,10 +70,10 @@ Aria’s Tailwind starter kit adds, and the one below.
 
 | Property | Modifier | Type | Description | Defined in |
 |----|----|----|----|----|
-|  `label?` | `readonly` | `string` | The label of the field, which it shows above its box. | [srcts/inputs/colorfield.tsx:20](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/inputs/colorfield.tsx#L20) |
-|  `description?` | `readonly` | `string` \| `null` | The description of the field, which it shows below its box in muted text. | [srcts/inputs/colorfield.tsx:22](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/inputs/colorfield.tsx#L22) |
-|  `errorMessage?` | `readonly` | `string` \| ((`validation`) =\> `string`) | The message that the field shows below itself while it is invalid, or the function that writes the message from React Aria’s validation. | [srcts/inputs/colorfield.tsx:27](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/inputs/colorfield.tsx#L27) |
-|  `bound?` | `readonly` | [`Bound`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Bound.html#bound) | The value that the field shows and submits. | [srcts/inputs/colorfield.tsx:29](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/inputs/colorfield.tsx#L29) |
+|  `label?` | `readonly` | `string` | The label of the field, which it shows above its box. | [srcts/inputs/colorfield.tsx:20](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/inputs/colorfield.tsx#L20) |
+|  `description?` | `readonly` | `string` \| `null` | The description of the field, which it shows below its box in muted text. | [srcts/inputs/colorfield.tsx:22](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/inputs/colorfield.tsx#L22) |
+|  `errorMessage?` | `readonly` | `string` \| ((`validation`) =\> `string`) | The message that the field shows below itself while it is invalid, or the function that writes the message from React Aria’s validation. | [srcts/inputs/colorfield.tsx:27](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/inputs/colorfield.tsx#L27) |
+|  `bound?` | `readonly` | [`Bound`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Bound.html#bound) | The value that the field shows and submits. | [srcts/inputs/colorfield.tsx:29](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/inputs/colorfield.tsx#L29) |
 
 ## Pickers
 
@@ -82,7 +82,7 @@ Aria’s Tailwind starter kit adds, and the one below.
 > **ColorPicker**(`props`): `ReactElement`
 
 Defined in:
-[srcts/inputs/colorpicker.tsx:62](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/inputs/colorpicker.tsx#L62)
+[srcts/inputs/colorpicker.tsx:62](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/inputs/colorpicker.tsx#L62)
 
 The colour picker of blockr.ui: React Aria’s ColorPicker
 (<https://react-aria.adobe.com/ColorPicker>), drawn with the theme
@@ -120,7 +120,7 @@ below itself why its last submit was refused, the `error` of its
 ### ColorPickerProps
 
 Defined in:
-[srcts/inputs/colorpicker.tsx:23](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/inputs/colorpicker.tsx#L23)
+[srcts/inputs/colorpicker.tsx:23](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/inputs/colorpicker.tsx#L23)
 
 The props of [`ColorPicker`](#colorpicker): those of React Aria’s
 ColorPicker, the label that React Aria’s Tailwind starter kit shows
@@ -134,10 +134,10 @@ beside the swatch, and the ones below.
 
 | Property | Modifier | Type | Description | Defined in |
 |----|----|----|----|----|
-|  `label?` | `readonly` | `string` | The label, which the picker’s button shows beside its swatch. | [srcts/inputs/colorpicker.tsx:25](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/inputs/colorpicker.tsx#L25) |
-|  `children?` | `readonly` | `ReactNode` | The parts with which the user picks the colour in the popover, such as a [`ColorArea`](#colorarea), a [`ColorSlider`](#colorslider) and a [`ColorField`](#colorfield). Without them, the picker holds the starter kit’s: an area of the saturation and the brightness, a slider of the hue and a field of the hex. | [srcts/inputs/colorpicker.tsx:32](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/inputs/colorpicker.tsx#L32) |
-|  `isDisabled?` | `readonly` | `boolean` | Whether the picker’s button is disabled, so that the user opens no popover, as for a value that a checkbox beside the picker turns off. | [srcts/inputs/colorpicker.tsx:37](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/inputs/colorpicker.tsx#L37) |
-|  `bound?` | `readonly` | [`Bound`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Bound.html#bound) | The value that the picker shows and submits. | [srcts/inputs/colorpicker.tsx:39](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/inputs/colorpicker.tsx#L39) |
+|  `label?` | `readonly` | `string` | The label, which the picker’s button shows beside its swatch. | [srcts/inputs/colorpicker.tsx:25](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/inputs/colorpicker.tsx#L25) |
+|  `children?` | `readonly` | `ReactNode` | The parts with which the user picks the colour in the popover, such as a [`ColorArea`](#colorarea), a [`ColorSlider`](#colorslider) and a [`ColorField`](#colorfield). Without them, the picker holds the starter kit’s: an area of the saturation and the brightness, a slider of the hue and a field of the hex. | [srcts/inputs/colorpicker.tsx:32](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/inputs/colorpicker.tsx#L32) |
+|  `isDisabled?` | `readonly` | `boolean` | Whether the picker’s button is disabled, so that the user opens no popover, as for a value that a checkbox beside the picker turns off. | [srcts/inputs/colorpicker.tsx:37](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/inputs/colorpicker.tsx#L37) |
+|  `bound?` | `readonly` | [`Bound`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Bound.html#bound) | The value that the picker shows and submits. | [srcts/inputs/colorpicker.tsx:39](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/inputs/colorpicker.tsx#L39) |
 
 ## Swatches
 
@@ -146,7 +146,7 @@ beside the swatch, and the ones below.
 > **ColorSwatchPicker**(`props`): `ReactElement`
 
 Defined in:
-[srcts/inputs/colorswatches.tsx:72](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/inputs/colorswatches.tsx#L72)
+[srcts/inputs/colorswatches.tsx:72](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/inputs/colorswatches.tsx#L72)
 
 The swatch picker of blockr.ui: React Aria’s ColorSwatchPicker
 (<https://react-aria.adobe.com/ColorSwatchPicker>), which picks one of
@@ -179,7 +179,7 @@ refused, the `error` of its `bound`. Inside a bound
 ### ColorSwatchPickerProps
 
 Defined in:
-[srcts/inputs/colorswatches.tsx:50](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/inputs/colorswatches.tsx#L50)
+[srcts/inputs/colorswatches.tsx:50](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/inputs/colorswatches.tsx#L50)
 
 The props of [`ColorSwatchPicker`](#colorswatchpicker): those of React
 Aria’s ColorSwatchPicker, and the one below.
@@ -192,7 +192,7 @@ Aria’s ColorSwatchPicker, and the one below.
 
 | Property | Modifier | Type | Description | Defined in |
 |----|----|----|----|----|
-|  `bound?` | `readonly` | [`Bound`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Bound.html#bound) | The value that the picker shows and submits. | [srcts/inputs/colorswatches.tsx:52](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/inputs/colorswatches.tsx#L52) |
+|  `bound?` | `readonly` | [`Bound`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Bound.html#bound) | The value that the picker shows and submits. | [srcts/inputs/colorswatches.tsx:52](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/inputs/colorswatches.tsx#L52) |
 
 ------------------------------------------------------------------------
 
@@ -201,7 +201,7 @@ Aria’s ColorSwatchPicker, and the one below.
 > **ColorSwatchPickerItem**(`props`): `ReactElement`
 
 Defined in:
-[srcts/inputs/colorswatches.tsx:115](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/inputs/colorswatches.tsx#L115)
+[srcts/inputs/colorswatches.tsx:115](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/inputs/colorswatches.tsx#L115)
 
 An item of a [`ColorSwatchPicker`](#colorswatchpicker): React Aria’s
 ColorSwatchPickerItem, which shows its colour in a
@@ -227,7 +227,7 @@ one, which shows on any colour, with their colours swapped in dark mode.
 > **ColorSwatch**(`props`): `ReactElement`
 
 Defined in:
-[srcts/inputs/colorswatches.tsx:33](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/inputs/colorswatches.tsx#L33)
+[srcts/inputs/colorswatches.tsx:33](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/inputs/colorswatches.tsx#L33)
 
 The swatch of blockr.ui: React Aria’s ColorSwatch
 (<https://react-aria.adobe.com/ColorSwatch>), which shows a colour,
@@ -260,7 +260,7 @@ Tailwind’s important modifier, as `bk:size-3!`.
 > **ColorArea**(`props`): `ReactElement`
 
 Defined in:
-[srcts/inputs/colorparts.tsx:80](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/inputs/colorparts.tsx#L80)
+[srcts/inputs/colorparts.tsx:80](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/inputs/colorparts.tsx#L80)
 
 The area of a colour picker of blockr.ui: React Aria’s ColorArea
 (<https://react-aria.adobe.com/ColorArea>), drawn with the theme
@@ -294,7 +294,7 @@ go of the area is a change that the picker submits.
 ### ColorAreaProps
 
 Defined in:
-[srcts/inputs/colorparts.tsx:56](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/inputs/colorparts.tsx#L56)
+[srcts/inputs/colorparts.tsx:56](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/inputs/colorparts.tsx#L56)
 
 The props of [`ColorArea`](#colorarea): those of React Aria’s ColorArea,
 and the one below.
@@ -307,7 +307,7 @@ and the one below.
 
 | Property | Modifier | Type | Description | Defined in |
 |----|----|----|----|----|
-|  `bound?` | `readonly` | [`Bound`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Bound.html#bound) | The value that the area shows and submits. | [srcts/inputs/colorparts.tsx:58](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/inputs/colorparts.tsx#L58) |
+|  `bound?` | `readonly` | [`Bound`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Bound.html#bound) | The value that the area shows and submits. | [srcts/inputs/colorparts.tsx:58](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/inputs/colorparts.tsx#L58) |
 
 ------------------------------------------------------------------------
 
@@ -316,7 +316,7 @@ and the one below.
 > **ColorSlider**(`props`): `ReactElement`
 
 Defined in:
-[srcts/inputs/colorparts.tsx:114](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/inputs/colorparts.tsx#L114)
+[srcts/inputs/colorparts.tsx:114](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/inputs/colorparts.tsx#L114)
 
 The slider of a colour picker of blockr.ui: React Aria’s ColorSlider
 (<https://react-aria.adobe.com/ColorSlider>), drawn with the theme
@@ -349,7 +349,7 @@ the user letting go of the slider is a change that the picker submits.
 ### ColorSliderProps
 
 Defined in:
-[srcts/inputs/colorparts.tsx:88](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/inputs/colorparts.tsx#L88)
+[srcts/inputs/colorparts.tsx:88](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/inputs/colorparts.tsx#L88)
 
 The props of [`ColorSlider`](#colorslider): those of React Aria’s
 ColorSlider, the label that React Aria’s Tailwind starter kit adds, and
@@ -363,8 +363,8 @@ the one below.
 
 | Property | Modifier | Type | Description | Defined in |
 |----|----|----|----|----|
-|  `label?` | `readonly` | `string` | The label of the slider, which it shows above its track. | [srcts/inputs/colorparts.tsx:90](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/inputs/colorparts.tsx#L90) |
-|  `bound?` | `readonly` | [`Bound`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Bound.html#bound) | The value that the slider shows and submits. | [srcts/inputs/colorparts.tsx:92](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/inputs/colorparts.tsx#L92) |
+|  `label?` | `readonly` | `string` | The label of the slider, which it shows above its track. | [srcts/inputs/colorparts.tsx:90](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/inputs/colorparts.tsx#L90) |
+|  `bound?` | `readonly` | [`Bound`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Bound.html#bound) | The value that the slider shows and submits. | [srcts/inputs/colorparts.tsx:92](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/inputs/colorparts.tsx#L92) |
 
 ------------------------------------------------------------------------
 
@@ -373,7 +373,7 @@ the one below.
 > **ColorWheel**(`props`): `ReactElement`
 
 Defined in:
-[srcts/inputs/colorparts.tsx:143](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/inputs/colorparts.tsx#L143)
+[srcts/inputs/colorparts.tsx:143](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/inputs/colorparts.tsx#L143)
 
 The wheel of a colour picker of blockr.ui: React Aria’s ColorWheel
 (<https://react-aria.adobe.com/ColorWheel>), drawn with the theme
@@ -403,7 +403,7 @@ the user letting go of the wheel is a change that the picker submits.
 ### ColorWheelProps
 
 Defined in:
-[srcts/inputs/colorparts.tsx:123](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/inputs/colorparts.tsx#L123)
+[srcts/inputs/colorparts.tsx:123](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/inputs/colorparts.tsx#L123)
 
 The props of [`ColorWheel`](#colorwheel): those of React Aria’s
 ColorWheel but its `outerRadius` and its `innerRadius`, since the wheel
@@ -417,7 +417,7 @@ is a ring of a size of its own, and the one below.
 
 | Property | Modifier | Type | Description | Defined in |
 |----|----|----|----|----|
-|  `bound?` | `readonly` | [`Bound`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Bound.html#bound) | The value that the wheel shows and submits. | [srcts/inputs/colorparts.tsx:125](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/inputs/colorparts.tsx#L125) |
+|  `bound?` | `readonly` | [`Bound`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Bound.html#bound) | The value that the wheel shows and submits. | [srcts/inputs/colorparts.tsx:125](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/inputs/colorparts.tsx#L125) |
 
 ------------------------------------------------------------------------
 
@@ -426,7 +426,7 @@ is a ring of a size of its own, and the one below.
 > **ColorThumb**(`props`): `ReactElement`
 
 Defined in:
-[srcts/inputs/colorparts.tsx:40](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/inputs/colorparts.tsx#L40)
+[srcts/inputs/colorparts.tsx:40](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/inputs/colorparts.tsx#L40)
 
 The thumb of blockr.ui, React Aria’s ColorThumb, which the user drags in
 a [`ColorArea`](#colorarea), a [`ColorSlider`](#colorslider) or a

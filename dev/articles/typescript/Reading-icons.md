@@ -10,7 +10,7 @@ Import it from `@blockr/ui/stubs`.
 > **shownIcon**(`el`): `IconNode`
 
 Defined in:
-[srcts/stubs/icons.ts:17](https://github.com/BristolMyersSquibb/blockr.ui/blob/016d7fba29765704e84fc8d539a8d4446c2d0d54/srcts/stubs/icons.ts#L17)
+[srcts/stubs/icons.ts:17](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/stubs/icons.ts#L17)
 
 The icon that the element shows: the shape of the first svg inside it,
 or of the element itself where it is an svg. The shape lists each

@@ -438,7 +438,7 @@ React Aria’s props and those that the starter kit adds, such as `label`,
 | Buttons and files | `Button`, `FieldButton`, `DropZone`, `FileTrigger` and `Text` |
 | Overlays | `Modal`, `Dialog`, `DialogTrigger`, `AlertDialog`, `Sheet`, `Popover`, `Menu` with `MenuItem`, `MenuSection` and `MenuTrigger`, `SubmenuTrigger`, `CommandPalette`, `Tooltip` with `TooltipTrigger`, `Toast` with `ToastContent`, `ToastQueue` and `ToastRegion`, `Heading`, `Keyboard` and `Focusable` |
 | Layout | `Disclosure` with `DisclosureHeader`, `DisclosurePanel` and `DisclosureGroup`, `Tabs` with `TabList`, `Tab` and `TabPanel`, `Toolbar`, `Separator`, `Breadcrumbs` with `Breadcrumb`, `Link`, `Meter` and `ProgressBar` |
-| Collections | `Table` with `TableHeader`, `TableBody`, `Column`, `Row` and `Cell`, `Tree` with `TreeItem`, `NavigationTree` with `NavigationTreeHeader`, `NavigationTreeSection`, `NavigationTreeItem`, `NavigationTreeItemContent` and `NavigationTreeItemLink`, `GridList` with `GridListHeader`, `GridListSection` and `GridListItem`, and `useDragAndDrop` with `DropIndicator` |
+| Collections | `Table` with `TableHeader`, `TableBody`, `Column`, `Row` and `Cell`, `Tree` with `TreeItem` and `TreeItemContent`, `NavigationTree` with `NavigationTreeHeader`, `NavigationTreeSection`, `NavigationTreeItem`, `NavigationTreeItemContent` and `NavigationTreeItemLink`, `GridList` with `GridListHeader`, `GridListSection` and `GridListItem`, and `useDragAndDrop` with `DropIndicator` |
 | Icons | `Icon` and `iconMarkup()` ([The icons](#the-icons)) |
 
 A component draws with the theme variables alone, never with a colour of
