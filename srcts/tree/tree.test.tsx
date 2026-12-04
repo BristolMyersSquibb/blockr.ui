@@ -28,10 +28,17 @@ import type { TreeProps } from "react-aria-components";
 function Views(props: Omit<TreeProps<object>, "children">): ReactElement {
   return (
     <Tree aria-label="Views" {...props}>
-      <TreeItem id="overview" title="Overview" />
-      <TreeItem id="safety" title="Safety">
-        <TreeItem id="events" title="Adverse events" />
-        <TreeItem id="labs" title="Labs" />
+      <TreeItem id="overview" textValue="Overview">
+        <TreeItemContent>Overview</TreeItemContent>
+      </TreeItem>
+      <TreeItem id="safety" textValue="Safety">
+        <TreeItemContent>Safety</TreeItemContent>
+        <TreeItem id="events" textValue="Adverse events">
+          <TreeItemContent>Adverse events</TreeItemContent>
+        </TreeItem>
+        <TreeItem id="labs" textValue="Labs">
+          <TreeItemContent>Labs</TreeItemContent>
+        </TreeItem>
       </TreeItem>
     </Tree>
   );
@@ -40,7 +47,7 @@ function Views(props: Omit<TreeProps<object>, "children">): ReactElement {
 // The same tree as a menu that manages the views draws it.
 // The row of each item holds a field with its name, and the row of a view also
 // holds a button that removes it.
-// An item with a title can sit below such an item.
+// An item whose row holds only its name can sit below such an item.
 function Managed(props: Omit<TreeProps<object>, "children">): ReactElement {
   return (
     <Tree aria-label="Views" {...props}>
@@ -54,7 +61,9 @@ function Managed(props: Omit<TreeProps<object>, "children">): ReactElement {
         <TreeItemContent>
           <TextField aria-label="Name of Safety" defaultValue="Safety" />
         </TreeItemContent>
-        <TreeItem id="labs" title="Labs" />
+        <TreeItem id="labs" textValue="Labs">
+          <TreeItemContent>Labs</TreeItemContent>
+        </TreeItem>
       </TreeItem>
     </Tree>
   );
@@ -140,7 +149,7 @@ describe("the tree", () => {
     expect(draw(<Views />).el.querySelectorAll('button[slot="drag"]')).toHaveLength(0);
   });
 
-  test("starts the row of an item without a title as it starts the row of an item with one, and then shows the children of its TreeItemContent", async () => {
+  test("shows the children of an item's TreeItemContent after the button that drags the item, its checkbox and its expand button", async () => {
     function Dragging(): ReactElement {
       const { dragAndDropHooks } = useDragAndDrop({
         getItems: (keys) => [...keys].map((key) => ({ "text/plain": String(key) })),
@@ -194,7 +203,9 @@ describe("the tree", () => {
       <Tree aria-label="Views">
         <TreeItem id="safety" textValue="Safety">
           <TreeItemContent>{({ isExpanded }) => `Safety, ${isExpanded ? "open" : "closed"}`}</TreeItemContent>
-          <TreeItem id="labs" title="Labs" />
+          <TreeItem id="labs" textValue="Labs">
+            <TreeItemContent>Labs</TreeItemContent>
+          </TreeItem>
         </TreeItem>
       </Tree>,
     );

@@ -36,4 +36,4 @@ export { GridList, GridListHeader, GridListItem, GridListSection } from "./gridl
 export { Cell, Column, Row, Table, TableBody, TableHeader } from "./table/index.ts";
 export type { ColumnProps, TableProps } from "./table/index.ts";
 export { NavigationTree, NavigationTreeHeader, NavigationTreeItem, NavigationTreeItemContent, NavigationTreeItemLink, NavigationTreeSection, Tree, TreeItem, TreeItemContent, } from "./tree/index.ts";
-export type { NavigationTreeItemLinkProps, NavigationTreeProps, TreeItemProps } from "./tree/index.ts";
+export type { NavigationTreeItemLinkProps, NavigationTreeProps } from "./tree/index.ts";

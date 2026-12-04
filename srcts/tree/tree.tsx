@@ -3,6 +3,9 @@
 // content of their rows.
 // The starter kit's GridList and Table draw the button that drags an item,
 // while its Tree does not.
+// The starter kit's TreeItem shows a `title`, while an item here holds a
+// `TreeItemContent`, as an item of React Aria's Tree does, and as an item of
+// the starter kit's NavigationTree holds its NavigationTreeItemContent.
 
 import type { ReactElement } from "react";
 import {
@@ -12,7 +15,7 @@ import {
   TreeItem as AriaTreeItem,
   TreeItemContent as AriaTreeItemContent,
 } from "react-aria-components";
-import type { TreeItemContentProps, TreeItemProps as AriaTreeItemProps, TreeProps } from "react-aria-components";
+import type { TreeItemContentProps, TreeItemProps, TreeProps } from "react-aria-components";
 import { DragButton } from "../dnd/index.ts";
 import { Icon } from "../icon/index.ts";
 import { Checkbox } from "../inputs/index.ts";
@@ -38,65 +41,26 @@ export function Tree<T extends object>(props: TreeProps<T>): ReactElement {
 }
 
 /**
- * The props of `TreeItem`, in one of two forms.
- * An item with a `title` takes the props of React Aria's TreeItem, but none of
- * them is required.
- * Its `title` is the text that the item shows, after the starter kit's prop of
- * that name.
- * The title is the item's `textValue` as well, unless the item is given
- * another.
- * An item without a `title` takes the props of React Aria's TreeItem, which
- * require its `textValue` and its children.
- */
-export type TreeItemProps =
-  | (AriaTreeItemProps & {
-      /** No title, since the item's `TreeItemContent` shows what its row holds. */
-      readonly title?: undefined;
-    })
-  | (Partial<AriaTreeItemProps> & {
-      /**
-       * The text that the item shows, after the starter kit's prop of that
-       * name.
-       * It is the item's `textValue` as well, unless the item is given another.
-       */
-      readonly title: string;
-    });
-
-/**
- * An item of a `Tree`: React Aria's TreeItem.
- * An item with a `title` shows its title, and holds the items below it as its
- * children.
- * An item without a `title` holds its `TreeItemContent` and the items below it
- * as its children, as React Aria's TreeItem does.
- * Its `TreeItemContent` shows what its row holds, such as a field and buttons.
+ * An item of a `Tree`: React Aria's TreeItem, which takes the props of React
+ * Aria's.
+ * An item holds its `TreeItemContent`, which shows what its row holds, and the
+ * items below it.
  * Its `textValue` is the name that a screen reader reads for its row, and the
  * text by which the user finds it by typing.
- * The two kinds of item draw the same row, since an item with a `title` shows
- * its title through a `TreeItemContent` of its own.
  * An item shows the items below it while it is expanded, each indented by its
  * level.
  * The item under the pointer shows on the fill of a hover, and an item that
  * the user selects in a tint of the brand colour.
  */
 export function TreeItem(props: TreeItemProps): ReactElement {
-  const className = composeRenderProps(props.className, (given) => `${ITEM} ${given ?? ""}`);
-  if (props.title === undefined) return <AriaTreeItem {...props} className={className} />;
-  const { title, children, ...rest } = props;
-  return (
-    <AriaTreeItem textValue={title} {...rest} className={className}>
-      <TreeItemContent>
-        <span className="bk:min-w-0 bk:truncate">{title}</span>
-      </TreeItemContent>
-      {children}
-    </AriaTreeItem>
-  );
+  return <AriaTreeItem {...props} className={composeRenderProps(props.className, (given) => `${ITEM} ${given ?? ""}`)} />;
 }
 
 /**
- * The content of a `TreeItem` without a `title`: React Aria's
- * TreeItemContent, which takes the props of React Aria's.
- * It shows what the item's row holds, such as a name, a field and buttons.
- * Its row starts as the row of an item with a `title` does:
+ * The content of a `TreeItem`: React Aria's TreeItemContent, which takes the
+ * props of React Aria's.
+ * It shows what the item's row holds, such as a name, or a field and buttons.
+ * Its row starts with these parts:
  *
  * 1. The button that drags the item, where the tree's `dragAndDropHooks` let
  *    its items drag.

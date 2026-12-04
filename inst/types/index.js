@@ -3015,13 +3015,7 @@ function Tree(props) {
   return /* @__PURE__ */ jsx42(AriaTree, { ...props, className: composeRenderProps39(props.className, (given) => `${TREE} ${given ?? ""}`) });
 }
 function TreeItem(props) {
-  const className = composeRenderProps39(props.className, (given) => `${ITEM4} ${given ?? ""}`);
-  if (props.title === void 0) return /* @__PURE__ */ jsx42(AriaTreeItem, { ...props, className });
-  const { title, children, ...rest } = props;
-  return /* @__PURE__ */ jsxs32(AriaTreeItem, { textValue: title, ...rest, className, children: [
-    /* @__PURE__ */ jsx42(TreeItemContent, { children: /* @__PURE__ */ jsx42("span", { className: "bk:min-w-0 bk:truncate", children: title }) }),
-    children
-  ] });
+  return /* @__PURE__ */ jsx42(AriaTreeItem, { ...props, className: composeRenderProps39(props.className, (given) => `${ITEM4} ${given ?? ""}`) });
 }
 function TreeItemContent({ children }) {
   return /* @__PURE__ */ jsx42(AriaTreeItemContent, { children: composeRenderProps39(children, (children2, { selectionMode, selectionBehavior, hasChildItems, isExpanded, allowsDragging }) => /* @__PURE__ */ jsxs32("div", { className: "bk:flex bk:min-w-0 bk:flex-1 bk:items-center bk:gap-1", children: [
