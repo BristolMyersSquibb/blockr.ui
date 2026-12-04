@@ -10,7 +10,7 @@ Import them from `@blockr/ui`.
 > **useDragAndDrop**\<`T`\>(`options`): `object`
 
 Defined in:
-[srcts/dnd/dnd.tsx:30](https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/dnd/dnd.tsx#L30)
+[srcts/dnd/dnd.tsx:38](https://github.com/BristolMyersSquibb/blockr.ui/blob/373fde8fa38795b3d9319e76ec059bd8bc6cbbcd/srcts/dnd/dnd.tsx#L38)
 
 What drags the items of blockr.ui’s
 [`Table`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Tables.html#table),
@@ -24,9 +24,15 @@ returns the hooks that a caller hands to the list as its
 by a [`DropIndicator`](#dropindicator): a line in the brand colour.
 React Aria’s own indicator has no style. So the hook draws blockr.ui’s
 [`DropIndicator`](#dropindicator), unless the caller’s
-`renderDropIndicator` draws another. Each item that drags starts with a
-button that drags it, which draws a grip, Lucide’s GripVertical, as in
-the starter kit. A keyboard user drags the item from the button too.
+`renderDropIndicator` draws another. A drop can also land on an item,
+where the caller’s options take a drop there, as `onItemDrop` does. It
+can also land on the list as a whole, where `onRootDrop` takes items
+dropped from outside the list. What the drop would land on then shows on
+the fill of a hover, inside a ring in the brand colour. An item fades to
+an opacity of 0.4 while the user drags it. Each item that drags starts
+with a button that drags it, which draws a grip, Lucide’s GripVertical,
+as in the starter kit. A keyboard user drags the item from the button
+too.
 
 ### Type Parameters
 
@@ -44,7 +50,7 @@ the starter kit. A keyboard user drags the item from the button too.
 
 | Name | Type | Description | Defined in |
 |----|----|----|----|
-| `dragAndDropHooks` | [`DragAndDropHooks`](https://react-aria.adobe.com/dnd#usedraganddrop)\<`T`\> | The hooks that the caller hands to its list as its prop of that name. | [srcts/dnd/dnd.tsx:32](https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/dnd/dnd.tsx#L32) |
+| `dragAndDropHooks` | [`DragAndDropHooks`](https://react-aria.adobe.com/dnd#usedraganddrop)\<`T`\> | The hooks that the caller hands to its list as its prop of that name. | [srcts/dnd/dnd.tsx:40](https://github.com/BristolMyersSquibb/blockr.ui/blob/373fde8fa38795b3d9319e76ec059bd8bc6cbbcd/srcts/dnd/dnd.tsx#L40) |
 
 ------------------------------------------------------------------------
 
@@ -53,7 +59,7 @@ the starter kit. A keyboard user drags the item from the button too.
 > **DropIndicator**(`props`): `ReactElement`
 
 Defined in:
-[srcts/dnd/dnd.tsx:43](https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/dnd/dnd.tsx#L43)
+[srcts/dnd/dnd.tsx:51](https://github.com/BristolMyersSquibb/blockr.ui/blob/373fde8fa38795b3d9319e76ec059bd8bc6cbbcd/srcts/dnd/dnd.tsx#L51)
 
 The line that shows where a dragged item would land: React Aria’s
 DropIndicator, drawn in the brand colour. React Aria lays it out between

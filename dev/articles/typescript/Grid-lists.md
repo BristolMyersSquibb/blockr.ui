@@ -12,7 +12,7 @@ Import them from `@blockr/ui`.
 > **GridList**\<`T`\>(`props`): `ReactElement`
 
 Defined in:
-[srcts/gridlist/gridlist.tsx:41](https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/gridlist/gridlist.tsx#L41)
+[srcts/gridlist/gridlist.tsx:43](https://github.com/BristolMyersSquibb/blockr.ui/blob/373fde8fa38795b3d9319e76ec059bd8bc6cbbcd/srcts/gridlist/gridlist.tsx#L43)
 
 The grid list of blockr.ui: React Aria’s GridList
 (<https://react-aria.adobe.com/GridList>), drawn with the theme
@@ -32,7 +32,8 @@ item’s `onAction`, or the list’s. Where the list’s `selectionMode` is
 “single” or “multiple”, each item starts with a checkbox that selects
 it. Where the list’s `dragAndDropHooks` let its items drag, each item
 starts with a button that drags it. A keyboard user drags the item from
-that button too.
+that button too. While a drop would land on the list as a whole, the
+list shows on the fill of a hover, inside a ring in the brand colour.
 
 ### Type Parameters
 
@@ -57,14 +58,16 @@ that button too.
 > **GridListItem**(`props`): `ReactElement`
 
 Defined in:
-[srcts/gridlist/gridlist.tsx:55](https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/gridlist/gridlist.tsx#L55)
+[srcts/gridlist/gridlist.tsx:60](https://github.com/BristolMyersSquibb/blockr.ui/blob/373fde8fa38795b3d9319e76ec059bd8bc6cbbcd/srcts/gridlist/gridlist.tsx#L60)
 
 An item of a [`GridList`](#gridlist): React Aria’s GridListItem, which
 takes the props of React Aria’s. It starts with the button that drags
 it, where the list’s items drag, and with the checkbox that selects it,
 where the list selects items. The item under the pointer shows on the
 fill of a hover, and an item that the user selects in a tint of the
-brand colour. Where its children are a string, it takes them as its
+brand colour. An item fades while the user drags it. An item that a drop
+would land on shows on the fill of a hover, inside a ring in the brand
+colour. Where its children are a string, it takes them as its
 `textValue`, by which the user finds it by typing, unless it is given
 another.
 
@@ -85,7 +88,7 @@ another.
 > **GridListHeader**(`props`): `ReactElement`
 
 Defined in:
-[srcts/gridlist/gridlist.tsx:75](https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/gridlist/gridlist.tsx#L75)
+[srcts/gridlist/gridlist.tsx:80](https://github.com/BristolMyersSquibb/blockr.ui/blob/373fde8fa38795b3d9319e76ec059bd8bc6cbbcd/srcts/gridlist/gridlist.tsx#L80)
 
 The header of a
 [`GridListSection`](https://react-aria.adobe.com/GridList#gridlistsection),

@@ -11,7 +11,7 @@ Import them from `@blockr/ui/docs`.
 > `PluginOptions`\>
 
 Defined in:
-[srcts/docs/options.ts:165](https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/docs/options.ts#L165)
+[srcts/docs/options.ts:165](https://github.com/BristolMyersSquibb/blockr.ui/blob/373fde8fa38795b3d9319e76ec059bd8bc6cbbcd/srcts/docs/options.ts#L165)
 
 The options of TypeDoc with which a package writes its TypeScript
 reference into `vignettes/articles/typescript`, as pages that pkgdown
@@ -66,7 +66,7 @@ name in the map that its entry does not export.
 ## ReferenceOptions
 
 Defined in:
-[srcts/docs/options.ts:103](https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/docs/options.ts#L103)
+[srcts/docs/options.ts:103](https://github.com/BristolMyersSquibb/blockr.ui/blob/373fde8fa38795b3d9319e76ec059bd8bc6cbbcd/srcts/docs/options.ts#L103)
 
 What a package gives [typedocOptions](#typedocoptions).
 
@@ -74,9 +74,9 @@ What a package gives [typedocOptions](#typedocoptions).
 
 | Property | Modifier | Type | Description | Defined in |
 |----|----|----|----|----|
-|  `reference` | `readonly` | [`Reference`](#reference) | The entries of the package, with the pages of each. | [srcts/docs/options.ts:105](https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/docs/options.ts#L105) |
-|  `modules?` | `readonly` | readonly [`ModulesPage`](#modulespage)\[\] | The pages of the package’s modules, in the order that the index lists them. The index lists them in a section of its own, Modules, after the sections of the entries. TypeDoc reads each module from the `index.ts` or `index.tsx` of its folder in `srcts/modules/`, and warns about a module that no page holds. A package without modules leaves this out. | [srcts/docs/options.ts:114](https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/docs/options.ts#L114) |
-|  `intentionallyNotExported?` | `readonly` | readonly `string`\[\] | The types that the exports of the entries refer to, but which no entry exports, so that the pages name them without a link. TypeDoc warns about any other such type, and about a name here that it no longer finds. | [srcts/docs/options.ts:121](https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/docs/options.ts#L121) |
+|  `reference` | `readonly` | [`Reference`](#reference) | The entries of the package, with the pages of each. | [srcts/docs/options.ts:105](https://github.com/BristolMyersSquibb/blockr.ui/blob/373fde8fa38795b3d9319e76ec059bd8bc6cbbcd/srcts/docs/options.ts#L105) |
+|  `modules?` | `readonly` | readonly [`ModulesPage`](#modulespage)\[\] | The pages of the package’s modules, in the order that the index lists them. The index lists them in a section of its own, Modules, after the sections of the entries. TypeDoc reads each module from the `index.ts` or `index.tsx` of its folder in `srcts/modules/`, and warns about a module that no page holds. A package without modules leaves this out. | [srcts/docs/options.ts:114](https://github.com/BristolMyersSquibb/blockr.ui/blob/373fde8fa38795b3d9319e76ec059bd8bc6cbbcd/srcts/docs/options.ts#L114) |
+|  `intentionallyNotExported?` | `readonly` | readonly `string`\[\] | The types that the exports of the entries refer to, but which no entry exports, so that the pages name them without a link. TypeDoc warns about any other such type, and about a name here that it no longer finds. | [srcts/docs/options.ts:121](https://github.com/BristolMyersSquibb/blockr.ui/blob/373fde8fa38795b3d9319e76ec059bd8bc6cbbcd/srcts/docs/options.ts#L121) |
 
 ------------------------------------------------------------------------
 
@@ -85,7 +85,7 @@ What a package gives [typedocOptions](#typedocoptions).
 > **Reference** = `Readonly`\<`Record`\<`string`, [`Entry`](#entry)\>\>
 
 Defined in:
-[srcts/docs/options.ts:69](https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/docs/options.ts#L69)
+[srcts/docs/options.ts:69](https://github.com/BristolMyersSquibb/blockr.ui/blob/373fde8fa38795b3d9319e76ec059bd8bc6cbbcd/srcts/docs/options.ts#L69)
 
 The entries of a package, by their names, in the order that the index of
 the reference lists them.
@@ -99,7 +99,7 @@ the reference lists them.
 > [`Page`](#page)\[\]\>\>; } \| { `description`: `string`; }
 
 Defined in:
-[srcts/docs/options.ts:48](https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/docs/options.ts#L48)
+[srcts/docs/options.ts:48](https://github.com/BristolMyersSquibb/blockr.ui/blob/373fde8fa38795b3d9319e76ec059bd8bc6cbbcd/srcts/docs/options.ts#L48)
 
 An entry of a package, which a module imports by the entry’s name, as
 `@blockr/ui/build`.
@@ -122,8 +122,8 @@ page for it.
 
 | Name | Type | Description | Defined in |
 |----|----|----|----|
-| `source` | `string` | The file that TypeDoc reads the entry from, as `srcts/index.ts`. | [srcts/docs/options.ts:51](https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/docs/options.ts#L51) |
-| `pages` | readonly [`Page`](#page)\[\] \| `Readonly`\<`Record`\<`string`, readonly [`Page`](#page)\[\]\>\> | The pages of the entry, in the order that the index lists them. An entry with many pages gives them under the heading of each topic, which the index shows within the entry’s section, so that each list of pages stays short. | [srcts/docs/options.ts:58](https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/docs/options.ts#L58) |
+| `source` | `string` | The file that TypeDoc reads the entry from, as `srcts/index.ts`. | [srcts/docs/options.ts:51](https://github.com/BristolMyersSquibb/blockr.ui/blob/373fde8fa38795b3d9319e76ec059bd8bc6cbbcd/srcts/docs/options.ts#L51) |
+| `pages` | readonly [`Page`](#page)\[\] \| `Readonly`\<`Record`\<`string`, readonly [`Page`](#page)\[\]\>\> | The pages of the entry, in the order that the index lists them. An entry with many pages gives them under the heading of each topic, which the index shows within the entry’s section, so that each list of pages stays short. | [srcts/docs/options.ts:58](https://github.com/BristolMyersSquibb/blockr.ui/blob/373fde8fa38795b3d9319e76ec059bd8bc6cbbcd/srcts/docs/options.ts#L58) |
 
 ------------------------------------------------------------------------
 
@@ -133,14 +133,14 @@ page for it.
 
 | Name | Type | Description | Defined in |
 |----|----|----|----|
-| `description` | `string` | What the entry offers, which introduces it in the index. | [srcts/docs/options.ts:62](https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/docs/options.ts#L62) |
+| `description` | `string` | What the entry offers, which introduces it in the index. | [srcts/docs/options.ts:62](https://github.com/BristolMyersSquibb/blockr.ui/blob/373fde8fa38795b3d9319e76ec059bd8bc6cbbcd/srcts/docs/options.ts#L62) |
 
 ------------------------------------------------------------------------
 
 ## Page
 
 Defined in:
-[srcts/docs/options.ts:13](https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/docs/options.ts#L13)
+[srcts/docs/options.ts:13](https://github.com/BristolMyersSquibb/blockr.ui/blob/373fde8fa38795b3d9319e76ec059bd8bc6cbbcd/srcts/docs/options.ts#L13)
 
 A page of the reference, which documents related declarations of one
 entry, as a page of a package’s R reference documents related functions.
@@ -149,16 +149,16 @@ entry, as a page of a package’s R reference documents related functions.
 
 | Property | Modifier | Type | Description | Defined in |
 |----|----|----|----|----|
-|  `title` | `readonly` | `string` | The title of the page, which names the page’s file as well, as `Core-API.Rmd` for the title Core API. No two pages of a reference share a title. | [srcts/docs/options.ts:19](https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/docs/options.ts#L19) |
-|  `description` | `readonly` | `string` | What the page documents, which opens the page and stands beside its title in the index. | [srcts/docs/options.ts:24](https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/docs/options.ts#L24) |
-|  `members` | `readonly` | readonly `string`\[\] \| `Readonly`\<`Record`\<`string`, readonly `string`\[\]\>\> | The declarations that the page documents, by the names that its entry exports them under, in the order that the page lists them. A page that groups its declarations gives them under the heading of each group, which the page shows as a section. A heading must differ from the names of the page’s declarations, since the section would otherwise take the anchor of the declaration of its name. | [srcts/docs/options.ts:33](https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/docs/options.ts#L33) |
+|  `title` | `readonly` | `string` | The title of the page, which names the page’s file as well, as `Core-API.Rmd` for the title Core API. No two pages of a reference share a title. | [srcts/docs/options.ts:19](https://github.com/BristolMyersSquibb/blockr.ui/blob/373fde8fa38795b3d9319e76ec059bd8bc6cbbcd/srcts/docs/options.ts#L19) |
+|  `description` | `readonly` | `string` | What the page documents, which opens the page and stands beside its title in the index. | [srcts/docs/options.ts:24](https://github.com/BristolMyersSquibb/blockr.ui/blob/373fde8fa38795b3d9319e76ec059bd8bc6cbbcd/srcts/docs/options.ts#L24) |
+|  `members` | `readonly` | readonly `string`\[\] \| `Readonly`\<`Record`\<`string`, readonly `string`\[\]\>\> | The declarations that the page documents, by the names that its entry exports them under, in the order that the page lists them. A page that groups its declarations gives them under the heading of each group, which the page shows as a section. A heading must differ from the names of the page’s declarations, since the section would otherwise take the anchor of the declaration of its name. | [srcts/docs/options.ts:33](https://github.com/BristolMyersSquibb/blockr.ui/blob/373fde8fa38795b3d9319e76ec059bd8bc6cbbcd/srcts/docs/options.ts#L33) |
 
 ------------------------------------------------------------------------
 
 ## ModulesPage
 
 Defined in:
-[srcts/docs/options.ts:82](https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/docs/options.ts#L82)
+[srcts/docs/options.ts:82](https://github.com/BristolMyersSquibb/blockr.ui/blob/373fde8fa38795b3d9319e76ec059bd8bc6cbbcd/srcts/docs/options.ts#L82)
 
 A page of the reference that documents modules of the package, such as
 the UI modules of its block classes, which core mounts.
@@ -174,6 +174,6 @@ a module that core mounts.
 
 | Property | Modifier | Type | Description | Defined in |
 |----|----|----|----|----|
-|  `title` | `readonly` | `string` | The title of the page, which names the page’s file as well, as `Block-UIs.Rmd` for the title Block UIs. No two pages of a reference share a title. | [srcts/docs/options.ts:88](https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/docs/options.ts#L88) |
-|  `description` | `readonly` | `string` | What the page documents, which opens the page and stands beside its title in the index. | [srcts/docs/options.ts:93](https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/docs/options.ts#L93) |
-|  `modules` | `readonly` | readonly `string`\[\] | The modules that the page documents, each by the name of its folder in `srcts/modules/`, as `head-block` for `srcts/modules/head-block/index.tsx`, in the order that the page lists them. | [srcts/docs/options.ts:99](https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/docs/options.ts#L99) |
+|  `title` | `readonly` | `string` | The title of the page, which names the page’s file as well, as `Block-UIs.Rmd` for the title Block UIs. No two pages of a reference share a title. | [srcts/docs/options.ts:88](https://github.com/BristolMyersSquibb/blockr.ui/blob/373fde8fa38795b3d9319e76ec059bd8bc6cbbcd/srcts/docs/options.ts#L88) |
+|  `description` | `readonly` | `string` | What the page documents, which opens the page and stands beside its title in the index. | [srcts/docs/options.ts:93](https://github.com/BristolMyersSquibb/blockr.ui/blob/373fde8fa38795b3d9319e76ec059bd8bc6cbbcd/srcts/docs/options.ts#L93) |
+|  `modules` | `readonly` | readonly `string`\[\] | The modules that the page documents, each by the name of its folder in `srcts/modules/`, as `head-block` for `srcts/modules/head-block/index.tsx`, in the order that the page lists them. | [srcts/docs/options.ts:99](https://github.com/BristolMyersSquibb/blockr.ui/blob/373fde8fa38795b3d9319e76ec059bd8bc6cbbcd/srcts/docs/options.ts#L99) |

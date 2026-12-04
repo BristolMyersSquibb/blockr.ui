@@ -11,7 +11,7 @@ Import them from `@blockr/ui/stubs`.
 > **stubBound**(`value?`): [`StubBound`](#stubbound-2)
 
 Defined in:
-[srcts/stubs/bound.ts:84](https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/stubs/bound.ts#L84)
+[srcts/stubs/bound.ts:84](https://github.com/BristolMyersSquibb/blockr.ui/blob/373fde8fa38795b3d9319e76ec059bd8bc6cbbcd/srcts/stubs/bound.ts#L84)
 
 A stub of
 [`Bound`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Bound.html#bound)
@@ -36,7 +36,7 @@ test calls its `refuse()`.
 > [`Bound`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Bound.html#bound)
 
 Defined in:
-[srcts/stubs/bound.ts:166](https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/stubs/bound.ts#L166)
+[srcts/stubs/bound.ts:166](https://github.com/BristolMyersSquibb/blockr.ui/blob/373fde8fa38795b3d9319e76ec059bd8bc6cbbcd/srcts/stubs/bound.ts#L166)
 
 The
 [`Bound`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Bound.html#bound)
@@ -62,7 +62,7 @@ make.
 ## StubBound
 
 Defined in:
-[srcts/stubs/bound.ts:40](https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/stubs/bound.ts#L40)
+[srcts/stubs/bound.ts:40](https://github.com/BristolMyersSquibb/blockr.ui/blob/373fde8fa38795b3d9319e76ec059bd8bc6cbbcd/srcts/stubs/bound.ts#L40)
 
 The stub of
 [`Bound`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Bound.html#bound),
@@ -112,11 +112,11 @@ submitted, are core’s, which core’s tests check with core’s own stubs.
 
 | Property | Modifier | Type | Description | Defined in |
 |----|----|----|----|----|
-|  `value` | `readonly` | [`Json`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Bound.html#json) \| `undefined` | The value that the stub holds, which it gives the input to show. | [srcts/stubs/bound.ts:42](https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/stubs/bound.ts#L42) |
-|  `error` | `readonly` | `string` \| `null` | Why the stub refused the last submit, which the input shows below itself, or null. | [srcts/stubs/bound.ts:47](https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/stubs/bound.ts#L47) |
-|  `committed` | `readonly` | readonly ([`Json`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Bound.html#json) \| `undefined`)\[\] | Each value that the input committed, in order, and undefined for each `unset()`, whether the stub took it or refused it. | [srcts/stubs/bound.ts:52](https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/stubs/bound.ts#L52) |
-|  `typed` | `readonly` | readonly ([`Json`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Bound.html#json) \| `undefined`)\[\] | Each value that the input typed, in order. | [srcts/stubs/bound.ts:54](https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/stubs/bound.ts#L54) |
-|  `flushed` | `readonly` | readonly ([`Json`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Bound.html#json) \| `undefined`)\[\] | Each value that the input’s [`flush()`](https://rdrr.io/r/base/connections.html) submitted, in order: what the user had typed. | [srcts/stubs/bound.ts:59](https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/stubs/bound.ts#L59) |
+|  `value` | `readonly` | [`Json`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Bound.html#json) \| `undefined` | The value that the stub holds, which it gives the input to show. | [srcts/stubs/bound.ts:42](https://github.com/BristolMyersSquibb/blockr.ui/blob/373fde8fa38795b3d9319e76ec059bd8bc6cbbcd/srcts/stubs/bound.ts#L42) |
+|  `error` | `readonly` | `string` \| `null` | Why the stub refused the last submit, which the input shows below itself, or null. | [srcts/stubs/bound.ts:47](https://github.com/BristolMyersSquibb/blockr.ui/blob/373fde8fa38795b3d9319e76ec059bd8bc6cbbcd/srcts/stubs/bound.ts#L47) |
+|  `committed` | `readonly` | readonly ([`Json`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Bound.html#json) \| `undefined`)\[\] | Each value that the input committed, in order, and undefined for each `unset()`, whether the stub took it or refused it. | [srcts/stubs/bound.ts:52](https://github.com/BristolMyersSquibb/blockr.ui/blob/373fde8fa38795b3d9319e76ec059bd8bc6cbbcd/srcts/stubs/bound.ts#L52) |
+|  `typed` | `readonly` | readonly ([`Json`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Bound.html#json) \| `undefined`)\[\] | Each value that the input typed, in order. | [srcts/stubs/bound.ts:54](https://github.com/BristolMyersSquibb/blockr.ui/blob/373fde8fa38795b3d9319e76ec059bd8bc6cbbcd/srcts/stubs/bound.ts#L54) |
+|  `flushed` | `readonly` | readonly ([`Json`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Bound.html#json) \| `undefined`)\[\] | Each value that the input’s [`flush()`](https://rdrr.io/r/base/connections.html) submitted, in order: what the user had typed. | [srcts/stubs/bound.ts:59](https://github.com/BristolMyersSquibb/blockr.ui/blob/373fde8fa38795b3d9319e76ec059bd8bc6cbbcd/srcts/stubs/bound.ts#L59) |
 
 ### Methods
 
@@ -125,7 +125,7 @@ submitted, are core’s, which core’s tests check with core’s own stubs.
 > **set**(`value`): `void`
 
 Defined in:
-[srcts/stubs/bound.ts:61](https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/stubs/bound.ts#L61)
+[srcts/stubs/bound.ts:61](https://github.com/BristolMyersSquibb/blockr.ui/blob/373fde8fa38795b3d9319e76ec059bd8bc6cbbcd/srcts/stubs/bound.ts#L61)
 
 Gives the input another value, as a host announces one.
 
@@ -144,7 +144,7 @@ Gives the input another value, as a host announces one.
 > **refuse**(`error`): `void`
 
 Defined in:
-[srcts/stubs/bound.ts:66](https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/stubs/bound.ts#L66)
+[srcts/stubs/bound.ts:66](https://github.com/BristolMyersSquibb/blockr.ui/blob/373fde8fa38795b3d9319e76ec059bd8bc6cbbcd/srcts/stubs/bound.ts#L66)
 
 Refuses every submit from now on with the error given, or takes every
 submit again where given null.

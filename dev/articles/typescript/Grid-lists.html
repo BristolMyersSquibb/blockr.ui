@@ -94,7 +94,7 @@ groups them.</p>
 <p><strong>GridList</strong>&lt;<code>T</code>&gt;(<code>props</code>):
 <code>ReactElement</code></p>
 </blockquote>
-<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/gridlist/gridlist.tsx#L41" class="external-link">srcts/gridlist/gridlist.tsx:41</a></p>
+<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/373fde8fa38795b3d9319e76ec059bd8bc6cbbcd/srcts/gridlist/gridlist.tsx#L43" class="external-link">srcts/gridlist/gridlist.tsx:43</a></p>
 <p>The grid list of blockr.ui: React Aria’s GridList (<a href="https://react-aria.adobe.com/GridList" class="external-link uri">https://react-aria.adobe.com/GridList</a>), drawn with the
 theme variables, after the GridList of React Aria’s Tailwind starter kit
 (<a href="https://github.com/adobe/react-spectrum/blob/react-aria-components%401.22.1/starters/tailwind/src/GridList.tsx" class="external-link uri">https://github.com/adobe/react-spectrum/blob/react-aria-components%401.22.1/starters/tailwind/src/GridList.tsx</a>).
@@ -113,7 +113,9 @@ the list’s. Where the list’s <code>selectionMode</code> is “single” or
 “multiple”, each item starts with a checkbox that selects it. Where the
 list’s <code>dragAndDropHooks</code> let its items drag, each item
 starts with a button that drags it. A keyboard user drags the item from
-that button too.</p>
+that button too. While a drop would land on the list as a whole, the
+list shows on the fill of a hover, inside a ring in the brand
+colour.</p>
 <div class="section level3">
 <h3 id="type-parameters">Type Parameters<a class="anchor" aria-label="anchor" href="#type-parameters"></a>
 </h3>
@@ -158,15 +160,17 @@ that button too.</p>
 <p><strong>GridListItem</strong>(<code>props</code>):
 <code>ReactElement</code></p>
 </blockquote>
-<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/gridlist/gridlist.tsx#L55" class="external-link">srcts/gridlist/gridlist.tsx:55</a></p>
+<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/373fde8fa38795b3d9319e76ec059bd8bc6cbbcd/srcts/gridlist/gridlist.tsx#L60" class="external-link">srcts/gridlist/gridlist.tsx:60</a></p>
 <p>An item of a <a href="#gridlist"><code>GridList</code></a>: React
 Aria’s GridListItem, which takes the props of React Aria’s. It starts
 with the button that drags it, where the list’s items drag, and with the
 checkbox that selects it, where the list selects items. The item under
 the pointer shows on the fill of a hover, and an item that the user
-selects in a tint of the brand colour. Where its children are a string,
-it takes them as its <code>textValue</code>, by which the user finds it
-by typing, unless it is given another.</p>
+selects in a tint of the brand colour. An item fades while the user
+drags it. An item that a drop would land on shows on the fill of a
+hover, inside a ring in the brand colour. Where its children are a
+string, it takes them as its <code>textValue</code>, by which the user
+finds it by typing, unless it is given another.</p>
 <div class="section level3">
 <h3 id="parameters-1">Parameters<a class="anchor" aria-label="anchor" href="#parameters-1"></a>
 </h3>
@@ -195,7 +199,7 @@ by typing, unless it is given another.</p>
 <p><strong>GridListHeader</strong>(<code>props</code>):
 <code>ReactElement</code></p>
 </blockquote>
-<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/gridlist/gridlist.tsx#L75" class="external-link">srcts/gridlist/gridlist.tsx:75</a></p>
+<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/373fde8fa38795b3d9319e76ec059bd8bc6cbbcd/srcts/gridlist/gridlist.tsx#L80" class="external-link">srcts/gridlist/gridlist.tsx:80</a></p>
 <p>The header of a <a href="https://react-aria.adobe.com/GridList#gridlistsection" class="external-link"><code>GridListSection</code></a>,
 in the muted heading of a section of blockr.ui’s <a href="Menus.html#menu"><code>Menu</code></a>: React Aria’s GridListHeader,
 which takes the props of an HTML element.</p>

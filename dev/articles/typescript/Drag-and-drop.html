@@ -92,7 +92,7 @@ onto them.</p>
 <p><strong>useDragAndDrop</strong>&lt;<code>T</code>&gt;(<code>options</code>):
 <code>object</code></p>
 </blockquote>
-<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/dnd/dnd.tsx#L30" class="external-link">srcts/dnd/dnd.tsx:30</a></p>
+<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/373fde8fa38795b3d9319e76ec059bd8bc6cbbcd/srcts/dnd/dnd.tsx#L38" class="external-link">srcts/dnd/dnd.tsx:38</a></p>
 <p>What drags the items of blockr.ui’s <a href="Tables.html#table"><code>Table</code></a>, <a href="Grid-lists.html#gridlist"><code>GridList</code></a> and <a href="Trees.html#tree"><code>Tree</code></a>, and drops onto them: React
 Aria’s useDragAndDrop (<a href="https://react-aria.adobe.com/dnd" class="external-link uri">https://react-aria.adobe.com/dnd</a>). It takes React Aria’s
 options, and returns the hooks that a caller hands to the list as its
@@ -100,10 +100,15 @@ options, and returns the hooks that a caller hands to the list as its
 would land by a <a href="#dropindicator"><code>DropIndicator</code></a>:
 a line in the brand colour. React Aria’s own indicator has no style. So
 the hook draws blockr.ui’s <a href="#dropindicator"><code>DropIndicator</code></a>, unless the
-caller’s <code>renderDropIndicator</code> draws another. Each item that
-drags starts with a button that drags it, which draws a grip, Lucide’s
-GripVertical, as in the starter kit. A keyboard user drags the item from
-the button too.</p>
+caller’s <code>renderDropIndicator</code> draws another. A drop can also
+land on an item, where the caller’s options take a drop there, as
+<code>onItemDrop</code> does. It can also land on the list as a whole,
+where <code>onRootDrop</code> takes items dropped from outside the list.
+What the drop would land on then shows on the fill of a hover, inside a
+ring in the brand colour. An item fades to an opacity of 0.4 while the
+user drags it. Each item that drags starts with a button that drags it,
+which draws a grip, Lucide’s GripVertical, as in the starter kit. A
+keyboard user drags the item from the button too.</p>
 <div class="section level3">
 <h3 id="type-parameters">Type Parameters<a class="anchor" aria-label="anchor" href="#type-parameters"></a>
 </h3>
@@ -161,7 +166,7 @@ the button too.</p>
 <a href="https://react-aria.adobe.com/dnd#usedraganddrop" class="external-link"><code>DragAndDropHooks</code></a>&lt;<code>T</code>&gt;</td>
 <td>The hooks that the caller hands to its list as its prop of that
 name.</td>
-<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/dnd/dnd.tsx#L32" class="external-link">srcts/dnd/dnd.tsx:32</a></td>
+<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/373fde8fa38795b3d9319e76ec059bd8bc6cbbcd/srcts/dnd/dnd.tsx#L40" class="external-link">srcts/dnd/dnd.tsx:40</a></td>
 </tr></tbody>
 </table>
 <hr>
@@ -174,7 +179,7 @@ name.</td>
 <p><strong>DropIndicator</strong>(<code>props</code>):
 <code>ReactElement</code></p>
 </blockquote>
-<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/dnd/dnd.tsx#L43" class="external-link">srcts/dnd/dnd.tsx:43</a></p>
+<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/373fde8fa38795b3d9319e76ec059bd8bc6cbbcd/srcts/dnd/dnd.tsx#L51" class="external-link">srcts/dnd/dnd.tsx:51</a></p>
 <p>The line that shows where a dragged item would land: React Aria’s
 DropIndicator, drawn in the brand colour. React Aria lays it out between
 two items, and <a href="#usedraganddrop"><code>useDragAndDrop()</code></a> draws it,

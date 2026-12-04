@@ -88,6 +88,15 @@
   title ended in an ellipsis. A field in a row keeps its keys only where
   the tree’s `keyboardNavigationBehavior` is “tab”.
 
+- The package’s `Table`, `GridList` and `Tree` mark the item that the
+  user drags, and what a drop would land on
+  ([\#163](https://github.com/BristolMyersSquibb/blockr.ui/issues/163)).
+  The item that the user drags fades to an opacity of 0.4. What a drop
+  would land on, an item or the list as a whole, shows on the fill of a
+  hover, inside a ring in the brand colour. The `DropIndicator` now
+  draws its line between two items. Before, its class `outline-none` set
+  the style of the line to none, so no browser drew it.
+
 - An input takes the value that it shows and submits through its prop
   `bound`, of the interface `Bound`, which `@blockr/ui` exports with the
   type `Json`

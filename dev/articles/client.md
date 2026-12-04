@@ -379,9 +379,9 @@ holds their signatures.
   [`srcts/gridlist/index.ts`](https://github.com/BristolMyersSquibb/blockr.ui/tree/js-state/srcts/gridlist).
 - **Data:** none of their own. React Aria holds the selection and the
   expanded items, unless the caller holds them.
-- **Calls:** the drag and drop, for the button that drags a row, the
-  inputs, for the checkbox that selects a row, the icon and the vendor
-  file’s libraries.
+- **Calls:** the drag and drop, for the button that drags a row and the
+  classes that mark a drag, the inputs, for the checkbox that selects a
+  row, the icon and the vendor file’s libraries.
 - **Tests:**
   [`table.test.tsx`](https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/srcts/table/table.test.tsx),
   [`tree.test.tsx`](https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/srcts/tree/tree.test.tsx)
