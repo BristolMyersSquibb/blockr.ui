@@ -165,8 +165,7 @@ const LINK =
 // it, and a muted line on an item with a page under the pointer.
 const MARK =
   "bk:absolute bk:start-0.5 bk:top-1/2 bk:h-[1lh] bk:w-0.5 bk:-translate-y-1/2 bk:rounded-full bk:forced-color-adjust-none bk:group-data-href:data-[indicator=hover]:bg-muted-foreground bk:data-[indicator=current]:bg-primary bk:data-[indicator=ancestor]:size-1 bk:data-[indicator=ancestor]:bg-muted-foreground bk:forced-colors:data-indicator:bg-[Highlight]";
-// The button that expands an item never takes the focus, as in the Tree
-// (./tree.tsx).
-// So it draws no focus ring.
+// The button that expands an item takes the focus only from a screen reader,
+// as in the Tree (./tree.tsx), and then draws its focus ring.
 const EXPAND =
-  "bk:flex bk:size-6 bk:shrink-0 bk:cursor-default bk:items-center bk:justify-center bk:rounded-md bk:border-0 bk:bg-transparent bk:p-0 bk:text-inherit bk:[-webkit-tap-highlight-color:transparent]";
+  "bk:flex bk:size-6 bk:shrink-0 bk:cursor-default bk:items-center bk:justify-center bk:rounded-md bk:border-0 bk:bg-transparent bk:p-0 bk:text-inherit bk:outline-none bk:-outline-offset-2 bk:[-webkit-tap-highlight-color:transparent] bk:data-focus-visible:outline-solid bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring";

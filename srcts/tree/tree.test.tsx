@@ -241,6 +241,25 @@ describe("the tree", () => {
     expect(rings()).toEqual(["none", RING]);
   });
 
+  // React Aria leaves the button that expands an item out of the tab order.
+  // A screen reader that moves the focus with its cursor still focuses the
+  // button, with no key or pointer event before the focus.
+  // React Aria then counts the focus as visible.
+  test("draws the focus ring around the button that expands an item, as a screen reader moves the focus to it from its row", async () => {
+    await addStylesheet();
+    const { el } = draw(<Views />);
+    const safety = rowOf(el, "Safety");
+    const expand = find(safety, '[slot="chevron"]');
+
+    await tabTo(safety);
+    expect(outline(expand)).toBe("none");
+    await step(() => {
+      expand.focus();
+    });
+    expect(document.activeElement).toBe(expand);
+    expect([outline(safety), outline(expand)]).toEqual(["none", RING]);
+  });
+
   test("shows the children of an item's TreeItemContent after the button that drags the item, its checkbox and its expand button", async () => {
     function Dragging(): ReactElement {
       const { dragAndDropHooks } = useDragAndDrop({
@@ -368,6 +387,22 @@ describe("the navigation tree", () => {
     expect(outline(overview)).toBe("none");
     await tabTo(find(overview, "a"));
     expect(outline(overview)).toBe(RING);
+  });
+
+  // As in the tree, a screen reader that moves the focus with its cursor
+  // focuses the button that expands an item.
+  test("draws the focus ring around the button that expands an item, as a screen reader moves the focus to it", async () => {
+    await addStylesheet();
+    const { el } = draw(<Pages />);
+    const expand = find(rowOf(el, "Safety"), '[slot="chevron"]');
+
+    await tabTo(find(rowOf(el, "Overview"), "a"));
+    expect(outline(expand)).toBe("none");
+    await step(() => {
+      expand.focus();
+    });
+    expect(document.activeElement).toBe(expand);
+    expect(outline(expand)).toBe(RING);
   });
 
   test("draws each link through renderLink", () => {

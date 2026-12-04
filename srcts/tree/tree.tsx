@@ -135,11 +135,9 @@ const ITEM =
 // The space that indents an item by its level, which React Aria sets in
 // --tree-item-level, from 1 at the top.
 const INDENT = "bk:w-[calc((var(--tree-item-level)_-_1)_*_var(--bk-spacing)_*_3)] bk:shrink-0";
-// The button that expands an item never takes the focus.
-// React Aria leaves it out of the order of the focus, and keeps the focus off
-// it as the user presses it.
-// A keyboard user expands the item by the arrow keys on its row instead.
-// So the button draws no focus ring.
-// The starter kit's button has one, which never shows.
+// React Aria leaves the button that expands an item out of the tab order, and
+// keeps the focus off it when the user presses it.
+// A screen reader that moves the focus with its cursor still focuses the
+// button, and the button then draws its focus ring.
 const EXPAND =
-  "bk:flex bk:size-6 bk:shrink-0 bk:cursor-default bk:items-center bk:justify-center bk:rounded-sm bk:border-0 bk:bg-transparent bk:p-0 bk:text-inherit bk:[-webkit-tap-highlight-color:transparent] bk:data-disabled:opacity-50";
+  "bk:flex bk:size-6 bk:shrink-0 bk:cursor-default bk:items-center bk:justify-center bk:rounded-sm bk:border-0 bk:bg-transparent bk:p-0 bk:text-inherit bk:outline-none bk:[-webkit-tap-highlight-color:transparent] bk:data-focus-visible:outline-solid bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring bk:data-disabled:opacity-50";

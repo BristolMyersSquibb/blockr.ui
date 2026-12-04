@@ -3039,7 +3039,7 @@ function Chevron({ expanded }) {
 var TREE = `bk:grid bk:content-start bk:gap-0.5 bk:overflow-auto bk:font-sans bk:outline-none bk:data-focus-visible:outline-solid bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring ${DROP_TARGET}`;
 var ITEM4 = `bk:group bk:relative bk:flex bk:cursor-default bk:items-center bk:rounded-sm bk:px-1 bk:font-sans bk:text-sm bk:select-none bk:outline-none bk:-outline-offset-2 bk:data-focus-visible:outline-solid bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring bk:data-hovered:bg-accent bk:data-hovered:text-accent-foreground bk:data-pressed:bg-accent bk:data-selected:bg-primary/10 bk:data-disabled:opacity-50 ${DRAGGING} ${DROP_TARGET}`;
 var INDENT = "bk:w-[calc((var(--tree-item-level)_-_1)_*_var(--bk-spacing)_*_3)] bk:shrink-0";
-var EXPAND = "bk:flex bk:size-6 bk:shrink-0 bk:cursor-default bk:items-center bk:justify-center bk:rounded-sm bk:border-0 bk:bg-transparent bk:p-0 bk:text-inherit bk:[-webkit-tap-highlight-color:transparent] bk:data-disabled:opacity-50";
+var EXPAND = "bk:flex bk:size-6 bk:shrink-0 bk:cursor-default bk:items-center bk:justify-center bk:rounded-sm bk:border-0 bk:bg-transparent bk:p-0 bk:text-inherit bk:outline-none bk:[-webkit-tap-highlight-color:transparent] bk:data-focus-visible:outline-solid bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring bk:data-disabled:opacity-50";
 
 // srcts/tree/navigation-tree.tsx
 import { Fragment as Fragment25, jsx as jsx43, jsxs as jsxs33 } from "react/jsx-runtime";
@@ -3076,7 +3076,7 @@ var TREE2 = "bk:flex bk:flex-col bk:gap-0.5 bk:overflow-auto bk:font-sans bk:out
 var ITEM5 = "bk:group bk:relative bk:flex bk:cursor-default bk:items-center bk:rounded-md bk:font-sans bk:select-none bk:outline-none bk:-outline-offset-2 bk:[-webkit-tap-highlight-color:transparent] bk:data-focus-visible:outline-solid bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring bk:data-disabled:opacity-50";
 var LINK2 = "bk:relative bk:flex bk:min-w-0 bk:flex-1 bk:cursor-pointer bk:items-center bk:gap-2 bk:px-2 bk:py-1.5 bk:text-sm bk:text-current bk:no-underline bk:outline-none bk:group-[:not([data-href])]:cursor-default bk:data-disabled:cursor-default";
 var MARK = "bk:absolute bk:start-0.5 bk:top-1/2 bk:h-[1lh] bk:w-0.5 bk:-translate-y-1/2 bk:rounded-full bk:forced-color-adjust-none bk:group-data-href:data-[indicator=hover]:bg-muted-foreground bk:data-[indicator=current]:bg-primary bk:data-[indicator=ancestor]:size-1 bk:data-[indicator=ancestor]:bg-muted-foreground bk:forced-colors:data-indicator:bg-[Highlight]";
-var EXPAND2 = "bk:flex bk:size-6 bk:shrink-0 bk:cursor-default bk:items-center bk:justify-center bk:rounded-md bk:border-0 bk:bg-transparent bk:p-0 bk:text-inherit bk:[-webkit-tap-highlight-color:transparent]";
+var EXPAND2 = "bk:flex bk:size-6 bk:shrink-0 bk:cursor-default bk:items-center bk:justify-center bk:rounded-md bk:border-0 bk:bg-transparent bk:p-0 bk:text-inherit bk:outline-none bk:-outline-offset-2 bk:[-webkit-tap-highlight-color:transparent] bk:data-focus-visible:outline-solid bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring";
 export {
   AlertDialog,
   Autocomplete2 as Autocomplete,
