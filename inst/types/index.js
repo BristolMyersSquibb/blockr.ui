@@ -403,7 +403,7 @@ function Months({ count, cell }) {
 function Arrow({ back }) {
   return /* @__PURE__ */ jsx4(Icon, { icon: back ? ChevronLeft : ChevronRight, size: 12 });
 }
-var CALENDAR = "bk:flex bk:w-fit bk:max-w-full bk:gap-3 bk:overflow-auto bk:font-sans bk:text-sm";
+var CALENDAR = "bk:-m-1 bk:flex bk:w-fit bk:max-w-full bk:gap-3 bk:overflow-auto bk:p-1 bk:font-sans bk:text-sm";
 var MONTH = "bk:flex bk:flex-col bk:gap-2";
 var HEADER = "bk:flex bk:items-center bk:gap-1";
 var HEADING = "bk:m-0 bk:flex-1 bk:text-center bk:text-sm bk:font-semibold";

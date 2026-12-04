@@ -259,7 +259,12 @@ function Arrow({ back }: { readonly back: boolean }): ReactElement {
 // months around the month shown, shows faded, and one that
 // isDateUnavailable takes away shows struck through.
 // A picked day of an invalid calendar shows in the colour of an error.
-const CALENDAR = "bk:flex bk:w-fit bk:max-w-full bk:gap-3 bk:overflow-auto bk:font-sans bk:text-sm";
+// The calendar scrolls its months when they are wider than the room it has, so
+// it cuts off what overflows it.
+// The focus ring of a day reaches 3px outside the day.
+// So the calendar holds 4px of padding around the days, and a margin of -4px
+// keeps the calendar in place, as the list of a `Tabs` does.
+const CALENDAR = "bk:-m-1 bk:flex bk:w-fit bk:max-w-full bk:gap-3 bk:overflow-auto bk:p-1 bk:font-sans bk:text-sm";
 const MONTH = "bk:flex bk:flex-col bk:gap-2";
 const HEADER = "bk:flex bk:items-center bk:gap-1";
 const HEADING = "bk:m-0 bk:flex-1 bk:text-center bk:text-sm bk:font-semibold";
