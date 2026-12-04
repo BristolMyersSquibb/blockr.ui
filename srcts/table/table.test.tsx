@@ -1,12 +1,14 @@
 // The table of blockr.ui, drawn on the page: the columns that sort and
-// resize, the checkboxes that select rows and the buttons that drag them.
+// resize, the checkboxes that select rows and the buttons that drag them, and
+// the marks of a drag.
 
 import { useState } from "react";
 import type { ReactElement } from "react";
 import { describe, expect, test } from "vitest";
 import type { Key, SortDescriptor } from "react-aria-components";
 import { useDragAndDrop } from "../dnd/index.ts";
-import { draw, rowCheckbox, rowOf, rowTexts, step } from "../stubs/index.ts";
+import { draw, pressAndRelease, rowCheckbox, rowOf, rowTexts, step } from "../stubs/index.ts";
+import { addStylesheet, dragMarks } from "../testing/stylesheet.ts";
 import { Cell, Column, Row, Table, TableBody, TableHeader } from "./index.ts";
 import type { TableProps } from "./index.ts";
 
@@ -203,4 +205,74 @@ test("starts each row with a button that drags it where its rows drag", () => {
   const buttons = ["Ant6many", "Cat4", "Heron2"].map((text) => rowOf(el, text).querySelector('button[slot="drag"]'));
   expect(buttons.every((button) => button !== null)).toBe(true);
   expect(draw(<Animals />).el.querySelectorAll('button[slot="drag"]')).toHaveLength(0);
+});
+
+test("marks the row being dragged, and what a drop would land on: a row, or the table as a whole", async () => {
+  await addStylesheet();
+  const drops: string[] = [];
+  function Tables(): ReactElement {
+    const animalsDrag = useDragAndDrop({
+      getItems: (keys) => [...keys].map((key) => ({ "text/plain": String(key) })),
+      onItemDrop: (event) => {
+        drops.push(`on ${String(event.target.key)}`);
+      },
+      onRootDrop: () => {
+        drops.push("on the table");
+      },
+    });
+    const zooDrag = useDragAndDrop({
+      getItems: (keys) => [...keys].map((key) => ({ "text/plain": String(key) })),
+    });
+    return (
+      <>
+        <Animals dragAndDropHooks={animalsDrag.dragAndDropHooks} />
+        <Table aria-label="Zoo" dragAndDropHooks={zooDrag.dragAndDropHooks}>
+          <TableHeader>
+            <Column isRowHeader>Name</Column>
+          </TableHeader>
+          <TableBody>
+            <Row id="moth">
+              <Cell>Moth</Cell>
+            </Row>
+          </TableBody>
+        </Table>
+      </>
+    );
+  }
+  const { el } = draw(<Tables />);
+  const table = el.querySelector('[aria-label="Animals"]');
+  if (table === null) throw new Error("Found no table of animals.");
+  const drag = async (text: string): Promise<void> => {
+    const grip = rowOf(el, text).querySelector<HTMLButtonElement>('button[slot="drag"]');
+    if (grip === null) throw new Error(`Found no button that drags ${text}.`);
+    await step(() => {
+      grip.focus();
+    });
+    await step(() => {
+      pressAndRelease(grip, "Enter");
+    });
+  };
+  const press = async (key: string): Promise<void> => {
+    await step(() => {
+      pressAndRelease(document.activeElement as HTMLElement, key);
+    });
+  };
+  const marks = (): unknown[] => [table, ...["Heron2", "Ant6many", "Cat4"].map((text) => rowOf(el, text))].map(dragMarks);
+  const plain = { opacity: 1, outline: "none", fill: "none" };
+  const ring = { opacity: 1, outline: "1px solid var(--bk-color-primary)", fill: "var(--bk-color-accent)" };
+
+  // The user drags the heron from the keyboard, and React Aria starts at the
+  // first row that a drop would land on.
+  await drag("Heron2");
+  expect(document.activeElement?.getAttribute("aria-label")).toBe("Drop on Ant");
+  expect(marks()).toEqual([plain, { ...plain, opacity: 0.4 }, ring, plain]);
+  await press("Enter");
+
+  // The user drags the moth in from the zoo, and moves by Home to the first
+  // place where it would land: the table of animals as a whole.
+  await drag("Moth");
+  await press("Home");
+  expect(marks()).toEqual([ring, plain, plain, plain]);
+  await press("Enter");
+  expect(drops).toEqual(["on ant", "on the table"]);
 });

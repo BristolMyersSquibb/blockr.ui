@@ -526,6 +526,10 @@
   border-collapse: collapse;
 }
 
+.bk\:border-separate {
+  border-collapse: separate;
+}
+
 .bk\:border-spacing-0 {
   --tw-border-spacing-x: 0px;
   --tw-border-spacing-y: 0px;
@@ -1489,6 +1493,10 @@
   background-color: var(--bk-color-foreground);
 }
 
+.bk\:data-dragging\:opacity-40[data-dragging] {
+  opacity: .4;
+}
+
 .bk\:data-drop-target\:border-solid[data-drop-target] {
   --tw-border-style: solid;
   border-style: solid;
@@ -1511,8 +1519,17 @@
   outline-width: 1px;
 }
 
+.bk\:data-drop-target\:-outline-offset-1[data-drop-target] {
+  outline-offset: calc(1px * -1);
+}
+
 .bk\:data-drop-target\:outline-primary[data-drop-target] {
   outline-color: var(--bk-color-primary);
+}
+
+.bk\:data-drop-target\:outline-solid[data-drop-target] {
+  --tw-outline-style: solid;
+  outline-style: solid;
 }
 
 .bk\:data-empty\:px-2[data-empty] {

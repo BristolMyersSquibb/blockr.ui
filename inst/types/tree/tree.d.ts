@@ -14,6 +14,8 @@ import type { TreeItemContentProps, TreeItemProps, TreeProps } from "react-aria-
  * Where the tree's `dragAndDropHooks` let its items drag, each item starts with
  * a button that drags it.
  * A keyboard user drags the item from that button too.
+ * While a drop would land on the tree as a whole, the tree shows on the fill of
+ * a hover, inside a ring in the brand colour.
  */
 export declare function Tree<T extends object>(props: TreeProps<T>): ReactElement;
 /**
@@ -27,6 +29,9 @@ export declare function Tree<T extends object>(props: TreeProps<T>): ReactElemen
  * level.
  * The item under the pointer shows on the fill of a hover, and an item that
  * the user selects in a tint of the brand colour.
+ * An item fades while the user drags it.
+ * An item that a drop would land on, such as an item that holds others, shows
+ * on the fill of a hover, inside a ring in the brand colour.
  */
 export declare function TreeItem(props: TreeItemProps): ReactElement;
 /**

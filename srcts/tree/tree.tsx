@@ -16,7 +16,7 @@ import {
   TreeItemContent as AriaTreeItemContent,
 } from "react-aria-components";
 import type { TreeItemContentProps, TreeItemProps, TreeProps } from "react-aria-components";
-import { DragButton } from "../dnd/index.ts";
+import { DRAGGING, DROP_TARGET, DragButton } from "../dnd/index.ts";
 import { Icon } from "../icon/index.ts";
 import { Checkbox } from "../inputs/index.ts";
 import { ChevronRight } from "../vendor/index.ts";
@@ -35,6 +35,8 @@ import { ChevronRight } from "../vendor/index.ts";
  * Where the tree's `dragAndDropHooks` let its items drag, each item starts with
  * a button that drags it.
  * A keyboard user drags the item from that button too.
+ * While a drop would land on the tree as a whole, the tree shows on the fill of
+ * a hover, inside a ring in the brand colour.
  */
 export function Tree<T extends object>(props: TreeProps<T>): ReactElement {
   return <AriaTree {...props} className={composeRenderProps(props.className, (given) => `${TREE} ${given ?? ""}`)} />;
@@ -51,6 +53,9 @@ export function Tree<T extends object>(props: TreeProps<T>): ReactElement {
  * level.
  * The item under the pointer shows on the fill of a hover, and an item that
  * the user selects in a tint of the brand colour.
+ * An item fades while the user drags it.
+ * An item that a drop would land on, such as an item that holds others, shows
+ * on the fill of a hover, inside a ring in the brand colour.
  */
 export function TreeItem(props: TreeItemProps): ReactElement {
   return <AriaTreeItem {...props} className={composeRenderProps(props.className, (given) => `${ITEM} ${given ?? ""}`)} />;
@@ -118,14 +123,15 @@ export function Chevron({ expanded }: { expanded: boolean }): ReactElement {
 }
 
 // The classes of the tree and its parts.
+// The tree and its items take the marks of a drag (../dnd/dnd.tsx).
 const TREE =
-  "bk:grid bk:content-start bk:gap-0.5 bk:overflow-auto bk:font-sans bk:outline-none bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring";
+  `bk:grid bk:content-start bk:gap-0.5 bk:overflow-auto bk:font-sans bk:outline-none bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring ${DROP_TARGET}`;
 // The item under the pointer shows on the fill of a hover, and an item that
 // the user selects in a tint of the brand colour.
 // A press on an item selects it or moves the focus to it, so the item's text
 // cannot be selected.
 const ITEM =
-  "bk:group bk:relative bk:flex bk:cursor-default bk:items-center bk:rounded-sm bk:px-1 bk:font-sans bk:text-sm bk:select-none bk:outline-none bk:-outline-offset-2 bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring bk:data-hovered:bg-accent bk:data-hovered:text-accent-foreground bk:data-pressed:bg-accent bk:data-selected:bg-primary/10 bk:data-disabled:opacity-50";
+  `bk:group bk:relative bk:flex bk:cursor-default bk:items-center bk:rounded-sm bk:px-1 bk:font-sans bk:text-sm bk:select-none bk:outline-none bk:-outline-offset-2 bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring bk:data-hovered:bg-accent bk:data-hovered:text-accent-foreground bk:data-pressed:bg-accent bk:data-selected:bg-primary/10 bk:data-disabled:opacity-50 ${DRAGGING} ${DROP_TARGET}`;
 // The space that indents an item by its level, which React Aria sets in
 // --tree-item-level, from 1 at the top.
 const INDENT = "bk:w-[calc((var(--tree-item-level)_-_1)_*_var(--bk-spacing)_*_3)] bk:shrink-0";
