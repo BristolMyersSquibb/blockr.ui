@@ -183,5 +183,6 @@ export {
   NavigationTreeSection,
   Tree,
   TreeItem,
+  TreeItemContent,
 } from "./tree/index.ts";
-export type { NavigationTreeItemLinkProps, NavigationTreeProps, TreeItemProps } from "./tree/index.ts";
+export type { NavigationTreeItemLinkProps, NavigationTreeProps } from "./tree/index.ts";

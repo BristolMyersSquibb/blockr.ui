@@ -1,14 +1,15 @@
 // The trees of blockr.ui, drawn on the page: the tree, whose items
 // expand to show the items below them, select and drag, with the marks of a
-// drag, and the navigation tree, of links, which marks the item of the page
-// that is current.
+// drag, and whose rows can hold a field and buttons, and the navigation tree,
+// of links, which marks the item of the page that is current.
 
 import { useState } from "react";
 import type { ReactElement } from "react";
 import { describe, expect, test } from "vitest";
 import type { Key } from "react-aria-components";
 import { useDragAndDrop } from "../dnd/index.ts";
-import { draw, pressAndRelease, rowCheckbox, rowOf, rowTexts, step } from "../stubs/index.ts";
+import { Button, TextField } from "../inputs/index.ts";
+import { draw, find, press, pressAndRelease, rowCheckbox, rowOf, rows, rowTexts, step } from "../stubs/index.ts";
 import { addStylesheet, dragMarks } from "../testing/stylesheet.ts";
 import {
   NavigationTree,
@@ -19,6 +20,7 @@ import {
   NavigationTreeSection,
   Tree,
   TreeItem,
+  TreeItemContent,
 } from "./index.ts";
 import type { NavigationTreeProps } from "./index.ts";
 import type { TreeProps } from "react-aria-components";
@@ -27,10 +29,42 @@ import type { TreeProps } from "react-aria-components";
 function Views(props: Omit<TreeProps<object>, "children">): ReactElement {
   return (
     <Tree aria-label="Views" {...props}>
-      <TreeItem id="overview" title="Overview" />
-      <TreeItem id="safety" title="Safety">
-        <TreeItem id="events" title="Adverse events" />
-        <TreeItem id="labs" title="Labs" />
+      <TreeItem id="overview" textValue="Overview">
+        <TreeItemContent>Overview</TreeItemContent>
+      </TreeItem>
+      <TreeItem id="safety" textValue="Safety">
+        <TreeItemContent>Safety</TreeItemContent>
+        <TreeItem id="events" textValue="Adverse events">
+          <TreeItemContent>Adverse events</TreeItemContent>
+        </TreeItem>
+        <TreeItem id="labs" textValue="Labs">
+          <TreeItemContent>Labs</TreeItemContent>
+        </TreeItem>
+      </TreeItem>
+    </Tree>
+  );
+}
+
+// The same tree as a menu that manages the views draws it.
+// The row of each item holds a field with its name, and the row of a view also
+// holds a button that removes it.
+// An item whose row holds only its name can sit below such an item.
+function Managed(props: Omit<TreeProps<object>, "children">): ReactElement {
+  return (
+    <Tree aria-label="Views" {...props}>
+      <TreeItem id="overview" textValue="Overview">
+        <TreeItemContent>
+          <TextField aria-label="Name of Overview" defaultValue="Overview" />
+          <Button aria-label="Remove Overview">×</Button>
+        </TreeItemContent>
+      </TreeItem>
+      <TreeItem id="safety" textValue="Safety">
+        <TreeItemContent>
+          <TextField aria-label="Name of Safety" defaultValue="Safety" />
+        </TreeItemContent>
+        <TreeItem id="labs" textValue="Labs">
+          <TreeItemContent>Labs</TreeItemContent>
+        </TreeItem>
       </TreeItem>
     </Tree>
   );
@@ -39,6 +73,18 @@ function Views(props: Omit<TreeProps<object>, "children">): ReactElement {
 // The button of a row that expands it, which React Aria names by its slot.
 function expander(row: Element): HTMLElement | null {
   return row.querySelector<HTMLElement>('[slot="chevron"]');
+}
+
+// The row of the item that the text names.
+// React Aria names a row by its item's textValue.
+function rowNamed(el: ParentNode, name: string): HTMLElement {
+  return find(el, `[role="row"][aria-label="${name}"]`);
+}
+
+// The buttons and the inputs of a row, in order, each by its slot, or else by
+// its label.
+function controls(row: Element): (string | null)[] {
+  return [...row.querySelectorAll("button, input")].map((control) => control.getAttribute("slot") ?? control.getAttribute("aria-label"));
 }
 
 describe("the tree", () => {
@@ -124,7 +170,9 @@ describe("the tree", () => {
         <>
           <Views dragAndDropHooks={viewsDrag.dragAndDropHooks} />
           <Tree aria-label="Archive" dragAndDropHooks={archiveDrag.dragAndDropHooks}>
-            <TreeItem id="old" title="Old view" />
+            <TreeItem id="old" textValue="Old view">
+              <TreeItemContent>Old view</TreeItemContent>
+            </TreeItem>
           </Tree>
         </>
       );
@@ -142,7 +190,7 @@ describe("the tree", () => {
         pressAndRelease(grip, "Enter");
       });
     };
-    const press = async (key: string): Promise<void> => {
+    const pressKey = async (key: string): Promise<void> => {
       await step(() => {
         pressAndRelease(document.activeElement as HTMLElement, key);
       });
@@ -156,15 +204,83 @@ describe("the tree", () => {
     await drag("Overview");
     expect(document.activeElement?.getAttribute("aria-label")).toBe("Drop on Safety");
     expect(marks()).toEqual([plain, { ...plain, opacity: 0.4 }, ring]);
-    await press("Enter");
+    await pressKey("Enter");
 
     // The user drags a view in from the archive, and moves by Home to the
     // first place where it would land: the tree of views as a whole.
     await drag("Old view");
-    await press("Home");
+    await pressKey("Home");
     expect(marks()).toEqual([ring, plain, plain]);
-    await press("Enter");
+    await pressKey("Enter");
     expect(drops).toEqual(["on safety", "on the tree"]);
+  });
+
+  test("shows the children of an item's TreeItemContent after the button that drags the item, its checkbox and its expand button", async () => {
+    function Dragging(): ReactElement {
+      const { dragAndDropHooks } = useDragAndDrop({
+        getItems: (keys) => [...keys].map((key) => ({ "text/plain": String(key) })),
+      });
+      return <Managed selectionMode="multiple" dragAndDropHooks={dragAndDropHooks} />;
+    }
+    const { el } = draw(<Dragging />);
+
+    expect(rows(el).map((row) => row.getAttribute("aria-label"))).toEqual(["Overview", "Safety"]);
+    expect(controls(rowNamed(el, "Overview"))).toEqual(["drag", "Select", "Name of Overview", "Remove Overview"]);
+    expect(controls(rowNamed(el, "Safety"))).toEqual(["drag", "Select", "chevron", "Name of Safety"]);
+
+    await step(() => {
+      expander(rowNamed(el, "Safety"))?.click();
+    });
+    expect(rowNamed(el, "Labs").getAttribute("aria-level")).toBe("2");
+    expect(controls(rowNamed(el, "Labs"))).toEqual(["drag", "Select"]);
+    expect(rowNamed(el, "Labs").textContent).toBe("Labs");
+  });
+
+  test('lets a field in a row keep its keys only where the tree\'s keyboardNavigationBehavior is "tab"', async () => {
+    // The label of what holds the focus once the user has pressed the key in
+    // the field of the row of Overview.
+    async function focusAfter(keyboardNavigationBehavior: "arrow" | "tab", key: string): Promise<string | null> {
+      const { el, unmount } = draw(<Managed keyboardNavigationBehavior={keyboardNavigationBehavior} />);
+      const field = find(el, 'input[aria-label="Name of Overview"]');
+      await step(() => {
+        field.focus();
+      });
+      await step(() => {
+        press(field, key);
+      });
+      const focused = document.activeElement?.getAttribute("aria-label") ?? null;
+      unmount();
+      return focused;
+    }
+
+    expect(await focusAfter("tab", "s")).toBe("Name of Overview");
+    expect(await focusAfter("tab", "ArrowLeft")).toBe("Name of Overview");
+    expect(await focusAfter("tab", "ArrowRight")).toBe("Name of Overview");
+    // Under "arrow", the letter moves the focus to the row of Safety.
+    // The left arrow key moves it to the row of Overview, and the right arrow
+    // key to the button that removes Overview.
+    expect(await focusAfter("arrow", "s")).toBe("Safety");
+    expect(await focusAfter("arrow", "ArrowLeft")).toBe("Overview");
+    expect(await focusAfter("arrow", "ArrowRight")).toBe("Remove Overview");
+  });
+
+  test("hands the state of the row to the children of a TreeItemContent that are a function", async () => {
+    const { el } = draw(
+      <Tree aria-label="Views">
+        <TreeItem id="safety" textValue="Safety">
+          <TreeItemContent>{({ isExpanded }) => `Safety, ${isExpanded ? "open" : "closed"}`}</TreeItemContent>
+          <TreeItem id="labs" textValue="Labs">
+            <TreeItemContent>Labs</TreeItemContent>
+          </TreeItem>
+        </TreeItem>
+      </Tree>,
+    );
+
+    expect(rowTexts(el)).toEqual(["Safety, closed"]);
+    await step(() => {
+      expander(rowNamed(el, "Safety"))?.click();
+    });
+    expect(rowTexts(el)).toEqual(["Safety, open", "Labs"]);
   });
 });
 

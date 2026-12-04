@@ -1,7 +1,11 @@
 // The tree of blockr.ui, React Aria's, drawn with the theme variables, after
-// the Tree of React Aria's Tailwind starter kit: the tree and its items.
+// the Tree of React Aria's Tailwind starter kit: the tree, its items and the
+// content of their rows.
 // The starter kit's GridList and Table draw the button that drags an item,
 // while its Tree does not.
+// The starter kit's TreeItem shows a `title`, while an item here holds a
+// `TreeItemContent`, as an item of React Aria's Tree does, and as an item of
+// the starter kit's NavigationTree holds its NavigationTreeItemContent.
 
 import type { ReactElement } from "react";
 import {
@@ -9,9 +13,9 @@ import {
   composeRenderProps,
   Tree as AriaTree,
   TreeItem as AriaTreeItem,
-  TreeItemContent,
+  TreeItemContent as AriaTreeItemContent,
 } from "react-aria-components";
-import type { TreeItemProps as AriaTreeItemProps, TreeProps } from "react-aria-components";
+import type { TreeItemContentProps, TreeItemProps, TreeProps } from "react-aria-components";
 import { DRAGGING, DROP_TARGET, DragButton } from "../dnd/index.ts";
 import { Icon } from "../icon/index.ts";
 import { Checkbox } from "../inputs/index.ts";
@@ -38,56 +42,76 @@ export function Tree<T extends object>(props: TreeProps<T>): ReactElement {
   return <AriaTree {...props} className={composeRenderProps(props.className, (given) => `${TREE} ${given ?? ""}`)} />;
 }
 
-/** The props of `TreeItem`: those of React Aria's TreeItem, and the one below. */
-export interface TreeItemProps extends Partial<AriaTreeItemProps> {
-  /**
-   * The text that the item shows, after the starter kit's prop of that name.
-   * It is the item's `textValue` as well, unless the item is given another.
-   */
-  readonly title: string;
-}
-
 /**
- * An item of a `Tree`: React Aria's TreeItem, which shows its `title`.
- * An item holds the items below it as its children.
- * It shows them while it is expanded, each indented by its level.
- * An item with items below it starts with a button that expands it and
- * collapses it again, as the right and left arrow keys do.
+ * An item of a `Tree`: React Aria's TreeItem, which takes the props of React
+ * Aria's.
+ * An item holds its `TreeItemContent`, which shows what its row holds, and the
+ * items below it.
+ * Its `textValue` is the name that a screen reader reads for its row, and the
+ * text by which the user finds it by typing.
+ * An item shows the items below it while it is expanded, each indented by its
+ * level.
  * The item under the pointer shows on the fill of a hover, and an item that
  * the user selects in a tint of the brand colour.
  * An item fades while the user drags it.
  * An item that a drop would land on, such as an item that holds others, shows
  * on the fill of a hover, inside a ring in the brand colour.
  */
-export function TreeItem({ title, children, ...props }: TreeItemProps): ReactElement {
+export function TreeItem(props: TreeItemProps): ReactElement {
+  return <AriaTreeItem {...props} className={composeRenderProps(props.className, (given) => `${ITEM} ${given ?? ""}`)} />;
+}
+
+/**
+ * The content of a `TreeItem`: React Aria's TreeItemContent, which takes the
+ * props of React Aria's.
+ * It shows what the item's row holds, such as a name, or a field and buttons.
+ * Its row starts with these parts:
+ *
+ * 1. The button that drags the item, where the tree's `dragAndDropHooks` let
+ *    its items drag.
+ * 2. The checkbox that selects the item, where the tree's `selectionMode` is
+ *    "single" or "multiple".
+ * 3. The indent of the item's level.
+ * 4. The button that expands the item and collapses it again, where the item
+ *    holds items below it.
+ *    While the row has the focus, the right and left arrow keys do the same.
+ *
+ * Its children follow them.
+ *
+ * A field in the row keeps its keys only where the tree's
+ * `keyboardNavigationBehavior` is "tab".
+ * Under the default, "arrow", a letter typed into the field moves the focus to
+ * the next row whose `textValue` starts with that letter.
+ * The left and right arrow keys move the focus out of the field.
+ * Under "tab", React Aria stops every key but Tab that starts inside the row's
+ * content before the key reaches the tree.
+ */
+export function TreeItemContent({ children }: TreeItemContentProps): ReactElement {
   return (
-    <AriaTreeItem textValue={title} {...props} className={composeRenderProps(props.className, (given) => `${ITEM} ${given ?? ""}`)}>
-      <TreeItemContent>
-        {({ selectionMode, selectionBehavior, hasChildItems, isExpanded, allowsDragging }) => (
-          <div className="bk:flex bk:min-w-0 bk:flex-1 bk:items-center bk:gap-1">
-            {allowsDragging && <DragButton />}
-            {selectionMode !== "none" && selectionBehavior === "toggle" && <Checkbox slot="selection" />}
-            <div className={INDENT} />
-            {hasChildItems ? (
-              <Button slot="chevron" className={EXPAND}>
-                <Chevron expanded={isExpanded} />
-              </Button>
-            ) : (
-              <div className="bk:size-6 bk:shrink-0" />
-            )}
-            <span className="bk:min-w-0 bk:truncate">{title}</span>
-          </div>
-        )}
-      </TreeItemContent>
-      {children}
-    </AriaTreeItem>
+    <AriaTreeItemContent>
+      {composeRenderProps(children, (children, { selectionMode, selectionBehavior, hasChildItems, isExpanded, allowsDragging }) => (
+        <div className="bk:flex bk:min-w-0 bk:flex-1 bk:items-center bk:gap-1">
+          {allowsDragging && <DragButton />}
+          {selectionMode !== "none" && selectionBehavior === "toggle" && <Checkbox slot="selection" />}
+          <div className={INDENT} />
+          {hasChildItems ? (
+            <Button slot="chevron" className={EXPAND}>
+              <Chevron expanded={isExpanded} />
+            </Button>
+          ) : (
+            <div className="bk:size-6 bk:shrink-0" />
+          )}
+          {children}
+        </div>
+      ))}
+    </AriaTreeItemContent>
   );
 }
 
 // The chevron of an item that holds other items, Lucide's ChevronRight, as in
 // the starter kit.
-// It points at the item's title while the item is collapsed, and down while
-// the item is expanded.
+// It points right while the item is collapsed, and down while the item is
+// expanded.
 export function Chevron({ expanded }: { expanded: boolean }): ReactElement {
   return (
     <span

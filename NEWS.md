@@ -55,6 +55,23 @@
   as React Aria has it.
   The package exports the props of the trigger, `TooltipTriggerProps`.
 
+* The package's `TreeItem` takes React Aria's props, and holds its content and
+  the items below it, as React Aria's `TreeItem` does (#159).
+  Its content is a `TreeItemContent`, which the package now exports, so that a
+  row can hold a field and buttons as well as a name.
+  It wraps React Aria's `TreeItemContent`.
+  It starts the row with what the item drew before its title: the button that
+  drags the item, the checkbox that selects it, the indent and the button that
+  expands it, each where it applies.
+  Its children follow them.
+  The item's `title` goes, and the package no longer exports `TreeItemProps`.
+  An item gives its name as its `textValue`, and shows it in its
+  `TreeItemContent`.
+  A long name wraps in its row, as text in a row of a `GridList` does, where a
+  long title ended in an ellipsis.
+  A field in a row keeps its keys only where the tree's
+  `keyboardNavigationBehavior` is "tab".
+
 * The package's `Table`, `GridList` and `Tree` mark the item that the user
   drags, and what a drop would land on (#163).
   The item that the user drags fades to an opacity of 0.4.
