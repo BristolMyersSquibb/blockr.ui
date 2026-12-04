@@ -228,8 +228,8 @@ const reference: Reference = {
     pages: [
       {
         title: "TypeDoc options",
-        description: "The options of TypeDoc with which a package writes its TypeScript reference, and the map of its pages.",
-        members: ["typedocOptions", "ReferenceOptions", "Reference", "Entry", "Page"],
+        description: "The options of TypeDoc with which a package writes its TypeScript reference, the map of its pages, and the pages of its modules.",
+        members: ["typedocOptions", "ReferenceOptions", "Reference", "Entry", "Page", "ModulesPage"],
       },
     ],
   },

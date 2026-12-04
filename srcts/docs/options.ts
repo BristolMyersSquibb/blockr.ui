@@ -68,10 +68,50 @@ export type Entry =
  */
 export type Reference = Readonly<Record<string, Entry>>;
 
+/**
+ * A page of the reference that documents modules of the package, such as the
+ * UI modules of its block classes, which core mounts.
+ *
+ * The page gives each module a section, headed by the module's name.
+ * The comment at the head of the module's source opens the section, and
+ * carries the tag `@module`, as the comment of an entry does.
+ * The section then documents the module's exports.
+ * Unlike a page of an entry, the page does not tell the reader to import its
+ * modules, since no module imports a module that core mounts.
+ */
+export interface ModulesPage {
+  /**
+   * The title of the page, which names the page's file as well, as
+   * `Block-UIs.Rmd` for the title Block UIs.
+   * No two pages of a reference share a title.
+   */
+  readonly title: string;
+  /**
+   * What the page documents, which opens the page and stands beside its title
+   * in the index.
+   */
+  readonly description: string;
+  /**
+   * The modules that the page documents, each by the name of its folder in
+   * `srcts/modules/`, as `head-block` for `srcts/modules/head-block/index.tsx`,
+   * in the order that the page lists them.
+   */
+  readonly modules: readonly string[];
+}
+
 /** What a package gives {@link typedocOptions}. */
 export interface ReferenceOptions {
   /** The entries of the package, with the pages of each. */
   readonly reference: Reference;
+  /**
+   * The pages of the package's modules, in the order that the index lists them.
+   * The index lists them in a section of its own, Modules, after the sections
+   * of the entries.
+   * TypeDoc reads each module from the `index.ts` or `index.tsx` of its folder
+   * in `srcts/modules/`, and warns about a module that no page holds.
+   * A package without modules leaves this out.
+   */
+  readonly modules?: readonly ModulesPage[];
   /**
    * The types that the exports of the entries refer to, but which no entry
    * exports, so that the pages name them without a link.
@@ -96,8 +136,12 @@ export interface ReferenceOptions {
  *   introduces, and lists the entry's pages in a table, each beside its
  *   description.
  *   An entry with topics lists the pages of each topic under its heading.
+ *   The pages of the package's modules follow in a section of their own,
+ *   Modules.
  * - Each page documents the declarations that the map gives it, each with its
  *   comment, and its properties and parameters in tables.
+ *   A page of modules documents the exports of each module in a section, which
+ *   the module's comment opens.
  * - The reference leaves the declarations of other packages to their own
  *   documentation: those that an entry re-exports as they are, and the members
  *   that a declaration inherits from one, as roxygen's page of re-exports
@@ -109,15 +153,27 @@ export interface ReferenceOptions {
  *   links the functions that an article names.
  * - A declaration's anchor is its name, as `#blockhost`, and a member's is its
  *   path on the page, as `#blockhostsubmit`.
+ *   The anchor of a module's export starts with the module's name, as
+ *   `#head-block-default`.
+ *   Each module that core mounts exports `api` and `default`, and a page of
+ *   modules holds those of several modules.
  *
  * TypeDoc fails on a warning, such as for an export without a documentation
- * comment, an export that no page holds, or a name in the map that its entry
- * does not export.
+ * comment, an export or a module that no page holds, or a name in the map that
+ * its entry does not export.
  */
 export function typedocOptions(options: ReferenceOptions): Partial<TypeDocOptions & PluginOptions> {
-  const { reference, intentionallyNotExported = [] } = options;
+  const { reference, modules, intentionallyNotExported = [] } = options;
   return {
-    entryPoints: Object.values(reference).flatMap((entry) => ("source" in entry ? [entry.source] : [])),
+    // The sources of the entries, in the order of the reference, and then the
+    // sources of the modules, which TypeDoc finds through a glob.
+    entryPoints: [
+      ...Object.values(reference).flatMap((entry) => ("source" in entry ? [entry.source] : [])),
+      ...(modules === undefined ? [] : ["srcts/modules/*/index.{ts,tsx}"]),
+    ],
+    // TypeDoc reads each entry point into a module of its own, even the only
+    // one, as of a package with one module and no entry.
+    alwaysCreateEntryPointModule: true,
     // The solution file of a package, which references the projects of its
     // client and of its build.
     // TypeDoc compiles each project that it references, and takes each entry
@@ -128,7 +184,7 @@ export function typedocOptions(options: ReferenceOptions): Partial<TypeDocOption
     // The pages name the file of each declaration by its path in the package,
     // as srcts/index.ts, rather than from the directory that its sources share.
     displayBasePath: ".",
-    plugin: ["typedoc-plugin-markdown", referencePages(reference), pkgdownArticles],
+    plugin: ["typedoc-plugin-markdown", referencePages(reference, modules), pkgdownArticles],
     // The theme and the router that referencePages defines, and the order of
     // the source for the members of each declaration.
     theme: REFERENCE,

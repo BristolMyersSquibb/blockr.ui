@@ -12,6 +12,18 @@
   package writes such a reference into its own pkgdown site.
   The package also exports `IconProps`, the props of `Icon`.
 
+* The function `typedocOptions()` of `@blockr/ui/docs` lays out a package's
+  modules that core mounts, such as the UI modules of its block classes,
+  beside its entries (#160).
+  A package names each module by its folder in `srcts/modules/`, and gives the
+  pages that hold its modules.
+  The index lists those pages in a section of their own, after the sections of
+  the entries.
+  Each page gives each of its modules a section, which the module's comment
+  opens, and the anchor of each export starts with the module's name, as in
+  `#head-block-default`.
+  TypeDoc warns about a module that no page holds.
+
 * The vignette "The design system" describes the new kit for the authors of
   the UIs of blockr's packages and of frontends, in place of the design
   system's article that went with the widgets (#116).
