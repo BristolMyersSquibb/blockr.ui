@@ -31,6 +31,8 @@ export interface TableProps extends Omit<AriaTableProps, "className"> {
  * Where the table's `dragAndDropHooks` let its rows drag, each row starts with
  * a button that drags it.
  * A keyboard user drags the row from that button too.
+ * While a drop would land on the table as a whole, the table shows on the fill
+ * of a hover, inside a ring in the brand colour.
  */
 export declare function Table({ className, ...props }: TableProps): ReactElement;
 /** The props of `Column`: those of React Aria's Column, and the one below. */
@@ -78,6 +80,9 @@ export declare function TableBody<T extends object>(props: TableBodyProps<T>): R
  * with the checkbox that selects it, where the table selects rows.
  * A row under the pointer shows on the fill of a hover, and a row that the user
  * selects in a tint of the brand colour.
+ * A row fades while the user drags it.
+ * A row that a drop would land on shows on the fill of a hover, inside a ring in
+ * the brand colour.
  */
 export declare function Row<T extends object>({ id, columns, children, ...props }: RowProps<T>): ReactElement;
 /**

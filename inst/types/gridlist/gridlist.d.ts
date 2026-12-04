@@ -23,6 +23,8 @@ export { GridListSection };
  * Where the list's `dragAndDropHooks` let its items drag, each item starts with
  * a button that drags it.
  * A keyboard user drags the item from that button too.
+ * While a drop would land on the list as a whole, the list shows on the fill of
+ * a hover, inside a ring in the brand colour.
  */
 export declare function GridList<T extends object>(props: GridListProps<T>): ReactElement;
 /**
@@ -32,6 +34,9 @@ export declare function GridList<T extends object>(props: GridListProps<T>): Rea
  * with the checkbox that selects it, where the list selects items.
  * The item under the pointer shows on the fill of a hover, and an item that the
  * user selects in a tint of the brand colour.
+ * An item fades while the user drags it.
+ * An item that a drop would land on shows on the fill of a hover, inside a ring
+ * in the brand colour.
  * Where its children are a string, it takes them as its `textValue`, by which
  * the user finds it by typing, unless it is given another.
  */

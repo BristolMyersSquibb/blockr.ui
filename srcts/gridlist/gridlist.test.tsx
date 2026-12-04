@@ -1,6 +1,7 @@
 // The grid list of blockr.ui, drawn on the page: its actions, its
-// sections, what it says without items, the checkboxes that select items, and
-// dragging an item to another place, from the keyboard.
+// sections, what it says without items, the checkboxes that select items,
+// dragging an item to another place, from the keyboard, and the marks of a
+// drag.
 
 import { useState } from "react";
 import type { ReactElement } from "react";
@@ -8,6 +9,7 @@ import { expect, test } from "vitest";
 import type { Key } from "react-aria-components";
 import { useDragAndDrop } from "../dnd/index.ts";
 import { draw, pressAndRelease, rowCheckbox, rowOf, rowTexts, step } from "../stubs/index.ts";
+import { addStylesheet, dragMarks } from "../testing/stylesheet.ts";
 import { GridList, GridListHeader, GridListItem, GridListSection } from "./index.ts";
 
 const fruits = [
@@ -103,6 +105,7 @@ test("starts each item with a checkbox that selects it where the list selects it
 });
 
 test("drags an item to another place from the keyboard, showing where it would land by blockr.ui's drop indicator", async () => {
+  await addStylesheet();
   const moves: string[] = [];
   function Reordering(): ReactElement {
     const [items, setItems] = useState(fruits);
@@ -141,9 +144,12 @@ test("drags an item to another place from the keyboard, showing where it would l
   });
   // Each place where the item may land is a row of its own, holding a button
   // that React Aria names a drop indicator.
+  // The place where the item would land draws a line in the brand colour, and
+  // the others draw none.
   const indicators = [...el.querySelectorAll('[role="row"]')].filter((row) => row.querySelector('[aria-roledescription="drop indicator"]') !== null);
-  expect(indicators.length).toBeGreaterThan(0);
-  expect(indicators.every((indicator) => indicator.classList.contains("bk:data-drop-target:outline-1"))).toBe(true);
+  expect(indicators.length).toBeGreaterThan(1);
+  const lines = indicators.map((indicator) => dragMarks(indicator).outline).filter((outline) => outline !== "none");
+  expect(lines).toEqual(["1px solid var(--bk-color-primary)"]);
 
   // React Aria starts at the place after the item, between Apple and Pear,
   // and moves on to the place between Pear and Plum.
@@ -155,4 +161,69 @@ test("drags an item to another place from the keyboard, showing where it would l
   }
   expect(moves).toEqual(["apple before plum"]);
   expect(rowTexts(el)).toEqual(["Pear", "Apple", "Plum"]);
+});
+
+test("marks the item being dragged, and what a drop would land on: an item, or the list as a whole", async () => {
+  await addStylesheet();
+  const drops: string[] = [];
+  function Lists(): ReactElement {
+    const fruitsDrag = useDragAndDrop({
+      getItems: (keys) => [...keys].map((key) => ({ "text/plain": String(key) })),
+      onItemDrop: (event) => {
+        drops.push(`on ${String(event.target.key)}`);
+      },
+      onRootDrop: () => {
+        drops.push("on the list");
+      },
+    });
+    const basketDrag = useDragAndDrop({
+      getItems: (keys) => [...keys].map((key) => ({ "text/plain": String(key) })),
+    });
+    return (
+      <>
+        <GridList aria-label="Fruits" items={fruits} dragAndDropHooks={fruitsDrag.dragAndDropHooks}>
+          {(fruit) => <GridListItem id={fruit.id}>{fruit.name}</GridListItem>}
+        </GridList>
+        <GridList aria-label="Basket" dragAndDropHooks={basketDrag.dragAndDropHooks}>
+          <GridListItem id="fig">Fig</GridListItem>
+        </GridList>
+      </>
+    );
+  }
+  const { el } = draw(<Lists />);
+  const list = el.querySelector('[aria-label="Fruits"]');
+  if (list === null) throw new Error("Found no list of fruits.");
+  const drag = async (text: string): Promise<void> => {
+    const grip = rowOf(el, text).querySelector<HTMLButtonElement>('button[slot="drag"]');
+    if (grip === null) throw new Error(`Found no button that drags ${text}.`);
+    await step(() => {
+      grip.focus();
+    });
+    await step(() => {
+      pressAndRelease(grip, "Enter");
+    });
+  };
+  const press = async (key: string): Promise<void> => {
+    await step(() => {
+      pressAndRelease(document.activeElement as HTMLElement, key);
+    });
+  };
+  const marks = (): unknown[] => [list, ...["Apple", "Pear", "Plum"].map((text) => rowOf(el, text))].map(dragMarks);
+  const plain = { opacity: 1, outline: "none", fill: "none" };
+  const ring = { opacity: 1, outline: "1px solid var(--bk-color-primary)", fill: "var(--bk-color-accent)" };
+
+  // The user drags Apple from the keyboard, and React Aria starts at the
+  // first item that a drop would land on.
+  await drag("Apple");
+  expect(document.activeElement?.getAttribute("aria-label")).toBe("Drop on Pear");
+  expect(marks()).toEqual([plain, { ...plain, opacity: 0.4 }, ring, plain]);
+  await press("Enter");
+
+  // The user drags Fig in from the basket, and moves by Home to the first
+  // place where it would land: the list of fruits as a whole.
+  await drag("Fig");
+  await press("Home");
+  expect(marks()).toEqual([ring, plain, plain, plain]);
+  await press("Enter");
+  expect(drops).toEqual(["on pear", "on the list"]);
 });

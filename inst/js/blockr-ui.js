@@ -2893,7 +2893,10 @@ function DropIndicator(props) {
 function DragButton() {
   return /* @__PURE__ */ jsx39(Button, { slot: "drag", variant: "quiet", children: /* @__PURE__ */ jsx39(Icon, { icon: GripVertical, size: 12 }) });
 }
-var INDICATOR = "bk:outline-none bk:data-drop-target:outline-1 bk:data-drop-target:outline-primary bk:forced-colors:data-drop-target:outline-[Highlight]";
+var DROP_OUTLINE = "bk:data-drop-target:outline-solid bk:data-drop-target:outline-1 bk:data-drop-target:outline-primary bk:forced-colors:data-drop-target:outline-[Highlight]";
+var INDICATOR = DROP_OUTLINE;
+var DRAGGING = "bk:data-dragging:opacity-40";
+var DROP_TARGET = `${DROP_OUTLINE} bk:data-drop-target:-outline-offset-1 bk:data-drop-target:bg-accent bk:data-drop-target:text-accent-foreground`;
 
 // srcts/gridlist/gridlist.tsx
 import {
@@ -2918,8 +2921,8 @@ function GridListItem({ children, ...props }) {
 function GridListHeader({ className, ...props }) {
   return /* @__PURE__ */ jsx40(AriaGridListHeader, { ...props, className: `${HEADER2} ${className ?? ""}` });
 }
-var LIST4 = "bk:grid bk:content-start bk:gap-0.5 bk:overflow-auto bk:font-sans bk:outline-none bk:data-[orientation=horizontal]:flex bk:data-[orientation=horizontal]:flex-row bk:data-[orientation=horizontal]:flex-nowrap bk:data-empty:px-2 bk:data-empty:py-0.5 bk:data-empty:text-sm bk:data-empty:text-muted-foreground bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring";
-var ITEM3 = "bk:flex bk:shrink-0 bk:cursor-pointer bk:select-none bk:items-center bk:gap-2 bk:rounded-sm bk:px-2 bk:py-0.5 bk:text-sm bk:outline-none bk:-outline-offset-2 bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring bk:data-hovered:bg-accent bk:data-hovered:text-accent-foreground bk:data-pressed:bg-accent bk:data-selected:bg-primary/10 bk:data-disabled:cursor-default bk:data-disabled:opacity-50";
+var LIST4 = `bk:grid bk:content-start bk:gap-0.5 bk:overflow-auto bk:font-sans bk:outline-none bk:data-[orientation=horizontal]:flex bk:data-[orientation=horizontal]:flex-row bk:data-[orientation=horizontal]:flex-nowrap bk:data-empty:px-2 bk:data-empty:py-0.5 bk:data-empty:text-sm bk:data-empty:text-muted-foreground bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring ${DROP_TARGET}`;
+var ITEM3 = `bk:flex bk:shrink-0 bk:cursor-pointer bk:select-none bk:items-center bk:gap-2 bk:rounded-sm bk:px-2 bk:py-0.5 bk:text-sm bk:outline-none bk:-outline-offset-2 bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring bk:data-hovered:bg-accent bk:data-hovered:text-accent-foreground bk:data-pressed:bg-accent bk:data-selected:bg-primary/10 bk:data-disabled:cursor-default bk:data-disabled:opacity-50 ${DRAGGING} ${DROP_TARGET}`;
 var HEADER2 = "bk:block bk:px-2 bk:pt-1 bk:text-xs bk:font-semibold bk:text-muted-foreground";
 
 // srcts/table/table.tsx
@@ -2978,12 +2981,12 @@ function Arrow2({ down }) {
   return /* @__PURE__ */ jsx41("span", { className: `bk:mb-0.5 bk:flex bk:shrink-0 bk:forced-colors:text-[ButtonText] ${down ? "bk:rotate-180" : ""}`, children: /* @__PURE__ */ jsx41(Icon, { icon: ArrowUp, size: 12 }) });
 }
 var BOX3 = "bk:min-w-0 bk:overflow-auto bk:font-sans";
-var TABLE = "bk:w-full bk:border-collapse bk:text-left bk:text-sm";
+var TABLE = `bk:w-full bk:border-separate bk:border-spacing-0 bk:text-left bk:text-sm ${DROP_TARGET}`;
 var COLUMN = "bk:border-b bk:border-border bk:px-2 bk:py-1 bk:align-bottom bk:font-semibold bk:whitespace-nowrap bk:outline-none bk:-outline-offset-2 bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring bk:data-allows-sorting:cursor-pointer";
 var HEADING5 = "bk:flex bk:items-end bk:gap-1";
 var PART = "bk:w-px bk:border-b bk:border-border bk:px-2 bk:py-1";
 var BODY = "bk:data-empty:text-center bk:data-empty:text-sm bk:data-empty:italic bk:data-empty:text-muted-foreground";
-var ROW2 = "bk:outline-none bk:-outline-offset-2 bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring bk:data-hovered:bg-accent bk:data-hovered:text-accent-foreground bk:data-pressed:bg-accent bk:data-selected:bg-primary/10 bk:data-disabled:opacity-50 bk:data-selection-mode:select-none";
+var ROW2 = `bk:outline-none bk:-outline-offset-2 bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring bk:data-hovered:bg-accent bk:data-hovered:text-accent-foreground bk:data-pressed:bg-accent bk:data-selected:bg-primary/10 bk:data-disabled:opacity-50 bk:data-selection-mode:select-none ${DRAGGING} ${DROP_TARGET}`;
 var CELL2 = "bk:border-b bk:border-border/60 bk:px-2 bk:py-1 bk:whitespace-nowrap bk:outline-none bk:-outline-offset-2 bk:[-webkit-tap-highlight-color:transparent] bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring";
 
 // srcts/tree/navigation-tree.tsx
@@ -3033,8 +3036,8 @@ function Chevron({ expanded }) {
     }
   );
 }
-var TREE = "bk:grid bk:content-start bk:gap-0.5 bk:overflow-auto bk:font-sans bk:outline-none bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring";
-var ITEM4 = "bk:group bk:relative bk:flex bk:cursor-default bk:items-center bk:rounded-sm bk:px-1 bk:font-sans bk:text-sm bk:select-none bk:outline-none bk:-outline-offset-2 bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring bk:data-hovered:bg-accent bk:data-hovered:text-accent-foreground bk:data-pressed:bg-accent bk:data-selected:bg-primary/10 bk:data-disabled:opacity-50";
+var TREE = `bk:grid bk:content-start bk:gap-0.5 bk:overflow-auto bk:font-sans bk:outline-none bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring ${DROP_TARGET}`;
+var ITEM4 = `bk:group bk:relative bk:flex bk:cursor-default bk:items-center bk:rounded-sm bk:px-1 bk:font-sans bk:text-sm bk:select-none bk:outline-none bk:-outline-offset-2 bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring bk:data-hovered:bg-accent bk:data-hovered:text-accent-foreground bk:data-pressed:bg-accent bk:data-selected:bg-primary/10 bk:data-disabled:opacity-50 ${DRAGGING} ${DROP_TARGET}`;
 var INDENT = "bk:w-[calc((var(--tree-item-level)_-_1)_*_var(--bk-spacing)_*_3)] bk:shrink-0";
 var EXPAND = "bk:flex bk:size-6 bk:shrink-0 bk:cursor-default bk:items-center bk:justify-center bk:rounded-sm bk:border-0 bk:bg-transparent bk:p-0 bk:text-inherit bk:outline-none bk:[-webkit-tap-highlight-color:transparent] bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring bk:data-disabled:opacity-50";
 

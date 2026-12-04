@@ -1,6 +1,7 @@
 // The trees of blockr.ui, drawn on the page: the tree, whose items
-// expand to show the items below them, select and drag, and the navigation
-// tree, of links, which marks the item of the page that is current.
+// expand to show the items below them, select and drag, with the marks of a
+// drag, and the navigation tree, of links, which marks the item of the page
+// that is current.
 
 import { useState } from "react";
 import type { ReactElement } from "react";
@@ -8,6 +9,7 @@ import { describe, expect, test } from "vitest";
 import type { Key } from "react-aria-components";
 import { useDragAndDrop } from "../dnd/index.ts";
 import { draw, pressAndRelease, rowCheckbox, rowOf, rowTexts, step } from "../stubs/index.ts";
+import { addStylesheet, dragMarks } from "../testing/stylesheet.ts";
 import {
   NavigationTree,
   NavigationTreeHeader,
@@ -100,6 +102,69 @@ describe("the tree", () => {
 
     expect(["Overview", "Safety"].map((text) => rowOf(el, text).querySelector('button[slot="drag"]') !== null)).toEqual([true, true]);
     expect(draw(<Views />).el.querySelectorAll('button[slot="drag"]')).toHaveLength(0);
+  });
+
+  test("marks the item being dragged, and what a drop would land on: an item, or the tree as a whole", async () => {
+    await addStylesheet();
+    const drops: string[] = [];
+    function Trees(): ReactElement {
+      const viewsDrag = useDragAndDrop({
+        getItems: (keys) => [...keys].map((key) => ({ "text/plain": String(key) })),
+        onItemDrop: (event) => {
+          drops.push(`on ${String(event.target.key)}`);
+        },
+        onRootDrop: () => {
+          drops.push("on the tree");
+        },
+      });
+      const archiveDrag = useDragAndDrop({
+        getItems: (keys) => [...keys].map((key) => ({ "text/plain": String(key) })),
+      });
+      return (
+        <>
+          <Views dragAndDropHooks={viewsDrag.dragAndDropHooks} />
+          <Tree aria-label="Archive" dragAndDropHooks={archiveDrag.dragAndDropHooks}>
+            <TreeItem id="old" title="Old view" />
+          </Tree>
+        </>
+      );
+    }
+    const { el } = draw(<Trees />);
+    const tree = el.querySelector('[aria-label="Views"]');
+    if (tree === null) throw new Error("Found no tree of views.");
+    const drag = async (text: string): Promise<void> => {
+      const grip = rowOf(el, text).querySelector<HTMLButtonElement>('button[slot="drag"]');
+      if (grip === null) throw new Error(`Found no button that drags ${text}.`);
+      await step(() => {
+        grip.focus();
+      });
+      await step(() => {
+        pressAndRelease(grip, "Enter");
+      });
+    };
+    const press = async (key: string): Promise<void> => {
+      await step(() => {
+        pressAndRelease(document.activeElement as HTMLElement, key);
+      });
+    };
+    const marks = (): unknown[] => [tree, ...["Overview", "Safety"].map((text) => rowOf(el, text))].map(dragMarks);
+    const plain = { opacity: 1, outline: "none", fill: "none" };
+    const ring = { opacity: 1, outline: "1px solid var(--bk-color-primary)", fill: "var(--bk-color-accent)" };
+
+    // The user drags Overview from the keyboard into the folder Safety, the
+    // first item that a drop would land on.
+    await drag("Overview");
+    expect(document.activeElement?.getAttribute("aria-label")).toBe("Drop on Safety");
+    expect(marks()).toEqual([plain, { ...plain, opacity: 0.4 }, ring]);
+    await press("Enter");
+
+    // The user drags a view in from the archive, and moves by Home to the
+    // first place where it would land: the tree of views as a whole.
+    await drag("Old view");
+    await press("Home");
+    expect(marks()).toEqual([ring, plain, plain]);
+    await press("Enter");
+    expect(drops).toEqual(["on safety", "on the tree"]);
   });
 });
 

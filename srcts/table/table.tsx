@@ -22,7 +22,7 @@ import type {
   TableHeaderProps,
   TableProps as AriaTableProps,
 } from "react-aria-components";
-import { DragButton } from "../dnd/index.ts";
+import { DRAGGING, DROP_TARGET, DragButton } from "../dnd/index.ts";
 import { Icon } from "../icon/index.ts";
 import { Checkbox } from "../inputs/index.ts";
 import { ArrowUp } from "../vendor/index.ts";
@@ -59,6 +59,8 @@ export interface TableProps extends Omit<AriaTableProps, "className"> {
  * Where the table's `dragAndDropHooks` let its rows drag, each row starts with
  * a button that drags it.
  * A keyboard user drags the row from that button too.
+ * While a drop would land on the table as a whole, the table shows on the fill
+ * of a hover, inside a ring in the brand colour.
  */
 export function Table({ className, ...props }: TableProps): ReactElement {
   return (
@@ -144,6 +146,9 @@ export function TableBody<T extends object>(props: TableBodyProps<T>): ReactElem
  * with the checkbox that selects it, where the table selects rows.
  * A row under the pointer shows on the fill of a hover, and a row that the user
  * selects in a tint of the brand colour.
+ * A row fades while the user drags it.
+ * A row that a drop would land on shows on the fill of a hover, inside a ring in
+ * the brand colour.
  */
 export function Row<T extends object>({ id, columns, children, ...props }: RowProps<T>): ReactElement {
   const { selectionBehavior, allowsDragging } = useTableOptions();
@@ -183,8 +188,13 @@ function Arrow({ down }: { down: boolean }): ReactElement {
 }
 
 // The classes of the table and its parts.
+// The table and its rows take the marks of a drag (../dnd/dnd.tsx).
+// Each cell keeps its border to itself, rather than share it with the next
+// row, as the cells of the starter kit's table do.
+// So the row that React Aria lays out for a drop indicator takes no height,
+// and the indicator's outline draws one line.
 const BOX = "bk:min-w-0 bk:overflow-auto bk:font-sans";
-const TABLE = "bk:w-full bk:border-collapse bk:text-left bk:text-sm";
+const TABLE = `bk:w-full bk:border-separate bk:border-spacing-0 bk:text-left bk:text-sm ${DROP_TARGET}`;
 // A column's header holds its heading, at the bottom, and the arrow of its
 // sort.
 const COLUMN =
@@ -200,6 +210,6 @@ const BODY = "bk:data-empty:text-center bk:data-empty:text-sm bk:data-empty:ital
 // user selects in a tint of the brand colour.
 // Where a press selects a row, the row's text cannot be selected.
 const ROW =
-  "bk:outline-none bk:-outline-offset-2 bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring bk:data-hovered:bg-accent bk:data-hovered:text-accent-foreground bk:data-pressed:bg-accent bk:data-selected:bg-primary/10 bk:data-disabled:opacity-50 bk:data-selection-mode:select-none";
+  `bk:outline-none bk:-outline-offset-2 bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring bk:data-hovered:bg-accent bk:data-hovered:text-accent-foreground bk:data-pressed:bg-accent bk:data-selected:bg-primary/10 bk:data-disabled:opacity-50 bk:data-selection-mode:select-none ${DRAGGING} ${DROP_TARGET}`;
 const CELL =
   "bk:border-b bk:border-border/60 bk:px-2 bk:py-1 bk:whitespace-nowrap bk:outline-none bk:-outline-offset-2 bk:[-webkit-tap-highlight-color:transparent] bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring";

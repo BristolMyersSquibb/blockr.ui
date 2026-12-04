@@ -227,7 +227,7 @@ The reference page [Build preset](typescript/Build-preset.html) holds their sign
 - **Entry points:** [`srcts/table/index.ts`][table], [`srcts/tree/index.ts`][tree] and [`srcts/gridlist/index.ts`][gridlist].
 - **Data:** none of their own.
   React Aria holds the selection and the expanded items, unless the caller holds them.
-- **Calls:** the drag and drop, for the button that drags a row, the inputs, for the checkbox that selects a row, the icon and the vendor file's libraries.
+- **Calls:** the drag and drop, for the button that drags a row and the classes that mark a drag, the inputs, for the checkbox that selects a row, the icon and the vendor file's libraries.
 - **Tests:** [`table.test.tsx`][table-test], [`tree.test.tsx`][tree-test] and [`gridlist.test.tsx`][gridlist-test].
 - **Reference:** [Tables](typescript/Tables.html), [Trees](typescript/Trees.html), [Grid lists](typescript/Grid-lists.html) and [Drag and drop](typescript/Drag-and-drop.html).
 
