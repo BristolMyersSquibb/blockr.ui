@@ -104,14 +104,20 @@ export interface ReferenceOptions {
   /** The entries of the package, with the pages of each. */
   readonly reference: Reference;
   /**
-   * The pages of the package's modules, in the order that the index lists them.
-   * The index lists them in a section of its own, Modules, after the sections
-   * of the entries.
+   * The section of the index that lists the pages of the package's modules,
+   * after the sections of the entries.
    * TypeDoc reads each module from the `index.ts` or `index.tsx` of its folder
    * in `srcts/modules/`, and warns about a module that no page holds.
    * A package without modules leaves this out.
    */
-  readonly modules?: readonly ModulesPage[];
+  readonly modules?: {
+    /** The heading of the section, as Core's modules. */
+    readonly title: string;
+    /** What the package's modules are, which opens the section. */
+    readonly description: string;
+    /** The pages of the package's modules, in the order that the section lists them. */
+    readonly pages: readonly ModulesPage[];
+  };
   /**
    * The types that the exports of the entries refer to, but which no entry
    * exports, so that the pages name them without a link.
@@ -136,8 +142,9 @@ export interface ReferenceOptions {
  *   introduces, and lists the entry's pages in a table, each beside its
  *   description.
  *   An entry with topics lists the pages of each topic under its heading.
- *   The pages of the package's modules follow in a section of their own,
- *   Modules.
+ *   The pages of the package's modules follow in a section of their own.
+ *   The package gives that section its heading and the description that
+ *   opens it.
  * - Each page documents the declarations that the map gives it, each with its
  *   comment, and its properties and parameters in tables.
  *   A page of modules documents the exports of each module in a section, which

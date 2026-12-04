@@ -48,10 +48,12 @@ const FOREIGN = /\b[A-Z][\w.-]*'s\s+$/;
 // by their names.
 // The map `entries` gives the entry of each page of an entry, and the module of
 // each declaration that a page of modules holds.
-// Each section in `introduced` opens with the comment of the entry or the
-// module that its title names, which links in the same way.
-// These are the sections of the index, one for each entry, and those of the
-// pages of modules, one for each module.
+// The comment or the description that opens each section in `introduced`
+// links in the same way.
+// A section opens with the comment of the entry or the module that its title
+// names, or with the description that the package gives it.
+// These are the sections of the index, one for each entry and one that lists
+// the pages of modules, and the sections on those pages, one for each module.
 export function linkNames(
   project: ProjectReflection,
   exported: ReadonlyMap<string, ReadonlyMap<string, DeclarationReflection>>,
