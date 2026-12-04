@@ -83,7 +83,7 @@
     
     
 <p>The options of TypeDoc with which a package writes its TypeScript
-reference, and the map of its pages.</p>
+reference, the map of its pages, and the pages of its modules.</p>
 <p>Import them from <code>@blockr/ui/docs</code>.</p>
 <div class="section level2">
 <h2 id="typedocoptions">typedocOptions()<a class="anchor" aria-label="anchor" href="#typedocoptions"></a>
@@ -93,7 +93,7 @@ reference, and the map of its pages.</p>
 <code>Partial</code>&lt;<code>TypeDocOptions</code> &amp;
 <code>PluginOptions</code>&gt;</p>
 </blockquote>
-<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/docs/options.ts#L117" class="external-link">srcts/docs/options.ts:117</a></p>
+<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/docs/options.ts#L165" class="external-link">srcts/docs/options.ts:165</a></p>
 <p>The options of TypeDoc with which a package writes its TypeScript
 reference into <code>vignettes/articles/typescript</code>, as pages that
 pkgdown builds into articles of the package’s site, beside its R
@@ -107,9 +107,12 @@ another option sets it on what this returns.</p>
 <li>The index has a section for each entry, which the entry’s comment
 introduces, and lists the entry’s pages in a table, each beside its
 description. An entry with topics lists the pages of each topic under
-its heading.</li>
+its heading. The pages of the package’s modules follow in a section of
+their own, Modules.</li>
 <li>Each page documents the declarations that the map gives it, each
-with its comment, and its properties and parameters in tables.</li>
+with its comment, and its properties and parameters in tables. A page of
+modules documents the exports of each module in a section, which the
+module’s comment opens.</li>
 <li>The reference leaves the declarations of other packages to their own
 documentation: those that an entry re-exports as they are, and the
 members that a declaration inherits from one, as roxygen’s page of
@@ -120,12 +123,15 @@ which a package sets on what this returns.</li>
 <li>A name of a declaration in a comment links the declaration, as
 downlit links the functions that an article names.</li>
 <li>A declaration’s anchor is its name, as <code>#blockhost</code>, and
-a member’s is its path on the page, as
-<code>#blockhostsubmit</code>.</li>
+a member’s is its path on the page, as <code>#blockhostsubmit</code>.
+The anchor of a module’s export starts with the module’s name, as
+<code>#head-block-default</code>. Each module that core mounts exports
+<code>api</code> and <code>default</code>, and a page of modules holds
+those of several modules.</li>
 </ul>
 <p>TypeDoc fails on a warning, such as for an export without a
-documentation comment, an export that no page holds, or a name in the
-map that its entry does not export.</p>
+documentation comment, an export or a module that no page holds, or a
+name in the map that its entry does not export.</p>
 <div class="section level3">
 <h3 id="parameters">Parameters<a class="anchor" aria-label="anchor" href="#parameters"></a>
 </h3>
@@ -151,7 +157,7 @@ map that its entry does not export.</p>
 <div class="section level2">
 <h2 id="referenceoptions">ReferenceOptions<a class="anchor" aria-label="anchor" href="#referenceoptions"></a>
 </h2>
-<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/docs/options.ts#L72" class="external-link">srcts/docs/options.ts:72</a></p>
+<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/docs/options.ts#L103" class="external-link">srcts/docs/options.ts:103</a></p>
 <p>What a package gives <a href="#typedocoptions">typedocOptions</a>.</p>
 <div class="section level3">
 <h3 id="properties">Properties<a class="anchor" aria-label="anchor" href="#properties"></a>
@@ -180,9 +186,24 @@ map that its entry does not export.</p>
 <td><code>readonly</code></td>
 <td><a href="#reference"><code>Reference</code></a></td>
 <td>The entries of the package, with the pages of each.</td>
-<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/docs/options.ts#L74" class="external-link">srcts/docs/options.ts:74</a></td>
+<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/docs/options.ts#L105" class="external-link">srcts/docs/options.ts:105</a></td>
 </tr>
 <tr class="even">
+<td>
+<a id="property-referenceoptionsmodules"></a>
+<code>modules?</code>
+</td>
+<td><code>readonly</code></td>
+<td>readonly <a href="#modulespage"><code>ModulesPage</code></a>[]</td>
+<td>The pages of the package’s modules, in the order that the index
+lists them. The index lists them in a section of its own, Modules, after
+the sections of the entries. TypeDoc reads each module from the
+<code>index.ts</code> or <code>index.tsx</code> of its folder in
+<code>srcts/modules/</code>, and warns about a module that no page
+holds. A package without modules leaves this out.</td>
+<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/docs/options.ts#L114" class="external-link">srcts/docs/options.ts:114</a></td>
+</tr>
+<tr class="odd">
 <td>
 <a id="property-referenceoptionsintentionallynotexported"></a>
 <code>intentionallyNotExported?</code>
@@ -193,7 +214,7 @@ map that its entry does not export.</p>
 entry exports, so that the pages name them without a link. TypeDoc warns
 about any other such type, and about a name here that it no longer
 finds.</td>
-<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/docs/options.ts#L81" class="external-link">srcts/docs/options.ts:81</a></td>
+<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/docs/options.ts#L121" class="external-link">srcts/docs/options.ts:121</a></td>
 </tr>
 </tbody>
 </table>
@@ -207,7 +228,7 @@ finds.</td>
 <p><strong>Reference</strong> =
 <code>Readonly</code>&lt;<code>Record</code>&lt;<code>string</code>, <a href="#entry"><code>Entry</code></a>&gt;&gt;</p>
 </blockquote>
-<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/docs/options.ts#L69" class="external-link">srcts/docs/options.ts:69</a></p>
+<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/docs/options.ts#L69" class="external-link">srcts/docs/options.ts:69</a></p>
 <p>The entries of a package, by their names, in the order that the index
 of the reference lists them.</p>
 <hr>
@@ -222,7 +243,7 @@ of the reference lists them.</p>
 readonly <a href="#page"><code>Page</code></a>[]&gt;&gt;; } | {
 <code>description</code>: <code>string</code>; }</p>
 </blockquote>
-<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/docs/options.ts#L48" class="external-link">srcts/docs/options.ts:48</a></p>
+<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/docs/options.ts#L48" class="external-link">srcts/docs/options.ts:48</a></p>
 <p>An entry of a package, which a module imports by the entry’s name, as
 <code>@blockr/ui/build</code>.</p>
 <p>TypeDoc reads the entry’s declarations from its source. The comment
@@ -261,7 +282,7 @@ readonly <a href="#page"><code>Page</code></a>[]&gt;&gt;; }</p>
 <td><code>string</code></td>
 <td>The file that TypeDoc reads the entry from, as
 <code>srcts/index.ts</code>.</td>
-<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/docs/options.ts#L51" class="external-link">srcts/docs/options.ts:51</a></td>
+<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/docs/options.ts#L51" class="external-link">srcts/docs/options.ts:51</a></td>
 </tr>
 <tr class="even">
 <td><code>pages</code></td>
@@ -272,7 +293,7 @@ readonly <a href="#page"><code>Page</code></a>[]&gt;&gt;</td>
 entry with many pages gives them under the heading of each topic, which
 the index shows within the entry’s section, so that each list of pages
 stays short.</td>
-<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/docs/options.ts#L58" class="external-link">srcts/docs/options.ts:58</a></td>
+<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/docs/options.ts#L58" class="external-link">srcts/docs/options.ts:58</a></td>
 </tr>
 </tbody>
 </table>
@@ -299,7 +320,7 @@ stays short.</td>
 <td><code>description</code></td>
 <td><code>string</code></td>
 <td>What the entry offers, which introduces it in the index.</td>
-<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/docs/options.ts#L62" class="external-link">srcts/docs/options.ts:62</a></td>
+<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/docs/options.ts#L62" class="external-link">srcts/docs/options.ts:62</a></td>
 </tr></tbody>
 </table>
 <hr>
@@ -309,7 +330,7 @@ stays short.</td>
 <div class="section level2">
 <h2 id="page">Page<a class="anchor" aria-label="anchor" href="#page"></a>
 </h2>
-<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/docs/options.ts#L13" class="external-link">srcts/docs/options.ts:13</a></p>
+<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/docs/options.ts#L13" class="external-link">srcts/docs/options.ts:13</a></p>
 <p>A page of the reference, which documents related declarations of one
 entry, as a page of a package’s R reference documents related
 functions.</p>
@@ -341,7 +362,7 @@ functions.</p>
 <td>The title of the page, which names the page’s file as well, as
 <code>Core-API.Rmd</code> for the title Core API. No two pages of a
 reference share a title.</td>
-<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/docs/options.ts#L19" class="external-link">srcts/docs/options.ts:19</a></td>
+<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/docs/options.ts#L19" class="external-link">srcts/docs/options.ts:19</a></td>
 </tr>
 <tr class="even">
 <td>
@@ -351,7 +372,7 @@ reference share a title.</td>
 <td><code>string</code></td>
 <td>What the page documents, which opens the page and stands beside its
 title in the index.</td>
-<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/docs/options.ts#L24" class="external-link">srcts/docs/options.ts:24</a></td>
+<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/docs/options.ts#L24" class="external-link">srcts/docs/options.ts:24</a></td>
 </tr>
 <tr class="odd">
 <td>
@@ -367,7 +388,77 @@ that groups its declarations gives them under the heading of each group,
 which the page shows as a section. A heading must differ from the names
 of the page’s declarations, since the section would otherwise take the
 anchor of the declaration of its name.</td>
-<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/docs/options.ts#L33" class="external-link">srcts/docs/options.ts:33</a></td>
+<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/docs/options.ts#L33" class="external-link">srcts/docs/options.ts:33</a></td>
+</tr>
+</tbody>
+</table>
+<hr>
+</div>
+</div>
+<div class="section level2">
+<h2 id="modulespage">ModulesPage<a class="anchor" aria-label="anchor" href="#modulespage"></a>
+</h2>
+<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/docs/options.ts#L82" class="external-link">srcts/docs/options.ts:82</a></p>
+<p>A page of the reference that documents modules of the package, such
+as the UI modules of its block classes, which core mounts.</p>
+<p>The page gives each module a section, headed by the module’s name.
+The comment at the head of the module’s source opens the section, and
+carries the tag <code>@module</code>, as the comment of an entry does.
+The section then documents the module’s exports. Unlike a page of an
+entry, the page does not tell the reader to import its modules, since no
+module imports a module that core mounts.</p>
+<div class="section level3">
+<h3 id="properties-2">Properties<a class="anchor" aria-label="anchor" href="#properties-2"></a>
+</h3>
+<table class="table">
+<colgroup>
+<col width="20%">
+<col width="20%">
+<col width="20%">
+<col width="20%">
+<col width="20%">
+</colgroup>
+<thead><tr class="header">
+<th>Property</th>
+<th>Modifier</th>
+<th>Type</th>
+<th>Description</th>
+<th>Defined in</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>
+<a id="property-modulespagetitle"></a> <code>title</code>
+</td>
+<td><code>readonly</code></td>
+<td><code>string</code></td>
+<td>The title of the page, which names the page’s file as well, as
+<code>Block-UIs.Rmd</code> for the title Block UIs. No two pages of a
+reference share a title.</td>
+<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/docs/options.ts#L88" class="external-link">srcts/docs/options.ts:88</a></td>
+</tr>
+<tr class="even">
+<td>
+<a id="property-modulespagedescription"></a>
+<code>description</code>
+</td>
+<td><code>readonly</code></td>
+<td><code>string</code></td>
+<td>What the page documents, which opens the page and stands beside its
+title in the index.</td>
+<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/docs/options.ts#L93" class="external-link">srcts/docs/options.ts:93</a></td>
+</tr>
+<tr class="odd">
+<td>
+<a id="property-modulespagemodules"></a> <code>modules</code>
+</td>
+<td><code>readonly</code></td>
+<td>readonly <code>string</code>[]</td>
+<td>The modules that the page documents, each by the name of its folder
+in <code>srcts/modules/</code>, as <code>head-block</code> for
+<code>srcts/modules/head-block/index.tsx</code>, in the order that the
+page lists them.</td>
+<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/docs/options.ts#L99" class="external-link">srcts/docs/options.ts:99</a></td>
 </tr>
 </tbody>
 </table>

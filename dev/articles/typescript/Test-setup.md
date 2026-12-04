@@ -10,7 +10,7 @@ Import it from `@blockr/ui/stubs/setup`.
 > **allowMessage**(`check`): `void`
 
 Defined in:
-[srcts/stubs/setup.ts:74](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e937aabf9dafd86f8de20bd9a1f113b10a29c1c/srcts/stubs/setup.ts#L74)
+[srcts/stubs/setup.ts:74](https://github.com/BristolMyersSquibb/blockr.ui/blob/99cff098f6f3bde6304d37bf5d86d37e82fea104/srcts/stubs/setup.ts#L74)
 
 Lets every message that the check accepts pass, in every test from here
 on, as an exception that a package holds for the moment. The check reads

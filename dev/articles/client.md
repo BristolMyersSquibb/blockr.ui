@@ -445,7 +445,8 @@ holds their signatures.
   [`typedoc.config.ts`](https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/typedoc.config.ts)
   imports from the source.
 - **Data:** none. A package gives `typedocOptions()` the map of its
-  pages in its own `typedoc.config.ts`.
+  pages in its own `typedoc.config.ts`, and the pages of its modules in
+  `srcts/modules/`, which core mounts.
 - **Calls:** TypeDoc and typedoc-plugin-markdown, from the package’s own
   `node_modules`.
 - **Tests:**

@@ -99,15 +99,16 @@ the Tailwind half of the preset as `@blockr/ui/preset.css`.
 ## @blockr/ui/docs
 
 The options of TypeDoc with which a package writes its TypeScript
-reference into its pkgdown site, beside its R reference, and the map of
-the reference’s pages that the package gives them. A package’s
-`typedoc.config.ts` imports them from here, as blockr.ui’s imports them
-from its source. The entry runs in TypeDoc, from the TypeDoc and the
-typedoc-plugin-markdown that the package installs.
+reference into its pkgdown site, beside its R reference. The package
+gives them the map of the reference’s pages, and the pages of its
+modules. A package’s `typedoc.config.ts` imports them from here, as
+blockr.ui’s imports them from its source. The entry runs in TypeDoc,
+from the TypeDoc and the typedoc-plugin-markdown that the package
+installs.
 
 | Page | Description |
 |----|----|
-| [TypeDoc options](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/TypeDoc-options.md) | The options of TypeDoc with which a package writes its TypeScript reference, and the map of its pages. |
+| [TypeDoc options](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/TypeDoc-options.md) | The options of TypeDoc with which a package writes its TypeScript reference, the map of its pages, and the pages of its modules. |
 
 ## @blockr/ui/stubs
 
