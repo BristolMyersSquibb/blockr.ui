@@ -71,9 +71,9 @@ export function Toast<T>({ className, style, ...props }: ToastProps<T>): ReactEl
 }
 
 const REGION =
-  "bk:group/toasts bk:pointer-events-none bk:fixed bk:right-2 bk:bottom-2 bk:z-[calc(var(--bk-z-index-overlay)+1)] bk:m-0 bk:box-border bk:flex bk:max-h-[calc(100dvh-(--spacing(4)))] bk:w-84 bk:max-w-[calc(100vw-(--spacing(4)))] bk:flex-col-reverse bk:gap-2 bk:overflow-y-auto bk:p-2 bk:font-sans bk:outline-none bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring";
+  "bk:group/toasts bk:pointer-events-none bk:fixed bk:right-2 bk:bottom-2 bk:z-[calc(var(--bk-z-index-overlay)+1)] bk:m-0 bk:box-border bk:flex bk:max-h-[calc(100dvh-(--spacing(4)))] bk:w-84 bk:max-w-[calc(100vw-(--spacing(4)))] bk:flex-col-reverse bk:gap-2 bk:overflow-y-auto bk:p-2 bk:font-sans bk:outline-none bk:data-focus-visible:outline-solid bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring";
 const TOAST =
-  "bk:pointer-events-auto bk:box-border bk:flex bk:items-start bk:gap-2 bk:rounded-md bk:border bk:border-border bk:bg-popover bk:px-3 bk:py-2 bk:text-sm bk:text-popover-foreground bk:shadow-md bk:outline-none bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-offset-2 bk:data-focus-visible:outline-ring";
+  "bk:pointer-events-auto bk:box-border bk:flex bk:items-start bk:gap-2 bk:rounded-md bk:border bk:border-border bk:bg-popover bk:px-3 bk:py-2 bk:text-sm bk:text-popover-foreground bk:shadow-md bk:outline-none bk:data-focus-visible:outline-solid bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-offset-2 bk:data-focus-visible:outline-ring";
 // The fade of a toast with a timeout, in its last 300 milliseconds, which
 // pauses as React Aria pauses the timeout: while the pointer rests on the
 // region or the focus is in it (../index.css).

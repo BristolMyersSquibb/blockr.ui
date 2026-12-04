@@ -23,6 +23,8 @@ import {
   useStubBound,
 } from "../stubs/index.ts";
 import type { StubBound } from "../stubs/index.ts";
+import { RING, tabTo } from "../testing/focus.ts";
+import { addStylesheet, outline } from "../testing/stylesheet.ts";
 import { Select, SelectItem, SelectSection, Text } from "./index.ts";
 
 interface Fruit {
@@ -103,6 +105,20 @@ describe("a select", () => {
     await picked(fruit, step, "Cherry");
 
     expect([seen, selectShows(fruit)]).toEqual([["cherry"], "Cherry"]);
+  });
+
+  test("draws the focus ring around its button as the keyboard focuses it", async () => {
+    await addStylesheet();
+    const { el } = await draw(
+      <Select label="Fruit" placeholder="Choose a fruit" items={fruits}>
+        {row}
+      </Select>,
+    );
+    const button = selectButton(el, "Fruit");
+
+    expect(outline(button)).toBe("none");
+    await tabTo(button);
+    expect(outline(button)).toBe(RING);
   });
 
   test("lists its items under the headings of their sections, each named by its label, and shows the label of the pick", async () => {

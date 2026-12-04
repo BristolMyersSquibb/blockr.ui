@@ -683,7 +683,7 @@ const OPENER =
 // A chip with no button, as where the select is disabled or read-only, pads
 // its right as it pads its left.
 const CHIP =
-  "bk:inline-flex bk:max-w-full bk:min-w-0 bk:items-center bk:gap-0.5 bk:rounded-sm bk:border bk:border-border bk:bg-muted bk:py-0 bk:pr-1.5 bk:pl-1.5 bk:data-allows-removing:pr-0.5 bk:text-xs bk:leading-5 bk:outline-none bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring bk:data-missing:border-destructive bk:data-missing:text-destructive-text";
+  "bk:inline-flex bk:max-w-full bk:min-w-0 bk:items-center bk:gap-0.5 bk:rounded-sm bk:border bk:border-border bk:bg-muted bk:py-0 bk:pr-1.5 bk:pl-1.5 bk:data-allows-removing:pr-0.5 bk:text-xs bk:leading-5 bk:outline-none bk:data-focus-visible:outline-solid bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring bk:data-missing:border-destructive bk:data-missing:text-destructive-text";
 const CHIP_REMOVE =
   "bk:flex bk:size-4 bk:shrink-0 bk:cursor-pointer bk:items-center bk:justify-center bk:rounded-sm bk:border-0 bk:bg-transparent bk:p-0 bk:text-muted-foreground bk:data-hovered:bg-accent bk:data-hovered:text-accent-foreground";
 // The list takes the field's width, and the box of the rows scrolls within
@@ -712,5 +712,5 @@ const LISTBOX =
 const HEADING =
   "bk:box-border bk:h-7 bk:bg-popover bk:px-2.5 bk:pt-2 bk:pb-1 bk:text-xs bk:font-semibold bk:uppercase bk:tracking-wider bk:text-muted-foreground";
 const ROW =
-  "bk:box-border bk:flex bk:h-8 bk:cursor-pointer bk:items-center bk:gap-2 bk:rounded-sm bk:px-2.5 bk:text-sm bk:outline-none bk:data-hovered:bg-accent bk:data-hovered:text-accent-foreground bk:data-focused:bg-accent bk:data-focused:text-accent-foreground bk:data-focus-visible:outline bk:data-focus-visible:outline-1 bk:data-focus-visible:outline-ring bk:data-disabled:cursor-default bk:data-disabled:opacity-50 bk:[&_[slot=description]]:min-w-0 bk:[&_[slot=description]]:flex-1 bk:[&_[slot=description]]:truncate bk:[&_[slot=description]]:text-sm bk:[&_[slot=description]]:text-muted-foreground bk:data-hovered:[&_[slot=description]]:text-accent-foreground bk:data-focused:[&_[slot=description]]:text-accent-foreground";
+  "bk:box-border bk:flex bk:h-8 bk:cursor-pointer bk:items-center bk:gap-2 bk:rounded-sm bk:px-2.5 bk:text-sm bk:outline-none bk:data-hovered:bg-accent bk:data-hovered:text-accent-foreground bk:data-focused:bg-accent bk:data-focused:text-accent-foreground bk:data-focus-visible:outline-solid bk:data-focus-visible:outline-1 bk:data-focus-visible:outline-ring bk:data-disabled:cursor-default bk:data-disabled:opacity-50 bk:[&_[slot=description]]:min-w-0 bk:[&_[slot=description]]:flex-1 bk:[&_[slot=description]]:truncate bk:[&_[slot=description]]:text-sm bk:[&_[slot=description]]:text-muted-foreground bk:data-hovered:[&_[slot=description]]:text-accent-foreground bk:data-focused:[&_[slot=description]]:text-accent-foreground";
 const NOTE = "bk:m-0 bk:px-2.5 bk:py-2 bk:text-center bk:text-sm bk:italic bk:text-muted-foreground";

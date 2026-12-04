@@ -131,7 +131,7 @@ const SWATCH = "bk:box-border bk:size-8 bk:shrink-0 bk:rounded-md bk:border bk:b
 const CHECKERBOARD = "repeating-conic-gradient(#ccc 0% 25%, white 0% 50%) 50% / 16px 16px";
 const PICKER = "bk:flex bk:gap-1";
 const ITEM =
-  "bk:relative bk:cursor-pointer bk:rounded-sm bk:outline-none bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-offset-2 bk:data-focus-visible:outline-ring bk:data-disabled:cursor-default bk:data-disabled:opacity-50";
+  "bk:relative bk:cursor-pointer bk:rounded-sm bk:outline-none bk:data-focus-visible:outline-solid bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-offset-2 bk:data-focus-visible:outline-ring bk:data-disabled:cursor-default bk:data-disabled:opacity-50";
 // The ring of the item picked: a black ring inside a white one, which shows on
 // any colour, and their colours swapped in dark mode.
 const SELECTED =

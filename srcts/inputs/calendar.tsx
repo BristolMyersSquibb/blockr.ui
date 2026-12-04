@@ -259,7 +259,12 @@ function Arrow({ back }: { readonly back: boolean }): ReactElement {
 // months around the month shown, shows faded, and one that
 // isDateUnavailable takes away shows struck through.
 // A picked day of an invalid calendar shows in the colour of an error.
-const CALENDAR = "bk:flex bk:w-fit bk:max-w-full bk:gap-3 bk:overflow-auto bk:font-sans bk:text-sm";
+// The calendar scrolls its months when they are wider than the room it has, so
+// it cuts off what overflows it.
+// The focus ring of a day reaches 3px outside the day.
+// So the calendar holds 4px of padding around the days, and a margin of -4px
+// keeps the calendar in place, as the list of a `Tabs` does.
+const CALENDAR = "bk:-m-1 bk:flex bk:w-fit bk:max-w-full bk:gap-3 bk:overflow-auto bk:p-1 bk:font-sans bk:text-sm";
 const MONTH = "bk:flex bk:flex-col bk:gap-2";
 const HEADER = "bk:flex bk:items-center bk:gap-1";
 const HEADING = "bk:m-0 bk:flex-1 bk:text-center bk:text-sm bk:font-semibold";
@@ -267,7 +272,7 @@ const PAGE = "bk:size-7 bk:justify-center bk:px-0 bk:text-inherit";
 const GRID = "bk:border-collapse bk:border-spacing-0";
 const WEEKDAY = "bk:size-8 bk:p-0 bk:text-xs bk:font-medium bk:text-muted-foreground";
 const CELL =
-  "bk:flex bk:size-8 bk:cursor-pointer bk:items-center bk:justify-center bk:rounded-full bk:text-sm bk:tabular-nums bk:outline-none bk:data-hovered:bg-accent bk:data-hovered:text-accent-foreground bk:data-pressed:bg-accent bk:data-selected:bg-primary bk:data-selected:text-primary-foreground bk:data-today:font-semibold bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-offset-1 bk:data-focus-visible:outline-ring bk:data-disabled:cursor-default bk:data-disabled:opacity-40 bk:data-unavailable:cursor-default bk:data-unavailable:line-through bk:data-unavailable:opacity-40 bk:data-invalid:data-selected:bg-destructive";
+  "bk:flex bk:size-8 bk:cursor-pointer bk:items-center bk:justify-center bk:rounded-full bk:text-sm bk:tabular-nums bk:outline-none bk:data-hovered:bg-accent bk:data-hovered:text-accent-foreground bk:data-pressed:bg-accent bk:data-selected:bg-primary bk:data-selected:text-primary-foreground bk:data-today:font-semibold bk:data-focus-visible:outline-solid bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-offset-1 bk:data-focus-visible:outline-ring bk:data-disabled:cursor-default bk:data-disabled:opacity-40 bk:data-unavailable:cursor-default bk:data-unavailable:line-through bk:data-unavailable:opacity-40 bk:data-invalid:data-selected:bg-destructive";
 const RANGE_CELL =
   "bk:group bk:size-8 bk:cursor-pointer bk:text-sm bk:tabular-nums bk:outline-none bk:data-selected:bg-primary/15 bk:data-selection-start:rounded-s-full bk:data-selection-end:rounded-e-full bk:[td:first-child_&]:rounded-s-full bk:[td:last-child_&]:rounded-e-full bk:data-disabled:cursor-default bk:data-disabled:opacity-40 bk:data-unavailable:cursor-default bk:data-unavailable:line-through bk:data-unavailable:opacity-40 bk:data-invalid:data-selected:bg-destructive/15";
 const DAY =

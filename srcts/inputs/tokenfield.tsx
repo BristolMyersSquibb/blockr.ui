@@ -68,6 +68,6 @@ export function Token({ className, ...props }: TokenProps): ReactElement {
 
 // The classes of the box, a text field's, and of a token.
 const INPUT =
-  "bk:box-border bk:min-h-7.5 bk:w-full bk:rounded-md bk:border bk:border-input bk:bg-transparent bk:px-2 bk:py-1 bk:font-sans bk:text-sm bk:outline-none bk:data-focused:outline-2 bk:data-focused:outline-offset-1 bk:data-focused:outline-ring bk:data-disabled:opacity-50";
+  "bk:box-border bk:min-h-7.5 bk:w-full bk:rounded-md bk:border bk:border-input bk:bg-transparent bk:px-2 bk:py-1 bk:font-sans bk:text-sm bk:outline-none bk:data-focused:outline-solid bk:data-focused:outline-2 bk:data-focused:outline-offset-1 bk:data-focused:outline-ring bk:data-disabled:opacity-50";
 const TOKEN =
   "bk:mx-0.5 bk:inline-flex bk:h-5 bk:cursor-default bk:items-center bk:whitespace-nowrap bk:rounded-sm bk:border bk:border-primary bk:bg-muted bk:px-1.5 bk:text-xs bk:data-selected:bg-primary bk:data-selected:text-primary-foreground";

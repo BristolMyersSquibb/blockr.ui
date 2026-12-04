@@ -17,6 +17,7 @@ import {
   labelled,
   listFromField,
   listNote,
+  markedLabel,
   notAvailable,
   optionFromLabel,
   optionLabels,
@@ -33,6 +34,8 @@ import {
   useStubBound,
 } from "../stubs/index.ts";
 import type { StubBound } from "../stubs/index.ts";
+import { RING, tabTo } from "../testing/focus.ts";
+import { addStylesheet, outline } from "../testing/stylesheet.ts";
 import { ComboBox, ComboBoxItem, ComboBoxSection, Text } from "./index.ts";
 import type { ComboBoxProps } from "./index.ts";
 
@@ -140,6 +143,23 @@ describe("a select of one item", () => {
     });
 
     expect(listFromField(field)).toBeNull();
+  });
+
+  test("draws a focus ring of 1px around the row that the keyboard marks", async () => {
+    await addStylesheet();
+    const { el } = await draw(<Held label="Fruit" defaultItems={allFruits} start={null} seen={[]} />);
+    const field = labelled(el, "Fruit");
+
+    await tabTo(field);
+    await step(() => {
+      press(field, "ArrowDown");
+    });
+
+    expect(markedLabel(field)).toBe("Apple");
+    expect([outline(optionFromLabel(field, "Apple")), outline(optionFromLabel(field, "Banana"))]).toEqual([
+      "1px solid var(--bk-color-ring)",
+      "none",
+    ]);
   });
 
   test("calls onChange with the id of the item that the user picks, and shows the item's text", async () => {
@@ -399,6 +419,16 @@ describe("a select of several items", () => {
     });
 
     expect([field.value, optionLabels(field), chipLabels(field)]).toEqual(["an", ["Banana"], ["Apple"]]);
+  });
+
+  test("draws the focus ring around the chip that the keyboard focuses", async () => {
+    await addStylesheet();
+    const { el } = await draw(<Held label="Fruits" selectionMode="multiple" defaultItems={allFruits} start={["apple", "banana"]} seen={[]} />);
+    const chip = chipFromLabel(labelled(el, "Fruits"), "Apple");
+
+    expect(outline(chip)).toBe("none");
+    await tabTo(chip);
+    expect(outline(chip)).toBe(RING);
   });
 
   test("drops a pick by its chip's button, and the last one by Backspace in the empty field", async () => {

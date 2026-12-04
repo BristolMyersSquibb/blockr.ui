@@ -7,6 +7,8 @@ import { createRoot } from "react-dom/client";
 import { describe, expect, test } from "vitest";
 import { parseColor } from "react-aria-components";
 import { find, openDialog, press, step, stubBound, texts, type, useStubBound } from "../stubs/index.ts";
+import { RING, tabTo } from "../testing/focus.ts";
+import { addStylesheet, outline } from "../testing/stylesheet.ts";
 import {
   ColorArea,
   ColorField,
@@ -282,9 +284,35 @@ describe("a bound swatch picker", () => {
     expect(stub.committed).toEqual(["#FC8D62"]);
     expect(swatches(el).picked).toEqual([named("#fc8d62")]);
   });
+
+  test("draws the focus ring around the swatch that the keyboard focuses", async () => {
+    await addStylesheet();
+    const { el } = bound("#66c2a5", (b) => (
+      <ColorSwatchPicker bound={b} aria-label="Palette">
+        {palette.map((hex) => (
+          <ColorSwatchPickerItem key={hex} color={hex} />
+        ))}
+      </ColorSwatchPicker>
+    ));
+    const swatch = swatchOption(el, "#fc8d62");
+
+    expect(outline(swatch)).toBe("none");
+    await tabTo(swatch);
+    expect(outline(swatch)).toBe(RING);
+  });
 });
 
 describe("a colour picker", () => {
+  test("draws the focus ring around its button as the keyboard focuses it", async () => {
+    await addStylesheet();
+    const el = draw(<ColorPicker label="Fill" defaultValue="#66c2a5" />);
+    const button = find(el, "button");
+
+    expect(outline(button)).toBe("none");
+    await tabTo(button);
+    expect(outline(button)).toBe(RING);
+  });
+
   test("shows its colour in a swatch on its button, which opens the starter kit's parts in a popover", async () => {
     const el = draw(<ColorPicker label="Fill" defaultValue="#66c2a5" />);
     const button = find(el, "button");

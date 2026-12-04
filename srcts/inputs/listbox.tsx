@@ -38,4 +38,4 @@ export function ListBoxItem(props: ListBoxItemProps): ReactElement {
 // The box of the rows, which scrolls them within its height where the caller
 // gives it one.
 const LISTBOX =
-  "bk:box-border bk:grid bk:min-w-0 bk:content-start bk:overflow-y-auto bk:rounded-md bk:border bk:border-input bk:p-1 bk:font-sans bk:text-sm bk:outline-none bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-offset-1 bk:data-focus-visible:outline-ring bk:data-empty:px-2.5 bk:data-empty:py-2 bk:data-empty:italic bk:data-empty:text-muted-foreground";
+  "bk:box-border bk:grid bk:min-w-0 bk:content-start bk:overflow-y-auto bk:rounded-md bk:border bk:border-input bk:p-1 bk:font-sans bk:text-sm bk:outline-none bk:data-focus-visible:outline-solid bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-offset-1 bk:data-focus-visible:outline-ring bk:data-empty:px-2.5 bk:data-empty:py-2 bk:data-empty:italic bk:data-empty:text-muted-foreground";

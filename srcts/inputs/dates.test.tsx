@@ -11,6 +11,8 @@ import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { press, stubBound, useStubBound } from "../stubs/index.ts";
 import type { StubBound } from "../stubs/index.ts";
+import { RING, tabTo } from "../testing/focus.ts";
+import { addStylesheet, outline } from "../testing/stylesheet.ts";
 import { dateFits, rangeFits, readDate, readRange, readTime, shownValue, takesTime, timeFits, writeDate, writeRange, writeTime } from "./dates.ts";
 import { Calendar, DateField, DatePicker, DateRangePicker, RangeCalendar, TimeField } from "./index.ts";
 import type { Json } from "./index.ts";
@@ -372,6 +374,15 @@ describe("a bound calendar", () => {
     });
     expect(submitted()).toEqual(["2026-11-21"]);
     expect(day(21).hasAttribute("data-selected")).toBe(true);
+  });
+
+  test("draws the focus ring around the day that the keyboard focuses", async () => {
+    await addStylesheet();
+    block(On, "2026-11-19");
+
+    expect(outline(day(19))).toBe("none");
+    await tabTo(day(19));
+    expect(outline(day(19))).toBe(RING);
   });
 
   test("submits the range that the user picks at once, as a range calendar", async () => {

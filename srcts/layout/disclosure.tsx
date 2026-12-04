@@ -99,5 +99,5 @@ const HEADING = "bk:m-0 bk:font-sans";
 const FACE = "bk:text-base bk:font-semibold";
 // The button takes the face of the heading, and fills its width.
 const TRIGGER =
-  "bk:flex bk:w-full bk:cursor-pointer bk:items-center bk:gap-1.5 bk:rounded-sm bk:border-0 bk:bg-transparent bk:p-0 bk:text-left bk:text-inherit bk:[font:inherit] bk:outline-none bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-offset-2 bk:data-focus-visible:outline-ring bk:data-disabled:cursor-default bk:data-disabled:opacity-50";
+  "bk:flex bk:w-full bk:cursor-pointer bk:items-center bk:gap-1.5 bk:rounded-sm bk:border-0 bk:bg-transparent bk:p-0 bk:text-left bk:text-inherit bk:[font:inherit] bk:outline-none bk:data-focus-visible:outline-solid bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-offset-2 bk:data-focus-visible:outline-ring bk:data-disabled:cursor-default bk:data-disabled:opacity-50";
 const PANEL = "bk:h-(--disclosure-panel-height) bk:overflow-clip bk:motion-safe:transition-[height]";

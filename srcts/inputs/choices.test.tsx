@@ -11,6 +11,8 @@ import { createRoot } from "react-dom/client";
 import { describe, expect, test } from "vitest";
 import { labelled, notAvailable, step, stubBound, texts, toggleButton, toggles, useStubBound } from "../stubs/index.ts";
 import type { StubBound } from "../stubs/index.ts";
+import { RING, tabTo } from "../testing/focus.ts";
+import { addStylesheet, outline } from "../testing/stylesheet.ts";
 import { Checkbox, CheckboxGroup, Radio, RadioGroup, Switch, ToggleButton, ToggleButtonGroup } from "./index.ts";
 import type { Json } from "./index.ts";
 
@@ -136,6 +138,16 @@ describe("a bound checkbox, switch or toggle button", () => {
     await click(keep);
     expect([stubs.keep.committed, keep.checked]).toEqual([[true], false]);
     expect(texts(el, '[role="alert"]')).toEqual(["The rows are kept by the block before."]);
+  });
+
+  test("draws the focus ring around the toggle button as the keyboard focuses it", async () => {
+    await addStylesheet();
+    const { el } = await draw(<Picker picks={picks()} />);
+    const bold = find(el, "Bold");
+
+    expect(outline(bold)).toBe("none");
+    await tabTo(bold);
+    expect(outline(bold)).toBe(RING);
   });
 
   test("names its description as the checkbox's", async () => {

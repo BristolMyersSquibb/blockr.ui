@@ -85,13 +85,13 @@ export function GridListHeader({ className, ...props }: HTMLAttributes<HTMLEleme
 // The list and its items take the marks of a drag (../dnd/dnd.tsx).
 // A list without items says why in muted text, where an item would stand.
 const LIST =
-  `bk:grid bk:content-start bk:gap-0.5 bk:overflow-auto bk:font-sans bk:outline-none bk:data-[orientation=horizontal]:flex bk:data-[orientation=horizontal]:flex-row bk:data-[orientation=horizontal]:flex-nowrap bk:data-empty:px-2 bk:data-empty:py-0.5 bk:data-empty:text-sm bk:data-empty:text-muted-foreground bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring ${DROP_TARGET}`;
+  `bk:grid bk:content-start bk:gap-0.5 bk:overflow-auto bk:font-sans bk:outline-none bk:data-[orientation=horizontal]:flex bk:data-[orientation=horizontal]:flex-row bk:data-[orientation=horizontal]:flex-nowrap bk:data-empty:px-2 bk:data-empty:py-0.5 bk:data-empty:text-sm bk:data-empty:text-muted-foreground bk:data-focus-visible:outline-solid bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring ${DROP_TARGET}`;
 // The item under the pointer shows on the fill of a hover, and an item that
 // the user selects in a tint of the brand colour.
 // A press on an item selects it, runs its action or moves the focus to it, so
 // the item's text cannot be selected.
 const ITEM =
-  `bk:flex bk:shrink-0 bk:cursor-pointer bk:select-none bk:items-center bk:gap-2 bk:rounded-sm bk:px-2 bk:py-0.5 bk:text-sm bk:outline-none bk:-outline-offset-2 bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring bk:data-hovered:bg-accent bk:data-hovered:text-accent-foreground bk:data-pressed:bg-accent bk:data-selected:bg-primary/10 bk:data-disabled:cursor-default bk:data-disabled:opacity-50 ${DRAGGING} ${DROP_TARGET}`;
+  `bk:flex bk:shrink-0 bk:cursor-pointer bk:select-none bk:items-center bk:gap-2 bk:rounded-sm bk:px-2 bk:py-0.5 bk:text-sm bk:outline-none bk:-outline-offset-2 bk:data-focus-visible:outline-solid bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring bk:data-hovered:bg-accent bk:data-hovered:text-accent-foreground bk:data-pressed:bg-accent bk:data-selected:bg-primary/10 bk:data-disabled:cursor-default bk:data-disabled:opacity-50 ${DRAGGING} ${DROP_TARGET}`;
 // The header of a section, in the muted heading of a section of blockr.ui's
 // menu.
 const HEADER = "bk:block bk:px-2 bk:pt-1 bk:text-xs bk:font-semibold bk:text-muted-foreground";

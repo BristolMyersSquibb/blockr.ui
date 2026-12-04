@@ -123,6 +123,6 @@ export function Tag({ children, color, className, ...props }: TagProps): ReactEl
 // The classes of a tag and of its button, as of a chip of the ComboBox's
 // field.
 const TAG =
-  "bk:inline-flex bk:max-w-full bk:min-w-0 bk:cursor-default bk:items-center bk:gap-0.5 bk:rounded-sm bk:border bk:px-1.5 bk:py-0 bk:font-sans bk:text-xs bk:leading-5 bk:outline-none bk:data-allows-removing:pr-0.5 bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring bk:data-selected:border-primary bk:data-selected:bg-primary bk:data-selected:text-primary-foreground bk:data-disabled:opacity-50";
+  "bk:inline-flex bk:max-w-full bk:min-w-0 bk:cursor-default bk:items-center bk:gap-0.5 bk:rounded-sm bk:border bk:px-1.5 bk:py-0 bk:font-sans bk:text-xs bk:leading-5 bk:outline-none bk:data-allows-removing:pr-0.5 bk:data-focus-visible:outline-solid bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring bk:data-selected:border-primary bk:data-selected:bg-primary bk:data-selected:text-primary-foreground bk:data-disabled:opacity-50";
 const REMOVE =
   "bk:flex bk:size-4 bk:shrink-0 bk:cursor-pointer bk:items-center bk:justify-center bk:rounded-sm bk:border-0 bk:bg-transparent bk:p-0 bk:text-inherit bk:data-hovered:bg-accent bk:data-hovered:text-accent-foreground";

@@ -9,6 +9,8 @@ import { createRoot } from "react-dom/client";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { Button, ComboBox, ComboBoxItem, SearchField } from "../inputs/index.ts";
 import { find, labelled, menuItem, menuItems, openDialog, openMenu, pointerPress, pointTo, press, shownTip, step, tipOnFocus } from "../stubs/index.ts";
+import { RING, tabTo } from "../testing/focus.ts";
+import { addStylesheet, outline } from "../testing/stylesheet.ts";
 import {
   AlertDialog,
   Dialog,
@@ -385,6 +387,26 @@ describe("the toasts", () => {
       ["Not shared.", "alert"],
       ["Saved.", "status"],
     ]);
+  });
+
+  test("draw the focus ring around their region as F6 moves the keyboard's focus to it, and around a toast as the keyboard focuses it", async () => {
+    await addStylesheet();
+    const queue = new ToastQueue<string>();
+    await draw(region(queue));
+    await step(() => {
+      queue.add("Saved.");
+    });
+    const toasts = find(document, '[role="region"]');
+    const toast = find(toasts, '[role="alertdialog"]');
+
+    expect([outline(toasts), outline(toast)]).toEqual(["none", "none"]);
+    await step(() => {
+      press(document.body, "F6");
+    });
+    expect(document.activeElement).toBe(toasts);
+    expect([outline(toasts), outline(toast)]).toEqual([RING, "none"]);
+    await tabTo(toast);
+    expect([outline(toasts), outline(toast)]).toEqual(["none", RING]);
   });
 
   test("close once their timeout is up, fading at its end, which every toast waits for while the pointer rests on the region", async () => {

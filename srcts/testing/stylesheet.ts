@@ -1,7 +1,8 @@
 // Puts the stylesheet that blockr.ui ships, inst/js/blockr-ui.css, on the
 // page.
 // A test then reads the styles that the classes of a component draw, through
-// getComputedStyle(), and the marks of a drag through dragMarks().
+// getComputedStyle(): an outline, such as the focus ring, through outline(),
+// and the marks of a drag through dragMarks().
 // The setup empties the page after each test, and the stylesheet goes with it
 // (./setup.ts).
 
@@ -19,20 +20,33 @@ export async function addStylesheet(): Promise<void> {
 }
 
 /**
+ * The outline that blockr.ui's stylesheet draws on an element, such as the
+ * focus ring, or the ring of what a drop would land on: its width, its style
+ * and its colour, as `2px solid var(--bk-color-ring)`, or "none".
+ * The DOM that the tests run on, happy-dom, computes the style and the width
+ * of the outline, but no colour that a theme variable gives.
+ * So the colour is the one that the rules write, as var(--bk-color-ring).
+ */
+export function outline(el: Element): string {
+  const { outlineStyle, outlineWidth } = getComputedStyle(el);
+  return outlineStyle === "" || outlineStyle === "none" ? "none" : `${outlineWidth} ${outlineStyle} ${written(el, "outline-color")}`;
+}
+
+/**
  * What blockr.ui's stylesheet draws of the marks of a drag on an element: its
  * opacity, and the outline and the fill that it takes while a drop would land
  * on it.
- * The DOM that the tests run on, happy-dom, computes the opacity and the style
- * and the width of the outline, but no colour that a theme variable gives.
- * So the colours are those that the rules write, as var(--bk-color-primary).
+ * It reads the outline through outline().
+ * The DOM that the tests run on, happy-dom, computes no colour that a theme
+ * variable gives, so the fill is the colour that the rules write, as
+ * var(--bk-color-accent).
  */
 export function dragMarks(el: Element): { opacity: number; outline: string; fill: string } {
-  const { opacity, outlineStyle, outlineWidth } = getComputedStyle(el);
   return {
     // In happy-dom, an opacity reads as the rule writes it, such as .4, and is
     // empty where no rule sets one.
-    opacity: Number(opacity || 1),
-    outline: outlineStyle === "solid" ? `${outlineWidth} solid ${written(el, "outline-color")}` : "none",
+    opacity: Number(getComputedStyle(el).opacity || 1),
+    outline: outline(el),
     fill: written(el, "background-color"),
   };
 }
