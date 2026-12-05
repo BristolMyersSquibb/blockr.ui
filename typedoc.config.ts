@@ -145,7 +145,7 @@ const reference: Reference = {
         {
           title: "Tables",
           description: "The table, with its header, its columns, its body, its rows and their cells.",
-          members: ["Table", "TableProps", "TableHeader", "Column", "ColumnProps", "TableBody", "Row", "Cell"],
+          members: ["Table", "TableProps", "TableHeader", "Column", "ColumnProps", "TableBody", "Row", "RowProps", "Cell"],
         },
         {
           title: "Trees",
