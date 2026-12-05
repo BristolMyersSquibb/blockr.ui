@@ -2966,11 +2966,12 @@ function TableHeader({ columns, children, ...props }) {
 function TableBody(props) {
   return /* @__PURE__ */ jsx41(AriaTableBody, { ...props, className: composeRenderProps38(props.className, (given) => `${BODY} ${given ?? ""}`) });
 }
-function Row({ id, columns, children, ...props }) {
+function Row({ id, columns, children, unselectable = false, ...props }) {
   const { selectionBehavior, allowsDragging } = useTableOptions();
-  return /* @__PURE__ */ jsxs31(AriaRow, { id, ...props, className: composeRenderProps38(props.className, (given) => `${ROW2} ${given ?? ""}`), children: [
+  const refusal = unselectable && props.isDisabled !== true ? { isDisabled: true, disabledBehavior: "selection" } : {};
+  return /* @__PURE__ */ jsxs31(AriaRow, { id, ...props, ...refusal, className: composeRenderProps38(props.className, (given) => `${ROW2} ${given ?? ""}`), children: [
     allowsDragging && /* @__PURE__ */ jsx41(Cell, { className: "bk:w-px", children: /* @__PURE__ */ jsx41(DragButton, {}) }),
-    selectionBehavior === "toggle" && /* @__PURE__ */ jsx41(Cell, { className: "bk:w-px", children: /* @__PURE__ */ jsx41(Checkbox, { slot: "selection" }) }),
+    selectionBehavior === "toggle" && /* @__PURE__ */ jsx41(Cell, { className: "bk:w-px", children: unselectable ? null : /* @__PURE__ */ jsx41(Checkbox, { slot: "selection" }) }),
     /* @__PURE__ */ jsx41(Collection4, { items: columns, children })
   ] });
 }

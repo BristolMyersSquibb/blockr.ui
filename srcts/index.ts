@@ -173,7 +173,7 @@ export { DropIndicator, useDragAndDrop } from "./dnd/index.ts";
 export type { DragAndDropHooks, DragAndDropOptions, DropIndicatorProps } from "./dnd/index.ts";
 export { GridList, GridListHeader, GridListItem, GridListSection } from "./gridlist/index.ts";
 export { Cell, Column, Row, Table, TableBody, TableHeader } from "./table/index.ts";
-export type { ColumnProps, TableProps } from "./table/index.ts";
+export type { ColumnProps, RowProps, TableProps } from "./table/index.ts";
 export {
   NavigationTree,
   NavigationTreeHeader,

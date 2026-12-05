@@ -1,5 +1,5 @@
 import type { ReactElement } from "react";
-import type { CellProps, ColumnProps as AriaColumnProps, RowProps, TableBodyProps, TableHeaderProps, TableProps as AriaTableProps } from "react-aria-components";
+import type { CellProps, ColumnProps as AriaColumnProps, RowProps as AriaRowProps, TableBodyProps, TableHeaderProps, TableProps as AriaTableProps } from "react-aria-components";
 /** The props of `Table`: those of React Aria's Table, and the one below. */
 export interface TableProps extends Omit<AriaTableProps, "className"> {
     /**
@@ -28,6 +28,8 @@ export interface TableProps extends Omit<AriaTableProps, "className"> {
  * Where the table's `selectionMode` is "single" or "multiple", each row starts
  * with a checkbox that selects it.
  * Where it is "multiple", the header starts with one that selects every row.
+ * A row that the user can never select starts with an empty cell in place of
+ * the checkbox.
  * Where the table's `dragAndDropHooks` let its rows drag, each row starts with
  * a button that drags it.
  * A keyboard user drags the row from that button too.
@@ -73,18 +75,40 @@ export declare function TableHeader<T extends object>({ columns, children, ...pr
  * in muted italics.
  */
 export declare function TableBody<T extends object>(props: TableBodyProps<T>): ReactElement;
+/** The props of `Row`: those of React Aria's Row, and the one below. */
+export interface RowProps<T> extends AriaRowProps<T> {
+    /**
+     * Whether the user can never select the row, false by default.
+     * In a table whose rows start with checkboxes, such a row starts with an
+     * empty cell instead, so that its other cells stay in their columns.
+     * It passes `isDisabled` to React Aria's Row, so that React Aria never
+     * selects it, not even when the user selects every row.
+     * It passes the `disabledBehavior` "selection" as well, so that the user can
+     * still focus the row, reach it with the arrow keys and press its buttons.
+     * To disable the row entirely, its caller gives it `isDisabled`, which the
+     * row then passes on with the caller's `disabledBehavior`.
+     * The table's `disabledKeys` cannot do that, since React Aria lets a row's
+     * own `disabledBehavior` decide how they apply to it.
+     * A row that the user cannot select now, but may select later, is not
+     * `unselectable`: its caller lists it in the table's `disabledKeys`, and it
+     * keeps its checkbox, greyed out.
+     */
+    readonly unselectable?: boolean;
+}
 /**
- * A row of a `Table`: React Aria's Row, which takes the props of React Aria's,
- * and holds a `Cell` for each column.
+ * A row of a `Table`: React Aria's Row, which takes the props of React Aria's
+ * and its `unselectable`, and holds a `Cell` for each column.
  * It starts with the button that drags it, where the table's rows drag, and
  * with the checkbox that selects it, where the table selects rows.
+ * A row that the user can never select starts with an empty cell in place of
+ * the checkbox.
  * A row under the pointer shows on the fill of a hover, and a row that the user
  * selects in a tint of the brand colour.
  * A row fades while the user drags it.
  * A row that a drop would land on shows on the fill of a hover, inside a ring in
  * the brand colour.
  */
-export declare function Row<T extends object>({ id, columns, children, ...props }: RowProps<T>): ReactElement;
+export declare function Row<T extends object>({ id, columns, children, unselectable, ...props }: RowProps<T>): ReactElement;
 /**
  * A cell of a `Row`: React Aria's Cell, which takes the props of React Aria's.
  * It aligns as its caller's classes say.
