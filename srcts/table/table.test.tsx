@@ -273,8 +273,9 @@ describe("a row that the user can never select", () => {
     ["multiple", true],
   ] as const)("starts with an empty cell in place of its checkbox, so that its other cells stay in their columns, in a table that selects %s rows and drags them: %s", (mode, drags) => {
     const { el } = draw(<Feeding selectionMode={mode} drags={drags} />);
-    const [heron, ant, cat] = ["HeronFeed", "AntFeed", "CatFeed"].map((text) => rowOf(el, text));
-    if (heron === undefined || ant === undefined || cat === undefined) throw new Error("Found no row of an animal.");
+    const heron = rowOf(el, "HeronFeed");
+    const ant = rowOf(el, "AntFeed");
+    const cat = rowOf(el, "CatFeed");
     // The cell of the checkbox follows the cell of the button that drags.
     const at = drags ? 1 : 0;
 
