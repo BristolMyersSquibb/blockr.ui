@@ -446,7 +446,8 @@ holds their signatures.
   imports from the source.
 - **Data:** none. A package gives `typedocOptions()` the map of its
   pages in its own `typedoc.config.ts`, and the pages of its modules in
-  `srcts/modules/`, which core mounts.
+  `srcts/modules/`, which core mounts. The index lists those pages in a
+  section with the heading and the description that the package gives.
 - **Calls:** TypeDoc and typedoc-plugin-markdown, from the package’s own
   `node_modules`.
 - **Tests:**
