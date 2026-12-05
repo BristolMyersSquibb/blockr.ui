@@ -362,14 +362,29 @@ class ReferenceRouter extends ModuleRouter {
   }
 }
 
-// The theme of typedoc-plugin-markdown, but for an entry without pages, whose
-// section of the index shows its description alone, rather than an empty
-// table.
+// The theme of typedoc-plugin-markdown, with two changes:
+// - The section of the index for an entry without pages shows the entry's
+//   description alone, rather than an empty table.
+// - The table of an object type's members writes the name of each method, and
+//   of each property whose type is a function, bare: as `apply` rather than
+//   `apply()`.
+//   When pkgdown builds the site, it hands each article to downlit.
+//   The package downlit links a code span that holds a call without arguments
+//   to the help page of the R function of that name, if base R or the package
+//   of the site has one, as `apply()` to that of base::apply().
+//   The table of an interface's properties writes the name of a property bare
+//   already, even if its type is a function.
+//   The pattern takes the code span at the start of each row, after the row's
+//   anchor if it has one, and drops the parentheses after the name in it, as
+//   in `apply()`, or in `apply()?` for an optional member.
 class ReferenceTheme extends MarkdownTheme {
   override getRenderContext(page: MarkdownPageEvent<Reflection>): MarkdownThemeContext {
     const context = super.getRenderContext(page);
     const groupIndex = context.partials.groupIndex;
     context.partials.groupIndex = (group) => (group.children.length === 0 ? "" : groupIndex(group));
+    const typeDeclarationTable = context.partials.typeDeclarationTable;
+    context.partials.typeDeclarationTable = (model, options) =>
+      typeDeclarationTable(model, options).replace(/^(\| (?:<a id="[^"]*"><\/a> )?`[^`]+)\(\)(\??`)/gm, "$1$2");
     return context;
   }
 }

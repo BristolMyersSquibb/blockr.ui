@@ -327,6 +327,88 @@ export function makeThing(name: string): string {
   expect(things).toContain("as `makeThing()` and [`Thing`](#thing) do.");
 }, 60_000);
 
+test("writes the name of a function bare in the table of an object type's members, so that downlit does not link it to an R help page", async () => {
+  await write({
+    "srcts/index.ts": `/**
+ * The things of the fixture, and their menus.
+ *
+ * @module
+ */
+
+export { Thing, makeThing } from "./thing.ts";
+export type { ThingProps } from "./thing.ts";
+export { openMenu, rows } from "./menus.ts";
+export type { Row } from "./menus.ts";
+`,
+    "srcts/menus.ts": `/** A row of a menu: an item, which the user picks, or a multi, whose choices the user ticks. */
+export type Row =
+  | {
+      /** That the row is an item. */
+      readonly kind: "item";
+      /** Picks the item, unlike \`open()\`. */
+      pick(): void;
+    }
+  | {
+      /** That the row is a multi. */
+      readonly kind: "multi";
+      /** Applies the ticks. */
+      apply(picked: readonly string[]): void;
+      /** Checks a tick. */
+      check?(id: string): boolean;
+    };
+
+/** The rows that a menu starts with. */
+export const rows: {
+  /** Gets a row. */
+  readonly get: (index: number) => Row;
+  /** Closes the menu. */
+  close(): void;
+} = { get: () => ({ kind: "item", pick: () => undefined }), close: () => undefined };
+
+/** Opens a menu. */
+export function openMenu(): {
+  /** Closes the menu. */
+  close: () => void;
+  /** The parts of the menu. */
+  parts: {
+    /** Gets a part. */
+    get(): string;
+  };
+} {
+  return { close: () => undefined, parts: { get: () => "" } };
+}
+`,
+  });
+  const { pages, warnings } = await run({
+    ...reference,
+    "@fixture": {
+      source: "srcts/index.ts",
+      pages: [
+        { title: "Things", description: "The things.", members: ["Thing", "ThingProps", "makeThing"] },
+        { title: "Menus", description: "The menus.", members: ["Row", "rows", "openMenu"] },
+      ],
+    },
+  });
+
+  expect(warnings).toEqual([]);
+  const menus = pages["Menus.Rmd"] ?? "";
+  // The members of each object type of a union, of the type of a constant and
+  // of the type that a function returns: a method, an optional method, a
+  // property whose type is a function, with its anchor, and a method of a
+  // property.
+  // A call in a description keeps its parentheses.
+  expect(menus).toContain("| `pick` | () => `void` | Picks the item, unlike `open()`. |");
+  expect(menus).toContain("| `apply` | (`picked`) => `void` | Applies the ticks. |");
+  expect(menus).toContain("| `check?` | (`id`) => `boolean` | Checks a tick. |");
+  expect(menus).toContain('| <a id="property-rowsget"></a> `get` | (`index`) => [`Row`](#row) | Gets a row. |');
+  expect(menus).toContain("| `close` | () => `void` | Closes the menu. |");
+  expect(menus).toContain("| `parts.get` | () => `string` | Gets a part. |");
+  expect(menus).not.toMatch(/^\| (<a id="[^"]*"><\/a> )?`[^`]+\(\)\??`/m);
+  // The heading of a function keeps its parentheses, since downlit does not
+  // link a heading.
+  expect(menus).toContain("## openMenu() {#openmenu}");
+}, 60_000);
+
 test("writes the brackets of a type as HTML entities, which pandoc reads as no TeX math, and leaves those in code as they are", async () => {
   await write({
     "srcts/index.ts": `/**
