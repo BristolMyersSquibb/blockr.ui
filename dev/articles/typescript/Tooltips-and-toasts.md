@@ -17,7 +17,7 @@ Import them from `@blockr/ui`.
 > **Tooltip**(`props`): `ReactElement`
 
 Defined in:
-[srcts/overlays/tooltip.tsx:46](https://github.com/BristolMyersSquibb/blockr.ui/blob/e7f0cf5fc0c328dc8d2cc85beb0e07ce1484823a/srcts/overlays/tooltip.tsx#L46)
+[srcts/overlays/tooltip.tsx:46](https://github.com/BristolMyersSquibb/blockr.ui/blob/c8cb6ebee70c9f3051b9a602be2919c5160f923d/srcts/overlays/tooltip.tsx#L46)
 
 The tooltip of blockr.ui: React Aria’s Tooltip
 (<https://react-aria.adobe.com/Tooltip>), drawn with the theme
@@ -64,7 +64,7 @@ shadow of what floats over the page, `shadow-md`.
 ### TooltipProps
 
 Defined in:
-[srcts/overlays/tooltip.tsx:12](https://github.com/BristolMyersSquibb/blockr.ui/blob/e7f0cf5fc0c328dc8d2cc85beb0e07ce1484823a/srcts/overlays/tooltip.tsx#L12)
+[srcts/overlays/tooltip.tsx:12](https://github.com/BristolMyersSquibb/blockr.ui/blob/c8cb6ebee70c9f3051b9a602be2919c5160f923d/srcts/overlays/tooltip.tsx#L12)
 
 The props of [`Tooltip`](#tooltip): those of React Aria’s Tooltip, and
 the one below.
@@ -77,7 +77,7 @@ the one below.
 
 | Property | Modifier | Type | Description | Defined in |
 |----|----|----|----|----|
-|  `children` | `readonly` | `ReactNode` | What the tooltip says. | [srcts/overlays/tooltip.tsx:14](https://github.com/BristolMyersSquibb/blockr.ui/blob/e7f0cf5fc0c328dc8d2cc85beb0e07ce1484823a/srcts/overlays/tooltip.tsx#L14) |
+|  `children` | `readonly` | `ReactNode` | What the tooltip says. | [srcts/overlays/tooltip.tsx:14](https://github.com/BristolMyersSquibb/blockr.ui/blob/c8cb6ebee70c9f3051b9a602be2919c5160f923d/srcts/overlays/tooltip.tsx#L14) |
 
 ------------------------------------------------------------------------
 
@@ -86,7 +86,7 @@ the one below.
 > **TooltipTrigger**(`props`): `ReactElement`
 
 Defined in:
-[srcts/overlays/tooltip.tsx:91](https://github.com/BristolMyersSquibb/blockr.ui/blob/e7f0cf5fc0c328dc8d2cc85beb0e07ce1484823a/srcts/overlays/tooltip.tsx#L91)
+[srcts/overlays/tooltip.tsx:91](https://github.com/BristolMyersSquibb/blockr.ui/blob/c8cb6ebee70c9f3051b9a602be2919c5160f923d/srcts/overlays/tooltip.tsx#L91)
 
 The trigger of a tooltip of blockr.ui: React Aria’s TooltipTrigger
 (<https://react-aria.adobe.com/Tooltip#tooltiptrigger>). It holds the
@@ -110,7 +110,7 @@ gives another wait.
 ### TooltipTriggerProps
 
 Defined in:
-[srcts/overlays/tooltip.tsx:75](https://github.com/BristolMyersSquibb/blockr.ui/blob/e7f0cf5fc0c328dc8d2cc85beb0e07ce1484823a/srcts/overlays/tooltip.tsx#L75)
+[srcts/overlays/tooltip.tsx:75](https://github.com/BristolMyersSquibb/blockr.ui/blob/c8cb6ebee70c9f3051b9a602be2919c5160f923d/srcts/overlays/tooltip.tsx#L75)
 
 The props of [`TooltipTrigger`](#tooltiptrigger): those of React Aria’s
 TooltipTrigger, with another default for the one below.
@@ -123,7 +123,7 @@ TooltipTrigger, with another default for the one below.
 
 | Property | Modifier | Type | Description | Overrides | Defined in |
 |----|----|----|----|----|----|
-|  `delay?` | `readonly` | `number` | How long the pointer rests on the element before the tooltip shows, in milliseconds: 500 by default, in place of React Aria’s 1500. | `AriaTooltipTriggerProps.delay` | [srcts/overlays/tooltip.tsx:80](https://github.com/BristolMyersSquibb/blockr.ui/blob/e7f0cf5fc0c328dc8d2cc85beb0e07ce1484823a/srcts/overlays/tooltip.tsx#L80) |
+|  `delay?` | `readonly` | `number` | How long the pointer rests on the element before the tooltip shows, in milliseconds: 500 by default, in place of React Aria’s 1500. | `AriaTooltipTriggerProps.delay` | [srcts/overlays/tooltip.tsx:80](https://github.com/BristolMyersSquibb/blockr.ui/blob/c8cb6ebee70c9f3051b9a602be2919c5160f923d/srcts/overlays/tooltip.tsx#L80) |
 
 ## Toasts
 
@@ -132,7 +132,7 @@ TooltipTrigger, with another default for the one below.
 > **ToastRegion**\<`T`\>(`props`): `ReactElement`
 
 Defined in:
-[srcts/overlays/toast.tsx:42](https://github.com/BristolMyersSquibb/blockr.ui/blob/e7f0cf5fc0c328dc8d2cc85beb0e07ce1484823a/srcts/overlays/toast.tsx#L42)
+[srcts/overlays/toast.tsx:42](https://github.com/BristolMyersSquibb/blockr.ui/blob/c8cb6ebee70c9f3051b9a602be2919c5160f923d/srcts/overlays/toast.tsx#L42)
 
 The region that draws the toasts of a
 [`ToastQueue`](https://react-aria.adobe.com/Toast#toastqueue): React
@@ -181,7 +181,7 @@ release of React Aria may change them.
 > **Toast**\<`T`\>(`props`): `ReactElement`
 
 Defined in:
-[srcts/overlays/toast.tsx:60](https://github.com/BristolMyersSquibb/blockr.ui/blob/e7f0cf5fc0c328dc8d2cc85beb0e07ce1484823a/srcts/overlays/toast.tsx#L60)
+[srcts/overlays/toast.tsx:60](https://github.com/BristolMyersSquibb/blockr.ui/blob/c8cb6ebee70c9f3051b9a602be2919c5160f923d/srcts/overlays/toast.tsx#L60)
 
 A toast of a [`ToastRegion`](#toastregion): React Aria’s Toast, drawn
 with the theme variables. It takes the props of React Aria’s Toast,

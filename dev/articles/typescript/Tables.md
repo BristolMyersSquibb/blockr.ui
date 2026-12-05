@@ -10,7 +10,7 @@ Import them from `@blockr/ui`.
 > **Table**(`props`): `ReactElement`
 
 Defined in:
-[srcts/table/table.tsx:65](https://github.com/BristolMyersSquibb/blockr.ui/blob/e7f0cf5fc0c328dc8d2cc85beb0e07ce1484823a/srcts/table/table.tsx#L65)
+[srcts/table/table.tsx:67](https://github.com/BristolMyersSquibb/blockr.ui/blob/c8cb6ebee70c9f3051b9a602be2919c5160f923d/srcts/table/table.tsx#L67)
 
 The table of blockr.ui: React Aria’s Table
 (<https://react-aria.adobe.com/Table>), drawn with the theme variables,
@@ -29,11 +29,13 @@ its widest value, and the box scrolls sideways where the columns are
 wider than the box. The user resizes no column, since the board would
 not keep the widths. Where the table’s `selectionMode` is “single” or
 “multiple”, each row starts with a checkbox that selects it. Where it is
-“multiple”, the header starts with one that selects every row. Where the
-table’s `dragAndDropHooks` let its rows drag, each row starts with a
-button that drags it. A keyboard user drags the row from that button
-too. While a drop would land on the table as a whole, the table shows on
-the fill of a hover, inside a ring in the brand colour.
+“multiple”, the header starts with one that selects every row. A row
+that the user can never select starts with an empty cell in place of the
+checkbox. Where the table’s `dragAndDropHooks` let its rows drag, each
+row starts with a button that drags it. A keyboard user drags the row
+from that button too. While a drop would land on the table as a whole,
+the table shows on the fill of a hover, inside a ring in the brand
+colour.
 
 ### Parameters
 
@@ -50,7 +52,7 @@ the fill of a hover, inside a ring in the brand colour.
 ## TableProps
 
 Defined in:
-[srcts/table/table.tsx:31](https://github.com/BristolMyersSquibb/blockr.ui/blob/e7f0cf5fc0c328dc8d2cc85beb0e07ce1484823a/srcts/table/table.tsx#L31)
+[srcts/table/table.tsx:31](https://github.com/BristolMyersSquibb/blockr.ui/blob/c8cb6ebee70c9f3051b9a602be2919c5160f923d/srcts/table/table.tsx#L31)
 
 The props of [`Table`](#table): those of React Aria’s Table, and the one
 below.
@@ -63,7 +65,7 @@ below.
 
 | Property | Modifier | Type | Description | Defined in |
 |----|----|----|----|----|
-|  `className?` | `readonly` | `string` | The classes of the box that the table scrolls in. React Aria’s Table would give them to the table itself. | [srcts/table/table.tsx:36](https://github.com/BristolMyersSquibb/blockr.ui/blob/e7f0cf5fc0c328dc8d2cc85beb0e07ce1484823a/srcts/table/table.tsx#L36) |
+|  `className?` | `readonly` | `string` | The classes of the box that the table scrolls in. React Aria’s Table would give them to the table itself. | [srcts/table/table.tsx:36](https://github.com/BristolMyersSquibb/blockr.ui/blob/c8cb6ebee70c9f3051b9a602be2919c5160f923d/srcts/table/table.tsx#L36) |
 
 ------------------------------------------------------------------------
 
@@ -72,7 +74,7 @@ below.
 > **TableHeader**\<`T`\>(`props`): `ReactElement`
 
 Defined in:
-[srcts/table/table.tsx:119](https://github.com/BristolMyersSquibb/blockr.ui/blob/e7f0cf5fc0c328dc8d2cc85beb0e07ce1484823a/srcts/table/table.tsx#L119)
+[srcts/table/table.tsx:121](https://github.com/BristolMyersSquibb/blockr.ui/blob/c8cb6ebee70c9f3051b9a602be2919c5160f923d/srcts/table/table.tsx#L121)
 
 The header of a [`Table`](#table): React Aria’s TableHeader, which takes
 the props of React Aria’s, and holds a [`Column`](#column) for each
@@ -103,7 +105,7 @@ column of their checkboxes.
 > **Column**(`props`): `ReactElement`
 
 Defined in:
-[srcts/table/table.tsx:96](https://github.com/BristolMyersSquibb/blockr.ui/blob/e7f0cf5fc0c328dc8d2cc85beb0e07ce1484823a/srcts/table/table.tsx#L96)
+[srcts/table/table.tsx:98](https://github.com/BristolMyersSquibb/blockr.ui/blob/c8cb6ebee70c9f3051b9a602be2919c5160f923d/srcts/table/table.tsx#L98)
 
 A column of a [`Table`](#table): React Aria’s Column, which takes the
 props of React Aria’s, and its `align`. A column that `allowsSorting`
@@ -127,7 +129,7 @@ from the largest.
 ## ColumnProps
 
 Defined in:
-[srcts/table/table.tsx:74](https://github.com/BristolMyersSquibb/blockr.ui/blob/e7f0cf5fc0c328dc8d2cc85beb0e07ce1484823a/srcts/table/table.tsx#L74)
+[srcts/table/table.tsx:76](https://github.com/BristolMyersSquibb/blockr.ui/blob/c8cb6ebee70c9f3051b9a602be2919c5160f923d/srcts/table/table.tsx#L76)
 
 The props of [`Column`](#column): those of React Aria’s Column, and the
 one below.
@@ -140,7 +142,7 @@ one below.
 
 | Property | Modifier | Type | Description | Defined in |
 |----|----|----|----|----|
-|  `align?` | `readonly` | `"start"` \| `"end"` | Where the column lines its heading up, “start” by default, as the `align` of the Column of React Spectrum’s TableView has it (<https://github.com/adobe/react-spectrum/blob/react-aria-components%401.22.1/packages/%40react-spectrum/s2/src/TableView.tsx#L764-L768>). With “end”, the column lines its heading up at its right edge, and draws the arrow of its sort before the heading. So the heading of a column of numbers sits above the numbers. A cell aligns as its caller’s classes say. | [srcts/table/table.tsx:84](https://github.com/BristolMyersSquibb/blockr.ui/blob/e7f0cf5fc0c328dc8d2cc85beb0e07ce1484823a/srcts/table/table.tsx#L84) |
+|  `align?` | `readonly` | `"start"` \| `"end"` | Where the column lines its heading up, “start” by default, as the `align` of the Column of React Spectrum’s TableView has it (<https://github.com/adobe/react-spectrum/blob/react-aria-components%401.22.1/packages/%40react-spectrum/s2/src/TableView.tsx#L764-L768>). With “end”, the column lines its heading up at its right edge, and draws the arrow of its sort before the heading. So the heading of a column of numbers sits above the numbers. A cell aligns as its caller’s classes say. | [srcts/table/table.tsx:86](https://github.com/BristolMyersSquibb/blockr.ui/blob/c8cb6ebee70c9f3051b9a602be2919c5160f923d/srcts/table/table.tsx#L86) |
 
 ------------------------------------------------------------------------
 
@@ -149,7 +151,7 @@ one below.
 > **TableBody**\<`T`\>(`props`): `ReactElement`
 
 Defined in:
-[srcts/table/table.tsx:138](https://github.com/BristolMyersSquibb/blockr.ui/blob/e7f0cf5fc0c328dc8d2cc85beb0e07ce1484823a/srcts/table/table.tsx#L138)
+[srcts/table/table.tsx:140](https://github.com/BristolMyersSquibb/blockr.ui/blob/c8cb6ebee70c9f3051b9a602be2919c5160f923d/srcts/table/table.tsx#L140)
 
 The body of a [`Table`](#table): React Aria’s TableBody, which takes the
 props of React Aria’s, and holds a [`Row`](#row) for each row. Where it
@@ -179,16 +181,17 @@ muted italics.
 > **Row**\<`T`\>(`props`): `ReactElement`
 
 Defined in:
-[srcts/table/table.tsx:153](https://github.com/BristolMyersSquibb/blockr.ui/blob/e7f0cf5fc0c328dc8d2cc85beb0e07ce1484823a/srcts/table/table.tsx#L153)
+[srcts/table/table.tsx:178](https://github.com/BristolMyersSquibb/blockr.ui/blob/c8cb6ebee70c9f3051b9a602be2919c5160f923d/srcts/table/table.tsx#L178)
 
 A row of a [`Table`](#table): React Aria’s Row, which takes the props of
-React Aria’s, and holds a [`Cell`](#cell) for each column. It starts
-with the button that drags it, where the table’s rows drag, and with the
-checkbox that selects it, where the table selects rows. A row under the
-pointer shows on the fill of a hover, and a row that the user selects in
-a tint of the brand colour. A row fades while the user drags it. A row
-that a drop would land on shows on the fill of a hover, inside a ring in
-the brand colour.
+React Aria’s and its `unselectable`, and holds a [`Cell`](#cell) for
+each column. It starts with the button that drags it, where the table’s
+rows drag, and with the checkbox that selects it, where the table
+selects rows. A row that the user can never select starts with an empty
+cell in place of the checkbox. A row under the pointer shows on the fill
+of a hover, and a row that the user selects in a tint of the brand
+colour. A row fades while the user drags it. A row that a drop would
+land on shows on the fill of a hover, inside a ring in the brand colour.
 
 ### Type Parameters
 
@@ -198,13 +201,39 @@ the brand colour.
 
 ### Parameters
 
-| Parameter | Type              |
-|-----------|-------------------|
-| `props`   | `RowProps`\<`T`\> |
+| Parameter | Type                           |
+|-----------|--------------------------------|
+| `props`   | [`RowProps`](#rowprops)\<`T`\> |
 
 ### Returns
 
 `ReactElement`
+
+------------------------------------------------------------------------
+
+## RowProps
+
+Defined in:
+[srcts/table/table.tsx:145](https://github.com/BristolMyersSquibb/blockr.ui/blob/c8cb6ebee70c9f3051b9a602be2919c5160f923d/srcts/table/table.tsx#L145)
+
+The props of [`Row`](#row): those of React Aria’s Row, and the one
+below.
+
+### Extends
+
+- `RowProps`\<`T`\>
+
+### Type Parameters
+
+| Type Parameter |
+|----------------|
+|  `T`           |
+
+### Properties
+
+| Property | Modifier | Type | Description | Defined in |
+|----|----|----|----|----|
+|  `unselectable?` | `readonly` | `boolean` | Whether the user can never select the row, false by default. In a table whose rows start with checkboxes, such a row starts with an empty cell instead, so that its other cells stay in their columns. It passes `isDisabled` to React Aria’s Row, so that React Aria never selects it, not even when the user selects every row. It passes the `disabledBehavior` “selection” as well, so that the user can still focus the row, reach it with the arrow keys and press its buttons. To disable the row entirely, its caller gives it `isDisabled`, which the row then passes on with the caller’s `disabledBehavior`. The table’s `disabledKeys` cannot do that, since React Aria lets a row’s own `disabledBehavior` decide how they apply to it. A row that the user cannot select now, but may select later, is not `unselectable`: its caller lists it in the table’s `disabledKeys`, and it keeps its checkbox, greyed out. | [srcts/table/table.tsx:162](https://github.com/BristolMyersSquibb/blockr.ui/blob/c8cb6ebee70c9f3051b9a602be2919c5160f923d/srcts/table/table.tsx#L162) |
 
 ------------------------------------------------------------------------
 
@@ -213,7 +242,7 @@ the brand colour.
 > **Cell**(`props`): `ReactElement`
 
 Defined in:
-[srcts/table/table.tsx:176](https://github.com/BristolMyersSquibb/blockr.ui/blob/e7f0cf5fc0c328dc8d2cc85beb0e07ce1484823a/srcts/table/table.tsx#L176)
+[srcts/table/table.tsx:201](https://github.com/BristolMyersSquibb/blockr.ui/blob/c8cb6ebee70c9f3051b9a602be2919c5160f923d/srcts/table/table.tsx#L201)
 
 A cell of a [`Row`](#row): React Aria’s Cell, which takes the props of
 React Aria’s. It aligns as its caller’s classes say.

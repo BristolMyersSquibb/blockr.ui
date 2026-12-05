@@ -92,7 +92,7 @@ cells.</p>
 <p><strong>Table</strong>(<code>props</code>):
 <code>ReactElement</code></p>
 </blockquote>
-<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/e7f0cf5fc0c328dc8d2cc85beb0e07ce1484823a/srcts/table/table.tsx#L65" class="external-link">srcts/table/table.tsx:65</a></p>
+<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/c8cb6ebee70c9f3051b9a602be2919c5160f923d/srcts/table/table.tsx#L67" class="external-link">srcts/table/table.tsx:67</a></p>
 <p>The table of blockr.ui: React Aria’s Table (<a href="https://react-aria.adobe.com/Table" class="external-link uri">https://react-aria.adobe.com/Table</a>), drawn with the
 theme variables, after the Table of React Aria’s Tailwind starter kit
 (<a href="https://github.com/adobe/react-spectrum/blob/react-aria-components%401.22.1/starters/tailwind/src/Table.tsx" class="external-link uri">https://github.com/adobe/react-spectrum/blob/react-aria-components%401.22.1/starters/tailwind/src/Table.tsx</a>).
@@ -106,11 +106,13 @@ value, and the box scrolls sideways where the columns are wider than the
 box. The user resizes no column, since the board would not keep the
 widths. Where the table’s <code>selectionMode</code> is “single” or
 “multiple”, each row starts with a checkbox that selects it. Where it is
-“multiple”, the header starts with one that selects every row. Where the
-table’s <code>dragAndDropHooks</code> let its rows drag, each row starts
-with a button that drags it. A keyboard user drags the row from that
-button too. While a drop would land on the table as a whole, the table
-shows on the fill of a hover, inside a ring in the brand colour.</p>
+“multiple”, the header starts with one that selects every row. A row
+that the user can never select starts with an empty cell in place of the
+checkbox. Where the table’s <code>dragAndDropHooks</code> let its rows
+drag, each row starts with a button that drags it. A keyboard user drags
+the row from that button too. While a drop would land on the table as a
+whole, the table shows on the fill of a hover, inside a ring in the
+brand colour.</p>
 <div class="section level3">
 <h3 id="parameters">Parameters<a class="anchor" aria-label="anchor" href="#parameters"></a>
 </h3>
@@ -135,7 +137,7 @@ shows on the fill of a hover, inside a ring in the brand colour.</p>
 <div class="section level2">
 <h2 id="tableprops">TableProps<a class="anchor" aria-label="anchor" href="#tableprops"></a>
 </h2>
-<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/e7f0cf5fc0c328dc8d2cc85beb0e07ce1484823a/srcts/table/table.tsx#L31" class="external-link">srcts/table/table.tsx:31</a></p>
+<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/c8cb6ebee70c9f3051b9a602be2919c5160f923d/srcts/table/table.tsx#L31" class="external-link">srcts/table/table.tsx:31</a></p>
 <p>The props of <a href="#table"><code>Table</code></a>: those of React
 Aria’s Table, and the one below.</p>
 <div class="section level3">
@@ -174,7 +176,7 @@ Aria’s Table, and the one below.</p>
 <td><code>string</code></td>
 <td>The classes of the box that the table scrolls in. React Aria’s Table
 would give them to the table itself.</td>
-<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/e7f0cf5fc0c328dc8d2cc85beb0e07ce1484823a/srcts/table/table.tsx#L36" class="external-link">srcts/table/table.tsx:36</a></td>
+<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/c8cb6ebee70c9f3051b9a602be2919c5160f923d/srcts/table/table.tsx#L36" class="external-link">srcts/table/table.tsx:36</a></td>
 </tr></tbody>
 </table>
 <hr>
@@ -187,7 +189,7 @@ would give them to the table itself.</td>
 <p><strong>TableHeader</strong>&lt;<code>T</code>&gt;(<code>props</code>):
 <code>ReactElement</code></p>
 </blockquote>
-<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/e7f0cf5fc0c328dc8d2cc85beb0e07ce1484823a/srcts/table/table.tsx#L119" class="external-link">srcts/table/table.tsx:119</a></p>
+<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/c8cb6ebee70c9f3051b9a602be2919c5160f923d/srcts/table/table.tsx#L121" class="external-link">srcts/table/table.tsx:121</a></p>
 <p>The header of a <a href="#table"><code>Table</code></a>: React Aria’s
 TableHeader, which takes the props of React Aria’s, and holds a <a href="#column"><code>Column</code></a> for each column. Where the
 table’s rows drag, it starts with the column of the buttons that drag
@@ -237,7 +239,7 @@ checkboxes.</p>
 <p><strong>Column</strong>(<code>props</code>):
 <code>ReactElement</code></p>
 </blockquote>
-<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/e7f0cf5fc0c328dc8d2cc85beb0e07ce1484823a/srcts/table/table.tsx#L96" class="external-link">srcts/table/table.tsx:96</a></p>
+<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/c8cb6ebee70c9f3051b9a602be2919c5160f923d/srcts/table/table.tsx#L98" class="external-link">srcts/table/table.tsx:98</a></p>
 <p>A column of a <a href="#table"><code>Table</code></a>: React Aria’s
 Column, which takes the props of React Aria’s, and its
 <code>align</code>. A column that <code>allowsSorting</code> sorts the
@@ -269,7 +271,7 @@ largest.</p>
 <div class="section level2">
 <h2 id="columnprops">ColumnProps<a class="anchor" aria-label="anchor" href="#columnprops"></a>
 </h2>
-<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/e7f0cf5fc0c328dc8d2cc85beb0e07ce1484823a/srcts/table/table.tsx#L74" class="external-link">srcts/table/table.tsx:74</a></p>
+<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/c8cb6ebee70c9f3051b9a602be2919c5160f923d/srcts/table/table.tsx#L76" class="external-link">srcts/table/table.tsx:76</a></p>
 <p>The props of <a href="#column"><code>Column</code></a>: those of
 React Aria’s Column, and the one below.</p>
 <div class="section level3">
@@ -312,7 +314,7 @@ With “end”, the column lines its heading up at its right edge, and draws
 the arrow of its sort before the heading. So the heading of a column of
 numbers sits above the numbers. A cell aligns as its caller’s classes
 say.</td>
-<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/e7f0cf5fc0c328dc8d2cc85beb0e07ce1484823a/srcts/table/table.tsx#L84" class="external-link">srcts/table/table.tsx:84</a></td>
+<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/c8cb6ebee70c9f3051b9a602be2919c5160f923d/srcts/table/table.tsx#L86" class="external-link">srcts/table/table.tsx:86</a></td>
 </tr></tbody>
 </table>
 <hr>
@@ -325,7 +327,7 @@ say.</td>
 <p><strong>TableBody</strong>&lt;<code>T</code>&gt;(<code>props</code>):
 <code>ReactElement</code></p>
 </blockquote>
-<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/e7f0cf5fc0c328dc8d2cc85beb0e07ce1484823a/srcts/table/table.tsx#L138" class="external-link">srcts/table/table.tsx:138</a></p>
+<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/c8cb6ebee70c9f3051b9a602be2919c5160f923d/srcts/table/table.tsx#L140" class="external-link">srcts/table/table.tsx:140</a></p>
 <p>The body of a <a href="#table"><code>Table</code></a>: React Aria’s
 TableBody, which takes the props of React Aria’s, and holds a <a href="#row"><code>Row</code></a> for each row. Where it holds no row, it
 shows what its <code>renderEmptyState</code> gives, centred, in muted
@@ -374,15 +376,17 @@ italics.</p>
 <p><strong>Row</strong>&lt;<code>T</code>&gt;(<code>props</code>):
 <code>ReactElement</code></p>
 </blockquote>
-<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/e7f0cf5fc0c328dc8d2cc85beb0e07ce1484823a/srcts/table/table.tsx#L153" class="external-link">srcts/table/table.tsx:153</a></p>
+<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/c8cb6ebee70c9f3051b9a602be2919c5160f923d/srcts/table/table.tsx#L178" class="external-link">srcts/table/table.tsx:178</a></p>
 <p>A row of a <a href="#table"><code>Table</code></a>: React Aria’s Row,
-which takes the props of React Aria’s, and holds a <a href="#cell"><code>Cell</code></a> for each column. It starts with the
-button that drags it, where the table’s rows drag, and with the checkbox
-that selects it, where the table selects rows. A row under the pointer
-shows on the fill of a hover, and a row that the user selects in a tint
-of the brand colour. A row fades while the user drags it. A row that a
-drop would land on shows on the fill of a hover, inside a ring in the
-brand colour.</p>
+which takes the props of React Aria’s and its <code>unselectable</code>,
+and holds a <a href="#cell"><code>Cell</code></a> for each column. It
+starts with the button that drags it, where the table’s rows drag, and
+with the checkbox that selects it, where the table selects rows. A row
+that the user can never select starts with an empty cell in place of the
+checkbox. A row under the pointer shows on the fill of a hover, and a
+row that the user selects in a tint of the brand colour. A row fades
+while the user drags it. A row that a drop would land on shows on the
+fill of a hover, inside a ring in the brand colour.</p>
 <div class="section level3">
 <h3 id="type-parameters-2">Type Parameters<a class="anchor" aria-label="anchor" href="#type-parameters-2"></a>
 </h3>
@@ -409,7 +413,7 @@ brand colour.</p>
 <tbody><tr class="odd">
 <td><code>props</code></td>
 <td>
-<code>RowProps</code>&lt;<code>T</code>&gt;</td>
+<a href="#rowprops"><code>RowProps</code></a>&lt;<code>T</code>&gt;</td>
 </tr></tbody>
 </table>
 </div>
@@ -421,13 +425,87 @@ brand colour.</p>
 </div>
 </div>
 <div class="section level2">
+<h2 id="rowprops">RowProps<a class="anchor" aria-label="anchor" href="#rowprops"></a>
+</h2>
+<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/c8cb6ebee70c9f3051b9a602be2919c5160f923d/srcts/table/table.tsx#L145" class="external-link">srcts/table/table.tsx:145</a></p>
+<p>The props of <a href="#row"><code>Row</code></a>: those of React
+Aria’s Row, and the one below.</p>
+<div class="section level3">
+<h3 id="extends-2">Extends<a class="anchor" aria-label="anchor" href="#extends-2"></a>
+</h3>
+<ul>
+<li>
+<code>RowProps</code>&lt;<code>T</code>&gt;</li>
+</ul>
+</div>
+<div class="section level3">
+<h3 id="type-parameters-3">Type Parameters<a class="anchor" aria-label="anchor" href="#type-parameters-3"></a>
+</h3>
+<table class="table">
+<thead><tr class="header">
+<th>Type Parameter</th>
+</tr></thead>
+<tbody><tr class="odd">
+<td>
+<a id="type-parameter-rowpropst"></a> <code>T</code>
+</td>
+</tr></tbody>
+</table>
+</div>
+<div class="section level3">
+<h3 id="properties-2">Properties<a class="anchor" aria-label="anchor" href="#properties-2"></a>
+</h3>
+<table class="table">
+<colgroup>
+<col width="20%">
+<col width="20%">
+<col width="20%">
+<col width="20%">
+<col width="20%">
+</colgroup>
+<thead><tr class="header">
+<th>Property</th>
+<th>Modifier</th>
+<th>Type</th>
+<th>Description</th>
+<th>Defined in</th>
+</tr></thead>
+<tbody><tr class="odd">
+<td>
+<a id="property-rowpropsunselectable"></a>
+<code>unselectable?</code>
+</td>
+<td><code>readonly</code></td>
+<td><code>boolean</code></td>
+<td>Whether the user can never select the row, false by default. In a
+table whose rows start with checkboxes, such a row starts with an empty
+cell instead, so that its other cells stay in their columns. It passes
+<code>isDisabled</code> to React Aria’s Row, so that React Aria never
+selects it, not even when the user selects every row. It passes the
+<code>disabledBehavior</code> “selection” as well, so that the user can
+still focus the row, reach it with the arrow keys and press its buttons.
+To disable the row entirely, its caller gives it
+<code>isDisabled</code>, which the row then passes on with the caller’s
+<code>disabledBehavior</code>. The table’s <code>disabledKeys</code>
+cannot do that, since React Aria lets a row’s own
+<code>disabledBehavior</code> decide how they apply to it. A row that
+the user cannot select now, but may select later, is not
+<code>unselectable</code>: its caller lists it in the table’s
+<code>disabledKeys</code>, and it keeps its checkbox, greyed out.</td>
+<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/c8cb6ebee70c9f3051b9a602be2919c5160f923d/srcts/table/table.tsx#L162" class="external-link">srcts/table/table.tsx:162</a></td>
+</tr></tbody>
+</table>
+<hr>
+</div>
+</div>
+<div class="section level2">
 <h2 id="cell">Cell()<a class="anchor" aria-label="anchor" href="#cell"></a>
 </h2>
 <blockquote>
 <p><strong>Cell</strong>(<code>props</code>):
 <code>ReactElement</code></p>
 </blockquote>
-<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/e7f0cf5fc0c328dc8d2cc85beb0e07ce1484823a/srcts/table/table.tsx#L176" class="external-link">srcts/table/table.tsx:176</a></p>
+<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/c8cb6ebee70c9f3051b9a602be2919c5160f923d/srcts/table/table.tsx#L201" class="external-link">srcts/table/table.tsx:201</a></p>
 <p>A cell of a <a href="#row"><code>Row</code></a>: React Aria’s Cell,
 which takes the props of React Aria’s. It aligns as its caller’s classes
 say.</p>
