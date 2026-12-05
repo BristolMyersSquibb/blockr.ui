@@ -7,11 +7,12 @@ import type { ReactElement } from "react";
 import { describe, expect, test } from "vitest";
 import type { Key, SortDescriptor } from "react-aria-components";
 import { useDragAndDrop } from "../dnd/index.ts";
+import { Button } from "../inputs/index.ts";
 import { draw, find, pressAndRelease, rowCheckbox, rowOf, rowTexts, step } from "../stubs/index.ts";
 import { RING, tabTo, waitAfterDrop } from "../testing/focus.ts";
 import { addStylesheet, dragMarks, outline } from "../testing/stylesheet.ts";
 import { Cell, Column, Row, Table, TableBody, TableHeader } from "./index.ts";
-import type { TableProps } from "./index.ts";
+import type { RowProps, TableProps } from "./index.ts";
 
 interface Animal {
   readonly id: string;
@@ -208,6 +209,179 @@ describe("selecting rows", () => {
   test("draws no checkbox where it selects no row", () => {
     const { el } = draw(<Animals />);
     expect(el.querySelectorAll('input[type="checkbox"]')).toHaveLength(0);
+  });
+});
+
+describe("a row that the user can never select", () => {
+  const fed: string[] = [];
+
+  // A table of the animals with the props given, in which the ant's row takes
+  // the props in `ant`, which make it `unselectable` by default.
+  // Each row holds a button that feeds its animal.
+  // The table drags its rows if `drags`.
+  function Feeding({
+    ant = { unselectable: true },
+    drags = false,
+    ...props
+  }: Omit<TableProps, "children"> & { ant?: Omit<RowProps<Animal>, "children">; drags?: boolean }): ReactElement {
+    const [selected, setSelected] = useState<"all" | Iterable<Key>>([]);
+    const { dragAndDropHooks } = useDragAndDrop({
+      getItems: (keys) => [...keys].map((key) => ({ "text/plain": String(key) })),
+    });
+    return (
+      <>
+        <Table aria-label="Animals" selectedKeys={selected} onSelectionChange={setSelected} {...(drags ? { dragAndDropHooks } : {})} {...props}>
+          <TableHeader>
+            <Column isRowHeader>Name</Column>
+            <Column>Food</Column>
+          </TableHeader>
+          <TableBody items={animals}>
+            {(animal) => (
+              <Row id={animal.id} {...(animal.id === "ant" ? ant : {})}>
+                <Cell>{animal.name}</Cell>
+                <Cell>
+                  <Button
+                    onPress={() => {
+                      fed.push(animal.id);
+                    }}
+                  >
+                    Feed
+                  </Button>
+                </Cell>
+              </Row>
+            )}
+          </TableBody>
+        </Table>
+        <output>{selected === "all" ? "all" : [...selected].join(" ")}</output>
+      </>
+    );
+  }
+
+  const said = (el: ParentNode): string | undefined => el.querySelector("output")?.textContent;
+  // The cells of a row, from its first.
+  const cells = (row: Element): Element[] => [...row.querySelectorAll('[role="rowheader"], [role="gridcell"]')];
+  const press = async (el: HTMLElement, key: string): Promise<void> => {
+    await step(() => {
+      pressAndRelease(el, key);
+    });
+  };
+
+  test.each([
+    ["single", false],
+    ["single", true],
+    ["multiple", false],
+    ["multiple", true],
+  ] as const)("starts with an empty cell in place of its checkbox, so that its other cells stay in their columns, in a table that selects %s rows and drags them: %s", (mode, drags) => {
+    const { el } = draw(<Feeding selectionMode={mode} drags={drags} />);
+    const heron = rowOf(el, "HeronFeed");
+    const ant = rowOf(el, "AntFeed");
+    const cat = rowOf(el, "CatFeed");
+    // The cell of the checkbox follows the cell of the button that drags.
+    const at = drags ? 1 : 0;
+
+    expect([heron, ant, cat].map((row) => cells(row).length)).toEqual(drags ? [4, 4, 4] : [3, 3, 3]);
+    expect(ant.querySelector('input[type="checkbox"]')).toBeNull();
+    expect(cells(ant)[at]?.textContent).toBe("");
+    expect([heron, cat].map((row) => cells(row)[at]?.querySelector('input[type="checkbox"]') instanceof HTMLInputElement)).toEqual([true, true]);
+    expect(cells(ant).at(-2)?.textContent).toBe("Ant");
+  });
+
+  test.each(["single", "multiple"] as const)("is never selected, by a press or from the keyboard, in a table that selects %s rows", async (mode) => {
+    const { el } = draw(<Feeding selectionMode={mode} />);
+    const ant = rowOf(el, "AntFeed");
+    const cat = rowOf(el, "CatFeed");
+
+    await step(() => {
+      find(ant, '[role="rowheader"]').click();
+    });
+    expect(said(el)).toBe("");
+    await tabTo(ant);
+    await press(ant, " ");
+    expect(said(el)).toBe("");
+    expect(ant.getAttribute("aria-selected")).toBe("false");
+
+    // The same press, and the same key, select a row that the user can select.
+    await step(() => {
+      find(cat, '[role="rowheader"]').click();
+    });
+    expect(said(el)).toBe("cat");
+    await tabTo(rowOf(el, "HeronFeed"));
+    await press(rowOf(el, "HeronFeed"), " ");
+    expect(said(el)).toBe(mode === "single" ? "heron" : "cat heron");
+  });
+
+  test("is left out when the user selects every row, and does not keep the checkbox in the header from showing every row selected", async () => {
+    const { el } = draw(<Feeding selectionMode="multiple" />);
+    const every = find(el, '[role="columnheader"] input[type="checkbox"]', HTMLInputElement);
+
+    await step(() => {
+      every.click();
+    });
+    expect(said(el)).toBe("all");
+    expect(["HeronFeed", "AntFeed", "CatFeed"].map((text) => rowOf(el, text).getAttribute("aria-selected"))).toEqual(["true", "false", "true"]);
+
+    // The user clears the selection, then selects the heron and the cat, the
+    // rows that the user can select.
+    await step(() => {
+      every.click();
+    });
+    expect(every.checked).toBe(false);
+    for (const text of ["HeronFeed", "CatFeed"]) {
+      await step(() => {
+        rowCheckbox(rowOf(el, text)).click();
+      });
+    }
+    expect(said(el)).toBe("heron cat");
+    expect(every.checked).toBe(true);
+  });
+
+  test("is not selected by a press in a table whose press selects a row in place of the others", async () => {
+    const { el } = draw(<Feeding selectionMode="multiple" selectionBehavior="replace" />);
+
+    expect(el.querySelectorAll('input[type="checkbox"]')).toHaveLength(0);
+    await step(() => {
+      find(rowOf(el, "AntFeed"), '[role="rowheader"]').click();
+    });
+    expect(said(el)).toBe("");
+    await step(() => {
+      find(rowOf(el, "CatFeed"), '[role="rowheader"]').click();
+    });
+    expect(said(el)).toBe("cat");
+  });
+
+  test.each(["none", "single", "multiple"] as const)("takes the focus, from the arrow keys too, and the presses of its buttons, in a table that selects %s rows", async (mode) => {
+    fed.length = 0;
+    const { el } = draw(<Feeding selectionMode={mode} />);
+    const ant = rowOf(el, "AntFeed");
+
+    await tabTo(rowOf(el, "HeronFeed"));
+    await press(rowOf(el, "HeronFeed"), "ArrowDown");
+    expect(document.activeElement).toBe(ant);
+    // So the row does not fade, as a disabled row does.
+    expect(ant.hasAttribute("data-disabled")).toBe(false);
+    await step(() => {
+      find(ant, "button").click();
+    });
+    expect(fed).toEqual(["ant"]);
+  });
+
+  test("is disabled entirely if its caller gives it `isDisabled`", async () => {
+    const { el } = draw(<Feeding selectionMode="multiple" ant={{ unselectable: true, isDisabled: true }} />);
+    const ant = rowOf(el, "AntFeed");
+
+    expect(ant.hasAttribute("data-disabled")).toBe(true);
+    expect(ant.querySelector('input[type="checkbox"]')).toBeNull();
+    // The arrow keys pass over it.
+    await tabTo(rowOf(el, "HeronFeed"));
+    await press(rowOf(el, "HeronFeed"), "ArrowDown");
+    expect(document.activeElement).toBe(rowOf(el, "CatFeed"));
+  });
+
+  test("differs from a row that the user cannot select now, which keeps its checkbox, greyed out", () => {
+    const { el } = draw(<Feeding selectionMode="multiple" ant={{}} disabledKeys={["ant"]} />);
+
+    expect(rowCheckbox(rowOf(el, "AntFeed")).disabled).toBe(true);
+    expect(rowCheckbox(rowOf(el, "CatFeed")).disabled).toBe(false);
   });
 });
 

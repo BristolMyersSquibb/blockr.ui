@@ -101,6 +101,17 @@
   Before, the class `outline-none` set the style of the ring to none in 19
   components, so no browser drew it.
 
+* The package's `Row` takes the prop `unselectable`, which says that the user
+  can never select the row (#170).
+  Such a row starts with an empty cell in place of its checkbox, so that its
+  other cells stay in their columns.
+  React Aria never selects the row, but the user can still focus it and press
+  its buttons.
+  Before, a caller could only disable the row's selection.
+  The row then showed its checkbox greyed out, which tells the user that the
+  row may become selectable later.
+  The package exports the props of the row, `RowProps`.
+
 * An input takes the value that it shows and submits through its prop `bound`,
   of the interface `Bound`, which `@blockr/ui` exports with the type `Json`
   (#114).
