@@ -3,8 +3,9 @@
 // the map becomes such a reflection, which holds the page's declarations.
 // Each entry becomes a section of the index, which lists the entry's pages,
 // under the headings of its topics where it has topics.
-// The pages of the package's modules form one more section of the index, and
-// each of them holds the declarations of each of its modules under the
+// The pages of the package's modules form one more section of the index, with
+// the heading and the description that the package gives it.
+// Each of those pages holds the declarations of each of its modules under the
 // module's heading.
 // The declarations move only once TypeDoc has resolved the links of comments,
 // which it would otherwise look up among the declarations of the comment's
@@ -24,14 +25,14 @@ import type { Application, CommentDisplayPart, Context, ProjectReflection, Route
 import { MarkdownTheme, ModuleRouter } from "typedoc-plugin-markdown";
 import type { MarkdownPageEvent, MarkdownThemeContext } from "typedoc-plugin-markdown";
 import { linkNames } from "./links.ts";
-import type { ModulesPage, Page, Reference } from "./options.ts";
+import type { ModulesPage, Page, Reference, ReferenceOptions } from "./options.ts";
 
 // The name under which referencePages() defines its theme and its router.
 export const REFERENCE = "reference";
 
-// The plugin that lays out the reference by `reference`, and the pages of the
+// The plugin that lays out the reference by `reference`, and the section of the
 // package's modules by `modules`, which a package without modules leaves out.
-export function referencePages(reference: Reference, modules?: readonly ModulesPage[]): (app: Application) => void {
+export function referencePages(reference: Reference, modules?: ReferenceOptions["modules"]): (app: Application) => void {
   return function layOutReference(app) {
     app.converter.on(
       Converter.EVENT_RESOLVE_END,
@@ -60,7 +61,7 @@ interface Read {
 // with the module's name (ReferenceRouter).
 const moduleOf = new WeakMap<Reflection, string>();
 
-function layOut(app: Application, project: ProjectReflection, reference: Reference, modules: readonly ModulesPage[] | undefined): void {
+function layOut(app: Application, project: ProjectReflection, reference: Reference, modules: ReferenceOptions["modules"]): void {
   const warn = (message: string): void => {
     app.logger.warn(message);
   };
@@ -140,12 +141,13 @@ function layOut(app: Application, project: ProjectReflection, reference: Referen
     return section;
   });
 
-  // The pages of the modules, which the index lists in a section of their own,
-  // after those of the entries.
+  // The pages of the modules.
+  // The index lists them after those of the entries, in a section with the
+  // heading and the description that the package gives it.
   // The section of each module on its page opens with the module's comment.
   const held = new Set<string>();
   const moduleSections: ReflectionCategory[] = [];
-  const modulePages = (modules ?? []).map((page) => {
+  const modulePages = (modules?.pages ?? []).map((page) => {
     titled(page.title);
     const reflection = modulesPageOf(project, page, found, held, warn);
     moduleSections.push(...(reflection.categories ?? []));
@@ -160,8 +162,9 @@ function layOut(app: Application, project: ProjectReflection, reference: Referen
     exported.set(name, new Map(contents.declarations.map((child) => [child.name, child])));
     for (const child of contents.declarations) entries.set(child, name);
   }
-  if (modulePages.length > 0) {
-    const section = new ReflectionGroup("Modules", project);
+  if (modules !== undefined && modulePages.length > 0) {
+    const section = new ReflectionGroup(modules.title, project);
+    section.description = displayParts(modules.description);
     section.children = modulePages;
     sections.push(section);
   }

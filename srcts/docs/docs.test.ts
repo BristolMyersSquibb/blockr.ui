@@ -15,7 +15,7 @@ import type { TypeDocOptions } from "typedoc";
 import { afterEach, beforeEach, expect, test } from "vitest";
 import { encodeBrackets } from "./articles.ts";
 import { typedocOptions } from "./index.ts";
-import type { ModulesPage, Reference } from "./index.ts";
+import type { Reference, ReferenceOptions } from "./index.ts";
 
 let root: string;
 
@@ -137,22 +137,26 @@ class Warnings extends Logger {
   }
 }
 
-// The pages of the fixture's modules.
-const modules: readonly ModulesPage[] = [
-  {
-    title: "Block UIs",
-    description: "The UI modules of the fixture's blocks, which draw a `Thing`, each with its `api`.",
-    modules: ["second-block", "first-block"],
-  },
-];
+// The section of the fixture's modules, with its page.
+const modules = {
+  title: "Fixture's modules",
+  description: "The modules that core mounts for the fixture's blocks, each of which draws a `Thing`.",
+  pages: [
+    {
+      title: "Block UIs",
+      description: "The UI modules of the fixture's blocks, which draw a `Thing`, each with its `api`.",
+      modules: ["second-block", "first-block"],
+    },
+  ],
+} satisfies ReferenceOptions["modules"];
 
 // Runs TypeDoc with the options of `reference` on the fixture, those of the
-// pages of modules `held` where it gets them, and those of `extra`, and gives
+// section of modules `held` where it gets one, and those of `extra`, and gives
 // the pages that it writes, by their files, and its warnings.
 async function run(
   given: Reference,
   extra: Partial<TypeDocOptions> = {},
-  held?: readonly ModulesPage[],
+  held?: ReferenceOptions["modules"],
 ): Promise<{ pages: Record<string, string>; warnings: string[] }> {
   const options = typedocOptions({ reference: given, modules: held });
   const app = await Application.bootstrapWithPlugins({
@@ -444,8 +448,16 @@ test("lists the pages of modules in a section of the index after those of the en
   expect(warnings).toEqual([]);
   expect(Object.keys(pages).sort()).toEqual(["Block-UIs.Rmd", "Spare-parts.Rmd", "Things.Rmd", "index.Rmd"]);
   const index = pages["index.Rmd"] ?? "";
-  expect(index.match(/^## .*$/gm)).toEqual(["## @fixture", "## @fixture/icons", "## @fixture/spare", "## Modules"]);
-  expect(index.slice(index.indexOf("## Modules"))).toContain(
+  expect(index.match(/^## .*$/gm)).toEqual(["## @fixture", "## @fixture/icons", "## @fixture/spare", "## Fixture's modules"]);
+
+  // The section takes its heading from the package.
+  // The package's description opens the section, and a name in it links as in
+  // a comment.
+  const section = index.slice(index.indexOf("## Fixture's modules"));
+  expect(section).toContain(
+    "## Fixture's modules\n\nThe modules that core mounts for the fixture's blocks, each of which draws a [`Thing`](Things.md#thing).\n\n",
+  );
+  expect(section).toContain(
     "| [Block UIs](Block-UIs.md) | The UI modules of the fixture's blocks, which draw a [`Thing`](Things.md#thing), each with its `api`. |",
   );
 
@@ -481,7 +493,10 @@ test("links a name in the comments of a module to the module's own export first,
 }, 60_000);
 
 test("warns about a module that no page holds, and about a module of a page that TypeDoc did not find", async () => {
-  const { warnings } = await run(reference, {}, [{ title: "Block UIs", description: "The UI modules.", modules: ["first-block", "gone-block"] }]);
+  const { warnings } = await run(reference, {}, {
+    ...modules,
+    pages: [{ title: "Block UIs", description: "The UI modules.", modules: ["first-block", "gone-block"] }],
+  });
 
   expect(warnings).toEqual([
     "The page Block UIs of the reference names the module gone-block, which TypeDoc did not find in srcts/modules.",
@@ -491,10 +506,13 @@ test("warns about a module that no page holds, and about a module of a page that
 
 test("lays out the pages of a package with one module and no entry", async () => {
   await rm(join(root, "srcts/modules/second-block"), { recursive: true });
-  const { pages, warnings } = await run({}, {}, [{ title: "Block UIs", description: "The UI modules.", modules: ["first-block"] }]);
+  const { pages, warnings } = await run({}, {}, {
+    ...modules,
+    pages: [{ title: "Block UIs", description: "The UI modules.", modules: ["first-block"] }],
+  });
 
   expect(warnings).toEqual([]);
   expect(Object.keys(pages).sort()).toEqual(["Block-UIs.Rmd", "index.Rmd"]);
-  expect(pages["index.Rmd"]?.match(/^## .*$/gm)).toEqual(["## Modules"]);
+  expect(pages["index.Rmd"]?.match(/^## .*$/gm)).toEqual(["## Fixture's modules"]);
   expect(pages["Block-UIs.Rmd"]).toContain("### default() {#first-block-default}");
 }, 60_000);

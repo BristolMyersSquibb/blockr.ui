@@ -203,7 +203,7 @@ function layOut(app, project, reference, modules) {
   });
   const held = /* @__PURE__ */ new Set();
   const moduleSections = [];
-  const modulePages = (modules ?? []).map((page) => {
+  const modulePages = (modules?.pages ?? []).map((page) => {
     titled(page.title);
     const reflection = modulesPageOf(project, page, found, held, warn);
     moduleSections.push(...reflection.categories ?? []);
@@ -218,8 +218,9 @@ function layOut(app, project, reference, modules) {
     exported.set(name, new Map(contents.declarations.map((child) => [child.name, child])));
     for (const child of contents.declarations) entries.set(child, name);
   }
-  if (modulePages.length > 0) {
-    const section = new ReflectionGroup("Modules", project);
+  if (modules !== void 0 && modulePages.length > 0) {
+    const section = new ReflectionGroup(modules.title, project);
+    section.description = displayParts(modules.description);
     section.children = modulePages;
     sections.push(section);
   }

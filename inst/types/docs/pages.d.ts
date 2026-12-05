@@ -1,4 +1,4 @@
 import type { Application } from "typedoc";
-import type { ModulesPage, Reference } from "./options.ts";
+import type { Reference, ReferenceOptions } from "./options.ts";
 export declare const REFERENCE = "reference";
-export declare function referencePages(reference: Reference, modules?: readonly ModulesPage[]): (app: Application) => void;
+export declare function referencePages(reference: Reference, modules?: ReferenceOptions["modules"]): (app: Application) => void;
