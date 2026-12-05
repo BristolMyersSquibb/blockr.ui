@@ -12,6 +12,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { Application, Logger, LogLevel } from "typedoc";
 import type { TypeDocOptions } from "typedoc";
+import type { PluginOptions } from "typedoc-plugin-markdown";
 import { afterEach, beforeEach, expect, test } from "vitest";
 import { encodeBrackets } from "./articles.ts";
 import { typedocOptions } from "./index.ts";
@@ -155,7 +156,7 @@ const modules = {
 // the pages that it writes, by their files, and its warnings.
 async function run(
   given: Reference,
-  extra: Partial<TypeDocOptions> = {},
+  extra: Partial<TypeDocOptions & PluginOptions> = {},
   held?: ReferenceOptions["modules"],
 ): Promise<{ pages: Record<string, string>; warnings: string[] }> {
   const options = typedocOptions({ reference: given, modules: held });
@@ -327,9 +328,10 @@ export function makeThing(name: string): string {
   expect(things).toContain("as `makeThing()` and [`Thing`](#thing) do.");
 }, 60_000);
 
-test("writes the name of a function bare in the table of an object type's members, so that downlit does not link it to an R help page", async () => {
-  await write({
-    "srcts/index.ts": `/**
+// The menus of the fixture, whose object types have methods and properties
+// whose type is a function, and the reference with their page.
+const menuFiles: Record<string, string> = {
+  "srcts/index.ts": `/**
  * The things of the fixture, and their menus.
  *
  * @module
@@ -340,7 +342,7 @@ export type { ThingProps } from "./thing.ts";
 export { openMenu, rows } from "./menus.ts";
 export type { Row } from "./menus.ts";
 `,
-    "srcts/menus.ts": `/** A row of a menu: an item, which the user picks, or a multi, whose choices the user ticks. */
+  "srcts/menus.ts": `/** A row of a menu: an item, which the user picks, or a multi, whose choices the user ticks. */
 export type Row =
   | {
       /** That the row is an item. */
@@ -378,17 +380,22 @@ export function openMenu(): {
   return { close: () => undefined, parts: { get: () => "" } };
 }
 `,
-  });
-  const { pages, warnings } = await run({
-    ...reference,
-    "@fixture": {
-      source: "srcts/index.ts",
-      pages: [
-        { title: "Things", description: "The things.", members: ["Thing", "ThingProps", "makeThing"] },
-        { title: "Menus", description: "The menus.", members: ["Row", "rows", "openMenu"] },
-      ],
-    },
-  });
+};
+
+const menuReference: Reference = {
+  ...reference,
+  "@fixture": {
+    source: "srcts/index.ts",
+    pages: [
+      { title: "Things", description: "The things.", members: ["Thing", "ThingProps", "makeThing"] },
+      { title: "Menus", description: "The menus.", members: ["Row", "rows", "openMenu"] },
+    ],
+  },
+};
+
+test("writes the name of a function bare in the table of an object type's members, so that downlit does not link it to an R help page", async () => {
+  await write(menuFiles);
+  const { pages, warnings } = await run(menuReference);
 
   expect(warnings).toEqual([]);
   const menus = pages["Menus.Rmd"] ?? "";
@@ -407,6 +414,20 @@ export function openMenu(): {
   // The heading of a function keeps its parentheses, since downlit does not
   // link a heading.
   expect(menus).toContain("## openMenu() {#openmenu}");
+}, 60_000);
+
+test("writes the name of a function bare in the HTML table of an object type's members, which a package may ask for", async () => {
+  await write(menuFiles);
+  const { pages, warnings } = await run(menuReference, { typeDeclarationFormat: "htmlTable", propertyMembersFormat: "htmlTable" });
+
+  expect(warnings).toEqual([]);
+  const menus = pages["Menus.Rmd"] ?? "";
+  expect(menus).toContain("<tr>\n<td>\n\n`pick`\n\n</td>");
+  expect(menus).toContain("<tr>\n<td>\n\n`check?`\n\n</td>");
+  expect(menus).toContain('<tr>\n<td>\n\n<a id="property-rowsget"></a> `get`\n\n</td>');
+  expect(menus).toContain("<tr>\n<td>\n\n`parts.get`\n\n</td>");
+  expect(menus).not.toMatch(/<tr>\n<td>\n\n(<a id="[^"]*"><\/a> )?`[^`]+\(\)\??`/);
+  expect(menus).toContain("Picks the item, unlike `open()`.");
 }, 60_000);
 
 test("writes the brackets of a type as HTML entities, which pandoc reads as no TeX math, and leaves those in code as they are", async () => {

@@ -336,7 +336,7 @@ var ReferenceTheme = class extends MarkdownTheme {
     const groupIndex = context.partials.groupIndex;
     context.partials.groupIndex = (group) => group.children.length === 0 ? "" : groupIndex(group);
     const typeDeclarationTable = context.partials.typeDeclarationTable;
-    context.partials.typeDeclarationTable = (model, options) => typeDeclarationTable(model, options).replace(/^(\| (?:<a id="[^"]*"><\/a> )?`[^`]+)\(\)(\??`)/gm, "$1$2");
+    context.partials.typeDeclarationTable = (model, options) => typeDeclarationTable(model, options).replace(/^((?:\| |<tr>\n<td>\n\n)(?:<a id="[^"]*"><\/a> )?`[^`]+)\(\)(\??`)/gm, "$1$2");
     return context;
   }
 };
