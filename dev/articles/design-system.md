@@ -294,7 +294,7 @@ Each value of `light` holds in light mode alone, and each value of
 `dark` in dark mode alone. So the frontend gives the spacing, which it
 wants in both modes, in both lists. Core writes the theme into the
 page’s head, after blockr.ui’s stylesheet, as the rules that the method
-of [`format()`](https://rdrr.io/r/base/format.html) returns:
+of `format()` returns:
 
 ``` r
 
@@ -588,8 +588,7 @@ the rules of a binding, as core’s binding does:
 
 1.  The binding holds a value, and gives it to the input as `value`.
 2.  The input calls `commit()` as the user picks, `type()` as the user
-    types, and [`flush()`](https://rdrr.io/r/base/connections.html) as
-    the user presses Enter or leaves the input.
+    types, and `flush()` as the user presses Enter or leaves the input.
 3.  The binding waits for the user to pause before it submits what the
     user typed.
 4.  While the user types, the binding gives the input no value that the
@@ -666,13 +665,12 @@ does:
 - The helper `toggleButton()` finds a toggle button by the label of its
   group and by its own.
 
-Each act runs in [`step()`](https://rdrr.io/r/stats/step.html), which
-lets React draw what the act changed before the test reads the page.
-Other helpers pick the rows of a select, as `picked()` does. Others open
-a menu, or list the rows of a table, a tree or a grid list. They know
-where React Aria draws each part, such as a select’s list at the end of
-the page’s body. A change to a component and the change to its helpers
-ship in the same release of blockr.ui.
+Each act runs in `step()`, which lets React draw what the act changed
+before the test reads the page. Other helpers pick the rows of a select,
+as `picked()` does. Others open a menu, or list the rows of a table, a
+tree or a grid list. They know where React Aria draws each part, such as
+a select’s list at the end of the page’s body. A change to a component
+and the change to its helpers ship in the same release of blockr.ui.
 
 The stub itself is no `Bound`, so TypeScript refuses to let an input
 take the stub directly. Such an input would never draw again as the
@@ -692,10 +690,9 @@ So an error or a warning that a passing test sets off goes unseen. The
 setup `@blockr/ui/stubs/setup` fails a test on any error or warning that
 it prints, through `console.error()` or `console.warn()`. The messages
 include React’s warning of an update outside `act()`. The helpers
-[`step()`](https://rdrr.io/r/stats/step.html) and `draw()` run inside
-`act()`, so a test that acts and draws through them sets off no such
-warning. A package lists the setup in the `setupFiles` of its
-`vitest.config.ts`, before its own setup files:
+`step()` and `draw()` run inside `act()`, so a test that acts and draws
+through them sets off no such warning. A package lists the setup in the
+`setupFiles` of its `vitest.config.ts`, before its own setup files:
 
 ``` ts
 import { defineConfig } from "vitest/config";
@@ -1123,8 +1120,7 @@ with the frontend’s values and blockr.ui’s defaults. Each method of
 in it too.
 
 Core writes the theme’s rules into the page’s head, after the
-frontend’s, with the method of
-[`format()`](https://rdrr.io/r/base/format.html):
+frontend’s, with the method of `format()`:
 
 ``` r
 

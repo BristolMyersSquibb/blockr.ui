@@ -31,6 +31,16 @@
   `#head-block-default`. TypeDoc warns about a module that no page
   holds.
 
+- The package ships a pkgdown template for the sites of blockr’s
+  packages
+  ([\#173](https://github.com/BristolMyersSquibb/blockr.ui/issues/173)).
+  A site uses the template through `template: package: blockr.ui` in its
+  `_pkgdown.yml`. The template has Mermaid draw each diagram with its
+  `default` theme. In dark mode, the template inverts the diagram, so
+  that its text stays readable. The template also hides the link to the
+  source of each page of the site’s TypeScript reference, a file that
+  `npm run docs` writes and git ignores.
+
 - The vignette “The design system” describes the new kit for the authors
   of the UIs of blockr’s packages and of frontends, in place of the
   design system’s article that went with the widgets
@@ -350,12 +360,11 @@
   lacks, naming it, and a value that holds `}` or `<`. It returns an
   object of class `blockr_theme`, and the new function
   [`is_blockr_theme()`](https://bristolmyerssquibb.github.io/blockr.ui/dev/reference/new_blockr_theme.md)
-  tells whether an object is one. The method of
-  [`format()`](https://rdrr.io/r/base/format.html) for the class returns
-  the text of the theme’s rules, one for each mode. Core writes that
-  text into the page’s head. Each rule names `:root` twice beside the
-  mode attribute, so that the app’s values win over the frontend’s and
-  over blockr.ui’s defaults.
+  tells whether an object is one. The method of `format()` for the class
+  returns the text of the theme’s rules, one for each mode. Core writes
+  that text into the page’s head. Each rule names `:root` twice beside
+  the mode attribute, so that the app’s values win over the frontend’s
+  and over blockr.ui’s defaults.
 
 - A frontend gives its values as a theme too, which
   [`new_blockr_theme()`](https://bristolmyerssquibb.github.io/blockr.ui/dev/reference/new_blockr_theme.md)
@@ -391,10 +400,10 @@
   `display: contents` pass-through and the fade survive. Attach it once
   at the page level.
 
-- One [`var()`](https://rdrr.io/r/stats/cor.html) fallback had drifted
-  from the token it backs: the `.blockr-type-label` rule wrote `#b0b7c3`
-  where `--blockr-color-text-subtle` resolves to `#9ca3af`, which the
-  two other readers of that token in the same file already spelled
+- One `var()` fallback had drifted from the token it backs: the
+  `.blockr-type-label` rule wrote `#b0b7c3` where
+  `--blockr-color-text-subtle` resolves to `#9ca3af`, which the two
+  other readers of that token in the same file already spelled
   correctly. It rendered the wrong grey in any host that does not attach
   `theme_dep()`.
 

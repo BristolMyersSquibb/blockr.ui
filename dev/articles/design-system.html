@@ -13,7 +13,7 @@
 <link href="design-system_files/libs/quarto-html/light-border.css" rel="stylesheet">
 <!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="The design system">
 <meta name="robots" content="noindex">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.5.0/mermaid.min.js" integrity="sha512-3EZqKCkk3nMLmbrI7mfry81KH7dkzy/BoDfQrodwLQnS/RbsVlERdYP6J0oiJegRUxSOmx7Y35WNbVKSw7mipw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><style>small.dont-index:has(a[href*="/vignettes/articles/typescript/"]) { display: none; }</style>
+<script>if (window.mermaid) mermaid.initialize({ startOnLoad: false, theme: "default" });</script>
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -617,7 +617,7 @@
 <span>    dark <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="st">"--bk-color-popover"</span> <span class="op">=</span> <span class="st">"#262626"</span>, <span class="st">"--bk-spacing"</span> <span class="op">=</span> <span class="st">"0.22rem"</span><span class="op">)</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="op">}</span></span></code></pre></div>
-<p>Each value of <code>light</code> holds in light mode alone, and each value of <code>dark</code> in dark mode alone. So the frontend gives the spacing, which it wants in both modes, in both lists. Core writes the theme into the page’s head, after blockr.ui’s stylesheet, as the rules that the method of <code><a href="https://rdrr.io/r/base/format.html" class="external-link">format()</a></code> returns:</p>
+<p>Each value of <code>light</code> holds in light mode alone, and each value of <code>dark</code> in dark mode alone. So the frontend gives the spacing, which it wants in both modes, in both lists. Core writes the theme into the page’s head, after blockr.ui’s stylesheet, as the rules that the method of <code>format()</code> returns:</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">frontend</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/new_blockr_theme.html">new_blockr_theme</a></span><span class="op">(</span></span>
@@ -824,7 +824,7 @@ export function PinButton({ onPress }: { onPress: () =&gt; void }): ReactElement
 <p>The interface names no host, no block and no board option. A block’s UI gets a <code>Bound</code> from core’s <code>useValue()</code>, which binds a state arg of the block or the value of a board option. Whatever implements <code>Bound</code> keeps the rules of a binding, as core’s binding does:</p>
 <ol type="1">
 <li>The binding holds a value, and gives it to the input as <code>value</code>.</li>
-<li>The input calls <code>commit()</code> as the user picks, <code>type()</code> as the user types, and <code><a href="https://rdrr.io/r/base/connections.html" class="external-link">flush()</a></code> as the user presses Enter or leaves the input.</li>
+<li>The input calls <code>commit()</code> as the user picks, <code>type()</code> as the user types, and <code>flush()</code> as the user presses Enter or leaves the input.</li>
 <li>The binding waits for the user to pause before it submits what the user typed.</li>
 <li>While the user types, the binding gives the input no value that the host announces.</li>
 <li>Where the host refuses a submit, the binding gives the input the reason, as <code>error</code>, and the input shows it below itself.</li>
@@ -877,12 +877,12 @@ test("submits the number as the user presses Enter, and the end as the user pick
 <li>The helper <code>press()</code> presses a key.</li>
 <li>The helper <code>toggleButton()</code> finds a toggle button by the label of its group and by its own.</li>
 </ul>
-<p>Each act runs in <code><a href="https://rdrr.io/r/stats/step.html" class="external-link">step()</a></code>, which lets React draw what the act changed before the test reads the page. Other helpers pick the rows of a select, as <code>picked()</code> does. Others open a menu, or list the rows of a table, a tree or a grid list. They know where React Aria draws each part, such as a select’s list at the end of the page’s body. A change to a component and the change to its helpers ship in the same release of blockr.ui.</p>
+<p>Each act runs in <code>step()</code>, which lets React draw what the act changed before the test reads the page. Other helpers pick the rows of a select, as <code>picked()</code> does. Others open a menu, or list the rows of a table, a tree or a grid list. They know where React Aria draws each part, such as a select’s list at the end of the page’s body. A change to a component and the change to its helpers ship in the same release of blockr.ui.</p>
 <p>The stub itself is no <code>Bound</code>, so TypeScript refuses to let an input take the stub directly. Such an input would never draw again as the stub’s value changes. The stub takes every submit at once, with no pause. A test of a binding’s own rules, such as the pause before a submit, binds the input through <code>useValue()</code> on core’s stubs of the hosts.</p>
 <p>The tests run on Vitest, with happy-dom as their DOM. Loading <code>@blockr/ui/stubs</code> makes happy-dom do as a browser does where blockr.ui’s components need it.</p>
 </section><section class="level3"><h3 id="failing-a-test-on-what-it-prints">Failing a test on what it prints<a class="anchor" aria-label="anchor" href="#failing-a-test-on-what-it-prints"></a>
 </h3>
-<p>Vitest shows what a passing test prints to the console only on request. So an error or a warning that a passing test sets off goes unseen. The setup <code>@blockr/ui/stubs/setup</code> fails a test on any error or warning that it prints, through <code>console.error()</code> or <code>console.warn()</code>. The messages include React’s warning of an update outside <code>act()</code>. The helpers <code><a href="https://rdrr.io/r/stats/step.html" class="external-link">step()</a></code> and <code>draw()</code> run inside <code>act()</code>, so a test that acts and draws through them sets off no such warning. A package lists the setup in the <code>setupFiles</code> of its <code>vitest.config.ts</code>, before its own setup files:</p>
+<p>Vitest shows what a passing test prints to the console only on request. So an error or a warning that a passing test sets off goes unseen. The setup <code>@blockr/ui/stubs/setup</code> fails a test on any error or warning that it prints, through <code>console.error()</code> or <code>console.warn()</code>. The messages include React’s warning of an update outside <code>act()</code>. The helpers <code>step()</code> and <code>draw()</code> run inside <code>act()</code>, so a test that acts and draws through them sets off no such warning. A package lists the setup in the <code>setupFiles</code> of its <code>vitest.config.ts</code>, before its own setup files:</p>
 <div class="sourceCode" id="cb13"><pre class="sourceCode ts"><code class="sourceCode typescript"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { defineConfig } <span class="im">from</span> <span class="st">"vitest/config"</span><span class="op">;</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="im">default</span> <span class="fu">defineConfig</span>({</span>
@@ -1102,7 +1102,7 @@ srcts/bad.tsx:1: bc:shadow-2xl names a step of the shadows that the theme variab
 <span></span>
 <span><span class="fu">serve</span><span class="op">(</span><span class="fu">new_board</span><span class="op">(</span><span class="op">)</span>, theme <span class="op">=</span> <span class="va">theme</span><span class="op">)</span></span></code></pre></div>
 <p>An app’s script may set the R option <code>blockr.theme</code> instead, as <code>options(blockr.theme = theme)</code> does. A site-wide R profile, <code>Rprofile.site</code>, can set the option too, for every app that runs on its installation of R. An app’s script overrides it. The theme is an R object, so no environment variable can give it. The function <code>serve()</code> refuses a theme that <code><a href="../reference/new_blockr_theme.html">new_blockr_theme()</a></code> did not make, such as a string. Where nothing sets it, the page draws with the frontend’s values and blockr.ui’s defaults. Each method of <code>serve()</code> takes the theme, so a block that <code>serve()</code> serves alone draws in it too.</p>
-<p>Core writes the theme’s rules into the page’s head, after the frontend’s, with the method of <code><a href="https://rdrr.io/r/base/format.html" class="external-link">format()</a></code>:</p>
+<p>Core writes the theme’s rules into the page’s head, after the frontend’s, with the method of <code>format()</code>:</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb27"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/format.html" class="external-link">format</a></span><span class="op">(</span><span class="va">theme</span><span class="op">)</span><span class="op">)</span></span>

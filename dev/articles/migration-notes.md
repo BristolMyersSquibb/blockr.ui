@@ -43,9 +43,8 @@ library(blockr.core)
 serve(new_board(blocks = c(a = new_dataset_block("iris"))))
 ```
 
-A call to [`options()`](https://rdrr.io/r/base/options.html) may set
-other options as well. The script then keeps those, and drops the entry
-`blockr.tabular_display` alone.
+A call to `options()` may set other options as well. The script then
+keeps those, and drops the entry `blockr.tabular_display` alone.
 
 A script that attaches blockr.ui, with
 [`library(blockr.ui)`](https://bristolmyerssquibb.github.io/blockr.ui/),

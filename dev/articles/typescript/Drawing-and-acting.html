@@ -11,7 +11,7 @@
 <link href="../../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../../deps/headroom-0.11.0/headroom.min.js"></script><script src="../../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../../deps/search-1.0.0/fuse.min.js"></script><script src="../../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../../pkgdown.js"></script><meta property="og:title" content="Drawing and acting">
 <meta name="robots" content="noindex">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.5.0/mermaid.min.js" integrity="sha512-3EZqKCkk3nMLmbrI7mfry81KH7dkzy/BoDfQrodwLQnS/RbsVlERdYP6J0oiJegRUxSOmx7Y35WNbVKSw7mipw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><style>small.dont-index:has(a[href*="/vignettes/articles/typescript/"]) { display: none; }</style>
+<script>if (window.mermaid) mermaid.initialize({ startOnLoad: false, theme: "default" });</script>
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -90,7 +90,7 @@
 <blockquote>
 <p><strong>draw</strong>(<code>node</code>): <code>object</code></p>
 </blockquote>
-<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/c8cb6ebee70c9f3051b9a602be2919c5160f923d/srcts/stubs/react.ts#L33" class="external-link">srcts/stubs/react.ts:33</a></p>
+<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/14fd6eb96524e8b112a51764a868b425d8010dde/srcts/stubs/react.ts#L33" class="external-link">srcts/stubs/react.ts:33</a></p>
 <p>Draws the component in an element of its own on the page, so that its
 parts can take the focus, and gives what draws it again with other props
 and what unmounts it. It draws through React’s act(), so the component
@@ -131,22 +131,22 @@ has drawn once it returns.</p>
 <td><code>HTMLElement</code></td>
 <td>The element that holds the component, at the end of the page’s
 body.</td>
-<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/c8cb6ebee70c9f3051b9a602be2919c5160f923d/srcts/stubs/react.ts#L35" class="external-link">srcts/stubs/react.ts:35</a></td>
+<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/14fd6eb96524e8b112a51764a868b425d8010dde/srcts/stubs/react.ts#L35" class="external-link">srcts/stubs/react.ts:35</a></td>
 </tr>
 <tr class="even">
 <td><code>redraw()</code></td>
-<td>(<code><a href="https://rdrr.io/r/base/Control.html" class="external-link">next</a></code>) =&gt; <code>void</code>
+<td>(<code>next</code>) =&gt; <code>void</code>
 </td>
 <td>Draws the element given in the component’s place, such as the
 component with other props.</td>
-<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/c8cb6ebee70c9f3051b9a602be2919c5160f923d/srcts/stubs/react.ts#L37" class="external-link">srcts/stubs/react.ts:37</a></td>
+<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/14fd6eb96524e8b112a51764a868b425d8010dde/srcts/stubs/react.ts#L37" class="external-link">srcts/stubs/react.ts:37</a></td>
 </tr>
 <tr class="odd">
 <td><code>unmount()</code></td>
 <td>() =&gt; <code>void</code>
 </td>
 <td>Unmounts the component, and takes its element off the page.</td>
-<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/c8cb6ebee70c9f3051b9a602be2919c5160f923d/srcts/stubs/react.ts#L39" class="external-link">srcts/stubs/react.ts:39</a></td>
+<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/14fd6eb96524e8b112a51764a868b425d8010dde/srcts/stubs/react.ts#L39" class="external-link">srcts/stubs/react.ts:39</a></td>
 </tr>
 </tbody>
 </table>
@@ -160,13 +160,13 @@ component with other props.</td>
 <p><strong>step</strong>(<code>fn</code>):
 <code>Promise</code>&lt;<code>void</code>&gt;</p>
 </blockquote>
-<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/c8cb6ebee70c9f3051b9a602be2919c5160f923d/srcts/stubs/react.ts#L20" class="external-link">srcts/stubs/react.ts:20</a></p>
+<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/14fd6eb96524e8b112a51764a868b425d8010dde/srcts/stubs/react.ts#L20" class="external-link">srcts/stubs/react.ts:20</a></p>
 <p>Does what the test does to the page or to a component’s
 <code>bound</code>, and then what React scheduled in turn, through
 React’s act(). It resolves once React has run what it scheduled, so that
 the test reads the page as the user would see it. Loading the stubs
 turns on React’s act environment, so React warns of an update that a
-test sets off outside <code><a href="https://rdrr.io/r/stats/step.html" class="external-link">step()</a></code> and <a href="#draw"><code>draw()</code></a>.</p>
+test sets off outside <code>step()</code> and <a href="#draw"><code>draw()</code></a>.</p>
 <div class="section level3">
 <h3 id="parameters-1">Parameters<a class="anchor" aria-label="anchor" href="#parameters-1"></a>
 </h3>
