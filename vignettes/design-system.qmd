@@ -255,7 +255,7 @@ frontend_theme.my_frontend <- function(x, ...) {
 
 Each value of `light` holds in light mode alone, and each value of `dark` in dark mode alone.
 So the frontend gives the spacing, which it wants in both modes, in both lists.
-Core writes the theme into the page's head, after blockr.ui's stylesheet, as the rules that the method of `format()` returns:
+Core writes the theme into the page's head, after blockr.ui's stylesheet, as the rules that the method of `base::format()` returns:
 
 ```{r}
 frontend <- new_blockr_theme(
@@ -934,7 +934,7 @@ The function `serve()` refuses a theme that `new_blockr_theme()` did not make, s
 Where nothing sets it, the page draws with the frontend's values and blockr.ui's defaults.
 Each method of `serve()` takes the theme, so a block that `serve()` serves alone draws in it too.
 
-Core writes the theme's rules into the page's head, after the frontend's, with the method of `format()`:
+Core writes the theme's rules into the page's head, after the frontend's, with the method of `base::format()`:
 
 ```{r}
 cat(format(theme))
