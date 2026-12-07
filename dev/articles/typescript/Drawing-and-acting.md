@@ -9,7 +9,7 @@ Import them from `@blockr/ui/stubs`.
 > **draw**(`node`): `object`
 
 Defined in:
-[srcts/stubs/react.ts:33](https://github.com/BristolMyersSquibb/blockr.ui/blob/14fd6eb96524e8b112a51764a868b425d8010dde/srcts/stubs/react.ts#L33)
+[srcts/stubs/react.ts:33](https://github.com/BristolMyersSquibb/blockr.ui/blob/05b14df2357558f0f5872425c69b8e2c5304bb57/srcts/stubs/react.ts#L33)
 
 Draws the component in an element of its own on the page, so that its
 parts can take the focus, and gives what draws it again with other props
@@ -26,9 +26,9 @@ has drawn once it returns.
 
 | Name | Type | Description | Defined in |
 |----|----|----|----|
-| `el` | `HTMLElement` | The element that holds the component, at the end of the page’s body. | [srcts/stubs/react.ts:35](https://github.com/BristolMyersSquibb/blockr.ui/blob/14fd6eb96524e8b112a51764a868b425d8010dde/srcts/stubs/react.ts#L35) |
-| `redraw()` | (`next`) =\> `void` | Draws the element given in the component’s place, such as the component with other props. | [srcts/stubs/react.ts:37](https://github.com/BristolMyersSquibb/blockr.ui/blob/14fd6eb96524e8b112a51764a868b425d8010dde/srcts/stubs/react.ts#L37) |
-| `unmount()` | () =\> `void` | Unmounts the component, and takes its element off the page. | [srcts/stubs/react.ts:39](https://github.com/BristolMyersSquibb/blockr.ui/blob/14fd6eb96524e8b112a51764a868b425d8010dde/srcts/stubs/react.ts#L39) |
+| `el` | `HTMLElement` | The element that holds the component, at the end of the page’s body. | [srcts/stubs/react.ts:35](https://github.com/BristolMyersSquibb/blockr.ui/blob/05b14df2357558f0f5872425c69b8e2c5304bb57/srcts/stubs/react.ts#L35) |
+| `redraw()` | (`next`) =\> `void` | Draws the element given in the component’s place, such as the component with other props. | [srcts/stubs/react.ts:37](https://github.com/BristolMyersSquibb/blockr.ui/blob/05b14df2357558f0f5872425c69b8e2c5304bb57/srcts/stubs/react.ts#L37) |
+| `unmount()` | () =\> `void` | Unmounts the component, and takes its element off the page. | [srcts/stubs/react.ts:39](https://github.com/BristolMyersSquibb/blockr.ui/blob/05b14df2357558f0f5872425c69b8e2c5304bb57/srcts/stubs/react.ts#L39) |
 
 ------------------------------------------------------------------------
 
@@ -37,7 +37,7 @@ has drawn once it returns.
 > **step**(`fn`): `Promise`\<`void`\>
 
 Defined in:
-[srcts/stubs/react.ts:20](https://github.com/BristolMyersSquibb/blockr.ui/blob/14fd6eb96524e8b112a51764a868b425d8010dde/srcts/stubs/react.ts#L20)
+[srcts/stubs/react.ts:20](https://github.com/BristolMyersSquibb/blockr.ui/blob/05b14df2357558f0f5872425c69b8e2c5304bb57/srcts/stubs/react.ts#L20)
 
 Does what the test does to the page or to a component’s `bound`, and
 then what React scheduled in turn, through React’s act(). It resolves

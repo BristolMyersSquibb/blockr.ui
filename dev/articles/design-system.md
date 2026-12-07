@@ -294,7 +294,7 @@ Each value of `light` holds in light mode alone, and each value of
 `dark` in dark mode alone. So the frontend gives the spacing, which it
 wants in both modes, in both lists. Core writes the theme into the
 page’s head, after blockr.ui’s stylesheet, as the rules that the method
-of `format()` returns:
+of [`base::format()`](https://rdrr.io/r/base/format.html) returns:
 
 ``` r
 
@@ -1120,7 +1120,8 @@ with the frontend’s values and blockr.ui’s defaults. Each method of
 in it too.
 
 Core writes the theme’s rules into the page’s head, after the
-frontend’s, with the method of `format()`:
+frontend’s, with the method of
+[`base::format()`](https://rdrr.io/r/base/format.html):
 
 ``` r
 

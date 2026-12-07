@@ -617,7 +617,7 @@
 <span>    dark <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="st">"--bk-color-popover"</span> <span class="op">=</span> <span class="st">"#262626"</span>, <span class="st">"--bk-spacing"</span> <span class="op">=</span> <span class="st">"0.22rem"</span><span class="op">)</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="op">}</span></span></code></pre></div>
-<p>Each value of <code>light</code> holds in light mode alone, and each value of <code>dark</code> in dark mode alone. So the frontend gives the spacing, which it wants in both modes, in both lists. Core writes the theme into the page’s head, after blockr.ui’s stylesheet, as the rules that the method of <code>format()</code> returns:</p>
+<p>Each value of <code>light</code> holds in light mode alone, and each value of <code>dark</code> in dark mode alone. So the frontend gives the spacing, which it wants in both modes, in both lists. Core writes the theme into the page’s head, after blockr.ui’s stylesheet, as the rules that the method of <code><a href="https://rdrr.io/r/base/format.html" class="external-link">base::format()</a></code> returns:</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">frontend</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/new_blockr_theme.html">new_blockr_theme</a></span><span class="op">(</span></span>
@@ -1102,7 +1102,7 @@ srcts/bad.tsx:1: bc:shadow-2xl names a step of the shadows that the theme variab
 <span></span>
 <span><span class="fu">serve</span><span class="op">(</span><span class="fu">new_board</span><span class="op">(</span><span class="op">)</span>, theme <span class="op">=</span> <span class="va">theme</span><span class="op">)</span></span></code></pre></div>
 <p>An app’s script may set the R option <code>blockr.theme</code> instead, as <code>options(blockr.theme = theme)</code> does. A site-wide R profile, <code>Rprofile.site</code>, can set the option too, for every app that runs on its installation of R. An app’s script overrides it. The theme is an R object, so no environment variable can give it. The function <code>serve()</code> refuses a theme that <code><a href="../reference/new_blockr_theme.html">new_blockr_theme()</a></code> did not make, such as a string. Where nothing sets it, the page draws with the frontend’s values and blockr.ui’s defaults. Each method of <code>serve()</code> takes the theme, so a block that <code>serve()</code> serves alone draws in it too.</p>
-<p>Core writes the theme’s rules into the page’s head, after the frontend’s, with the method of <code>format()</code>:</p>
+<p>Core writes the theme’s rules into the page’s head, after the frontend’s, with the method of <code><a href="https://rdrr.io/r/base/format.html" class="external-link">base::format()</a></code>:</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb27"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/format.html" class="external-link">format</a></span><span class="op">(</span><span class="va">theme</span><span class="op">)</span><span class="op">)</span></span>

@@ -360,7 +360,8 @@
   lacks, naming it, and a value that holds `}` or `<`. It returns an
   object of class `blockr_theme`, and the new function
   [`is_blockr_theme()`](https://bristolmyerssquibb.github.io/blockr.ui/dev/reference/new_blockr_theme.md)
-  tells whether an object is one. The method of `format()` for the class
+  tells whether an object is one. The method of
+  [`base::format()`](https://rdrr.io/r/base/format.html) for the class
   returns the text of the theme’s rules, one for each mode. Core writes
   that text into the page’s head. Each rule names `:root` twice beside
   the mode attribute, so that the app’s values win over the frontend’s
