@@ -12,7 +12,7 @@ Import them from `@blockr/ui`.
 > **Checkbox**(`props`): `ReactElement`
 
 Defined in:
-[srcts/inputs/checkbox.tsx:53](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/checkbox.tsx#L53)
+[srcts/inputs/checkbox.tsx:53](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/inputs/checkbox.tsx#L53)
 
 The checkbox of blockr.ui: React Aria’s CheckboxField and CheckboxButton
 (<https://react-aria.adobe.com/Checkbox>), drawn as one with the theme
@@ -43,7 +43,7 @@ says below itself why its last submit was refused, the `error` of its
 ### CheckboxProps
 
 Defined in:
-[srcts/inputs/checkbox.tsx:23](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/checkbox.tsx#L23)
+[srcts/inputs/checkbox.tsx:23](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/inputs/checkbox.tsx#L23)
 
 The props of [`Checkbox`](#checkbox): those of React Aria’s
 CheckboxField, and the ones below.
@@ -56,10 +56,10 @@ CheckboxField, and the ones below.
 
 | Property | Modifier | Type | Description | Defined in |
 |----|----|----|----|----|
-|  `children?` | `readonly` | `ReactNode` | The label, which the checkbox shows beside its box. | [srcts/inputs/checkbox.tsx:25](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/checkbox.tsx#L25) |
-|  `description?` | `readonly` | `string` | The description below the checkbox, which the starter kit adds. | [srcts/inputs/checkbox.tsx:27](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/checkbox.tsx#L27) |
-|  `errorMessage?` | `readonly` | `string` \| ((`validation`) =\> `string`) | What the checkbox says below itself while it is invalid, which the starter kit adds: a text, or a function that gives the text from React Aria’s result of the validation. | [srcts/inputs/checkbox.tsx:33](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/checkbox.tsx#L33) |
-|  `bound?` | `readonly` | [`Bound`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Bound.html#bound) | The boolean that the checkbox shows and submits. | [srcts/inputs/checkbox.tsx:35](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/checkbox.tsx#L35) |
+|  `children?` | `readonly` | `ReactNode` | The label, which the checkbox shows beside its box. | [srcts/inputs/checkbox.tsx:25](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/inputs/checkbox.tsx#L25) |
+|  `description?` | `readonly` | `string` | The description below the checkbox, which the starter kit adds. | [srcts/inputs/checkbox.tsx:27](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/inputs/checkbox.tsx#L27) |
+|  `errorMessage?` | `readonly` | `string` \| ((`validation`) =\> `string`) | What the checkbox says below itself while it is invalid, which the starter kit adds: a text, or a function that gives the text from React Aria’s result of the validation. | [srcts/inputs/checkbox.tsx:33](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/inputs/checkbox.tsx#L33) |
+|  `bound?` | `readonly` | [`Bound`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Bound.html#bound) | The boolean that the checkbox shows and submits. | [srcts/inputs/checkbox.tsx:35](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/inputs/checkbox.tsx#L35) |
 
 ------------------------------------------------------------------------
 
@@ -68,7 +68,7 @@ CheckboxField, and the ones below.
 > **CheckboxGroup**(`props`): `ReactElement`
 
 Defined in:
-[srcts/inputs/checkbox.tsx:150](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/checkbox.tsx#L150)
+[srcts/inputs/checkbox.tsx:150](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/inputs/checkbox.tsx#L150)
 
 The checkbox group of blockr.ui: React Aria’s CheckboxGroup
 (<https://react-aria.adobe.com/CheckboxGroup>), drawn with the theme
@@ -108,7 +108,7 @@ refused, the `error` of its `bound`.
 ### CheckboxGroupProps
 
 Defined in:
-[srcts/inputs/checkbox.tsx:99](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/checkbox.tsx#L99)
+[srcts/inputs/checkbox.tsx:99](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/inputs/checkbox.tsx#L99)
 
 The props of [`CheckboxGroup`](#checkboxgroup): those of React Aria’s
 CheckboxGroup, and the ones below.
@@ -121,13 +121,13 @@ CheckboxGroup, and the ones below.
 
 | Property | Modifier | Type | Description | Defined in |
 |----|----|----|----|----|
-|  `label?` | `readonly` | `string` | The label above the checkboxes, which the starter kit adds. | [srcts/inputs/checkbox.tsx:101](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/checkbox.tsx#L101) |
-|  `description?` | `readonly` | `string` | The description below the checkboxes, which the starter kit adds. | [srcts/inputs/checkbox.tsx:103](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/checkbox.tsx#L103) |
-|  `errorMessage?` | `readonly` | `string` \| ((`validation`) =\> `string`) | What the group says below itself while it is invalid, which the starter kit adds: a text, or a function that gives the text from React Aria’s result of the validation. | [srcts/inputs/checkbox.tsx:109](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/checkbox.tsx#L109) |
-|  `children?` | `readonly` | `ReactNode` | The checkboxes of the group, each a [`Checkbox`](#checkbox) with the `value` that it picks. | [srcts/inputs/checkbox.tsx:111](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/checkbox.tsx#L111) |
-|  `bound?` | `readonly` | [`Bound`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Bound.html#bound) | The array of strings that the group shows and submits, by the values of its checkboxes. | [srcts/inputs/checkbox.tsx:113](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/checkbox.tsx#L113) |
-|  `outdated?` | `readonly` | `boolean` | Whether the checkboxes may be for older data, as while the request that gives them asks again. A bound group then marks no value that its checkboxes lack. | [srcts/inputs/checkbox.tsx:119](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/checkbox.tsx#L119) |
-|  `ordered?` | `readonly` | `boolean` | Whether a bound group submits its picks in the order of its checkboxes, as for severities, rather than in the order the user picked them. | [srcts/inputs/checkbox.tsx:124](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/checkbox.tsx#L124) |
+|  `label?` | `readonly` | `string` | The label above the checkboxes, which the starter kit adds. | [srcts/inputs/checkbox.tsx:101](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/inputs/checkbox.tsx#L101) |
+|  `description?` | `readonly` | `string` | The description below the checkboxes, which the starter kit adds. | [srcts/inputs/checkbox.tsx:103](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/inputs/checkbox.tsx#L103) |
+|  `errorMessage?` | `readonly` | `string` \| ((`validation`) =\> `string`) | What the group says below itself while it is invalid, which the starter kit adds: a text, or a function that gives the text from React Aria’s result of the validation. | [srcts/inputs/checkbox.tsx:109](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/inputs/checkbox.tsx#L109) |
+|  `children?` | `readonly` | `ReactNode` | The checkboxes of the group, each a [`Checkbox`](#checkbox) with the `value` that it picks. | [srcts/inputs/checkbox.tsx:111](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/inputs/checkbox.tsx#L111) |
+|  `bound?` | `readonly` | [`Bound`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Bound.html#bound) | The array of strings that the group shows and submits, by the values of its checkboxes. | [srcts/inputs/checkbox.tsx:113](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/inputs/checkbox.tsx#L113) |
+|  `outdated?` | `readonly` | `boolean` | Whether the checkboxes may be for older data, as while the request that gives them asks again. A bound group then marks no value that its checkboxes lack. | [srcts/inputs/checkbox.tsx:119](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/inputs/checkbox.tsx#L119) |
+|  `ordered?` | `readonly` | `boolean` | Whether a bound group submits its picks in the order of its checkboxes, as for severities, rather than in the order the user picked them. | [srcts/inputs/checkbox.tsx:124](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/inputs/checkbox.tsx#L124) |
 
 ## Radios
 
@@ -136,7 +136,7 @@ CheckboxGroup, and the ones below.
 > **Radio**(`props`): `ReactElement`
 
 Defined in:
-[srcts/inputs/radio.tsx:122](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/radio.tsx#L122)
+[srcts/inputs/radio.tsx:122](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/inputs/radio.tsx#L122)
 
 A radio of a [`RadioGroup`](#radiogroup): React Aria’s RadioField and
 RadioButton, drawn as one, after the Radio of React Aria’s Tailwind
@@ -158,7 +158,7 @@ below them. Inside its group, it picks the `value` that it holds.
 ### RadioProps
 
 Defined in:
-[srcts/inputs/radio.tsx:109](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/radio.tsx#L109)
+[srcts/inputs/radio.tsx:109](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/inputs/radio.tsx#L109)
 
 The props of [`Radio`](#radio): those of React Aria’s RadioField, and
 the ones below.
@@ -171,8 +171,8 @@ the ones below.
 
 | Property | Modifier | Type | Description | Defined in |
 |----|----|----|----|----|
-|  `children?` | `readonly` | `ReactNode` | The label, which the radio shows beside its circle. | [srcts/inputs/radio.tsx:111](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/radio.tsx#L111) |
-|  `description?` | `readonly` | `string` | The description below the radio, which the starter kit adds. | [srcts/inputs/radio.tsx:113](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/radio.tsx#L113) |
+|  `children?` | `readonly` | `ReactNode` | The label, which the radio shows beside its circle. | [srcts/inputs/radio.tsx:111](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/inputs/radio.tsx#L111) |
+|  `description?` | `readonly` | `string` | The description below the radio, which the starter kit adds. | [srcts/inputs/radio.tsx:113](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/inputs/radio.tsx#L113) |
 
 ------------------------------------------------------------------------
 
@@ -181,7 +181,7 @@ the ones below.
 > **RadioGroup**(`props`): `ReactElement`
 
 Defined in:
-[srcts/inputs/radio.tsx:58](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/radio.tsx#L58)
+[srcts/inputs/radio.tsx:58](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/inputs/radio.tsx#L58)
 
 The radio group of blockr.ui: React Aria’s RadioGroup
 (<https://react-aria.adobe.com/RadioGroup>), drawn with the theme
@@ -216,7 +216,7 @@ the `error` of its `bound`.
 ### RadioGroupProps
 
 Defined in:
-[srcts/inputs/radio.tsx:15](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/radio.tsx#L15)
+[srcts/inputs/radio.tsx:15](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/inputs/radio.tsx#L15)
 
 The props of [`RadioGroup`](#radiogroup): those of React Aria’s
 RadioGroup, and the ones below.
@@ -229,12 +229,12 @@ RadioGroup, and the ones below.
 
 | Property | Modifier | Type | Description | Defined in |
 |----|----|----|----|----|
-|  `label?` | `readonly` | `string` | The label above the radios, which the starter kit adds. | [srcts/inputs/radio.tsx:17](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/radio.tsx#L17) |
-|  `description?` | `readonly` | `string` | The description below the radios, which the starter kit adds. | [srcts/inputs/radio.tsx:19](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/radio.tsx#L19) |
-|  `errorMessage?` | `readonly` | `string` \| ((`validation`) =\> `string`) | What the group says below itself while it is invalid, which the starter kit adds: a text, or a function that gives the text from React Aria’s result of the validation. | [srcts/inputs/radio.tsx:25](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/radio.tsx#L25) |
-|  `children?` | `readonly` | `ReactNode` | The radios of the group, each a [`Radio`](#radio) with the `value` that it picks. | [srcts/inputs/radio.tsx:27](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/radio.tsx#L27) |
-|  `bound?` | `readonly` | [`Bound`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Bound.html#bound) | The string that the group shows and submits, by the values of its radios. | [srcts/inputs/radio.tsx:29](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/radio.tsx#L29) |
-|  `outdated?` | `readonly` | `boolean` | Whether the radios may be for older data, as while the request that gives them asks again. A bound group then marks no value that its radios lack. | [srcts/inputs/radio.tsx:35](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/radio.tsx#L35) |
+|  `label?` | `readonly` | `string` | The label above the radios, which the starter kit adds. | [srcts/inputs/radio.tsx:17](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/inputs/radio.tsx#L17) |
+|  `description?` | `readonly` | `string` | The description below the radios, which the starter kit adds. | [srcts/inputs/radio.tsx:19](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/inputs/radio.tsx#L19) |
+|  `errorMessage?` | `readonly` | `string` \| ((`validation`) =\> `string`) | What the group says below itself while it is invalid, which the starter kit adds: a text, or a function that gives the text from React Aria’s result of the validation. | [srcts/inputs/radio.tsx:25](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/inputs/radio.tsx#L25) |
+|  `children?` | `readonly` | `ReactNode` | The radios of the group, each a [`Radio`](#radio) with the `value` that it picks. | [srcts/inputs/radio.tsx:27](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/inputs/radio.tsx#L27) |
+|  `bound?` | `readonly` | [`Bound`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Bound.html#bound) | The string that the group shows and submits, by the values of its radios. | [srcts/inputs/radio.tsx:29](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/inputs/radio.tsx#L29) |
+|  `outdated?` | `readonly` | `boolean` | Whether the radios may be for older data, as while the request that gives them asks again. A bound group then marks no value that its radios lack. | [srcts/inputs/radio.tsx:35](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/inputs/radio.tsx#L35) |
 
 ## Switches
 
@@ -243,7 +243,7 @@ RadioGroup, and the ones below.
 > **Switch**(`props`): `ReactElement`
 
 Defined in:
-[srcts/inputs/switch.tsx:40](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/switch.tsx#L40)
+[srcts/inputs/switch.tsx:40](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/inputs/switch.tsx#L40)
 
 The switch of blockr.ui: React Aria’s SwitchField and SwitchButton
 (<https://react-aria.adobe.com/Switch>), drawn as one with the theme
@@ -271,7 +271,7 @@ says below itself why the submit was refused, where it was.
 ### SwitchProps
 
 Defined in:
-[srcts/inputs/switch.tsx:11](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/switch.tsx#L11)
+[srcts/inputs/switch.tsx:11](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/inputs/switch.tsx#L11)
 
 The props of [`Switch`](#switch): those of React Aria’s SwitchField, and
 the ones below.
@@ -284,10 +284,10 @@ the ones below.
 
 | Property | Modifier | Type | Description | Defined in |
 |----|----|----|----|----|
-|  `children?` | `readonly` | `ReactNode` | The label, which the switch shows beside its track. | [srcts/inputs/switch.tsx:13](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/switch.tsx#L13) |
-|  `description?` | `readonly` | `string` | The description below the switch, which the starter kit adds. | [srcts/inputs/switch.tsx:15](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/switch.tsx#L15) |
-|  `errorMessage?` | `readonly` | `string` \| ((`validation`) =\> `string`) | What the switch says below itself while it is invalid, which the starter kit adds: a text, or a function that gives the text from React Aria’s result of the validation. | [srcts/inputs/switch.tsx:21](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/switch.tsx#L21) |
-|  `bound?` | `readonly` | [`Bound`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Bound.html#bound) | The boolean that the switch shows and submits. | [srcts/inputs/switch.tsx:23](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/switch.tsx#L23) |
+|  `children?` | `readonly` | `ReactNode` | The label, which the switch shows beside its track. | [srcts/inputs/switch.tsx:13](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/inputs/switch.tsx#L13) |
+|  `description?` | `readonly` | `string` | The description below the switch, which the starter kit adds. | [srcts/inputs/switch.tsx:15](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/inputs/switch.tsx#L15) |
+|  `errorMessage?` | `readonly` | `string` \| ((`validation`) =\> `string`) | What the switch says below itself while it is invalid, which the starter kit adds: a text, or a function that gives the text from React Aria’s result of the validation. | [srcts/inputs/switch.tsx:21](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/inputs/switch.tsx#L21) |
+|  `bound?` | `readonly` | [`Bound`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Bound.html#bound) | The boolean that the switch shows and submits. | [srcts/inputs/switch.tsx:23](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/inputs/switch.tsx#L23) |
 
 ## Toggle buttons
 
@@ -296,7 +296,7 @@ the ones below.
 > **ToggleButton**(`props`): `ReactElement`
 
 Defined in:
-[srcts/inputs/toggle.tsx:35](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/toggle.tsx#L35)
+[srcts/inputs/toggle.tsx:35](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/inputs/toggle.tsx#L35)
 
 The toggle button of blockr.ui: React Aria’s ToggleButton
 (<https://react-aria.adobe.com/ToggleButton>), drawn with the theme
@@ -327,7 +327,7 @@ pick at once, and says below itself why its last submit was refused, the
 ### ToggleButtonProps
 
 Defined in:
-[srcts/inputs/toggle.tsx:15](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/toggle.tsx#L15)
+[srcts/inputs/toggle.tsx:15](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/inputs/toggle.tsx#L15)
 
 The props of [`ToggleButton`](#togglebutton): those of React Aria’s
 ToggleButton, and the one below.
@@ -340,7 +340,7 @@ ToggleButton, and the one below.
 
 | Property | Modifier | Type | Description | Defined in |
 |----|----|----|----|----|
-|  `bound?` | `readonly` | [`Bound`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Bound.html#bound) | The boolean that a button outside a group shows and submits. | [srcts/inputs/toggle.tsx:17](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/toggle.tsx#L17) |
+|  `bound?` | `readonly` | [`Bound`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Bound.html#bound) | The boolean that a button outside a group shows and submits. | [srcts/inputs/toggle.tsx:17](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/inputs/toggle.tsx#L17) |
 
 ------------------------------------------------------------------------
 
@@ -349,7 +349,7 @@ ToggleButton, and the one below.
 > **ToggleButtonGroup**(`props`): `ReactElement`
 
 Defined in:
-[srcts/inputs/toggle.tsx:130](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/toggle.tsx#L130)
+[srcts/inputs/toggle.tsx:130](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/inputs/toggle.tsx#L130)
 
 The toggle button group of blockr.ui: React Aria’s ToggleButtonGroup
 (<https://react-aria.adobe.com/ToggleButtonGroup>), drawn with the theme
@@ -396,7 +396,7 @@ of its `bound`.
 ### ToggleButtonGroupProps
 
 Defined in:
-[srcts/inputs/toggle.tsx:71](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/toggle.tsx#L71)
+[srcts/inputs/toggle.tsx:71](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/inputs/toggle.tsx#L71)
 
 The props of [`ToggleButtonGroup`](#togglebuttongroup): those of React
 Aria’s ToggleButtonGroup, and the ones below.
@@ -409,12 +409,12 @@ Aria’s ToggleButtonGroup, and the ones below.
 
 | Property | Modifier | Type | Description | Defined in |
 |----|----|----|----|----|
-|  `label?` | `readonly` | `string` | The label above the box of the buttons, as blockr.ui’s fields take one, which names what the group picks. | [srcts/inputs/toggle.tsx:76](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/toggle.tsx#L76) |
-|  `description?` | `readonly` | `string` | The description below the box of the buttons, as blockr.ui’s fields take one. | [srcts/inputs/toggle.tsx:78](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/toggle.tsx#L78) |
-|  `children?` | `readonly` | `ReactNode` | The buttons of the group, each a [`ToggleButton`](#togglebutton) with the `id` that it picks. | [srcts/inputs/toggle.tsx:80](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/toggle.tsx#L80) |
-|  `bound?` | `readonly` | [`Bound`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Bound.html#bound) | The value that the group shows and submits: a string, or an array of strings where its `selectionMode` is “multiple”, by the ids of its buttons. | [srcts/inputs/toggle.tsx:86](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/toggle.tsx#L86) |
-|  `outdated?` | `readonly` | `boolean` | Whether the buttons may be for older data, as while the request that gives them asks again. A bound group then marks no value that its buttons lack. | [srcts/inputs/toggle.tsx:92](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/toggle.tsx#L92) |
-|  `ordered?` | `readonly` | `boolean` | Whether a bound group of several submits its picks in the order of its buttons, rather than in the order the user picked them. | [srcts/inputs/toggle.tsx:97](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/toggle.tsx#L97) |
+|  `label?` | `readonly` | `string` | The label above the box of the buttons, as blockr.ui’s fields take one, which names what the group picks. | [srcts/inputs/toggle.tsx:76](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/inputs/toggle.tsx#L76) |
+|  `description?` | `readonly` | `string` | The description below the box of the buttons, as blockr.ui’s fields take one. | [srcts/inputs/toggle.tsx:78](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/inputs/toggle.tsx#L78) |
+|  `children?` | `readonly` | `ReactNode` | The buttons of the group, each a [`ToggleButton`](#togglebutton) with the `id` that it picks. | [srcts/inputs/toggle.tsx:80](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/inputs/toggle.tsx#L80) |
+|  `bound?` | `readonly` | [`Bound`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Bound.html#bound) | The value that the group shows and submits: a string, or an array of strings where its `selectionMode` is “multiple”, by the ids of its buttons. | [srcts/inputs/toggle.tsx:86](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/inputs/toggle.tsx#L86) |
+|  `outdated?` | `readonly` | `boolean` | Whether the buttons may be for older data, as while the request that gives them asks again. A bound group then marks no value that its buttons lack. | [srcts/inputs/toggle.tsx:92](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/inputs/toggle.tsx#L92) |
+|  `ordered?` | `readonly` | `boolean` | Whether a bound group of several submits its picks in the order of its buttons, rather than in the order the user picked them. | [srcts/inputs/toggle.tsx:97](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/inputs/toggle.tsx#L97) |
 
 ## Sliders
 
@@ -423,7 +423,7 @@ Aria’s ToggleButtonGroup, and the ones below.
 > **Slider**\<`T`\>(`props`): `ReactElement`
 
 Defined in:
-[srcts/inputs/slider.tsx:83](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/slider.tsx#L83)
+[srcts/inputs/slider.tsx:83](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/inputs/slider.tsx#L83)
 
 The slider of blockr.ui: React Aria’s Slider
 (<https://react-aria.adobe.com/Slider>), drawn with the theme variables,
@@ -474,7 +474,7 @@ why its last submit was refused, the `error` of its `bound`.
 ### SliderProps
 
 Defined in:
-[srcts/inputs/slider.tsx:31](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/slider.tsx#L31)
+[srcts/inputs/slider.tsx:31](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/inputs/slider.tsx#L31)
 
 The props of [`Slider`](#slider): those of React Aria’s Slider, such as
 `minValue`, `maxValue`, `step` and `formatOptions`, and the ones below.
@@ -495,8 +495,8 @@ value: a number, or an array of numbers for a slider of several thumbs.
 
 | Property | Modifier | Type | Description | Defined in |
 |----|----|----|----|----|
-|  `label?` | `readonly` | `string` | The label above the track, at the left of the numbers, which the starter kit adds. | [srcts/inputs/slider.tsx:33](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/slider.tsx#L33) |
-|  `thumbLabels?` | `readonly` | readonly `string`\[\] | What a screen reader says for each thumb, in the order of the thumbs, which the starter kit adds. | [srcts/inputs/slider.tsx:35](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/slider.tsx#L35) |
-|  `fillOffset?` | `readonly` | `number` | The number from which the fill of the track starts, 0 by default, which the starter kit adds. | [srcts/inputs/slider.tsx:37](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/slider.tsx#L37) |
-|  `bound?` | `readonly` | [`Bound`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Bound.html#bound) | The number that the slider shows and submits, or an array of numbers where it has several thumbs. | [srcts/inputs/slider.tsx:42](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/slider.tsx#L42) |
-|  `outdated?` | `readonly` | `boolean` | Whether the range may be for older data, as while the request that gives its `maxValue` asks again. A bound slider then marks no number that it lacks. | [srcts/inputs/slider.tsx:48](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/slider.tsx#L48) |
+|  `label?` | `readonly` | `string` | The label above the track, at the left of the numbers, which the starter kit adds. | [srcts/inputs/slider.tsx:33](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/inputs/slider.tsx#L33) |
+|  `thumbLabels?` | `readonly` | readonly `string`\[\] | What a screen reader says for each thumb, in the order of the thumbs, which the starter kit adds. | [srcts/inputs/slider.tsx:35](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/inputs/slider.tsx#L35) |
+|  `fillOffset?` | `readonly` | `number` | The number from which the fill of the track starts, 0 by default, which the starter kit adds. | [srcts/inputs/slider.tsx:37](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/inputs/slider.tsx#L37) |
+|  `bound?` | `readonly` | [`Bound`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Bound.html#bound) | The number that the slider shows and submits, or an array of numbers where it has several thumbs. | [srcts/inputs/slider.tsx:42](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/inputs/slider.tsx#L42) |
+|  `outdated?` | `readonly` | `boolean` | Whether the range may be for older data, as while the request that gives its `maxValue` asks again. A bound slider then marks no number that it lacks. | [srcts/inputs/slider.tsx:48](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/inputs/slider.tsx#L48) |

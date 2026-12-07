@@ -10,7 +10,7 @@ Import them from `@blockr/ui`.
 > **useDragAndDrop**\<`T`\>(`options`): `object`
 
 Defined in:
-[srcts/dnd/dnd.tsx:38](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/dnd/dnd.tsx#L38)
+[srcts/dnd/dnd.tsx:38](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/dnd/dnd.tsx#L38)
 
 What drags the items of blockr.ui’s
 [`Table`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Tables.html#table),
@@ -50,7 +50,7 @@ too.
 
 | Name | Type | Description | Defined in |
 |----|----|----|----|
-| `dragAndDropHooks` | [`DragAndDropHooks`](https://react-aria.adobe.com/dnd#usedraganddrop)\<`T`\> | The hooks that the caller hands to its list as its prop of that name. | [srcts/dnd/dnd.tsx:40](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/dnd/dnd.tsx#L40) |
+| `dragAndDropHooks` | [`DragAndDropHooks`](https://react-aria.adobe.com/dnd#usedraganddrop)\<`T`\> | The hooks that the caller hands to its list as its prop of that name. | [srcts/dnd/dnd.tsx:40](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/dnd/dnd.tsx#L40) |
 
 ------------------------------------------------------------------------
 
@@ -59,7 +59,7 @@ too.
 > **DropIndicator**(`props`): `ReactElement`
 
 Defined in:
-[srcts/dnd/dnd.tsx:51](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/dnd/dnd.tsx#L51)
+[srcts/dnd/dnd.tsx:51](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/dnd/dnd.tsx#L51)
 
 The line that shows where a dragged item would land: React Aria’s
 DropIndicator, drawn in the brand colour. React Aria lays it out between
