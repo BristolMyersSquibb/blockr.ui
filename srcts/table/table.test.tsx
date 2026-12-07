@@ -4,7 +4,7 @@
 
 import { useState } from "react";
 import type { ReactElement } from "react";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 import type { Key, SortDescriptor } from "react-aria-components";
 import { useDragAndDrop } from "../dnd/index.ts";
 import { Button } from "../inputs/index.ts";
@@ -162,8 +162,9 @@ test("draws no frame, and no bar that resizes a column, since the board would no
 });
 
 // The DOM that the tests run on, happy-dom, does not lay out the page, so the
-// box does not scroll.
-// These tests read what the stylesheet sets instead.
+// box does not scroll, and nothing measures the header.
+// These tests read what the stylesheet sets instead, and give the header's
+// height themselves.
 describe("rows that scroll in the box", () => {
   // A table of one row, whose header takes the classes given.
   function Ants({ header }: { header?: string }): ReactElement {
@@ -188,14 +189,60 @@ describe("rows that scroll in the box", () => {
     expect({ position, top, zIndex }).toEqual({ position: "sticky", top: "0px", zIndex: "10" });
   });
 
-  test("pass under a header in the colour that its caller gives, since the header does not paint one of its own", async () => {
+  test("pass under a header in the colour of a card, or in the colour that its caller gives", async () => {
     await addStylesheet();
+    // A rule of the caller's own stylesheet, which the page loads after
+    // blockr.ui's, as it loads every other package's.
+    const own = document.createElement("style");
+    own.textContent = ".on-popover { background-color: var(--bk-color-popover); }";
+    document.body.append(own);
     const plain = find(draw(<Ants />).el, "thead");
-    const given = find(draw(<Ants header="bk:bg-popover" />).el, "thead");
+    const given = find(draw(<Ants header="on-popover" />).el, "thead");
 
-    expect(fill(plain)).toBe("none");
+    expect(fill(plain)).toBe("var(--bk-color-card)");
     expect(fill(given)).toBe("var(--bk-color-popover)");
     expect(getComputedStyle(given).position).toBe("sticky");
+  });
+
+  test("stop below the header as React Aria scrolls them into view, since the box's scroll padding follows the header's height", () => {
+    // A stand-in for the browser's ResizeObserver, which reports when the test
+    // says so, since happy-dom's never reports.
+    const observed: Element[] = [];
+    const reports: (() => void)[] = [];
+    vi.stubGlobal(
+      "ResizeObserver",
+      class {
+        constructor(report: () => void) {
+          reports.push(report);
+        }
+        observe(target: Element): void {
+          observed.push(target);
+        }
+        disconnect(): void {
+          // The stand-in reports only when the test says so.
+        }
+      },
+    );
+    try {
+      const { el } = draw(<Animals />);
+      const header = find(el, "thead");
+      const box = find(el, "table").parentElement;
+      // The header takes one line, and then two, as when a heading takes a
+      // second line.
+      let height = 27.5;
+      vi.spyOn(header, "getBoundingClientRect").mockImplementation(() => DOMRect.fromRect({ height }));
+      const padding = (): string | undefined => {
+        for (const report of reports) report();
+        return box?.style.scrollPaddingTop;
+      };
+
+      expect(observed).toEqual([header]);
+      expect(padding()).toBe("27.5px");
+      height = 43.5;
+      expect(padding()).toBe("43.5px");
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   test("take along the hidden input of each row's checkbox, which React Aria positions inside the row", async () => {

@@ -114,10 +114,11 @@
 
 * The header of the package's `Table` stays at the top of the table's box
   while the rows scroll under it (#177).
-  A row that the user reaches with the arrow keys stops below the header.
-  The header does not paint a background of its own.
-  So a caller that bounds the box's height gives the header the colour of what
-  holds the table, such as `--bk-color-popover` in a dialog.
+  It paints the colour of a card, so that the rows do not show through it.
+  A caller whose table sits on another surface gives the header that
+  surface's colour, such as `--bk-color-popover` in a dialog.
+  A row that the user reaches with the arrow keys stops below the header,
+  however tall the header is.
 
 * The hidden input of the package's `Checkbox`, `Radio` and `Switch` now
   scrolls with the control, as in a `Table` or a `GridList` whose box scrolls

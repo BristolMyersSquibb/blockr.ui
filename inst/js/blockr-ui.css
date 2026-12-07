@@ -589,10 +589,6 @@
   cursor: text;
 }
 
-.bk\:scroll-pt-\[calc\(--theme\(--text-sm\)\*--theme\(--text-sm--line-height\)\+--spacing\(2\)\+1px\)\] {
-  scroll-padding-top: calc(var(--bk-text-sm) * calc(1.25 / .875) + calc(var(--bk-spacing) * 2) + 1px);
-}
-
 .bk\:\[scrollbar-width\:none\] {
   scrollbar-width: none;
 }
@@ -839,6 +835,10 @@
 
 .bk\:bg-border {
   background-color: var(--bk-color-border);
+}
+
+.bk\:bg-card {
+  background-color: var(--bk-color-card);
 }
 
 .bk\:bg-destructive {
