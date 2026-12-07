@@ -53,8 +53,8 @@ export interface StubBound {
   /** Each value that the input typed, in order. */
   readonly typed: readonly (Json | undefined)[];
   /**
-   * Each value that the input's `flush()` submitted, in order: what the user
-   * had typed.
+   * Each value that the input submitted with `Bound.flush()`, in order: what
+   * the user had typed.
    */
   readonly flushed: readonly (Json | undefined)[];
   /** Gives the input another value, as a host announces one. */
