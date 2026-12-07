@@ -9,7 +9,7 @@ Import them from `@blockr/ui`.
 > **Button**(`props`): `ReactElement`
 
 Defined in:
-[srcts/inputs/button.tsx:40](https://github.com/BristolMyersSquibb/blockr.ui/blob/05b14df2357558f0f5872425c69b8e2c5304bb57/srcts/inputs/button.tsx#L40)
+[srcts/inputs/button.tsx:40](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/button.tsx#L40)
 
 The button of blockr.ui: React Aria’s Button
 (<https://react-aria.adobe.com/Button>), drawn with the theme variables,
@@ -34,7 +34,7 @@ page.
 ## ButtonProps
 
 Defined in:
-[srcts/inputs/button.tsx:15](https://github.com/BristolMyersSquibb/blockr.ui/blob/05b14df2357558f0f5872425c69b8e2c5304bb57/srcts/inputs/button.tsx#L15)
+[srcts/inputs/button.tsx:15](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/button.tsx#L15)
 
 The props of [`Button`](#button): those of React Aria’s Button, and the
 two below. The button also takes a ref, which holds the button’s
@@ -49,5 +49,5 @@ element.
 
 | Property | Modifier | Type | Description | Defined in |
 |----|----|----|----|----|
-|  `variant?` | `readonly` | `"primary"` \| `"secondary"` \| `"destructive"` \| `"quiet"` | One of the four looks of a button, after the `variant` of React Aria’s Tailwind starter kit: “primary”, in the brand colour, “secondary”, with a border, “destructive”, in the colour of what removes, and “quiet”, with no border. A button is “primary” by default. | [srcts/inputs/button.tsx:23](https://github.com/BristolMyersSquibb/blockr.ui/blob/05b14df2357558f0f5872425c69b8e2c5304bb57/srcts/inputs/button.tsx#L23) |
-|  `aria-keyshortcuts?` | `readonly` | `string` | The button’s shortcut, which the button names to assistive technology. React Aria’s Button passes this prop on to no element, so blockr.ui’s Button sets it on the button’s element itself. | [srcts/inputs/button.tsx:29](https://github.com/BristolMyersSquibb/blockr.ui/blob/05b14df2357558f0f5872425c69b8e2c5304bb57/srcts/inputs/button.tsx#L29) |
+|  `variant?` | `readonly` | `"primary"` \| `"secondary"` \| `"destructive"` \| `"quiet"` | One of the four looks of a button, after the `variant` of React Aria’s Tailwind starter kit: “primary”, in the brand colour, “secondary”, with a border, “destructive”, in the colour of what removes, and “quiet”, with no border. A button is “primary” by default. | [srcts/inputs/button.tsx:23](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/button.tsx#L23) |
+|  `aria-keyshortcuts?` | `readonly` | `string` | The button’s shortcut, which the button names to assistive technology. React Aria’s Button passes this prop on to no element, so blockr.ui’s Button sets it on the button’s element itself. | [srcts/inputs/button.tsx:29](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/button.tsx#L29) |

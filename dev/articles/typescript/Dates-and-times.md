@@ -12,7 +12,7 @@ Import them from `@blockr/ui`.
 > **DateField**\<`T`\>(`props`): `ReactElement`
 
 Defined in:
-[srcts/inputs/datefield.tsx:87](https://github.com/BristolMyersSquibb/blockr.ui/blob/05b14df2357558f0f5872425c69b8e2c5304bb57/srcts/inputs/datefield.tsx#L87)
+[srcts/inputs/datefield.tsx:87](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/datefield.tsx#L87)
 
 The date field of blockr.ui: React Aria’s DateField
 (<https://react-aria.adobe.com/DateField>), drawn with the theme
@@ -55,7 +55,7 @@ refused, the `error` of its `bound`.
 ### DateFieldProps
 
 Defined in:
-[srcts/inputs/datefield.tsx:31](https://github.com/BristolMyersSquibb/blockr.ui/blob/05b14df2357558f0f5872425c69b8e2c5304bb57/srcts/inputs/datefield.tsx#L31)
+[srcts/inputs/datefield.tsx:31](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/datefield.tsx#L31)
 
 The props of [`DateField`](#datefield): those of React Aria’s DateField,
 the label, the description and the error message that React Aria’s
@@ -75,10 +75,10 @@ Tailwind starter kit adds, and the one below.
 
 | Property | Modifier | Type | Description | Defined in |
 |----|----|----|----|----|
-|  `label?` | `readonly` | `string` | The label of the field, which it shows above its box. | [srcts/inputs/datefield.tsx:33](https://github.com/BristolMyersSquibb/blockr.ui/blob/05b14df2357558f0f5872425c69b8e2c5304bb57/srcts/inputs/datefield.tsx#L33) |
-|  `description?` | `readonly` | `string` \| `null` | The description of the field, which it shows below its box in muted text. | [srcts/inputs/datefield.tsx:35](https://github.com/BristolMyersSquibb/blockr.ui/blob/05b14df2357558f0f5872425c69b8e2c5304bb57/srcts/inputs/datefield.tsx#L35) |
-|  `errorMessage?` | `readonly` | `string` \| ((`validation`) =\> `string`) | The message that the field shows below itself while it is invalid, or the function that writes the message from React Aria’s validation. | [srcts/inputs/datefield.tsx:40](https://github.com/BristolMyersSquibb/blockr.ui/blob/05b14df2357558f0f5872425c69b8e2c5304bb57/srcts/inputs/datefield.tsx#L40) |
-|  `bound?` | `readonly` | [`Bound`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Bound.html#bound) | The value that the field shows and submits. | [srcts/inputs/datefield.tsx:42](https://github.com/BristolMyersSquibb/blockr.ui/blob/05b14df2357558f0f5872425c69b8e2c5304bb57/srcts/inputs/datefield.tsx#L42) |
+|  `label?` | `readonly` | `string` | The label of the field, which it shows above its box. | [srcts/inputs/datefield.tsx:33](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/datefield.tsx#L33) |
+|  `description?` | `readonly` | `string` \| `null` | The description of the field, which it shows below its box in muted text. | [srcts/inputs/datefield.tsx:35](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/datefield.tsx#L35) |
+|  `errorMessage?` | `readonly` | `string` \| ((`validation`) =\> `string`) | The message that the field shows below itself while it is invalid, or the function that writes the message from React Aria’s validation. | [srcts/inputs/datefield.tsx:40](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/datefield.tsx#L40) |
+|  `bound?` | `readonly` | [`Bound`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Bound.html#bound) | The value that the field shows and submits. | [srcts/inputs/datefield.tsx:42](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/datefield.tsx#L42) |
 
 ------------------------------------------------------------------------
 
@@ -87,7 +87,7 @@ Tailwind starter kit adds, and the one below.
 > **TimeField**\<`T`\>(`props`): `ReactElement`
 
 Defined in:
-[srcts/inputs/datefield.tsx:112](https://github.com/BristolMyersSquibb/blockr.ui/blob/05b14df2357558f0f5872425c69b8e2c5304bb57/srcts/inputs/datefield.tsx#L112)
+[srcts/inputs/datefield.tsx:112](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/datefield.tsx#L112)
 
 The time field of blockr.ui: React Aria’s TimeField
 (<https://react-aria.adobe.com/TimeField>), drawn with the theme
@@ -128,7 +128,7 @@ the `error` of its `bound`.
 ### TimeFieldProps
 
 Defined in:
-[srcts/inputs/datefield.tsx:50](https://github.com/BristolMyersSquibb/blockr.ui/blob/05b14df2357558f0f5872425c69b8e2c5304bb57/srcts/inputs/datefield.tsx#L50)
+[srcts/inputs/datefield.tsx:50](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/datefield.tsx#L50)
 
 The props of [`TimeField`](#timefield): those of React Aria’s TimeField,
 the label, the description and the error message that React Aria’s
@@ -148,10 +148,10 @@ Tailwind starter kit adds, and the one below.
 
 | Property | Modifier | Type | Description | Defined in |
 |----|----|----|----|----|
-|  `label?` | `readonly` | `string` | The label of the field, which it shows above its box. | [srcts/inputs/datefield.tsx:52](https://github.com/BristolMyersSquibb/blockr.ui/blob/05b14df2357558f0f5872425c69b8e2c5304bb57/srcts/inputs/datefield.tsx#L52) |
-|  `description?` | `readonly` | `string` \| `null` | The description of the field, which it shows below its box in muted text. | [srcts/inputs/datefield.tsx:54](https://github.com/BristolMyersSquibb/blockr.ui/blob/05b14df2357558f0f5872425c69b8e2c5304bb57/srcts/inputs/datefield.tsx#L54) |
-|  `errorMessage?` | `readonly` | `string` \| ((`validation`) =\> `string`) | The message that the field shows below itself while it is invalid, or the function that writes the message from React Aria’s validation. | [srcts/inputs/datefield.tsx:59](https://github.com/BristolMyersSquibb/blockr.ui/blob/05b14df2357558f0f5872425c69b8e2c5304bb57/srcts/inputs/datefield.tsx#L59) |
-|  `bound?` | `readonly` | [`Bound`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Bound.html#bound) | The value that the field shows and submits. | [srcts/inputs/datefield.tsx:61](https://github.com/BristolMyersSquibb/blockr.ui/blob/05b14df2357558f0f5872425c69b8e2c5304bb57/srcts/inputs/datefield.tsx#L61) |
+|  `label?` | `readonly` | `string` | The label of the field, which it shows above its box. | [srcts/inputs/datefield.tsx:52](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/datefield.tsx#L52) |
+|  `description?` | `readonly` | `string` \| `null` | The description of the field, which it shows below its box in muted text. | [srcts/inputs/datefield.tsx:54](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/datefield.tsx#L54) |
+|  `errorMessage?` | `readonly` | `string` \| ((`validation`) =\> `string`) | The message that the field shows below itself while it is invalid, or the function that writes the message from React Aria’s validation. | [srcts/inputs/datefield.tsx:59](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/datefield.tsx#L59) |
+|  `bound?` | `readonly` | [`Bound`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Bound.html#bound) | The value that the field shows and submits. | [srcts/inputs/datefield.tsx:61](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/datefield.tsx#L61) |
 
 ## Pickers
 
@@ -160,7 +160,7 @@ Tailwind starter kit adds, and the one below.
 > **DatePicker**\<`T`\>(`props`): `ReactElement`
 
 Defined in:
-[srcts/inputs/datepicker.tsx:97](https://github.com/BristolMyersSquibb/blockr.ui/blob/05b14df2357558f0f5872425c69b8e2c5304bb57/srcts/inputs/datepicker.tsx#L97)
+[srcts/inputs/datepicker.tsx:97](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/datepicker.tsx#L97)
 
 The date picker of blockr.ui: React Aria’s DatePicker
 (<https://react-aria.adobe.com/DatePicker>), drawn with the theme
@@ -207,7 +207,7 @@ itself why its last submit was refused, the `error` of its `bound`.
 ### DatePickerProps
 
 Defined in:
-[srcts/inputs/datepicker.tsx:37](https://github.com/BristolMyersSquibb/blockr.ui/blob/05b14df2357558f0f5872425c69b8e2c5304bb57/srcts/inputs/datepicker.tsx#L37)
+[srcts/inputs/datepicker.tsx:37](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/datepicker.tsx#L37)
 
 The props of [`DatePicker`](#datepicker): those of React Aria’s
 DatePicker, the label, the description and the error message that React
@@ -227,10 +227,10 @@ Aria’s Tailwind starter kit adds, and the one below.
 
 | Property | Modifier | Type | Description | Defined in |
 |----|----|----|----|----|
-|  `label?` | `readonly` | `string` | The label of the picker, which it shows above its box. | [srcts/inputs/datepicker.tsx:39](https://github.com/BristolMyersSquibb/blockr.ui/blob/05b14df2357558f0f5872425c69b8e2c5304bb57/srcts/inputs/datepicker.tsx#L39) |
-|  `description?` | `readonly` | `string` \| `null` | The description of the picker, which it shows below its box in muted text. | [srcts/inputs/datepicker.tsx:41](https://github.com/BristolMyersSquibb/blockr.ui/blob/05b14df2357558f0f5872425c69b8e2c5304bb57/srcts/inputs/datepicker.tsx#L41) |
-|  `errorMessage?` | `readonly` | `string` \| ((`validation`) =\> `string`) | The message that the picker shows below itself while it is invalid, or the function that writes the message from React Aria’s validation. | [srcts/inputs/datepicker.tsx:46](https://github.com/BristolMyersSquibb/blockr.ui/blob/05b14df2357558f0f5872425c69b8e2c5304bb57/srcts/inputs/datepicker.tsx#L46) |
-|  `bound?` | `readonly` | [`Bound`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Bound.html#bound) | The value that the picker shows and submits. | [srcts/inputs/datepicker.tsx:48](https://github.com/BristolMyersSquibb/blockr.ui/blob/05b14df2357558f0f5872425c69b8e2c5304bb57/srcts/inputs/datepicker.tsx#L48) |
+|  `label?` | `readonly` | `string` | The label of the picker, which it shows above its box. | [srcts/inputs/datepicker.tsx:39](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/datepicker.tsx#L39) |
+|  `description?` | `readonly` | `string` \| `null` | The description of the picker, which it shows below its box in muted text. | [srcts/inputs/datepicker.tsx:41](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/datepicker.tsx#L41) |
+|  `errorMessage?` | `readonly` | `string` \| ((`validation`) =\> `string`) | The message that the picker shows below itself while it is invalid, or the function that writes the message from React Aria’s validation. | [srcts/inputs/datepicker.tsx:46](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/datepicker.tsx#L46) |
+|  `bound?` | `readonly` | [`Bound`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Bound.html#bound) | The value that the picker shows and submits. | [srcts/inputs/datepicker.tsx:48](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/datepicker.tsx#L48) |
 
 ------------------------------------------------------------------------
 
@@ -239,7 +239,7 @@ Aria’s Tailwind starter kit adds, and the one below.
 > **DateRangePicker**\<`T`\>(`props`): `ReactElement`
 
 Defined in:
-[srcts/inputs/datepicker.tsx:129](https://github.com/BristolMyersSquibb/blockr.ui/blob/05b14df2357558f0f5872425c69b8e2c5304bb57/srcts/inputs/datepicker.tsx#L129)
+[srcts/inputs/datepicker.tsx:129](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/datepicker.tsx#L129)
 
 The date range picker of blockr.ui: React Aria’s DateRangePicker
 (<https://react-aria.adobe.com/DateRangePicker>), drawn with the theme
@@ -289,7 +289,7 @@ invalid. It says below itself why its last submit was refused, the
 ### DateRangePickerProps
 
 Defined in:
-[srcts/inputs/datepicker.tsx:56](https://github.com/BristolMyersSquibb/blockr.ui/blob/05b14df2357558f0f5872425c69b8e2c5304bb57/srcts/inputs/datepicker.tsx#L56)
+[srcts/inputs/datepicker.tsx:56](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/datepicker.tsx#L56)
 
 The props of [`DateRangePicker`](#daterangepicker): those of React
 Aria’s DateRangePicker, the label, the description and the error message
@@ -309,10 +309,10 @@ that React Aria’s Tailwind starter kit adds, and the one below.
 
 | Property | Modifier | Type | Description | Defined in |
 |----|----|----|----|----|
-|  `label?` | `readonly` | `string` | The label of the picker, which it shows above its box. | [srcts/inputs/datepicker.tsx:58](https://github.com/BristolMyersSquibb/blockr.ui/blob/05b14df2357558f0f5872425c69b8e2c5304bb57/srcts/inputs/datepicker.tsx#L58) |
-|  `description?` | `readonly` | `string` \| `null` | The description of the picker, which it shows below its box in muted text. | [srcts/inputs/datepicker.tsx:60](https://github.com/BristolMyersSquibb/blockr.ui/blob/05b14df2357558f0f5872425c69b8e2c5304bb57/srcts/inputs/datepicker.tsx#L60) |
-|  `errorMessage?` | `readonly` | `string` \| ((`validation`) =\> `string`) | The message that the picker shows below itself while it is invalid, or the function that writes the message from React Aria’s validation. | [srcts/inputs/datepicker.tsx:65](https://github.com/BristolMyersSquibb/blockr.ui/blob/05b14df2357558f0f5872425c69b8e2c5304bb57/srcts/inputs/datepicker.tsx#L65) |
-|  `bound?` | `readonly` | [`Bound`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Bound.html#bound) | The value that the picker shows and submits. | [srcts/inputs/datepicker.tsx:67](https://github.com/BristolMyersSquibb/blockr.ui/blob/05b14df2357558f0f5872425c69b8e2c5304bb57/srcts/inputs/datepicker.tsx#L67) |
+|  `label?` | `readonly` | `string` | The label of the picker, which it shows above its box. | [srcts/inputs/datepicker.tsx:58](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/datepicker.tsx#L58) |
+|  `description?` | `readonly` | `string` \| `null` | The description of the picker, which it shows below its box in muted text. | [srcts/inputs/datepicker.tsx:60](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/datepicker.tsx#L60) |
+|  `errorMessage?` | `readonly` | `string` \| ((`validation`) =\> `string`) | The message that the picker shows below itself while it is invalid, or the function that writes the message from React Aria’s validation. | [srcts/inputs/datepicker.tsx:65](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/datepicker.tsx#L65) |
+|  `bound?` | `readonly` | [`Bound`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Bound.html#bound) | The value that the picker shows and submits. | [srcts/inputs/datepicker.tsx:67](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/datepicker.tsx#L67) |
 
 ## Calendars
 
@@ -321,7 +321,7 @@ that React Aria’s Tailwind starter kit adds, and the one below.
 > **Calendar**\<`T`\>(`props`): `ReactElement`
 
 Defined in:
-[srcts/inputs/calendar.tsx:81](https://github.com/BristolMyersSquibb/blockr.ui/blob/05b14df2357558f0f5872425c69b8e2c5304bb57/srcts/inputs/calendar.tsx#L81)
+[srcts/inputs/calendar.tsx:81](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/calendar.tsx#L81)
 
 The calendar of blockr.ui: React Aria’s Calendar
 (<https://react-aria.adobe.com/Calendar>), drawn with the theme
@@ -360,7 +360,7 @@ below itself why its last submit was refused, the `error` of its
 ### CalendarProps
 
 Defined in:
-[srcts/inputs/calendar.tsx:38](https://github.com/BristolMyersSquibb/blockr.ui/blob/05b14df2357558f0f5872425c69b8e2c5304bb57/srcts/inputs/calendar.tsx#L38)
+[srcts/inputs/calendar.tsx:38](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/calendar.tsx#L38)
 
 The props of [`Calendar`](#calendar): those of React Aria’s Calendar,
 the error message that React Aria’s Tailwind starter kit adds, and the
@@ -380,8 +380,8 @@ one below.
 
 | Property | Modifier | Type | Description | Defined in |
 |----|----|----|----|----|
-|  `errorMessage?` | `readonly` | `string` | The message of an error, which the calendar shows below its months, in the colour of an error, whenever it is given. | [srcts/inputs/calendar.tsx:43](https://github.com/BristolMyersSquibb/blockr.ui/blob/05b14df2357558f0f5872425c69b8e2c5304bb57/srcts/inputs/calendar.tsx#L43) |
-|  `bound?` | `readonly` | [`Bound`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Bound.html#bound) | The value that the calendar shows and submits. | [srcts/inputs/calendar.tsx:45](https://github.com/BristolMyersSquibb/blockr.ui/blob/05b14df2357558f0f5872425c69b8e2c5304bb57/srcts/inputs/calendar.tsx#L45) |
+|  `errorMessage?` | `readonly` | `string` | The message of an error, which the calendar shows below its months, in the colour of an error, whenever it is given. | [srcts/inputs/calendar.tsx:43](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/calendar.tsx#L43) |
+|  `bound?` | `readonly` | [`Bound`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Bound.html#bound) | The value that the calendar shows and submits. | [srcts/inputs/calendar.tsx:45](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/calendar.tsx#L45) |
 
 ------------------------------------------------------------------------
 
@@ -390,7 +390,7 @@ one below.
 > **RangeCalendar**\<`T`\>(`props`): `ReactElement`
 
 Defined in:
-[srcts/inputs/calendar.tsx:104](https://github.com/BristolMyersSquibb/blockr.ui/blob/05b14df2357558f0f5872425c69b8e2c5304bb57/srcts/inputs/calendar.tsx#L104)
+[srcts/inputs/calendar.tsx:104](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/calendar.tsx#L104)
 
 The range calendar of blockr.ui: React Aria’s RangeCalendar
 (<https://react-aria.adobe.com/RangeCalendar>), drawn with the theme
@@ -430,7 +430,7 @@ refused, the `error` of its `bound`.
 ### RangeCalendarProps
 
 Defined in:
-[srcts/inputs/calendar.tsx:52](https://github.com/BristolMyersSquibb/blockr.ui/blob/05b14df2357558f0f5872425c69b8e2c5304bb57/srcts/inputs/calendar.tsx#L52)
+[srcts/inputs/calendar.tsx:52](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/calendar.tsx#L52)
 
 The props of [`RangeCalendar`](#rangecalendar): those of React Aria’s
 RangeCalendar, the error message that React Aria’s Tailwind starter kit
@@ -450,5 +450,5 @@ adds, and the one below.
 
 | Property | Modifier | Type | Description | Defined in |
 |----|----|----|----|----|
-|  `errorMessage?` | `readonly` | `string` | The message of an error, which the calendar shows below its months, in the colour of an error, whenever it is given. | [srcts/inputs/calendar.tsx:57](https://github.com/BristolMyersSquibb/blockr.ui/blob/05b14df2357558f0f5872425c69b8e2c5304bb57/srcts/inputs/calendar.tsx#L57) |
-|  `bound?` | `readonly` | [`Bound`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Bound.html#bound) | The value that the calendar shows and submits. | [srcts/inputs/calendar.tsx:59](https://github.com/BristolMyersSquibb/blockr.ui/blob/05b14df2357558f0f5872425c69b8e2c5304bb57/srcts/inputs/calendar.tsx#L59) |
+|  `errorMessage?` | `readonly` | `string` | The message of an error, which the calendar shows below its months, in the colour of an error, whenever it is given. | [srcts/inputs/calendar.tsx:57](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/calendar.tsx#L57) |
+|  `bound?` | `readonly` | [`Bound`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Bound.html#bound) | The value that the calendar shows and submits. | [srcts/inputs/calendar.tsx:59](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/inputs/calendar.tsx#L59) |

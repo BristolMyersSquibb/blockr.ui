@@ -128,6 +128,25 @@
   selectable later. The package exports the props of the row,
   `RowProps`.
 
+- The header of the package’s `Table` stays at the top of the table’s
+  box while the rows scroll under it
+  ([\#177](https://github.com/BristolMyersSquibb/blockr.ui/issues/177)).
+  It paints the colour of a card, so that the rows do not show through
+  it. A caller whose table sits on another surface gives the header that
+  surface’s colour, such as `--bk-color-popover` in a dialog. A row that
+  the user reaches with the arrow keys stops below the header, however
+  tall the header is.
+
+- The hidden input of the package’s `Checkbox`, `Radio` and `Switch` now
+  scrolls with the control, as in a `Table` or a `GridList` whose box
+  scrolls
+  ([\#177](https://github.com/BristolMyersSquibb/blockr.ui/issues/177)).
+  React Aria positions the input against the nearest element that is
+  positioned. Before, that element could sit outside the box, so the
+  input stayed where it was while the rows or the items scrolled. Now
+  each control is positioned itself, as in React Aria’s Tailwind starter
+  kit.
+
 - An input takes the value that it shows and submits through its prop
   `bound`, of the interface `Bound`, which `@blockr/ui` exports with the
   type `Json`

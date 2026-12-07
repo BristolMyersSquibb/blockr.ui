@@ -12,7 +12,7 @@ Import them from `@blockr/ui`.
 > **Tree**\<`T`\>(`props`): `ReactElement`
 
 Defined in:
-[srcts/tree/tree.tsx:41](https://github.com/BristolMyersSquibb/blockr.ui/blob/05b14df2357558f0f5872425c69b8e2c5304bb57/srcts/tree/tree.tsx#L41)
+[srcts/tree/tree.tsx:41](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/tree/tree.tsx#L41)
 
 The tree of blockr.ui: React Aria’s Tree
 (<https://react-aria.adobe.com/Tree>), drawn with the theme variables,
@@ -51,7 +51,7 @@ the brand colour.
 > **TreeItem**(`props`): `ReactElement`
 
 Defined in:
-[srcts/tree/tree.tsx:60](https://github.com/BristolMyersSquibb/blockr.ui/blob/05b14df2357558f0f5872425c69b8e2c5304bb57/srcts/tree/tree.tsx#L60)
+[srcts/tree/tree.tsx:60](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/tree/tree.tsx#L60)
 
 An item of a [`Tree`](#tree): React Aria’s TreeItem, which takes the
 props of React Aria’s. An item holds its
@@ -82,7 +82,7 @@ the brand colour.
 > **TreeItemContent**(`props`): `ReactElement`
 
 Defined in:
-[srcts/tree/tree.tsx:89](https://github.com/BristolMyersSquibb/blockr.ui/blob/05b14df2357558f0f5872425c69b8e2c5304bb57/srcts/tree/tree.tsx#L89)
+[srcts/tree/tree.tsx:89](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/tree/tree.tsx#L89)
 
 The content of a [`TreeItem`](#treeitem): React Aria’s TreeItemContent,
 which takes the props of React Aria’s. It shows what the item’s row
@@ -125,7 +125,7 @@ tree.
 > **NavigationTree**\<`T`\>(`props`): `ReactElement`
 
 Defined in:
-[srcts/tree/navigation-tree.tsx:60](https://github.com/BristolMyersSquibb/blockr.ui/blob/05b14df2357558f0f5872425c69b8e2c5304bb57/srcts/tree/navigation-tree.tsx#L60)
+[srcts/tree/navigation-tree.tsx:60](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/tree/navigation-tree.tsx#L60)
 
 The navigation tree of blockr.ui, a tree of links, such as to the pages
 of an app: React Aria’s NavigationTree
@@ -160,7 +160,7 @@ marks the item of the current page.
 ### NavigationTreeProps
 
 Defined in:
-[srcts/tree/navigation-tree.tsx:30](https://github.com/BristolMyersSquibb/blockr.ui/blob/05b14df2357558f0f5872425c69b8e2c5304bb57/srcts/tree/navigation-tree.tsx#L30)
+[srcts/tree/navigation-tree.tsx:30](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/tree/navigation-tree.tsx#L30)
 
 The props of [`NavigationTree`](#navigationtree): those of React Aria’s
 NavigationTree, and the one below.
@@ -179,7 +179,7 @@ NavigationTree, and the one below.
 
 | Property | Modifier | Type | Description | Defined in |
 |----|----|----|----|----|
-|  `renderLink?` | `readonly` | (`props`, `renderProps`) =\> `ReactElement` | What draws each link of the tree, after the starter kit’s prop of that name, for a tree whose links lead within the page, as a router’s links do. React Aria’s Link takes it as its `render`. | [srcts/tree/navigation-tree.tsx:36](https://github.com/BristolMyersSquibb/blockr.ui/blob/05b14df2357558f0f5872425c69b8e2c5304bb57/srcts/tree/navigation-tree.tsx#L36) |
+|  `renderLink?` | `readonly` | (`props`, `renderProps`) =\> `ReactElement` | What draws each link of the tree, after the starter kit’s prop of that name, for a tree whose links lead within the page, as a router’s links do. React Aria’s Link takes it as its `render`. | [srcts/tree/navigation-tree.tsx:36](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/tree/navigation-tree.tsx#L36) |
 
 ------------------------------------------------------------------------
 
@@ -188,7 +188,7 @@ NavigationTree, and the one below.
 > **NavigationTreeSection**\<`T`\>(`props`): `ReactElement`
 
 Defined in:
-[srcts/tree/navigation-tree.tsx:108](https://github.com/BristolMyersSquibb/blockr.ui/blob/05b14df2357558f0f5872425c69b8e2c5304bb57/srcts/tree/navigation-tree.tsx#L108)
+[srcts/tree/navigation-tree.tsx:108](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/tree/navigation-tree.tsx#L108)
 
 A section of a [`NavigationTree`](#navigationtree), which groups items
 under its [`NavigationTreeHeader`](#navigationtreeheader): React Aria’s
@@ -217,7 +217,7 @@ NavigationTreeSection, which takes the props of React Aria’s.
 > **NavigationTreeHeader**(`props`): `ReactElement`
 
 Defined in:
-[srcts/tree/navigation-tree.tsx:116](https://github.com/BristolMyersSquibb/blockr.ui/blob/05b14df2357558f0f5872425c69b8e2c5304bb57/srcts/tree/navigation-tree.tsx#L116)
+[srcts/tree/navigation-tree.tsx:116](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/tree/navigation-tree.tsx#L116)
 
 The header of a [`NavigationTreeSection`](#navigationtreesection), in
 muted semibold text: React Aria’s NavigationTreeHeader, which takes the
@@ -240,7 +240,7 @@ props of React Aria’s.
 > **NavigationTreeItem**(`props`): `ReactElement`
 
 Defined in:
-[srcts/tree/navigation-tree.tsx:74](https://github.com/BristolMyersSquibb/blockr.ui/blob/05b14df2357558f0f5872425c69b8e2c5304bb57/srcts/tree/navigation-tree.tsx#L74)
+[srcts/tree/navigation-tree.tsx:74](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/tree/navigation-tree.tsx#L74)
 
 An item of a [`NavigationTree`](#navigationtree): React Aria’s
 NavigationTreeItem, which takes the props of React Aria’s. An item holds
@@ -265,7 +265,7 @@ indented by its level.
 > **NavigationTreeItemContent**(`props`): `ReactElement`
 
 Defined in:
-[srcts/tree/navigation-tree.tsx:85](https://github.com/BristolMyersSquibb/blockr.ui/blob/05b14df2357558f0f5872425c69b8e2c5304bb57/srcts/tree/navigation-tree.tsx#L85)
+[srcts/tree/navigation-tree.tsx:85](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/tree/navigation-tree.tsx#L85)
 
 The content of a [`NavigationTreeItem`](#navigationtreeitem): React
 Aria’s NavigationTreeItemContent, which holds the item’s link, a
@@ -291,7 +291,7 @@ collapses it again.
 > **NavigationTreeItemLink**(`props`): `ReactElement`
 
 Defined in:
-[srcts/tree/navigation-tree.tsx:139](https://github.com/BristolMyersSquibb/blockr.ui/blob/05b14df2357558f0f5872425c69b8e2c5304bb57/srcts/tree/navigation-tree.tsx#L139)
+[srcts/tree/navigation-tree.tsx:139](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/tree/navigation-tree.tsx#L139)
 
 The link of a [`NavigationTreeItem`](#navigationtreeitem), after the
 NavigationTreeItemLink of React Aria’s Tailwind starter kit: React
@@ -316,7 +316,7 @@ muted line on an item with a page under the pointer.
 ### NavigationTreeItemLinkProps
 
 Defined in:
-[srcts/tree/navigation-tree.tsx:124](https://github.com/BristolMyersSquibb/blockr.ui/blob/05b14df2357558f0f5872425c69b8e2c5304bb57/srcts/tree/navigation-tree.tsx#L124)
+[srcts/tree/navigation-tree.tsx:124](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/tree/navigation-tree.tsx#L124)
 
 The props of [`NavigationTreeItemLink`](#navigationtreeitemlink): those
 of React Aria’s Link, and the one below.
@@ -329,4 +329,4 @@ of React Aria’s Link, and the one below.
 
 | Property | Modifier | Type | Description | Defined in |
 |----|----|----|----|----|
-|  `children?` | `readonly` | `ReactNode` | What the link shows, such as the title of its page. | [srcts/tree/navigation-tree.tsx:126](https://github.com/BristolMyersSquibb/blockr.ui/blob/05b14df2357558f0f5872425c69b8e2c5304bb57/srcts/tree/navigation-tree.tsx#L126) |
+|  `children?` | `readonly` | `ReactNode` | What the link shows, such as the title of its page. | [srcts/tree/navigation-tree.tsx:126](https://github.com/BristolMyersSquibb/blockr.ui/blob/f7ffcd1d64264327dbabd62534cf65dfeacebc1f/srcts/tree/navigation-tree.tsx#L126) |
