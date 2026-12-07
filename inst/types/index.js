@@ -571,7 +571,7 @@ function DrawnGroup({ label, description, errorMessage, children, className, ...
     /* @__PURE__ */ jsx5(FieldError, { children: errorMessage })
   ] });
 }
-var CHECK = "bk:flex bk:w-fit bk:cursor-pointer bk:items-center bk:gap-2 bk:text-sm bk:data-disabled:cursor-default bk:data-disabled:opacity-50";
+var CHECK = "bk:relative bk:flex bk:w-fit bk:cursor-pointer bk:items-center bk:gap-2 bk:text-sm bk:data-disabled:cursor-default bk:data-disabled:opacity-50";
 var BOX = "bk:box-border bk:flex bk:size-4 bk:shrink-0 bk:items-center bk:justify-center bk:rounded-sm bk:border bk:border-input bk:bg-transparent bk:outline-offset-2 bk:outline-ring bk:group-data-focus-visible:outline-2 bk:group-data-selected:border-primary bk:group-data-selected:bg-primary bk:group-data-selected:text-primary-foreground bk:group-data-indeterminate:border-primary bk:group-data-indeterminate:bg-primary bk:group-data-indeterminate:text-primary-foreground bk:group-data-invalid:border-destructive bk:group-data-selected:group-data-invalid:bg-destructive";
 
 // srcts/inputs/colorfield.tsx
@@ -2104,7 +2104,7 @@ function Radio({ children, description, className, ...props }) {
     /* @__PURE__ */ jsx24(Description, { className: "bk:ml-6", children: description })
   ] });
 }
-var RADIO = "bk:flex bk:w-fit bk:cursor-pointer bk:items-center bk:gap-2 bk:text-sm bk:data-disabled:cursor-default bk:data-disabled:opacity-50";
+var RADIO = "bk:relative bk:flex bk:w-fit bk:cursor-pointer bk:items-center bk:gap-2 bk:text-sm bk:data-disabled:cursor-default bk:data-disabled:opacity-50";
 var CIRCLE = "bk:box-border bk:size-4 bk:shrink-0 bk:rounded-full bk:border bk:border-input bk:bg-transparent bk:outline-offset-2 bk:outline-ring bk:transition-[border-width] bk:group-data-focus-visible:outline-2 bk:group-data-selected:border-[5px] bk:group-data-selected:border-primary bk:group-data-invalid:border-destructive";
 
 // srcts/inputs/searchfield.tsx
@@ -2476,7 +2476,7 @@ function Drawn9({ children, description, errorMessage, className, ...props }) {
     /* @__PURE__ */ jsx28(FieldError, { children: errorMessage })
   ] });
 }
-var SWITCH = "bk:flex bk:w-fit bk:cursor-pointer bk:items-center bk:gap-2 bk:text-sm bk:data-disabled:cursor-default bk:data-disabled:opacity-50";
+var SWITCH = "bk:relative bk:flex bk:w-fit bk:cursor-pointer bk:items-center bk:gap-2 bk:text-sm bk:data-disabled:cursor-default bk:data-disabled:opacity-50";
 var TRACK3 = "bk:box-border bk:flex bk:h-5 bk:w-9 bk:shrink-0 bk:items-center bk:rounded-full bk:border bk:border-input bk:bg-muted bk:px-px bk:outline-offset-2 bk:outline-ring bk:transition-colors bk:group-data-focus-visible:outline-2 bk:group-data-selected:border-primary bk:group-data-selected:bg-primary";
 var HANDLE = "bk:size-4 bk:rounded-full bk:bg-muted-foreground bk:shadow-sm bk:transition-transform bk:group-data-selected:translate-x-full bk:group-data-selected:bg-primary-foreground";
 
@@ -2960,11 +2960,22 @@ function Column({ align = "start", ...props }) {
 }
 function TableHeader({ columns, children, ...props }) {
   const { selectionBehavior, selectionMode, allowsDragging } = useTableOptions();
-  return /* @__PURE__ */ jsxs31(AriaTableHeader, { ...props, children: [
+  return /* @__PURE__ */ jsxs31(AriaTableHeader, { ...props, ref: padBox, className: composeRenderProps38(props.className, (given) => `${HEADER3} ${given ?? ""}`), children: [
     allowsDragging && /* @__PURE__ */ jsx41(AriaColumn, { className: PART }),
     selectionBehavior === "toggle" && /* @__PURE__ */ jsx41(AriaColumn, { className: PART, children: selectionMode === "multiple" && /* @__PURE__ */ jsx41(Checkbox, { slot: "selection" }) }),
     /* @__PURE__ */ jsx41(Collection4, { items: columns, children })
   ] });
+}
+function padBox(header) {
+  const box = header?.closest("table")?.parentElement;
+  if (header == null || box == null) return void 0;
+  const observer = new ResizeObserver(() => {
+    box.style.scrollPaddingTop = `${String(header.getBoundingClientRect().height)}px`;
+  });
+  observer.observe(header);
+  return () => {
+    observer.disconnect();
+  };
 }
 function TableBody(props) {
   return /* @__PURE__ */ jsx41(AriaTableBody, { ...props, className: composeRenderProps38(props.className, (given) => `${BODY} ${given ?? ""}`) });
@@ -2986,6 +2997,7 @@ function Arrow2({ down }) {
 }
 var BOX3 = "bk:min-w-0 bk:overflow-auto bk:font-sans";
 var TABLE = `bk:w-full bk:border-separate bk:border-spacing-0 bk:text-left bk:text-sm ${DROP_TARGET}`;
+var HEADER3 = "bk:sticky bk:top-0 bk:z-10 bk:bg-card";
 var COLUMN = "bk:border-b bk:border-border bk:px-2 bk:py-1 bk:align-bottom bk:font-semibold bk:whitespace-nowrap bk:outline-none bk:-outline-offset-2 bk:data-focus-visible:outline-solid bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring bk:data-allows-sorting:cursor-pointer";
 var HEADING5 = "bk:flex bk:items-end bk:gap-1";
 var PART = "bk:w-px bk:border-b bk:border-border bk:px-2 bk:py-1";

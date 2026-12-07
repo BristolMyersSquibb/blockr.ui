@@ -20,6 +20,10 @@ export interface TableProps extends Omit<AriaTableProps, "className"> {
  * SDK, from which it came to blockr.ui.
  * The table scrolls in a box that draws no frame, so that a table adds no frame
  * inside the card or the panel that holds it.
+ * If the caller bounds the box's height, the rows scroll under the header.
+ * The header stays at the top of the box.
+ * A row that the user reaches with the arrow keys stops below the header,
+ * however tall the header is.
  * A line divides the header from the rows, and a fainter line divides each row
  * from the next.
  * Each column is as wide as its widest value, and the box scrolls sideways
@@ -66,6 +70,12 @@ export declare function Column({ align, ...props }: ColumnProps): ReactElement;
  * Where the table's rows drag, it starts with the column of the buttons that
  * drag them, and where the table selects rows, with the column of their
  * checkboxes.
+ * It stays at the top of the table's box while the rows scroll under it.
+ * It paints the colour of a card, `--bk-color-card`, so that the rows do not
+ * show through it.
+ * A caller whose table sits on another surface gives the header that surface's
+ * colour, through the header's `className` or `style`, as
+ * `--bk-color-popover` in a dialog.
  */
 export declare function TableHeader<T extends object>({ columns, children, ...props }: TableHeaderProps<T>): ReactElement;
 /**

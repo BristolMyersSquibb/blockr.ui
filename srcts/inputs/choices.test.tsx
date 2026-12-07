@@ -12,7 +12,7 @@ import { describe, expect, test } from "vitest";
 import { labelled, notAvailable, step, stubBound, texts, toggleButton, toggles, useStubBound } from "../stubs/index.ts";
 import type { StubBound } from "../stubs/index.ts";
 import { RING, tabTo } from "../testing/focus.ts";
-import { addStylesheet, outline } from "../testing/stylesheet.ts";
+import { addStylesheet, outline, positionedAncestor } from "../testing/stylesheet.ts";
 import { Checkbox, CheckboxGroup, Radio, RadioGroup, Switch, ToggleButton, ToggleButtonGroup } from "./index.ts";
 import type { Json } from "./index.ts";
 
@@ -156,6 +156,20 @@ describe("a bound checkbox, switch or toggle button", () => {
 
     expect(el.ownerDocument.getElementById(keep.getAttribute("aria-describedby") ?? "")?.textContent).toBe("Whether it keeps the rows");
   });
+});
+
+test("positions the hidden input of each checkbox, switch and radio against the control itself, so that the input scrolls with it", async () => {
+  await addStylesheet();
+  const { el } = await draw(<Picker picks={picks()} />);
+  // React Aria puts each input in a hidden span, inside the label that draws
+  // the control, and positions the span absolutely.
+  const placed = [...el.querySelectorAll("input")].map((input) => {
+    const label = input.closest("label");
+    const span = input.parentElement;
+    return [label?.textContent, span !== null && getComputedStyle(span).position === "absolute" && positionedAncestor(span) === label];
+  });
+
+  expect(placed).toEqual(["Keep", "On", "Head", "Tail", "message", "warning", "error"].map((label) => [label, true]));
 });
 
 describe("a bound group", () => {

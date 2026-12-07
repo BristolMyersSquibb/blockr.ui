@@ -2,7 +2,9 @@
 // page.
 // A test then reads the styles that the classes of a component draw, through
 // getComputedStyle(): an outline, such as the focus ring, through outline(),
-// and the marks of a drag through dragMarks().
+// a fill through fill(), the marks of a drag through dragMarks(), and the
+// element that an absolutely positioned element is positioned against through
+// positionedAncestor().
 // The setup empties the page after each test, and the stylesheet goes with it
 // (./setup.ts).
 
@@ -33,13 +35,21 @@ export function outline(el: Element): string {
 }
 
 /**
+ * The fill that blockr.ui's stylesheet, or a caller's class, draws on an
+ * element: the colour of its background, as `var(--bk-color-popover)`, or
+ * "none".
+ * The DOM that the tests run on, happy-dom, does not compute a colour that a
+ * theme variable gives, so the fill is the colour that the rules write.
+ */
+export function fill(el: Element): string {
+  return written(el, "background-color");
+}
+
+/**
  * What blockr.ui's stylesheet draws of the marks of a drag on an element: its
  * opacity, and the outline and the fill that it takes while a drop would land
  * on it.
- * It reads the outline through outline().
- * The DOM that the tests run on, happy-dom, computes no colour that a theme
- * variable gives, so the fill is the colour that the rules write, as
- * var(--bk-color-accent).
+ * It reads the outline through outline() and the fill through fill().
  */
 export function dragMarks(el: Element): { opacity: number; outline: string; fill: string } {
   return {
@@ -47,8 +57,22 @@ export function dragMarks(el: Element): { opacity: number; outline: string; fill
     // empty where no rule sets one.
     opacity: Number(getComputedStyle(el).opacity || 1),
     outline: outline(el),
-    fill: written(el, "background-color"),
+    fill: fill(el),
   };
+}
+
+/**
+ * The element that the browser positions an absolutely positioned element
+ * against: its nearest ancestor that is positioned, by a rule or by its own
+ * style, or null if none is.
+ * In happy-dom, the position of an element that nothing positions reads as
+ * empty.
+ */
+export function positionedAncestor(el: Element): Element | null {
+  for (let at = el.parentElement; at !== null; at = at.parentElement) {
+    if (!["", "static"].includes(getComputedStyle(at).position)) return at;
+  }
+  return null;
 }
 
 // The value that the rules on the page write for a property of an element:

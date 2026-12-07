@@ -77,8 +77,13 @@ function Drawn({ children, description, errorMessage, className, ...props }: Omi
 // The track is outlined as a field is, on a quiet fill.
 // Where the switch is on, the track takes the brand colour, and the handle
 // slides to the right and takes the colour of what sits on the brand colour.
+// React Aria hides the switch's input in a span.
+// It positions the span absolutely, against the nearest ancestor that is
+// positioned.
+// So the switch is positioned itself, as the starter kit's is, and the input
+// stays at the switch while a box that holds the switch scrolls.
 const SWITCH =
-  "bk:flex bk:w-fit bk:cursor-pointer bk:items-center bk:gap-2 bk:text-sm bk:data-disabled:cursor-default bk:data-disabled:opacity-50";
+  "bk:relative bk:flex bk:w-fit bk:cursor-pointer bk:items-center bk:gap-2 bk:text-sm bk:data-disabled:cursor-default bk:data-disabled:opacity-50";
 const TRACK =
   "bk:box-border bk:flex bk:h-5 bk:w-9 bk:shrink-0 bk:items-center bk:rounded-full bk:border bk:border-input bk:bg-muted bk:px-px bk:outline-offset-2 bk:outline-ring bk:transition-colors bk:group-data-focus-visible:outline-2 bk:group-data-selected:border-primary bk:group-data-selected:bg-primary";
 const HANDLE =

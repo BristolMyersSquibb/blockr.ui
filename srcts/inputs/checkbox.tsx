@@ -214,7 +214,12 @@ function DrawnGroup({ label, description, errorMessage, children, className, ...
 // what sits on the brand colour.
 // It takes the colour of an error where it is invalid, as where its group
 // holds a value that none of its checkboxes holds.
+// React Aria hides the checkbox's input in a span.
+// It positions the span absolutely, against the nearest ancestor that is
+// positioned.
+// So the checkbox is positioned itself, as the starter kit's is, and the input
+// stays at the checkbox while a box that holds the checkbox scrolls.
 const CHECK =
-  "bk:flex bk:w-fit bk:cursor-pointer bk:items-center bk:gap-2 bk:text-sm bk:data-disabled:cursor-default bk:data-disabled:opacity-50";
+  "bk:relative bk:flex bk:w-fit bk:cursor-pointer bk:items-center bk:gap-2 bk:text-sm bk:data-disabled:cursor-default bk:data-disabled:opacity-50";
 const BOX =
   "bk:box-border bk:flex bk:size-4 bk:shrink-0 bk:items-center bk:justify-center bk:rounded-sm bk:border bk:border-input bk:bg-transparent bk:outline-offset-2 bk:outline-ring bk:group-data-focus-visible:outline-2 bk:group-data-selected:border-primary bk:group-data-selected:bg-primary bk:group-data-selected:text-primary-foreground bk:group-data-indeterminate:border-primary bk:group-data-indeterminate:bg-primary bk:group-data-indeterminate:text-primary-foreground bk:group-data-invalid:border-destructive bk:group-data-selected:group-data-invalid:bg-destructive";
