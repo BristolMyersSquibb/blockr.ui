@@ -137,7 +137,12 @@ export function Radio({ children, description, className, ...props }: RadioProps
 // The classes of the radio and of its circle, whose border thickens in the
 // accent colour where the radio is picked, and takes the colour of danger
 // where the group is invalid, as where it holds a value that the radios lack.
+// React Aria hides the radio's input in a span.
+// It positions the span absolutely, against the nearest ancestor that is
+// positioned.
+// So the radio is positioned itself, as the starter kit's is, and the input
+// stays at the radio while a box that holds the radio scrolls.
 const RADIO =
-  "bk:flex bk:w-fit bk:cursor-pointer bk:items-center bk:gap-2 bk:text-sm bk:data-disabled:cursor-default bk:data-disabled:opacity-50";
+  "bk:relative bk:flex bk:w-fit bk:cursor-pointer bk:items-center bk:gap-2 bk:text-sm bk:data-disabled:cursor-default bk:data-disabled:opacity-50";
 const CIRCLE =
   "bk:box-border bk:size-4 bk:shrink-0 bk:rounded-full bk:border bk:border-input bk:bg-transparent bk:outline-offset-2 bk:outline-ring bk:transition-[border-width] bk:group-data-focus-visible:outline-2 bk:group-data-selected:border-[5px] bk:group-data-selected:border-primary bk:group-data-invalid:border-destructive";

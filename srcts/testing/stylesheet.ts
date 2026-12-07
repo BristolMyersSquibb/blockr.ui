@@ -2,7 +2,9 @@
 // page.
 // A test then reads the styles that the classes of a component draw, through
 // getComputedStyle(): an outline, such as the focus ring, through outline(),
-// a fill through fill(), and the marks of a drag through dragMarks().
+// a fill through fill(), the marks of a drag through dragMarks(), and the
+// element that an absolutely positioned element is positioned against through
+// positionedAncestor().
 // The setup empties the page after each test, and the stylesheet goes with it
 // (./setup.ts).
 
@@ -57,6 +59,20 @@ export function dragMarks(el: Element): { opacity: number; outline: string; fill
     outline: outline(el),
     fill: fill(el),
   };
+}
+
+/**
+ * The element that the browser positions an absolutely positioned element
+ * against: its nearest ancestor that is positioned, by a rule or by its own
+ * style, or null if none is.
+ * In happy-dom, the position of an element that nothing positions reads as
+ * empty.
+ */
+export function positionedAncestor(el: Element): Element | null {
+  for (let at = el.parentElement; at !== null; at = at.parentElement) {
+    if (!["", "static"].includes(getComputedStyle(at).position)) return at;
+  }
+  return null;
 }
 
 // The value that the rules on the page write for a property of an element:

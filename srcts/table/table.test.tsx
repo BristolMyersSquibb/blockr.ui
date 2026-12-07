@@ -10,7 +10,7 @@ import { useDragAndDrop } from "../dnd/index.ts";
 import { Button } from "../inputs/index.ts";
 import { draw, find, pressAndRelease, rowCheckbox, rowOf, rowTexts, step } from "../stubs/index.ts";
 import { RING, tabTo, waitAfterDrop } from "../testing/focus.ts";
-import { addStylesheet, dragMarks, fill, outline } from "../testing/stylesheet.ts";
+import { addStylesheet, dragMarks, fill, outline, positionedAncestor } from "../testing/stylesheet.ts";
 import { Cell, Column, Row, Table, TableBody, TableHeader } from "./index.ts";
 import type { RowProps, TableProps } from "./index.ts";
 
@@ -196,6 +196,18 @@ describe("rows that scroll in the box", () => {
     expect(fill(plain)).toBe("none");
     expect(fill(given)).toBe("var(--bk-color-popover)");
     expect(getComputedStyle(given).position).toBe("sticky");
+  });
+
+  test("take along the hidden input of each row's checkbox, which React Aria positions inside the row", async () => {
+    await addStylesheet();
+    const { el } = draw(<Animals selectionMode="multiple" />);
+    const cat = rowOf(el, "Cat4");
+    // React Aria puts each input in a hidden span, and positions the span
+    // absolutely.
+    const hidden = rowCheckbox(cat).parentElement;
+
+    expect(hidden === null ? null : getComputedStyle(hidden).position).toBe("absolute");
+    expect(cat.contains(hidden === null ? null : positionedAncestor(hidden))).toBe(true);
   });
 });
 

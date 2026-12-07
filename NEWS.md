@@ -119,6 +119,16 @@
   So a caller that bounds the box's height gives the header the colour of what
   holds the table, such as `--bk-color-popover` in a dialog.
 
+* The hidden input of the package's `Checkbox`, `Radio` and `Switch` now
+  scrolls with the control, as in a `Table` or a `GridList` whose box scrolls
+  (#177).
+  React Aria positions the input against the nearest element that is
+  positioned.
+  Before, that element could sit outside the box, so the input stayed where it
+  was while the rows or the items scrolled.
+  Now each control is positioned itself, as in React Aria's Tailwind starter
+  kit.
+
 * An input takes the value that it shows and submits through its prop `bound`,
   of the interface `Bound`, which `@blockr/ui` exports with the type `Json`
   (#114).

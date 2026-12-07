@@ -571,7 +571,7 @@ function DrawnGroup({ label, description, errorMessage, children, className, ...
     /* @__PURE__ */ jsx5(FieldError, { children: errorMessage })
   ] });
 }
-var CHECK = "bk:flex bk:w-fit bk:cursor-pointer bk:items-center bk:gap-2 bk:text-sm bk:data-disabled:cursor-default bk:data-disabled:opacity-50";
+var CHECK = "bk:relative bk:flex bk:w-fit bk:cursor-pointer bk:items-center bk:gap-2 bk:text-sm bk:data-disabled:cursor-default bk:data-disabled:opacity-50";
 var BOX = "bk:box-border bk:flex bk:size-4 bk:shrink-0 bk:items-center bk:justify-center bk:rounded-sm bk:border bk:border-input bk:bg-transparent bk:outline-offset-2 bk:outline-ring bk:group-data-focus-visible:outline-2 bk:group-data-selected:border-primary bk:group-data-selected:bg-primary bk:group-data-selected:text-primary-foreground bk:group-data-indeterminate:border-primary bk:group-data-indeterminate:bg-primary bk:group-data-indeterminate:text-primary-foreground bk:group-data-invalid:border-destructive bk:group-data-selected:group-data-invalid:bg-destructive";
 
 // srcts/inputs/colorfield.tsx
@@ -2104,7 +2104,7 @@ function Radio({ children, description, className, ...props }) {
     /* @__PURE__ */ jsx24(Description, { className: "bk:ml-6", children: description })
   ] });
 }
-var RADIO = "bk:flex bk:w-fit bk:cursor-pointer bk:items-center bk:gap-2 bk:text-sm bk:data-disabled:cursor-default bk:data-disabled:opacity-50";
+var RADIO = "bk:relative bk:flex bk:w-fit bk:cursor-pointer bk:items-center bk:gap-2 bk:text-sm bk:data-disabled:cursor-default bk:data-disabled:opacity-50";
 var CIRCLE = "bk:box-border bk:size-4 bk:shrink-0 bk:rounded-full bk:border bk:border-input bk:bg-transparent bk:outline-offset-2 bk:outline-ring bk:transition-[border-width] bk:group-data-focus-visible:outline-2 bk:group-data-selected:border-[5px] bk:group-data-selected:border-primary bk:group-data-invalid:border-destructive";
 
 // srcts/inputs/searchfield.tsx
@@ -2476,7 +2476,7 @@ function Drawn9({ children, description, errorMessage, className, ...props }) {
     /* @__PURE__ */ jsx28(FieldError, { children: errorMessage })
   ] });
 }
-var SWITCH = "bk:flex bk:w-fit bk:cursor-pointer bk:items-center bk:gap-2 bk:text-sm bk:data-disabled:cursor-default bk:data-disabled:opacity-50";
+var SWITCH = "bk:relative bk:flex bk:w-fit bk:cursor-pointer bk:items-center bk:gap-2 bk:text-sm bk:data-disabled:cursor-default bk:data-disabled:opacity-50";
 var TRACK3 = "bk:box-border bk:flex bk:h-5 bk:w-9 bk:shrink-0 bk:items-center bk:rounded-full bk:border bk:border-input bk:bg-muted bk:px-px bk:outline-offset-2 bk:outline-ring bk:transition-colors bk:group-data-focus-visible:outline-2 bk:group-data-selected:border-primary bk:group-data-selected:bg-primary";
 var HANDLE = "bk:size-4 bk:rounded-full bk:bg-muted-foreground bk:shadow-sm bk:transition-transform bk:group-data-selected:translate-x-full bk:group-data-selected:bg-primary-foreground";
 
