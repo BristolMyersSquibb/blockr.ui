@@ -115,7 +115,7 @@
 * The header of the package's `Table` stays at the top of the table's box
   while the rows scroll under it (#177).
   A row that the user reaches with the arrow keys stops below the header.
-  The header paints no background of its own.
+  The header does not paint a background of its own.
   So a caller that bounds the box's height gives the header the colour of what
   holds the table, such as `--bk-color-popover` in a dialog.
 

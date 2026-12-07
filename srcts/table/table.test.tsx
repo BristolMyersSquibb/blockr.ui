@@ -161,8 +161,8 @@ test("draws no frame, and no bar that resizes a column, since the board would no
   expect(el.querySelector("table")?.parentElement?.className).not.toContain("bk:border");
 });
 
-// The DOM that the tests run on, happy-dom, lays nothing out, so nothing in
-// it scrolls.
+// The DOM that the tests run on, happy-dom, does not lay out the page, so the
+// box does not scroll.
 // These tests read what the stylesheet sets instead.
 describe("rows that scroll in the box", () => {
   // A table of one row, whose header takes the classes given.
@@ -188,7 +188,7 @@ describe("rows that scroll in the box", () => {
     expect({ position, top, zIndex }).toEqual({ position: "sticky", top: "0px", zIndex: "10" });
   });
 
-  test("pass under a header in the colour that its caller gives, since the header paints none of its own", async () => {
+  test("pass under a header in the colour that its caller gives, since the header does not paint one of its own", async () => {
     await addStylesheet();
     const plain = find(draw(<Ants />).el, "thead");
     const given = find(draw(<Ants header="bk:bg-popover" />).el, "thead");

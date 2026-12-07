@@ -38,8 +38,8 @@ export function outline(el: Element): string {
  * The fill that blockr.ui's stylesheet, or a caller's class, draws on an
  * element: the colour of its background, as `var(--bk-color-popover)`, or
  * "none".
- * The DOM that the tests run on, happy-dom, computes no colour that a theme
- * variable gives, so the fill is the colour that the rules write.
+ * The DOM that the tests run on, happy-dom, does not compute a colour that a
+ * theme variable gives, so the fill is the colour that the rules write.
  */
 export function fill(el: Element): string {
   return written(el, "background-color");

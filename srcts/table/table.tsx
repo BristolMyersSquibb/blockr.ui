@@ -121,7 +121,7 @@ export function Column({ align = "start", ...props }: ColumnProps): ReactElement
  * drag them, and where the table selects rows, with the column of their
  * checkboxes.
  * It stays at the top of the table's box while the rows scroll under it.
- * It paints no background of its own.
+ * It does not paint a background of its own.
  * So a caller that bounds the box's height gives the header the colour of what
  * holds the table, through the header's `className` or `style`.
  * In a dialog, that colour is `--bk-color-popover`.
