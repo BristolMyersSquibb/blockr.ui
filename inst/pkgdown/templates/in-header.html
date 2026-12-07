@@ -1,0 +1,15 @@
+{{!
+The script has Mermaid draw each diagram with its default theme, rather than
+in the colours that pkgdown's stylesheet gives Quarto's copy of Mermaid
+(r-lib/pkgdown#3042).
+The rule in extra.scss inverts each diagram in dark mode.
+Quarto's mermaid-init.js initializes Mermaid as it loads, ahead of the script.
+Quarto's mermaid-init.js draws the diagrams only once the page has loaded,
+with the theme that the script sets.
+A page without a diagram does not load Mermaid, so the script checks for it
+first.
+The last line is pkgdown's own in-header template, so that a site's own
+in_header still renders.
+}}
+<script>if (window.mermaid) mermaid.initialize({ startOnLoad: false, theme: "default" });</script>
+{{#includes}}{{{in_header}}}{{/includes}}
