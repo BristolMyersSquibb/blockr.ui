@@ -2,20 +2,9 @@ url: https://bristolmyerssquibb.github.io/blockr.ui/
 template:
   bootstrap: 5
   light-switch: true
-  # The first style hides the link to the source of each page of the
-  # TypeScript reference, a file that npm run docs writes and git ignores.
-  # The second style replaces two colours that pkgdown's stylesheet gives the
-  # client guide's Mermaid diagram.
-  # With pkgdown's colours, the text of the diagram is hard to read.
-  # The messages are in a grey that stays the same in dark mode.
-  # The names of the participants are in the body's colour, on boxes of the
-  # theme's solid blue.
-  # Once pkgdown sets readable colours (r-lib/pkgdown#3042), the second style
-  # can go.
-  includes:
-    in_header: >
-      <style>small.dont-index:has(a[href*="/vignettes/articles/typescript/"]) { display: none; }</style>
-      <style>:root { --mermaid-edge-color: var(--bs-secondary-color); --mermaid-label-bg-color: var(--bs-primary-bg-subtle); }</style>
+  # The site uses the pkgdown template that blockr.ui ships in inst/pkgdown
+  # for the sites of all blockr packages.
+  package: blockr.ui
 
 # The TypeScript reference is the pages that npm run docs writes into
 # vignettes/articles/typescript, and the client guide is the Quarto file
