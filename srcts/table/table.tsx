@@ -48,6 +48,9 @@ export interface TableProps extends Omit<AriaTableProps, "className"> {
  * SDK, from which it came to blockr.ui.
  * The table scrolls in a box that draws no frame, so that a table adds no frame
  * inside the card or the panel that holds it.
+ * If the caller bounds the box's height, the rows scroll under the header.
+ * The header stays at the top of the box.
+ * A row that the user reaches with the arrow keys stops below the header.
  * A line divides the header from the rows, and a fainter line divides each row
  * from the next.
  * Each column is as wide as its widest value, and the box scrolls sideways
@@ -117,11 +120,17 @@ export function Column({ align = "start", ...props }: ColumnProps): ReactElement
  * Where the table's rows drag, it starts with the column of the buttons that
  * drag them, and where the table selects rows, with the column of their
  * checkboxes.
+ * It stays at the top of the table's box while the rows scroll under it.
+ * It paints no background of its own.
+ * So a caller that bounds the box's height gives the header the colour of what
+ * holds the table, through the header's `className` or `style`.
+ * In a dialog, that colour is `--bk-color-popover`.
+ * Otherwise the rows show through the header while they scroll under it.
  */
 export function TableHeader<T extends object>({ columns, children, ...props }: TableHeaderProps<T>): ReactElement {
   const { selectionBehavior, selectionMode, allowsDragging } = useTableOptions();
   return (
-    <AriaTableHeader {...props}>
+    <AriaTableHeader {...props} className={composeRenderProps(props.className, (given) => `${HEADER} ${given ?? ""}`)}>
       {/* The columns of the buttons that drag a row and of the checkboxes
           that select one. */}
       {allowsDragging && <AriaColumn className={PART} />}
@@ -218,8 +227,15 @@ function Arrow({ down }: { down: boolean }): ReactElement {
 // row, as the cells of the starter kit's table do.
 // So the row that React Aria lays out for a drop indicator takes no height,
 // and the indicator's outline draws one line.
-const BOX = "bk:min-w-0 bk:overflow-auto bk:font-sans";
+// The scroll padding at the box's top is the header's height.
+// That height is the line height of small text, the padding above and below
+// the heading, and the line that divides the header from the rows.
+// So a row that React Aria scrolls into view stops below the header.
+const BOX = "bk:min-w-0 bk:overflow-auto bk:scroll-pt-[calc(--theme(--text-sm)*--theme(--text-sm--line-height)+--spacing(2)+1px)] bk:font-sans";
 const TABLE = `bk:w-full bk:border-separate bk:border-spacing-0 bk:text-left bk:text-sm ${DROP_TARGET}`;
+// The header stays at the top of the box, above the rows that scroll under
+// it.
+const HEADER = "bk:sticky bk:top-0 bk:z-10";
 // A column's header holds its heading, at the bottom, and the arrow of its
 // sort.
 const COLUMN =

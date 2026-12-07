@@ -2,7 +2,7 @@
 // page.
 // A test then reads the styles that the classes of a component draw, through
 // getComputedStyle(): an outline, such as the focus ring, through outline(),
-// and the marks of a drag through dragMarks().
+// a fill through fill(), and the marks of a drag through dragMarks().
 // The setup empties the page after each test, and the stylesheet goes with it
 // (./setup.ts).
 
@@ -33,13 +33,21 @@ export function outline(el: Element): string {
 }
 
 /**
+ * The fill that blockr.ui's stylesheet, or a caller's class, draws on an
+ * element: the colour of its background, as `var(--bk-color-popover)`, or
+ * "none".
+ * The DOM that the tests run on, happy-dom, computes no colour that a theme
+ * variable gives, so the fill is the colour that the rules write.
+ */
+export function fill(el: Element): string {
+  return written(el, "background-color");
+}
+
+/**
  * What blockr.ui's stylesheet draws of the marks of a drag on an element: its
  * opacity, and the outline and the fill that it takes while a drop would land
  * on it.
- * It reads the outline through outline().
- * The DOM that the tests run on, happy-dom, computes no colour that a theme
- * variable gives, so the fill is the colour that the rules write, as
- * var(--bk-color-accent).
+ * It reads the outline through outline() and the fill through fill().
  */
 export function dragMarks(el: Element): { opacity: number; outline: string; fill: string } {
   return {
@@ -47,7 +55,7 @@ export function dragMarks(el: Element): { opacity: number; outline: string; fill
     // empty where no rule sets one.
     opacity: Number(getComputedStyle(el).opacity || 1),
     outline: outline(el),
-    fill: written(el, "background-color"),
+    fill: fill(el),
   };
 }
 

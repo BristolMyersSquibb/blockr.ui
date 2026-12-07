@@ -112,6 +112,13 @@
   row may become selectable later.
   The package exports the props of the row, `RowProps`.
 
+* The header of the package's `Table` stays at the top of the table's box
+  while the rows scroll under it (#177).
+  A row that the user reaches with the arrow keys stops below the header.
+  The header paints no background of its own.
+  So a caller that bounds the box's height gives the header the colour of what
+  holds the table, such as `--bk-color-popover` in a dialog.
+
 * An input takes the value that it shows and submits through its prop `bound`,
   of the interface `Bound`, which `@blockr/ui` exports with the type `Json`
   (#114).

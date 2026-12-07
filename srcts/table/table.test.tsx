@@ -10,7 +10,7 @@ import { useDragAndDrop } from "../dnd/index.ts";
 import { Button } from "../inputs/index.ts";
 import { draw, find, pressAndRelease, rowCheckbox, rowOf, rowTexts, step } from "../stubs/index.ts";
 import { RING, tabTo, waitAfterDrop } from "../testing/focus.ts";
-import { addStylesheet, dragMarks, outline } from "../testing/stylesheet.ts";
+import { addStylesheet, dragMarks, fill, outline } from "../testing/stylesheet.ts";
 import { Cell, Column, Row, Table, TableBody, TableHeader } from "./index.ts";
 import type { RowProps, TableProps } from "./index.ts";
 
@@ -159,6 +159,44 @@ test("draws no frame, and no bar that resizes a column, since the board would no
 
   expect(el.querySelector("[data-resizable-direction]")).toBeNull();
   expect(el.querySelector("table")?.parentElement?.className).not.toContain("bk:border");
+});
+
+// The DOM that the tests run on, happy-dom, lays nothing out, so nothing in
+// it scrolls.
+// These tests read what the stylesheet sets instead.
+describe("rows that scroll in the box", () => {
+  // A table of one row, whose header takes the classes given.
+  function Ants({ header }: { header?: string }): ReactElement {
+    return (
+      <Table aria-label="Ants">
+        <TableHeader className={header}>
+          <Column isRowHeader>Name</Column>
+        </TableHeader>
+        <TableBody>
+          <Row id="ant">
+            <Cell>Ant</Cell>
+          </Row>
+        </TableBody>
+      </Table>
+    );
+  }
+
+  test("pass under the header, which stays at the top of the box, above them", async () => {
+    await addStylesheet();
+    const { position, top, zIndex } = getComputedStyle(find(draw(<Animals />).el, "thead"));
+
+    expect({ position, top, zIndex }).toEqual({ position: "sticky", top: "0px", zIndex: "10" });
+  });
+
+  test("pass under a header in the colour that its caller gives, since the header paints none of its own", async () => {
+    await addStylesheet();
+    const plain = find(draw(<Ants />).el, "thead");
+    const given = find(draw(<Ants header="bk:bg-popover" />).el, "thead");
+
+    expect(fill(plain)).toBe("none");
+    expect(fill(given)).toBe("var(--bk-color-popover)");
+    expect(getComputedStyle(given).position).toBe("sticky");
+  });
 });
 
 describe("selecting rows", () => {

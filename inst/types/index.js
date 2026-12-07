@@ -2960,7 +2960,7 @@ function Column({ align = "start", ...props }) {
 }
 function TableHeader({ columns, children, ...props }) {
   const { selectionBehavior, selectionMode, allowsDragging } = useTableOptions();
-  return /* @__PURE__ */ jsxs31(AriaTableHeader, { ...props, children: [
+  return /* @__PURE__ */ jsxs31(AriaTableHeader, { ...props, className: composeRenderProps38(props.className, (given) => `${HEADER3} ${given ?? ""}`), children: [
     allowsDragging && /* @__PURE__ */ jsx41(AriaColumn, { className: PART }),
     selectionBehavior === "toggle" && /* @__PURE__ */ jsx41(AriaColumn, { className: PART, children: selectionMode === "multiple" && /* @__PURE__ */ jsx41(Checkbox, { slot: "selection" }) }),
     /* @__PURE__ */ jsx41(Collection4, { items: columns, children })
@@ -2984,8 +2984,9 @@ function Cell(props) {
 function Arrow2({ down }) {
   return /* @__PURE__ */ jsx41("span", { className: `bk:mb-0.5 bk:flex bk:shrink-0 bk:forced-colors:text-[ButtonText] ${down ? "bk:rotate-180" : ""}`, children: /* @__PURE__ */ jsx41(Icon, { icon: ArrowUp, size: 12 }) });
 }
-var BOX3 = "bk:min-w-0 bk:overflow-auto bk:font-sans";
+var BOX3 = "bk:min-w-0 bk:overflow-auto bk:scroll-pt-[calc(--theme(--text-sm)*--theme(--text-sm--line-height)+--spacing(2)+1px)] bk:font-sans";
 var TABLE = `bk:w-full bk:border-separate bk:border-spacing-0 bk:text-left bk:text-sm ${DROP_TARGET}`;
+var HEADER3 = "bk:sticky bk:top-0 bk:z-10";
 var COLUMN = "bk:border-b bk:border-border bk:px-2 bk:py-1 bk:align-bottom bk:font-semibold bk:whitespace-nowrap bk:outline-none bk:-outline-offset-2 bk:data-focus-visible:outline-solid bk:data-focus-visible:outline-2 bk:data-focus-visible:outline-ring bk:data-allows-sorting:cursor-pointer";
 var HEADING5 = "bk:flex bk:items-end bk:gap-1";
 var PART = "bk:w-px bk:border-b bk:border-border bk:px-2 bk:py-1";
