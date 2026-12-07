@@ -1,0 +1,13 @@
+// The script in in-header.html sets Mermaid's default theme.
+// Mermaid writes the theme's colours into each diagram's SVG.
+// In dark mode, the rule inverts the diagram, as pkgdown does for plots, and
+// turns its hues back.
+[data-bs-theme="dark"] svg.mermaid-js {
+  filter: invert(100%) hue-rotate(180deg);
+}
+
+// The rule hides the link to the source of each page of the TypeScript
+// reference, a file that npm run docs writes and git ignores.
+small.dont-index:has(a[href*="/vignettes/articles/typescript/"]) {
+  display: none;
+}

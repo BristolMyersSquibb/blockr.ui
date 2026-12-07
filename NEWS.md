@@ -26,6 +26,16 @@
   `#head-block-default`.
   TypeDoc warns about a module that no page holds.
 
+* The package ships a pkgdown template for the sites of blockr's packages
+  (#173).
+  A site uses the template through `template: package: blockr.ui` in its
+  `_pkgdown.yml`.
+  The template has Mermaid draw each diagram with its `default` theme.
+  In dark mode, the template inverts the diagram, so that its text stays
+  readable.
+  The template also hides the link to the source of each page of the site's
+  TypeScript reference, a file that `npm run docs` writes and git ignores.
+
 * The vignette "The design system" describes the new kit for the authors of
   the UIs of blockr's packages and of frontends, in place of the design
   system's article that went with the widgets (#116).
