@@ -574,7 +574,7 @@ export {
  *
  * The bundle's name is `name` followed by esbuild's hash of the bundle's content, as `dagre-FDYXKK2T.js`.
  * The hash keeps a browser from running an old copy from its cache.
- * The bundle keeps, at its end, the comments that esbuild counts as legal: those that start with `/*!` or hold `@license`.
+ * The bundle keeps, at its end, the comments that esbuild counts as legal: those that start with `//!` or `/*!`, or hold `@license` or `@preserve`.
  * A comment that a library repeats in each of its modules, as lucide does in each icon's module, appears there once.
  * If a library's license header is a plain comment, as the header of `@internationalized/date` is, the bundle does not keep that header.
  * So a package lists the license of every library that its bundles hold in `LICENSES`, with `licenses()`.
