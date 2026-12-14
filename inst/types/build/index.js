@@ -128,17 +128,17 @@ function leaveNamed(path) {
     errors: [{ text: `A module imports ${path}, which the page's import map does not name. It names ${IMPORTS.join(", ")}.` }]
   };
 }
-function leaveReact(build) {
-  build.onResolve({ filter: COMPILER_RUNTIME }, () => ({ path: "react-compiler-runtime", namespace: "blockr.ui" }));
-  build.onLoad({ filter: /^react-compiler-runtime$/, namespace: "blockr.ui" }, () => ({
+function leaveReact(build2) {
+  build2.onResolve({ filter: COMPILER_RUNTIME }, () => ({ path: "react-compiler-runtime", namespace: "blockr.ui" }));
+  build2.onLoad({ filter: /^react-compiler-runtime$/, namespace: "blockr.ui" }, () => ({
     contents: COMPILER_RUNTIME_MODULE,
     loader: "js"
   }));
-  build.onResolve({ filter: REACT }, (args) => {
+  build2.onResolve({ filter: REACT }, (args) => {
     const left = leaveNamed(args.path);
     return args.kind === "require-call" && left.external === true ? { path: args.path, namespace: "blockr.ui-require" } : left;
   });
-  build.onLoad({ filter: REACT, namespace: "blockr.ui-require" }, (args) => {
+  build2.onLoad({ filter: REACT, namespace: "blockr.ui-require" }, (args) => {
     const name = JSON.stringify(args.path);
     return { contents: `export * from ${name};
 export { default } from ${name};
@@ -152,17 +152,17 @@ function installedVersion(name, dir) {
     if (dirname(at) === at) return void 0;
   }
 }
-function workingDir(build) {
-  return build.initialOptions.absWorkingDir ?? process.cwd();
+function workingDir(build2) {
+  return build2.initialOptions.absWorkingDir ?? process.cwd();
 }
 var imports = {
   name: "blockr.ui-imports",
-  setup(build) {
+  setup(build2) {
     const icons = /* @__PURE__ */ new Set();
-    leaveReact(build);
-    build.onResolve({ filter: /^@blockr\/ui\/icons$/ }, async (args) => {
+    leaveReact(build2);
+    build2.onResolve({ filter: /^@blockr\/ui\/icons$/ }, async (args) => {
       if (args.pluginData === RESOLVING_ICONS) return void 0;
-      const resolved = await build.resolve(args.path, {
+      const resolved = await build2.resolve(args.path, {
         kind: args.kind,
         importer: args.importer,
         resolveDir: args.resolveDir,
@@ -172,8 +172,8 @@ var imports = {
       icons.add(resolved.path);
       return { path: resolved.path, external: resolved.external, namespace: resolved.namespace, sideEffects: resolved.sideEffects };
     });
-    build.onResolve({ filter: BLOCKR_UI }, (args) => args.path === ICONS ? void 0 : leaveNamed(args.path));
-    build.onResolve({ filter: LUCIDE }, (args) => {
+    build2.onResolve({ filter: BLOCKR_UI }, (args) => args.path === ICONS ? void 0 : leaveNamed(args.path));
+    build2.onResolve({ filter: LUCIDE }, (args) => {
       if (icons.has(args.importer)) return void 0;
       return {
         errors: [
@@ -183,9 +183,9 @@ var imports = {
         ]
       };
     });
-    build.onResolve({ filter: REACT_ARIA_PACKAGE }, (args) => {
+    build2.onResolve({ filter: REACT_ARIA_PACKAGE }, (args) => {
       const name = args.path;
-      const installed = installedVersion(name, args.resolveDir || workingDir(build));
+      const installed = installedVersion(name, args.resolveDir || workingDir(build2));
       if (installed === void 0 || installed === VERSIONS[name]) return { path: name, external: true };
       return {
         errors: [
@@ -195,7 +195,7 @@ var imports = {
         ]
       };
     });
-    build.onResolve({ filter: INSIDE_REACT_ARIA }, (args) => {
+    build2.onResolve({ filter: INSIDE_REACT_ARIA }, (args) => {
       const [, own, scope] = INSIDE_REACT_ARIA.exec(args.path) ?? [];
       return {
         errors: [
@@ -441,16 +441,65 @@ async function themeCheck(files) {
   if (problems.length > 0) throw themeError(problems);
 }
 
+// srcts/build/vendor-bundle.ts
+import { basename, relative as relative3, resolve as resolve2 } from "node:path";
+import * as esbuild from "esbuild";
+async function vendorBundle(file, name, options) {
+  const { out, preset: preset2 } = options;
+  const root = resolve2(options.root);
+  const source = resolve2(root, file);
+  const result = await esbuild.build({
+    ...source.endsWith(".css") ? {} : preset2,
+    absWorkingDir: root,
+    outdir: out,
+    entryPoints: [{ in: source, out: name }],
+    entryNames: "[name]-[hash]",
+    bundle: true,
+    minify: true,
+    legalComments: "eof",
+    metafile: true,
+    write: true,
+    logLevel: "warning"
+  });
+  const vendor = relative3(root, source);
+  if (result.warnings.length > 0) {
+    throw new Error(`The build of the vendor file ${vendor} warned, as printed above.`);
+  }
+  const written = Object.keys(result.metafile.outputs).map((path) => basename(path));
+  if (written.length !== 1) {
+    throw new Error(
+      `The build of the vendor file ${vendor} wrote ${listing(written)}, where a vendor file makes one bundle. A library whose script imports a stylesheet needs that stylesheet in a vendor stylesheet of its own.`
+    );
+  }
+  return { source, file: written[0] ?? "", metafile: result.metafile };
+}
+function vendorImports(bundles) {
+  const files = new Map([...bundles].map(({ source, file }) => [source, file]));
+  const asked = {};
+  return {
+    name: "blockr.ui-vendor-imports",
+    setup(build2) {
+      build2.onResolve({ filter: /^\.\.?\// }, async (args) => {
+        if (args.pluginData === asked) return void 0;
+        const { kind, importer, namespace, resolveDir } = args;
+        const resolved = await build2.resolve(args.path, { kind, importer, namespace, resolveDir, with: args.with, pluginData: asked });
+        const file = resolved.errors.length === 0 ? files.get(resolved.path) : void 0;
+        return file === void 0 ? void 0 : { path: `./${file}`, external: true, sideEffects: false };
+      });
+    }
+  };
+}
+
 // srcts/build/vendor-check.ts
-import { relative as relative3 } from "node:path";
+import { relative as relative4 } from "node:path";
 var vendorCheck = {
   name: "blockr.ui-vendor-check",
-  setup(build) {
-    build.initialOptions.metafile = true;
-    const dir = build.initialOptions.absWorkingDir ?? process.cwd();
-    build.onEnd((result) => ({
+  setup(build2) {
+    build2.initialOptions.metafile = true;
+    const dir = build2.initialOptions.absWorkingDir ?? process.cwd();
+    build2.onEnd((result) => ({
       errors: [...bundledPackages(result.metafile, dir)].flatMap(
-        ([file, packages]) => [...new Set(packages.map(({ name }) => name))].map((name) => ({ text: bundledError(name, relative3(dir, file)) }))
+        ([file, packages]) => [...new Set(packages.map(({ name }) => name))].map((name) => ({ text: bundledError(name, relative4(dir, file)) }))
       )
     }));
   }
@@ -472,5 +521,7 @@ export {
   staticImports,
   themeCheck,
   themeVariables,
-  vendorCheck
+  vendorBundle,
+  vendorCheck,
+  vendorImports
 };

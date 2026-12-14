@@ -5,12 +5,13 @@ import type { Plugin } from "esbuild";
  * naming each npm package and the file.
  * A package's own files hold its own code alone, unminified,
  * as the Conventions of State in JS ask (https://github.com/BristolMyersSquibb/blockr/wiki/Rewrite-1#conventions).
- * The libraries that it bundles go, minified, into its vendor file,
+ * The package names the libraries that it bundles in vendor files of its own,
  * which its own files import them from.
+ * The function `vendorBundle()` bundles each vendor file, minified, into a file of its own.
  *
  * So a package adds the check to the builds of its own files,
- * as in `esbuild.build({ ...preset, plugins: [...preset.plugins, vendorCheck], ... })`.
- * The preset's plugins leave it out, since a package builds its vendor file with the preset as well,
+ * as in `esbuild.build({ ...preset, plugins: [vendorImports(bundles), ...preset.plugins, vendorCheck], ... })`.
+ * The preset's plugins leave it out, since `vendorBundle()` bundles a vendor file with the preset as well,
  * and the check would fail that build.
  * The code of Lucide's package lucide reaches a build only through `@blockr/ui/icons`,
  * since the preset fails a build that imports one of Lucide's packages itself.
