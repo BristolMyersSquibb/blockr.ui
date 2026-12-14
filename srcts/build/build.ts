@@ -24,8 +24,8 @@
 //   beside React and React Aria: the functions of @internationalized/date and the icons of Lucide that the components draw.
 //   The build bundles it, minified, into vendor-<hash>.js with vendorBundle() of ./vendor-bundle.ts,
 //   as a package bundles its vendor files.
-//   The file of the components imports the libraries from that bundle by its name, through vendorImports() of the same file,
-//   as a package's own files import the libraries that it bundles.
+//   The file of the components imports the libraries from that bundle by its name, through vendorImports() of ./vendor-bundle.ts,
+//   as a package's own files import the libraries that the package bundles.
 // - The stylesheet of blockr.ui, blockr-ui.css, holds the theme variables with their defaults,
 //   the faces of Open Sans and the classes of blockr.ui's components, unminified.
 //   Tailwind CSS builds it from srcts/index.css, through the Tailwind half of the build preset, ./preset.css.
@@ -99,8 +99,10 @@ import { vendorCheck } from "./vendor-check.ts";
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 
 // The options of esbuild for the libraries that blockr.ui ships to the page, React and React Aria:
-// resolved from blockr.ui's repo, for the browsers that the preset builds for,
-// minified, and with their license comments.
+// resolved from blockr.ui's repo, for the browsers that the preset builds for, and minified.
+// The files keep the comments that esbuild counts as legal, such as React's `@license` comments.
+// React Aria's license headers are plain comments, which the files do not keep.
+// So React Aria's license is in LICENSES alone.
 function libraryOptions(out: string) {
   return {
     absWorkingDir: repo,
@@ -147,13 +149,12 @@ export function checkVersions(dir: string): void {
 }
 
 // Bundles React and ReactDOM, minified, into React's file in `out`, as react-5WIDBHSV.js,
-// and returns its name and the npm packages whose code it holds.
-// The name holds a hash of the content, which esbuild gives it, as it gives the bundle of a vendor file its name.
-// So no browser runs an old copy from its cache,
-// since React's entry points import the file by that name.
+// and returns the file's name and the metafile of its build.
+// The name holds esbuild's hash of the file's content, as the name of a vendor file's bundle does.
+// React's entry points import the file by that name, so no browser runs an old copy from its cache.
 // The file exports each of React's entry points as a namespace of its own,
 // entry0 for `react` and so on, which the ES modules of reactModules() read.
-async function reactFile(out: string): Promise<{ file: string; packages: BundledPackage[] }> {
+async function reactFile(out: string): Promise<{ file: string; metafile: esbuild.Metafile }> {
   const result = await esbuild.build({
     ...libraryOptions(out),
     stdin: {
@@ -166,7 +167,7 @@ async function reactFile(out: string): Promise<{ file: string; packages: Bundled
   failOnWarnings(result);
 
   const [file = ""] = outputs(result.metafile, repo).map((path) => basename(path));
-  return { file, packages: [...bundledPackages(result.metafile, repo).values()].flat() };
+  return { file, metafile: result.metafile };
 }
 
 // The names that each of React's entry points exports in production,
@@ -227,16 +228,11 @@ async function reactAria(out: string): Promise<esbuild.Metafile> {
   return result.metafile;
 }
 
-// The vendor file of blockr.ui, which names the libraries that its components draw with beside React and React Aria.
-function vendorEntry(root: string): string {
-  return join(root, "srcts", "vendor", "index.ts");
-}
-
 // The build preset with which the build bundles blockr.ui's vendor file.
 // Its one plugin leaves the imports of React's entry points imports, as React Aria's files leave them.
-// The file takes none of the preset's other handling of imports,
-// since srcts/vendor/index.ts imports Lucide's icons from lucide itself,
-// which blockr.ui offers other packages as @blockr/ui/icons.
+// It drops the preset's own plugins, which fail a build that imports lucide.
+// The file srcts/vendor/index.ts imports Lucide's icons from lucide itself,
+// and other packages get those icons from blockr.ui, as @blockr/ui/icons.
 const vendorPreset = {
   ...preset,
   plugins: [{ name: "blockr.ui-react-imports", setup: leaveReact }],
@@ -244,10 +240,11 @@ const vendorPreset = {
 
 // Bundles blockr.ui's vendor file, srcts/vendor/index.ts, minified, into a file in `out`, as vendor-FDYXKK2T.js,
 // with vendorBundle(), as a package bundles its vendor files.
+// The vendor file names the libraries that blockr.ui's components draw with beside React and React Aria.
 // The bundle leaves its imports of React's entry points imports, as React Aria's files do.
 // It writes nothing if srcts holds no such file.
 async function vendor(root: string, out: string): Promise<VendorBundle | undefined> {
-  const entry = vendorEntry(root);
+  const entry = join(root, "srcts", "vendor", "index.ts");
   if (!existsSync(entry)) return undefined;
   return vendorBundle(entry, "vendor", { root, out, preset: vendorPreset });
 }
@@ -256,7 +253,7 @@ async function vendor(root: string, out: string): Promise<VendorBundle | undefin
 // with the build preset and the vendor check, as a package bundles its modules.
 // Each import of blockr.ui's vendor file becomes an import of its bundle, `vendored`, if there is one,
 // through vendorImports(), as a package's imports of its vendor files do.
-// It writes nothing if srcts holds no such file.
+// It writes nothing if srcts holds no index.ts.
 async function components(root: string, out: string, vendored: VendorBundle | undefined): Promise<esbuild.Metafile | undefined> {
   const entry = join(root, "srcts", "index.ts");
   if (!existsSync(entry)) return undefined;
@@ -371,7 +368,7 @@ export async function build(root: string): Promise<string[]> {
   // The npm packages whose code each file holds, by the file's path.
   // Tailwind CSS counts for the stylesheet, which the Tailwind in blockr.ui's node_modules writes.
   const bundled = new Map<string, readonly BundledPackage[]>([
-    [join(out, react.file), react.packages],
+    ...bundledPackages(react.metafile, repo),
     ...(lib === undefined ? [] : bundledPackages(lib.metafile, root)),
     ...bundledPackages(aria, repo),
     ...(own === undefined ? [] : bundledPackages(own, root)),
@@ -418,8 +415,8 @@ function descriptionVersion(): string {
 // Lucide's icons and iconMarkup(), as `@blockr/ui/icons` (iconsEntry()),
 // and the Tailwind half of the preset, as `@blockr/ui/preset.css`.
 // The package names the version of the R package blockr.ui, and holds blockr.ui's license file (types()).
-// A package's build that bundles code of `@blockr/ui`, such as iconMarkup() of `@blockr/ui/icons` in the bundle of a vendor file,
-// lists that code by the package's name and version, with the text of its license file,
+// A package's build may bundle code of `@blockr/ui`, such as iconMarkup() of `@blockr/ui/icons` in the bundle of a vendor file.
+// The build then lists that code by the package's name and version, with the text of its license file,
 // as licenses() lists each package from node_modules.
 // The components bundle leaves React and React Aria imports, as blockr-ui.js does.
 // So the package names React and React Aria's three packages as its peers,
@@ -446,8 +443,8 @@ function descriptionVersion(): string {
 // The bundle leaves both imports, which resolve to those that the package installs to write its reference,
 // so the package names neither.
 // The build preset bundles a package's vendor files with esbuild, in vendorBundle().
-// The bundle leaves esbuild an import, which resolves to the esbuild that the package builds its modules with,
-// so the package names no esbuild.
+// The bundle leaves esbuild an import, which resolves to the esbuild that a package builds its modules with.
+// So `@blockr/ui` does not name esbuild either.
 export const TYPES_PACKAGE = {
   name: "@blockr/ui",
   version: descriptionVersion(),
@@ -556,9 +553,12 @@ export async function types(root: string): Promise<string[]> {
     jsx: "automatic",
     // The peers and the dependencies that the package.json names stay imports,
     // with their subpaths, such as react/jsx-runtime.
-    // So do Node's own modules, which the build preset reads, esbuild, which bundles a package's vendor files,
-    // vitest, which the stubs act through, happy-dom, whose list of elements the setup adds to,
-    // and TypeDoc and typedoc-plugin-markdown, in which the options of the reference run.
+    // So do these:
+    // - Node's own modules, which the build preset reads;
+    // - The package esbuild, which bundles a package's vendor files;
+    // - The package vitest, which the stubs act through;
+    // - The package happy-dom, whose list of elements the setup adds to;
+    // - TypeDoc and typedoc-plugin-markdown, in which the options of the reference run.
     external: [
       ...imported,
       ...imported.map((name) => `${name}/*`),

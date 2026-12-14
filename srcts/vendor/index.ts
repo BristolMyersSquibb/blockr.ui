@@ -2,7 +2,7 @@
 // Aria, the one place that imports them.
 // This file is blockr.ui's vendor file.
 // The build bundles what it exports, minified, into vendor-<hash>.js, and
-// leaves each import of this file an import of that bundle
+// replaces each import of this file with an import of that bundle
 // (../build/build.ts).
 // So the file of the components, blockr-ui.js, holds blockr.ui's own code
 // alone, as the vendor check asks.

@@ -4,9 +4,9 @@
 // The file imports nothing but the type of an icon's shape, which a build drops.
 // So a module that writes icons as it loads, such as core's runtime,
 // loads neither React nor blockr.ui's components through iconMarkup().
-// For that, `@blockr/ui/icons` offers iconMarkup() from this file, beside the icons,
-// and a package re-exports it from its vendor file, as it re-exports the icons,
-// so that the bundle of the vendor file holds it (../build/vendor-bundle.ts).
+// For that, `@blockr/ui/icons` offers iconMarkup() from this file, beside the icons.
+// A package re-exports the function from its vendor file, as the package does with the icons,
+// so that the bundle of the vendor file holds the function (../build/vendor-bundle.ts).
 //
 // Icon and iconMarkup() draw the shape in the colour of the text around it, with Lucide's round caps and joins.
 // The shape's stroke is 1.875 pixels wide on Lucide's grid.

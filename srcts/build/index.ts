@@ -8,7 +8,7 @@
  * front, which R names in the head of the page that it serves.
  * A package names the libraries that it bundles in vendor files of its own.
  * The entry bundles each vendor file into a file of its own, and its plugin
- * leaves each import of a vendor file an import of that bundle.
+ * replaces each import of a vendor file with an import of that bundle.
  * The entry also gives the npm packages whose code each file of a build holds,
  * and writes their licenses into `LICENSES` beside the files.
  * Beside these are the list of theme variables, and the check that a build's

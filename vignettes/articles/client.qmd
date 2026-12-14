@@ -179,7 +179,7 @@ More parts of `@blockr/ui/build` sit beside the preset:
 
 - The function `vendorBundle()` of [`srcts/build/vendor-bundle.ts`][vendor-bundle-ts] bundles a vendor file of a package into a file of its own beside the package's modules.
   The name of that file holds a hash of its content.
-  Beside it, the plugin `vendorImports()` leaves each import of the vendor file in the package's modules an import of the bundle.
+  Beside `vendorBundle()`, the plugin `vendorImports()` replaces each import of the vendor file in the package's modules with an import of the bundle.
 - The plugin `vendorCheck` of [`srcts/build/vendor-check.ts`][vendor-check-ts] fails a build that puts code from `node_modules` into a file of the package's own code.
 - The function `staticImports()` of [`srcts/build/preload.ts`][preload-ts] lists what each file of a build imports up front, which a package writes into `inst/js/preload.json`.
 - The function `bundledPackages()` of [`srcts/build/packages.ts`][packages-ts] gives the npm packages whose code each file of a build holds, by their names and their directories.
@@ -188,7 +188,7 @@ More parts of `@blockr/ui/build` sit beside the preset:
 - The function `licenses()` of [`srcts/build/licenses.ts`][licenses-ts] writes the licenses of those packages into `LICENSES` beside the files, with the projects whose work a package copied into its sources.
 
 The build of blockr.ui spreads the same preset into its call of esbuild for `blockr-ui.js`.
-It bundles its vendor file, `srcts/vendor/index.ts`, with `vendorBundle()`, and adds `vendorImports()` to the plugins of that call, as a package does.
+It bundles its vendor file, `srcts/vendor/index.ts`, with `vendorBundle()`, and adds `vendorImports()` to the plugins of its esbuild call for `blockr-ui.js`, as a package does.
 It writes `inst/js/LICENSES` with `licenses()`, as a package does, and names Open Sans there as work that blockr.ui copied, since `srcts/fonts` holds its files.
 The tests [`preset.test.ts`][preset-test] and [`preload.test.ts`][preload-test] build modules with the preset as a package does.
 The test [`vendor-bundle.test.ts`][vendor-bundle-test] bundles a package's vendor files, and builds its modules against the bundles.

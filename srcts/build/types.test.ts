@@ -276,10 +276,12 @@ const marked = `import { iconMarkup, Pin } from "@blockr/ui/icons";
 export const pin: string = iconMarkup(Pin, 16);
 `;
 
-// A package's build, which bundles its vendor file and then the module,
-// with the preset, the plugin that leaves the module's imports of the vendor file imports of its bundle, and the vendor check,
-// lists what each file imports up front,
-// and writes the licenses of the npm packages whose code the files hold into LICENSES beside them.
+// A package's build, in these steps:
+// 1. It bundles its vendor file.
+// 2. It bundles the module with the preset, with vendorImports(), which replaces the module's imports of the vendor file
+//    with imports of its bundle, and with the vendor check.
+// 3. It lists what each file imports up front.
+// 4. It writes the licenses of the npm packages whose code the files hold into LICENSES beside them.
 // The build runs in the current directory, from which the metafile gives each path.
 const build = `import * as esbuild from "esbuild";
 import { bundledPackages, licenses, preset, staticImports, vendorBundle, vendorCheck, vendorImports } from "@blockr/ui/build";
@@ -410,7 +412,7 @@ test("a package's build bundles its module with the preset of its copy of blockr
   }
 });
 
-test("a package's build bundles into its vendor file the icons that the package imports from @blockr/ui/icons, and no others", async () => {
+test("the bundle of a package's vendor file holds the icons that the package imports from @blockr/ui/icons, and no others", async () => {
   const pkg = await mkdtemp(join(tmpdir(), "blockr-ui-package-"));
   try {
     await installTypes(pkg);
@@ -437,13 +439,12 @@ test("a package's build bundles into its vendor file the icons that the package 
   }
 });
 
-test("a package's build bundles iconMarkup() from @blockr/ui/icons into its vendor file, from blockr.ui's types, with no import of React", async () => {
+test("the bundle of a package's vendor file holds iconMarkup() of @blockr/ui/icons, from blockr.ui's types, with no import of React", async () => {
   const pkg = await mkdtemp(join(tmpdir(), "blockr-ui-package-"));
   try {
     await installTypes(pkg);
     await write(pkg, { "src/vendor.ts": 'export { iconMarkup } from "@blockr/ui/icons";\n' });
 
-    // The package's build bundles its vendor file with vendorBundle() and the preset, as for the icons above.
     const { preset, vendorBundle } = (await import(pathToFileURL(join(pkg, "node_modules/@blockr/ui/build/index.js")).href)) as typeof Build;
     const bundle = await vendorBundle("src/vendor.ts", "vendor", { root: pkg, out: join(pkg, "inst", "js"), preset });
     const vendor = join(pkg, "inst", "js", bundle.file);

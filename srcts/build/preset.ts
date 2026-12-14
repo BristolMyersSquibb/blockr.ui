@@ -59,8 +59,8 @@ const BLOCKR_UI = /^@blockr\/ui(\/.*)?$/;
 // The entry of blockr.ui that offers Lucide's icons, from which the preset bundles the icons that a module imports
 // (https://github.com/BristolMyersSquibb/blockr/wiki/Rewrite-1.7.3#the-icons).
 // The page's import map names no entry for it.
-// So the bundle of a package's vendor file, which vendorBundle() of ./vendor-bundle.ts writes with the preset,
-// holds the icons that the package draws, and no others.
+// So the bundle of a package's vendor file holds the icons that the package draws, and no others.
+// The function vendorBundle() of ./vendor-bundle.ts writes that bundle with the preset.
 // The entry re-exports the icons of Lucide's package lucide, which npm installs with blockr.ui's types (./build.ts),
 // and iconMarkup(), from a file of those types that imports nothing.
 // So the bundle holds the function too, if the vendor file re-exports it from the entry.

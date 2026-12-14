@@ -1,7 +1,7 @@
 // @vitest-environment node
 
-// How a package bundles its vendor files with vendorBundle(), as blockr.ui ships it beside the build preset, as `@blockr/ui/build`,
-// and how vendorImports() leaves each import of a vendor file in its modules an import of the bundle.
+// How a package bundles its vendor files with vendorBundle(), which blockr.ui ships beside the build preset, as `@blockr/ui/build`,
+// and how vendorImports() replaces each import of a vendor file in the package's modules with an import of the bundle.
 // The tests build a package of their own, whose node_modules holds a library, tiny-lib.
 
 import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
@@ -142,16 +142,18 @@ test("fails if esbuild warns, naming the vendor file", async () => {
   );
 });
 
-test("fails if the build writes a second file beside the bundle, as for a library whose script imports a stylesheet", async () => {
+test("fails if the build writes a second file beside the bundle, naming the stylesheet that a library's script imports", async () => {
   await write(root, { "srcts/vendor.ts": 'export { styled } from "tiny-lib/styled.js";\n' });
 
   await expect(vendorBundle("srcts/vendor.ts", "tiny", { root, out, preset })).rejects.toThrow(
-    /^The build of the vendor file srcts\/vendor\.ts wrote tiny-[0-9A-Z]{8}\.(css|js) and tiny-[0-9A-Z]{8}\.(css|js), where a vendor file makes one bundle\. A library whose script imports a stylesheet needs that stylesheet in a vendor stylesheet of its own\.$/,
+    /^The build of the vendor file srcts\/vendor\.ts wrote tiny-[0-9A-Z]{8}\.(css|js) and tiny-[0-9A-Z]{8}\.(css|js), where a vendor file makes one bundle\. The stylesheet holds node_modules\/tiny-lib\/style\.css, which node_modules\/tiny-lib\/styled\.js imports\. The function vendorBundle\(\) does not bundle a script that imports a stylesheet\.$/,
   );
 });
 
-// Bundles each vendor file of the package, then its module, srcts/modules/graph/index.ts, and the module's stylesheet beside it,
-// with vendorImports() and the vendor check, as a package's build does.
+// Builds the package as a package's build does, in these steps:
+// 1. It bundles each vendor file of the package.
+// 2. It bundles the module, srcts/modules/graph/index.ts, and the module's stylesheet beside it,
+//    with vendorImports() and the vendor check.
 // It gives the bundles, the metafiles of all the builds, and the module's script and stylesheet.
 async function buildPackage(vendored: readonly (readonly [string, string])[]) {
   const bundles = [];
@@ -177,7 +179,7 @@ async function buildPackage(vendored: readonly (readonly [string, string])[]) {
   };
 }
 
-test("leaves each import of a vendor file an import of its bundle beside the module: a static import, import() and a stylesheet's @import", async () => {
+test("replaces each import of a vendor file with an import of its bundle beside the module: a static import, import() and a stylesheet's @import", async () => {
   await write(root, {
     "srcts/flow/vendor.ts": 'export { first } from "tiny-lib";\n',
     "srcts/flow/vendor.css": '@import "tiny-lib/style.css";\n',
@@ -205,37 +207,74 @@ test("leaves each import of a vendor file an import of its bundle beside the mod
   expect(built.script).toContain(`import("./${layout ?? ""}")`);
   expect(built.script).toContain('var label = "graph";');
   expect(built.stylesheet).toContain(`@import "./${sheet ?? ""}";`);
-  // The page loads the bundles that the module and its stylesheet import up front as it starts, and the layout's on demand.
+  // The module and its stylesheet import two bundles up front, so the page loads them as it starts.
+  // The page loads the layout's bundle on demand.
   expect(staticImports(built.metafiles)).toEqual({ "graph.css": [`./${sheet ?? ""}`], "graph.js": [`./${flow ?? ""}`] });
-  // The bundles hold the library's code, and the module's files none of it.
+  // The bundles hold the library's code, and the module's files do not hold any of it.
   expect([...new Map(built.metafiles.flatMap((metafile) => [...bundledPackages(metafile, root)])).keys()].sort()).toEqual(
     [flow, sheet, layout].map((file) => join(out, file ?? "")).sort(),
   );
 });
 
-test("leaves an import of a vendor file an import of its bundle when the import leaves out the file's extension or names its directory", async () => {
+test("replaces an import of a vendor file with an import of its bundle when the import names the file with another extension or none, or by its directory, as `.` and `..` do", async () => {
   await write(root, {
     "srcts/flow/vendor.ts": 'export { first } from "tiny-lib";\n',
+    "srcts/dates/vendor.ts": 'export { third } from "tiny-lib/third.js";\n',
     "srcts/icons/index.ts": 'export { second } from "tiny-lib";\n',
+    "srcts/icons/draw.ts": 'import { second } from ".";\nexport const drawn = (): string => second();\n',
+    "srcts/icons/shapes/pin.ts": 'import { second } from "..";\nexport const pinned = (): string => second();\n',
     "srcts/modules/graph/index.ts": [
       'import { first } from "../../flow/vendor";',
+      'import { third } from "../../dates/vendor.js";',
       'import { second } from "../../icons";',
-      "export const drawn = [first(), second()];",
+      'import { drawn } from "../../icons/draw.ts";',
+      'import { pinned } from "../../icons/shapes/pin.ts";',
+      "export const all = [first(), second(), third(), drawn(), pinned()];",
       "",
     ].join("\n"),
     "srcts/modules/graph/index.css": ".graph {\n  color: blue;\n}\n",
   });
 
+  // The vendor check of the build fails if the module's file holds code of tiny-lib.
   const built = await buildPackage([
     ["srcts/flow/vendor.ts", "flow"],
+    ["srcts/dates/vendor.ts", "dates"],
     ["srcts/icons/index.ts", "icons"],
   ]);
-  const [flow, icons] = built.bundles.map((bundle) => bundle.file);
 
-  expect(staticImports(built.metafiles)).toEqual({ "graph.js": [`./${flow ?? ""}`, `./${icons ?? ""}`] });
+  const bundles = built.bundles.map((bundle) => `./${bundle.file}`);
+  expect([...new Set(staticImports(built.metafiles)["graph.js"])].sort()).toEqual(bundles.sort());
 });
 
-test("leaves no import of a bundle in a module that uses none of its names, as when the module bundles code of the package's own that imports the vendor file", async () => {
+test("fails the build if a script imports a vendor stylesheet, or a stylesheet a vendor script", async () => {
+  await write(root, {
+    "srcts/flow/vendor.ts": 'export { first } from "tiny-lib";\n',
+    "srcts/flow/vendor.css": '@import "tiny-lib/style.css";\n',
+    "srcts/modules/graph/index.ts": 'import "../../flow/vendor.css";\nexport const drawn = 1;\n',
+    "srcts/modules/graph/index.css": '@import "../../flow/vendor.ts";\n',
+  });
+  const bundles = [
+    await vendorBundle("srcts/flow/vendor.ts", "flow", { root, out, preset }),
+    await vendorBundle("srcts/flow/vendor.css", "flow", { root, out, preset }),
+  ];
+  // The errors of the build of `entry`, a script with the preset or a stylesheet without it.
+  const errors = (entry: string, options: esbuild.BuildOptions) =>
+    esbuild
+      .build({ ...options, absWorkingDir: root, outdir: out, bundle: true, entryPoints: [entry], write: false, logLevel: "silent" })
+      .then(
+        () => [],
+        (failure: unknown) => (failure as esbuild.BuildFailure).errors.map(({ text }) => text),
+      );
+
+  expect(await errors("srcts/modules/graph/index.ts", { ...preset, plugins: [vendorImports(bundles), ...preset.plugins] })).toEqual([
+    "A script imports the vendor stylesheet srcts/flow/vendor.css, whose bundle only a stylesheet can import. Import it with @import from the module's stylesheet instead.",
+  ]);
+  expect(await errors("srcts/modules/graph/index.css", { plugins: [vendorImports(bundles)] })).toEqual([
+    "A stylesheet imports the vendor script srcts/flow/vendor.ts, whose bundle only a script can import.",
+  ]);
+});
+
+test("drops the import of a bundle from a module that does not use any of the bundle's names, as when the module bundles code of the package's own that imports the vendor file", async () => {
   await write(root, {
     "srcts/flow/vendor.ts": 'export { first } from "tiny-lib";\n',
     "srcts/util.ts": 'import { first } from "./flow/vendor.ts";\nexport const drawn = () => first();\nexport const plain = () => "plain";\n',

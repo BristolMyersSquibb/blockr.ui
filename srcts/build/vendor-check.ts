@@ -13,8 +13,8 @@ import { bundledPackages } from "./packages.ts";
  * naming each npm package and the file.
  * A package's own files hold its own code alone, unminified,
  * as the Conventions of State in JS ask (https://github.com/BristolMyersSquibb/blockr/wiki/Rewrite-1#conventions).
- * The package names the libraries that it bundles in vendor files of its own,
- * which its own files import them from.
+ * The package names the libraries that it bundles in vendor files of its own.
+ * The package's own files import the libraries from those vendor files.
  * The function `vendorBundle()` bundles each vendor file, minified, into a file of its own.
  *
  * So a package adds the check to the builds of its own files,

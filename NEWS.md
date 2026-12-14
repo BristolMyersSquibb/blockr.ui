@@ -254,10 +254,11 @@
   content.
   It gives that name and the metafile of the build, from which
   `staticImports()`, `bundledPackages()` and `licenses()` read the bundle.
-  The plugin `vendorImports()` leaves each import of a vendor file in the
-  package's modules an import of its bundle.
-  It marks the bundle as free of side effects, so a module that uses none of
-  the bundle's names does not import it.
+  The plugin `vendorImports()` replaces each import of a vendor file in the
+  package's modules with an import of the vendor file's bundle.
+  It marks the bundle as free of side effects.
+  So if a module does not use any of the bundle's names, the build drops the
+  module's import of the bundle.
   The entry imports the esbuild that the package installs, with which
   `vendorBundle()` builds.
   The build of blockr.ui bundles its own vendor file with the two functions,

@@ -25,8 +25,8 @@ export interface VendorBundle {
     readonly file: string;
     /**
      * The metafile of the bundle's build, which names the bundle by its path from the package's directory.
-     * From it, `staticImports()` reads what the bundle imports up front, and `bundledPackages()` the npm packages whose code it holds,
-     * as they read the metafiles of the package's other builds.
+     * The function `staticImports()` reads from the metafile what the bundle imports up front,
+     * and `bundledPackages()` reads the npm packages whose code the bundle holds, as both do for the package's other builds.
      */
     readonly metafile: esbuild.Metafile;
 }
@@ -40,19 +40,21 @@ export interface VendorBundle {
  * The package's modules import those parts from it,
  * since the vendor check fails a build that puts code from `node_modules` into one of the package's own files.
  * A script is bundled into a script, and a stylesheet, such as `vendor.css`, into a stylesheet.
- * How the modules import the vendor file decides when the page loads the bundle:
- * a static import loads it as the page starts, and `import()` loads it on demand.
+ * If a module imports the vendor file with a static import, the page loads the bundle as the page starts.
+ * If the module imports the vendor file with `import()`, the page loads the bundle on demand.
  *
- * The bundle's name is `name` followed by a hash of its content, which esbuild gives it, as `dagre-FDYXKK2T.js`,
- * so that no browser runs an old copy from its cache.
- * The bundle keeps the license comments of its libraries at its end.
+ * The bundle's name is `name` followed by esbuild's hash of the bundle's content, as `dagre-FDYXKK2T.js`.
+ * The hash keeps a browser from running an old copy from its cache.
+ * The bundle keeps, at its end, the comments that esbuild counts as legal: those that start with `/*!` or hold `@license`.
  * A comment that a library repeats in each of its modules, as lucide does in each icon's module, appears there once.
+ * If a library's license header is a plain comment, as the header of `@internationalized/date` is, the bundle does not keep that header.
+ * So a package lists the license of every library that its bundles hold in `LICENSES`, with `licenses()`.
  * The function fails if esbuild warns, and esbuild prints the warnings.
- * It also fails if the build writes a second file beside the bundle, as for a library whose script imports a stylesheet.
- * Such a stylesheet goes into a vendor stylesheet of its own.
+ * It also fails if the build writes a second file beside the bundle.
+ * Esbuild writes one for a library whose script imports a stylesheet, and the function does not bundle such a script.
  *
- * A package bundles each of its vendor files before its modules,
- * whose imports of a vendor file {@link vendorImports} leaves imports of its bundle, as in:
+ * A package bundles each of its vendor files before its modules.
+ * In the modules, {@link vendorImports} replaces each import of a vendor file with an import of its bundle, as in:
  *
  * ```ts
  * const bundles = [await vendorBundle("srcts/layout/vendor.ts", "dagre", { root, out, preset })];
@@ -64,14 +66,17 @@ export interface VendorBundle {
  */
 export declare function vendorBundle(file: string, name: string, options: VendorBundleOptions): Promise<VendorBundle>;
 /**
- * The plugin of esbuild that leaves each import of a vendor file that {@link vendorBundle} bundled an import of its bundle,
- * by its name beside the module, as `./dagre-FDYXKK2T.js`.
+ * The plugin of esbuild for the vendor files that {@link vendorBundle} bundled.
+ * It replaces each import of such a file with an import of the file's bundle, by the bundle's name beside the module, as `./dagre-FDYXKK2T.js`.
  * It does so for a static import, for `import()` and for a stylesheet's `@import`.
- * It asks esbuild which file a relative import names,
- * so an import that leaves out the vendor file's extension, or that names its directory, counts as well.
+ * It takes a relative import that names the vendor file's own path at once.
+ * It asks esbuild about a relative import that could name the vendor file otherwise:
+ * with another extension or none, or by the directory of a vendor file that is an index file.
+ * It fails the build if a script imports a vendor stylesheet, or a stylesheet imports a vendor script,
+ * since neither can load the other's bundle.
  *
  * Each bundle counts as free of side effects, since its vendor file only re-exports.
- * So a module that uses none of a bundle's names keeps no import of the bundle,
+ * So if a module does not use any of a bundle's names, the build drops the module's import of the bundle,
  * and the page does not load the bundle for that module.
  * That holds as well when the module bundles code of the package's own that imports the vendor file.
  * The build also drops an import of a vendor file for its side effects alone, as `import "./vendor.ts"`, and does not warn.

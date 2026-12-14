@@ -442,7 +442,7 @@ async function themeCheck(files) {
 }
 
 // srcts/build/vendor-bundle.ts
-import { basename, relative as relative3, resolve as resolve2 } from "node:path";
+import { basename, dirname as dirname3, extname, relative as relative3, resolve as resolve2 } from "node:path";
 import * as esbuild from "esbuild";
 async function vendorBundle(file, name, options) {
   const { out, preset: preset2 } = options;
@@ -468,26 +468,60 @@ async function vendorBundle(file, name, options) {
   const written = Object.keys(result.metafile.outputs).map((path) => basename(path));
   if (written.length !== 1) {
     throw new Error(
-      `The build of the vendor file ${vendor} wrote ${listing(written)}, where a vendor file makes one bundle. A library whose script imports a stylesheet needs that stylesheet in a vendor stylesheet of its own.`
+      `The build of the vendor file ${vendor} wrote ${listing(written)}, where a vendor file makes one bundle.${importedStylesheets(result.metafile)}`
     );
   }
   return { source, file: written[0] ?? "", metafile: result.metafile };
 }
+function importedStylesheets(metafile) {
+  const outputs = Object.values(metafile.outputs);
+  const sheets = new Set(outputs.flatMap(({ cssBundle }) => Object.keys((cssBundle === void 0 ? void 0 : metafile.outputs[cssBundle])?.inputs ?? {})));
+  if (sheets.size === 0) return "";
+  const importers = Object.entries(metafile.inputs).flatMap(([path, input]) => input.imports.some((entry) => sheets.has(entry.path)) ? [path] : []);
+  return ` The stylesheet holds ${listing([...sheets])}, which ${listing(importers)} ${importers.length === 1 ? "imports" : "import"}. The function vendorBundle() does not bundle a script that imports a stylesheet.`;
+}
 function vendorImports(bundles) {
   const files = new Map([...bundles].map(({ source, file }) => [source, file]));
+  const stems = new Set(
+    [...files.keys()].flatMap((source) => {
+      const stem = withoutExtension(source);
+      return basename(stem) === "index" ? [stem, dirname3(stem)] : [stem];
+    })
+  );
   const asked = {};
   return {
     name: "blockr.ui-vendor-imports",
     setup(build2) {
-      build2.onResolve({ filter: /^\.\.?\// }, async (args) => {
+      const dir = build2.initialOptions.absWorkingDir ?? process.cwd();
+      const answers = /* @__PURE__ */ new Map();
+      const ask = (args) => {
+        const { kind, importer, namespace, resolveDir, path } = args;
+        const key = JSON.stringify([kind, resolveDir, path, args.with]);
+        const asking = answers.get(key) ?? build2.resolve(path, { kind, importer, namespace, resolveDir, with: args.with, pluginData: asked }).then((resolved) => resolved.errors.length === 0 && files.has(resolved.path) ? resolved.path : void 0);
+        answers.set(key, asking);
+        return asking;
+      };
+      build2.onResolve({ filter: /^\.\.?(\/|$)/ }, async (args) => {
         if (args.pluginData === asked) return void 0;
-        const { kind, importer, namespace, resolveDir } = args;
-        const resolved = await build2.resolve(args.path, { kind, importer, namespace, resolveDir, with: args.with, pluginData: asked });
-        const file = resolved.errors.length === 0 ? files.get(resolved.path) : void 0;
-        return file === void 0 ? void 0 : { path: `./${file}`, external: true, sideEffects: false };
+        const path = resolve2(args.resolveDir, args.path);
+        const source = files.has(path) ? path : stems.has(path) || stems.has(withoutExtension(path)) ? await ask(args) : void 0;
+        const file = source === void 0 ? void 0 : files.get(source);
+        if (source === void 0 || file === void 0) return void 0;
+        const stylesheet = file.endsWith(".css");
+        if (stylesheet !== STYLESHEET_IMPORTS.has(args.kind)) {
+          return { errors: [{ text: crossedImport(relative3(dir, source), stylesheet) }] };
+        }
+        return { path: `./${file}`, external: true, sideEffects: false };
       });
     }
   };
+}
+var STYLESHEET_IMPORTS = /* @__PURE__ */ new Set(["import-rule", "composes-from", "url-token"]);
+function crossedImport(vendor, stylesheet) {
+  return stylesheet ? `A script imports the vendor stylesheet ${vendor}, whose bundle only a stylesheet can import. Import it with @import from the module's stylesheet instead.` : `A stylesheet imports the vendor script ${vendor}, whose bundle only a script can import.`;
+}
+function withoutExtension(path) {
+  return path.slice(0, path.length - extname(path).length);
 }
 
 // srcts/build/vendor-check.ts
@@ -525,3 +559,37 @@ export {
   vendorCheck,
   vendorImports
 };
+/**
+ * Bundles a vendor file of a package, minified, into a file of its own beside the package's modules,
+ * and gives the bundle's name and the metafile of its build.
+ *
+ * A vendor file is a file of the package's own that only re-exports what the package uses from other projects:
+ * the parts of the libraries that the package bundles, and the icons of `@blockr/ui/icons` that it draws.
+ * It alone decides what the package bundles from other projects.
+ * The package's modules import those parts from it,
+ * since the vendor check fails a build that puts code from `node_modules` into one of the package's own files.
+ * A script is bundled into a script, and a stylesheet, such as `vendor.css`, into a stylesheet.
+ * If a module imports the vendor file with a static import, the page loads the bundle as the page starts.
+ * If the module imports the vendor file with `import()`, the page loads the bundle on demand.
+ *
+ * The bundle's name is `name` followed by esbuild's hash of the bundle's content, as `dagre-FDYXKK2T.js`.
+ * The hash keeps a browser from running an old copy from its cache.
+ * The bundle keeps, at its end, the comments that esbuild counts as legal: those that start with `/*!` or hold `@license`.
+ * A comment that a library repeats in each of its modules, as lucide does in each icon's module, appears there once.
+ * If a library's license header is a plain comment, as the header of `@internationalized/date` is, the bundle does not keep that header.
+ * So a package lists the license of every library that its bundles hold in `LICENSES`, with `licenses()`.
+ * The function fails if esbuild warns, and esbuild prints the warnings.
+ * It also fails if the build writes a second file beside the bundle.
+ * Esbuild writes one for a library whose script imports a stylesheet, and the function does not bundle such a script.
+ *
+ * A package bundles each of its vendor files before its modules.
+ * In the modules, {@link vendorImports} replaces each import of a vendor file with an import of its bundle, as in:
+ *
+ * ```ts
+ * const bundles = [await vendorBundle("srcts/layout/vendor.ts", "dagre", { root, out, preset })];
+ * await esbuild.build({ ...preset, plugins: [vendorImports(bundles), ...preset.plugins, vendorCheck], ... });
+ * ```
+ *
+ * @param file The vendor file, by its path from `options.root` or in full.
+ * @param name The start of the bundle's name, as `dagre` for `dagre-FDYXKK2T.js`.
+ */

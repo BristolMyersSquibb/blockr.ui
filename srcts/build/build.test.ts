@@ -235,8 +235,8 @@ test("lists what each file imports up front, so that a page that imports React a
   for (const name of REACT_ENTRIES) expect(preload[importFile(name)]).toEqual([`./${react}`]);
   expect(preload[react]).toBeUndefined();
 
-  // The file of the components imports React and React Aria by their names in the import map,
-  // and the bundle of blockr.ui's vendor file, which imports nothing, by its name beside it.
+  // The file of the components imports React and React Aria by their names in the import map.
+  // It imports the bundle of blockr.ui's vendor file by the bundle's name, and that bundle imports nothing.
   const [vendor = ""] = await named(/^vendor-[0-9A-Z]{8}\.js$/);
   expect(preload["blockr-ui.js"]?.sort()).toEqual([`./${vendor}`, "react", "react-aria-components"].sort());
   expect(preload[vendor]).toBeUndefined();
