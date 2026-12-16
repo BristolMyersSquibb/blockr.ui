@@ -258,6 +258,13 @@ import of the module:
 
 More parts of `@blockr/ui/build` sit beside the preset:
 
+- The function `vendorBundle()` of
+  [`srcts/build/vendor-bundle.ts`](https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/srcts/build/vendor-bundle.ts)
+  bundles a vendor file of a package into a file of its own beside the
+  package’s modules. The name of that file holds a hash of its content.
+  Beside `vendorBundle()`, the plugin `vendorImports()` replaces each
+  import of the vendor file in the package’s modules with an import of
+  the bundle.
 - The plugin `vendorCheck` of
   [`srcts/build/vendor-check.ts`](https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/srcts/build/vendor-check.ts)
   fails a build that puts code from `node_modules` into a file of the
@@ -277,15 +284,19 @@ More parts of `@blockr/ui/build` sit beside the preset:
   files, with the projects whose work a package copied into its sources.
 
 The build of blockr.ui spreads the same preset into its call of esbuild
-for `blockr-ui.js`. It adds a plugin of its own, which leaves each
-import of `srcts/vendor/index.ts` an import of the vendor file. It
-writes `inst/js/LICENSES` with `licenses()`, as a package does, and
-names Open Sans there as work that blockr.ui copied, since `srcts/fonts`
-holds its files. The tests
+for `blockr-ui.js`. It bundles its vendor file, `srcts/vendor/index.ts`,
+with `vendorBundle()`, and adds `vendorImports()` to the plugins of its
+esbuild call for `blockr-ui.js`, as a package does. It writes
+`inst/js/LICENSES` with `licenses()`, as a package does, and names Open
+Sans there as work that blockr.ui copied, since `srcts/fonts` holds its
+files. The tests
 [`preset.test.ts`](https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/srcts/build/preset.test.ts)
 and
 [`preload.test.ts`](https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/srcts/build/preload.test.ts)
-build modules with the preset as a package does. The tests
+build modules with the preset as a package does. The test
+[`vendor-bundle.test.ts`](https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/srcts/build/vendor-bundle.test.ts)
+bundles a package’s vendor files, and builds its modules against the
+bundles. The tests
 [`packages.test.ts`](https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/srcts/build/packages.test.ts)
 and
 [`licenses.test.ts`](https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/srcts/build/licenses.test.ts)

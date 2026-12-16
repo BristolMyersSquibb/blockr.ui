@@ -10,7 +10,7 @@ Import them from `@blockr/ui/stubs`.
 > **expectedErrors**(…`patterns`): `string`\[\]
 
 Defined in:
-[srcts/stubs/console.ts:16](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/stubs/console.ts#L16)
+[srcts/stubs/console.ts:16](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/stubs/console.ts#L16)
 
 Takes off the console the errors that a test sets off on purpose: those
 whose messages match one of the patterns, for the rest of the test. It
@@ -37,7 +37,7 @@ fails the test on it.
 > **expectedWarnings**(…`patterns`): `string`\[\]
 
 Defined in:
-[srcts/stubs/console.ts:24](https://github.com/BristolMyersSquibb/blockr.ui/blob/dc714eab8c6247e053a6536287062094c9b4e170/srcts/stubs/console.ts#L24)
+[srcts/stubs/console.ts:24](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/stubs/console.ts#L24)
 
 Takes off the console the warnings that a test sets off on purpose, as
 [`expectedErrors()`](#expectederrors) takes the errors.
