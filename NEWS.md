@@ -244,6 +244,28 @@
   The build of blockr.ui writes its own `LICENSES` with it, and the
   `DESCRIPTION` names that file in a `Copyright:` field.
 
+* The entry `@blockr/ui/build` offers `vendorBundle()` and `vendorImports()`,
+  with which a package bundles its vendor files (#182).
+  A vendor file is a file of the package's own, such as `vendor.ts` or
+  `vendor.css`, that only re-exports what the package uses from other
+  projects.
+  The function `vendorBundle()` bundles one vendor file, minified, into a file
+  beside the package's modules, under a name that holds esbuild's hash of its
+  content.
+  It gives that name and the metafile of the build, from which
+  `staticImports()`, `bundledPackages()` and `licenses()` read the bundle.
+  The plugin `vendorImports()` replaces each import of a vendor file in the
+  package's modules with an import of the vendor file's bundle.
+  It marks the bundle as free of side effects.
+  So if a module does not use any of the bundle's names, the build drops the
+  module's import of the bundle.
+  The entry imports the esbuild that the package installs, with which
+  `vendorBundle()` builds.
+  The build of blockr.ui bundles its own vendor file with the two functions,
+  and names React's file by esbuild's hash as well.
+  The bundle of its vendor file keeps the license comment of Lucide once, at
+  its end, rather than once for each icon.
+
 * The vignette "Migration notes for app scripts" lists each change that an app
   script of blockr.ui 0.0.1 needs to run on version 0.2.0 (#117).
   It is written so that an AI can apply it to a script.

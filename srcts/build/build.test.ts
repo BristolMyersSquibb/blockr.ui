@@ -1,7 +1,7 @@
 // @vitest-environment node
 
 // What blockr.ui's build writes into inst/js: React's file and React's entry points,
-// React Aria's files, the file of blockr.ui's components, its vendor file and its stylesheet, the entries of the page's import map,
+// React Aria's files, the file of blockr.ui's components, the bundle of its vendor file and its stylesheet, the entries of the page's import map,
 // what each file imports up front, the list of theme variables, and the licenses of what the files hold from other projects.
 // The tests build a package of their own, whose srcts holds the components and the stylesheet.
 
@@ -94,10 +94,10 @@ async function named(pattern: RegExp): Promise<string[]> {
   return (await readdir(out)).filter((file) => pattern.test(file)).sort();
 }
 
-test("writes React's file, React's entry points, React Aria's files, the file of blockr.ui's components, its vendor file, its stylesheet and its fonts, with the import map, what each imports up front and the licenses", async () => {
-  const react = await named(/^react-[0-9a-f]{8}\.js$/);
+test("writes React's file, React's entry points, React Aria's files, the file of blockr.ui's components, the bundle of its vendor file, its stylesheet and its fonts, with the import map, what each imports up front and the licenses", async () => {
+  const react = await named(/^react-[0-9A-Z]{8}\.js$/);
   const shared = await named(/^react-aria-[0-9A-Z]{8}\.js$/);
-  const vendor = await named(/^vendor-[0-9a-f]{8}\.js$/);
+  const vendor = await named(/^vendor-[0-9A-Z]{8}\.js$/);
   expect(react).toHaveLength(1);
   expect(shared.length).toBeGreaterThan(0);
   expect(vendor).toHaveLength(1);
@@ -122,7 +122,7 @@ test("writes React's file, React's entry points, React Aria's files, the file of
 });
 
 test("writes React and ReactDOM into React's file, minified, with React's license comments, and each of React's entry points as an ES module that exports what the entry point exports", async () => {
-  const [react = ""] = await named(/^react-[0-9a-f]{8}\.js$/);
+  const [react = ""] = await named(/^react-[0-9A-Z]{8}\.js$/);
   const code = await readFile(join(out, react), "utf8");
   expect(code).toContain("@license React");
   expect(minified(code)).toBe(true);
@@ -161,9 +161,9 @@ test("writes the whole of React Aria's three packages into React Aria's files, m
   }
 });
 
-test("writes blockr.ui's own code into the file of its components, unminified, which imports React and React Aria through the import map, and its libraries from its vendor file", async () => {
+test("writes blockr.ui's own code into the file of its components, unminified, which imports React and React Aria through the import map, and its libraries from the bundle of its vendor file", async () => {
   const code = await readFile(join(out, "blockr-ui.js"), "utf8");
-  const [vendor = ""] = await named(/^vendor-[0-9a-f]{8}\.js$/);
+  const [vendor = ""] = await named(/^vendor-[0-9A-Z]{8}\.js$/);
 
   expect(minified(code)).toBe(false);
   expect(code).toContain('var label = "Hello";');
@@ -172,8 +172,8 @@ test("writes blockr.ui's own code into the file of its components, unminified, w
   expect(code).not.toContain("react-aria-Button");
 });
 
-test("writes the libraries that srcts/vendor/index.ts names into blockr.ui's vendor file, minified, with their license in LICENSES", async () => {
-  const [vendor = ""] = await named(/^vendor-[0-9a-f]{8}\.js$/);
+test("writes the libraries that srcts/vendor/index.ts names into the bundle of blockr.ui's vendor file, minified, with their license in LICENSES", async () => {
+  const [vendor = ""] = await named(/^vendor-[0-9A-Z]{8}\.js$/);
   const code = await readFile(join(out, vendor), "utf8");
   // The package's exports name no package.json, so the test reads it from node_modules.
   const { version } = JSON.parse(await readFile(join(repo, "node_modules", "@internationalized", "date", "package.json"), "utf8")) as { version: string };
@@ -228,16 +228,16 @@ test("writes the entries of the page's import map, each import by the file in in
 
 test("lists what each file imports up front, so that a page that imports React alone loads none of React Aria", async () => {
   const preload = JSON.parse(await readFile(join(out, "preload.json"), "utf8")) as Record<string, string[]>;
-  const [react = ""] = await named(/^react-[0-9a-f]{8}\.js$/);
+  const [react = ""] = await named(/^react-[0-9A-Z]{8}\.js$/);
   const shared = await named(/^react-aria-[0-9A-Z]{8}\.js$/);
 
   // React's entry points import React's file, which imports nothing.
   for (const name of REACT_ENTRIES) expect(preload[importFile(name)]).toEqual([`./${react}`]);
   expect(preload[react]).toBeUndefined();
 
-  // The file of the components imports React and React Aria by their names in the import map,
-  // and blockr.ui's vendor file, which imports nothing, by its name beside it.
-  const [vendor = ""] = await named(/^vendor-[0-9a-f]{8}\.js$/);
+  // The file of the components imports React and React Aria by their names in the import map.
+  // It imports the bundle of blockr.ui's vendor file by the bundle's name, and that bundle imports nothing.
+  const [vendor = ""] = await named(/^vendor-[0-9A-Z]{8}\.js$/);
   expect(preload["blockr-ui.js"]?.sort()).toEqual([`./${vendor}`, "react", "react-aria-components"].sort());
   expect(preload[vendor]).toBeUndefined();
 
@@ -252,7 +252,7 @@ test("lists what each file imports up front, so that a page that imports React a
 
 test("writes the licenses of the code from other projects in its files into LICENSES beside them, each license once", async () => {
   const text = await readFile(join(out, "LICENSES"), "utf8");
-  const [react = ""] = await named(/^react-[0-9a-f]{8}\.js$/);
+  const [react = ""] = await named(/^react-[0-9A-Z]{8}\.js$/);
 
   for (const name of ["react", "react-dom", "scheduler"]) {
     const { version } = createRequire(import.meta.url)(`${name}/package.json`) as { version: string };

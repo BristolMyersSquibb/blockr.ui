@@ -694,8 +694,16 @@ Beside the preset, `@blockr/ui/build` holds more parts of every package's build,
 - The vendor check, `vendorCheck`, is a plugin of esbuild.
   It fails a build that puts code from `node_modules` into one of the package's own files.
   A package's own files hold its own code alone, unminified.
-  The libraries that it bundles, such as the icons that it draws, go minified into a vendor file of its own.
+  The package names the libraries that it bundles, such as the icons that it draws, in vendor files of its own.
   Its own files import them from there.
+- The function `vendorBundle()` bundles a vendor file, minified, into a file of its own beside the package's modules.
+  A vendor file only re-exports what the package uses from other projects, as `export { graphlib, layout } from "@dagrejs/dagre";`.
+  So the vendor file alone decides what goes into its bundle.
+  The name of the bundle holds a hash of its content, as `dagre-FDYXKK2T.js`, so that no browser runs an old copy from its cache.
+- The plugin `vendorImports()` replaces each import of a vendor file in the package's modules with an import of the vendor file's bundle.
+  If a module imports the vendor file with a static import, the page loads the bundle as the page starts.
+  If the module imports the vendor file with `import()`, the page loads the bundle on demand.
+  A module's script imports vendor scripts, and its stylesheet imports vendor stylesheets with `@import`.
 - The function `staticImports()` lists what each file of a build imports up front.
   The package writes that list into `inst/js/preload.json`.
   R names those files in the head of the page, so that the browser fetches them as the page loads.
@@ -705,17 +713,27 @@ Beside the preset, `@blockr/ui/build` holds more parts of every package's build,
   The function `bundledPackages()` reads those packages from the metafile of a build.
 - The function `inputPackage()` gives the npm package of a path in a metafile, such as the path of a module that a file imports.
 
-A package that bundles libraries into its vendor file writes their licenses beside it:
+A package bundles its vendor files before its modules.
+Beside the bundles, it writes the licenses of the libraries that the bundles hold:
 
 ```ts
 import * as esbuild from "esbuild";
-import { bundledPackages, licenses, preset } from "@blockr/ui/build";
+import { bundledPackages, licenses, preset, vendorBundle, vendorCheck, vendorImports } from "@blockr/ui/build";
 
-const result = await esbuild.build({ ...preset, entryPoints: ["srcts/vendor.ts"], outdir: "inst/js", minify: true, metafile: true });
-await licenses("inst/js", bundledPackages(result.metafile, process.cwd()));
+const root = process.cwd();
+const bundles = [await vendorBundle("srcts/layout/vendor.ts", "dagre", { root, out: "inst/js", preset })];
+const result = await esbuild.build({
+  ...preset,
+  plugins: [vendorImports(bundles), ...preset.plugins, vendorCheck],
+  entryPoints: ["srcts/modules/graph/index.ts"],
+  outdir: "inst/js",
+  metafile: true,
+});
+const metafiles = [result.metafile, ...bundles.map((bundle) => bundle.metafile)];
+await licenses("inst/js", new Map(metafiles.flatMap((metafile) => [...bundledPackages(metafile, root)])));
 ```
 
-The function fails for an npm package that comes without a license file, unless the package keeps that license in a directory of its own.
+The function `licenses()` fails for an npm package that comes without a license file, unless the package that bundles it keeps that license in a directory of its own.
 The option `kept` names that directory, such as `srcts/build/licenses`.
 The option `copied` names the work that the package copied from other projects into its sources, such as fonts, with the files that hold it.
 

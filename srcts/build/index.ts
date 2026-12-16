@@ -6,6 +6,9 @@
  * Beside it are the vendor check, which fails a build that puts a library into
  * a file of the package's own code, and what each file of a build imports up
  * front, which R names in the head of the page that it serves.
+ * A package names the libraries that it bundles in vendor files of its own.
+ * The entry bundles each vendor file into a file of its own, and its plugin
+ * replaces each import of a vendor file with an import of that bundle.
  * The entry also gives the npm packages whose code each file of a build holds,
  * and writes their licenses into `LICENSES` beside the files.
  * Beside these are the list of theme variables, and the check that a build's
@@ -24,4 +27,6 @@ export { preset } from "./preset.ts";
 export { staticImports } from "./preload.ts";
 export { themeCheck } from "./theme-check.ts";
 export { themeVariables } from "./theme-variables.ts";
+export { vendorBundle, vendorImports } from "./vendor-bundle.ts";
+export type { VendorBundle, VendorBundleOptions } from "./vendor-bundle.ts";
 export { vendorCheck } from "./vendor-check.ts";

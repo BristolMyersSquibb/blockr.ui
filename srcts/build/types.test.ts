@@ -57,7 +57,8 @@ test("writes the declarations of the components and of the build preset, each bu
   const presetCss = "@theme inline reference {\n  --spacing: var(--bk-spacing);\n}\n";
   await write(root, {
     "srcts/index.ts": "export function greet(name: string): string {\n  return `Hello, ${name}`;\n}\n",
-    "srcts/build/index.ts": 'import { join } from "node:path";\n\nexport function where(dir: string): string {\n  return join(dir, "inst");\n}\n',
+    "srcts/build/index.ts":
+      'import { join } from "node:path";\nimport { version } from "esbuild";\n\nexport function where(dir: string): string {\n  return join(dir, "inst");\n}\n\nexport const bundler: string = version;\n',
     "srcts/build/preset.css": presetCss,
     "inst/types/gone.d.ts": "",
   });
@@ -84,10 +85,23 @@ test("writes the declarations of the components and of the build preset, each bu
   expect(await readFile(join(root, "inst/types/index.d.ts"), "utf8")).toContain("export declare function greet(name: string): string;");
 
   // The bundle of the build preset leaves Node's own modules imports, since it runs in Node.
+  // It leaves esbuild an import as well, so that it bundles a package's vendor files with the esbuild that the package installs.
   const components = (await import(pathToFileURL(join(root, "inst/types/index.js")).href)) as { greet: (name: string) => string };
-  const build = (await import(pathToFileURL(join(root, "inst/types/build/index.js")).href)) as { where: (dir: string) => string };
+  const build = (await import(pathToFileURL(join(root, "inst/types/build/index.js")).href)) as { where: (dir: string) => string; bundler: string };
   expect(components.greet("you")).toBe("Hello, you");
   expect(build.where("pkg")).toBe(join("pkg", "inst"));
+  expect(build.bundler).toBe(esbuild.version);
+  const result = await esbuild.build({
+    entryPoints: [join(root, "inst/types/build/index.js")],
+    bundle: true,
+    external: ["*"],
+    format: "esm",
+    metafile: true,
+    write: false,
+    logLevel: "silent",
+  });
+  const [output] = Object.values(result.metafile.outputs);
+  expect(output?.imports.map(({ path }) => path).sort()).toEqual(["esbuild", "node:path"]);
 }, 60_000);
 
 test("writes the setup of the tests as `@blockr/ui/stubs/setup`, apart from the stubs, leaving happy-dom, vitest and Node's own modules imports", async () => {
@@ -262,25 +276,32 @@ const marked = `import { iconMarkup, Pin } from "@blockr/ui/icons";
 export const pin: string = iconMarkup(Pin, 16);
 `;
 
-// A package's build, which bundles the module with the preset and the vendor check,
-// lists what each file imports up front,
-// and writes the licenses of the npm packages whose code the files hold into LICENSES beside them.
+// A package's build, in these steps:
+// 1. It bundles its vendor file.
+// 2. It bundles the module with the preset, with vendorImports(), which replaces the module's imports of the vendor file
+//    with imports of its bundle, and with the vendor check.
+// 3. It lists what each file imports up front.
+// 4. It writes the licenses of the npm packages whose code the files hold into LICENSES beside them.
 // The build runs in the current directory, from which the metafile gives each path.
 const build = `import * as esbuild from "esbuild";
-import { bundledPackages, licenses, preset, staticImports, vendorCheck } from "@blockr/ui/build";
-import type { BundledPackage, CopiedSource } from "@blockr/ui/build";
+import { bundledPackages, licenses, preset, staticImports, vendorBundle, vendorCheck, vendorImports } from "@blockr/ui/build";
+import type { BundledPackage, CopiedSource, VendorBundle, VendorBundleOptions } from "@blockr/ui/build";
+
+const options: VendorBundleOptions = { root: ".", out: "inst/js", preset };
+const bundles: VendorBundle[] = [await vendorBundle("src/vendor.ts", "vendor", options)];
 
 const result = await esbuild.build({
   ...preset,
-  plugins: [...preset.plugins, vendorCheck],
+  plugins: [vendorImports(bundles), ...preset.plugins, vendorCheck],
   entryPoints: ["src/count.tsx"],
   outdir: "inst/js",
   metafile: true,
 });
+const metafiles: esbuild.Metafile[] = [result.metafile, ...bundles.map((bundle) => bundle.metafile)];
 
-export const imported: Record<string, string[]> = staticImports([result.metafile]);
+export const imported: Record<string, string[]> = staticImports(metafiles);
 
-const bundled: Map<string, BundledPackage[]> = bundledPackages(result.metafile, ".");
+const bundled: Map<string, BundledPackage[]> = new Map(metafiles.flatMap((metafile) => [...bundledPackages(metafile, ".")]));
 const fonts: CopiedSource = { projects: ["Open Sans, by The Open Sans Project Authors"], license: "srcts/fonts/OFL.txt", files: [] };
 export const listed: string | undefined = await licenses("inst/js", bundled, { kept: "srcts/build/licenses", copied: [fonts] });
 `;
@@ -292,6 +313,7 @@ export const listed: string | undefined = await licenses("inst/js", bundled, { k
 // With them come React and React Aria's three packages, which npm installs as their peers,
 // lucide, which npm installs as their dependency,
 // and esbuild and React's types, which a package that builds with the preset installs itself.
+// The copy's vendorBundle() bundles with that esbuild.
 async function installTypes(dir: string): Promise<void> {
   await cp(join(repo, "inst", "types"), join(dir, "node_modules", "@blockr", "ui"), { recursive: true });
   for (const name of ["react", "react-dom", "react-aria-components", "react-aria", "react-stately", "lucide", "esbuild", "@types/react", "@types/react-dom"]) {
@@ -390,26 +412,20 @@ test("a package's build bundles its module with the preset of its copy of blockr
   }
 });
 
-test("a package's build bundles into its vendor file the icons that the package imports from @blockr/ui/icons, and no others", async () => {
+test("the bundle of a package's vendor file holds the icons that the package imports from @blockr/ui/icons, and no others", async () => {
   const pkg = await mkdtemp(join(tmpdir(), "blockr-ui-package-"));
   try {
     await installTypes(pkg);
+    await write(pkg, { "src/vendor.ts": 'export { Pin, TriangleAlert } from "@blockr/ui/icons";\n' });
 
-    // A package's build writes its vendor file with the preset, minified,
-    // from lines that export what the package's modules import.
-    const { preset } = (await import(pathToFileURL(join(pkg, "node_modules/@blockr/ui/build/index.js")).href)) as typeof Build;
-    const result = await esbuild.build({
-      ...preset,
-      absWorkingDir: pkg,
-      stdin: { contents: 'export { Pin, TriangleAlert } from "@blockr/ui/icons";\n', resolveDir: pkg, loader: "js" },
-      write: false,
-      minify: true,
-      metafile: true,
-      logLevel: "silent",
-    });
+    // A package's build bundles its vendor file, which exports what the package's modules import,
+    // with vendorBundle() and the preset of its copy of blockr.ui's types.
+    const { preset, vendorBundle } = (await import(pathToFileURL(join(pkg, "node_modules/@blockr/ui/build/index.js")).href)) as typeof Build;
+    const out = join(pkg, "inst", "js");
+    const bundle = await vendorBundle("src/vendor.ts", "vendor", { root: pkg, out, preset });
 
-    // The file holds the code of the two icons' modules in lucide alone, and imports nothing.
-    const [output] = Object.values(result.metafile.outputs);
+    // The bundle holds the code of the two icons' modules in lucide alone, and imports nothing.
+    const [output] = Object.values(bundle.metafile.outputs);
     const held = Object.entries(output?.inputs ?? {}).filter(([, { bytesInOutput }]) => bytesInOutput > 0);
     expect(held.map(([input]) => relative(join(repo, "node_modules"), resolve(pkg, input))).sort()).toEqual([
       "lucide/dist/esm/icons/pin.mjs",
@@ -417,33 +433,25 @@ test("a package's build bundles into its vendor file the icons that the package 
     ]);
     expect(output?.imports).toEqual([]);
     expect(output?.exports.sort()).toEqual(["Pin", "TriangleAlert"]);
-    expect(result.outputFiles[0]?.text.length).toBeLessThan(2_000);
+    expect((await readFile(join(out, bundle.file), "utf8")).length).toBeLessThan(2_000);
   } finally {
     await rm(pkg, { recursive: true, force: true });
   }
 });
 
-test("a package's build bundles iconMarkup() from @blockr/ui/icons into its vendor file, from blockr.ui's types, with no import of React", async () => {
+test("the bundle of a package's vendor file holds iconMarkup() of @blockr/ui/icons, from blockr.ui's types, with no import of React", async () => {
   const pkg = await mkdtemp(join(tmpdir(), "blockr-ui-package-"));
   try {
     await installTypes(pkg);
+    await write(pkg, { "src/vendor.ts": 'export { iconMarkup } from "@blockr/ui/icons";\n' });
 
-    // The package's build writes its vendor file with the preset, minified, as for the icons above.
-    const { preset } = (await import(pathToFileURL(join(pkg, "node_modules/@blockr/ui/build/index.js")).href)) as typeof Build;
-    const vendor = join(pkg, "inst", "js", "vendor.js");
-    const result = await esbuild.build({
-      ...preset,
-      absWorkingDir: pkg,
-      stdin: { contents: 'export { iconMarkup } from "@blockr/ui/icons";\n', resolveDir: pkg, loader: "js" },
-      outfile: vendor,
-      minify: true,
-      metafile: true,
-      logLevel: "silent",
-    });
+    const { preset, vendorBundle } = (await import(pathToFileURL(join(pkg, "node_modules/@blockr/ui/build/index.js")).href)) as typeof Build;
+    const bundle = await vendorBundle("src/vendor.ts", "vendor", { root: pkg, out: join(pkg, "inst", "js"), preset });
+    const vendor = join(pkg, "inst", "js", bundle.file);
 
-    // The file holds the code of the function's own file in the types alone,
+    // The bundle holds the code of the function's own file in the types alone,
     // and imports nothing, so no React, which the bundle of the components imports.
-    const [output] = Object.values(result.metafile.outputs);
+    const [output] = Object.values(bundle.metafile.outputs);
     const held = Object.entries(output?.inputs ?? {}).filter(([, { bytesInOutput }]) => bytesInOutput > 0);
     expect(held.map(([input]) => relative(join(pkg, "node_modules"), resolve(pkg, input)))).toEqual(["@blockr/ui/icon/markup.js"]);
     expect(output?.imports).toEqual([]);

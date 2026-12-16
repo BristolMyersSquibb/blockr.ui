@@ -128,17 +128,17 @@ function leaveNamed(path) {
     errors: [{ text: `A module imports ${path}, which the page's import map does not name. It names ${IMPORTS.join(", ")}.` }]
   };
 }
-function leaveReact(build) {
-  build.onResolve({ filter: COMPILER_RUNTIME }, () => ({ path: "react-compiler-runtime", namespace: "blockr.ui" }));
-  build.onLoad({ filter: /^react-compiler-runtime$/, namespace: "blockr.ui" }, () => ({
+function leaveReact(build2) {
+  build2.onResolve({ filter: COMPILER_RUNTIME }, () => ({ path: "react-compiler-runtime", namespace: "blockr.ui" }));
+  build2.onLoad({ filter: /^react-compiler-runtime$/, namespace: "blockr.ui" }, () => ({
     contents: COMPILER_RUNTIME_MODULE,
     loader: "js"
   }));
-  build.onResolve({ filter: REACT }, (args) => {
+  build2.onResolve({ filter: REACT }, (args) => {
     const left = leaveNamed(args.path);
     return args.kind === "require-call" && left.external === true ? { path: args.path, namespace: "blockr.ui-require" } : left;
   });
-  build.onLoad({ filter: REACT, namespace: "blockr.ui-require" }, (args) => {
+  build2.onLoad({ filter: REACT, namespace: "blockr.ui-require" }, (args) => {
     const name = JSON.stringify(args.path);
     return { contents: `export * from ${name};
 export { default } from ${name};
@@ -152,17 +152,17 @@ function installedVersion(name, dir) {
     if (dirname(at) === at) return void 0;
   }
 }
-function workingDir(build) {
-  return build.initialOptions.absWorkingDir ?? process.cwd();
+function workingDir(build2) {
+  return build2.initialOptions.absWorkingDir ?? process.cwd();
 }
 var imports = {
   name: "blockr.ui-imports",
-  setup(build) {
+  setup(build2) {
     const icons = /* @__PURE__ */ new Set();
-    leaveReact(build);
-    build.onResolve({ filter: /^@blockr\/ui\/icons$/ }, async (args) => {
+    leaveReact(build2);
+    build2.onResolve({ filter: /^@blockr\/ui\/icons$/ }, async (args) => {
       if (args.pluginData === RESOLVING_ICONS) return void 0;
-      const resolved = await build.resolve(args.path, {
+      const resolved = await build2.resolve(args.path, {
         kind: args.kind,
         importer: args.importer,
         resolveDir: args.resolveDir,
@@ -172,8 +172,8 @@ var imports = {
       icons.add(resolved.path);
       return { path: resolved.path, external: resolved.external, namespace: resolved.namespace, sideEffects: resolved.sideEffects };
     });
-    build.onResolve({ filter: BLOCKR_UI }, (args) => args.path === ICONS ? void 0 : leaveNamed(args.path));
-    build.onResolve({ filter: LUCIDE }, (args) => {
+    build2.onResolve({ filter: BLOCKR_UI }, (args) => args.path === ICONS ? void 0 : leaveNamed(args.path));
+    build2.onResolve({ filter: LUCIDE }, (args) => {
       if (icons.has(args.importer)) return void 0;
       return {
         errors: [
@@ -183,9 +183,9 @@ var imports = {
         ]
       };
     });
-    build.onResolve({ filter: REACT_ARIA_PACKAGE }, (args) => {
+    build2.onResolve({ filter: REACT_ARIA_PACKAGE }, (args) => {
       const name = args.path;
-      const installed = installedVersion(name, args.resolveDir || workingDir(build));
+      const installed = installedVersion(name, args.resolveDir || workingDir(build2));
       if (installed === void 0 || installed === VERSIONS[name]) return { path: name, external: true };
       return {
         errors: [
@@ -195,7 +195,7 @@ var imports = {
         ]
       };
     });
-    build.onResolve({ filter: INSIDE_REACT_ARIA }, (args) => {
+    build2.onResolve({ filter: INSIDE_REACT_ARIA }, (args) => {
       const [, own, scope] = INSIDE_REACT_ARIA.exec(args.path) ?? [];
       return {
         errors: [
@@ -441,16 +441,99 @@ async function themeCheck(files) {
   if (problems.length > 0) throw themeError(problems);
 }
 
+// srcts/build/vendor-bundle.ts
+import { basename, dirname as dirname3, extname, relative as relative3, resolve as resolve2 } from "node:path";
+import * as esbuild from "esbuild";
+async function vendorBundle(file, name, options) {
+  const { out, preset: preset2 } = options;
+  const root = resolve2(options.root);
+  const source = resolve2(root, file);
+  const result = await esbuild.build({
+    ...source.endsWith(".css") ? {} : preset2,
+    absWorkingDir: root,
+    outdir: out,
+    entryPoints: [{ in: source, out: name }],
+    entryNames: "[name]-[hash]",
+    bundle: true,
+    minify: true,
+    legalComments: "eof",
+    metafile: true,
+    write: true,
+    logLevel: "warning"
+  });
+  const vendor = relative3(root, source);
+  if (result.warnings.length > 0) {
+    throw new Error(`The build of the vendor file ${vendor} warned, as printed above.`);
+  }
+  const written = Object.keys(result.metafile.outputs).map((path) => basename(path));
+  if (written.length !== 1) {
+    throw new Error(
+      `The build of the vendor file ${vendor} wrote ${listing(written)}, where a vendor file makes one bundle.${importedStylesheets(result.metafile)}`
+    );
+  }
+  return { source, file: written[0] ?? "", metafile: result.metafile };
+}
+function importedStylesheets(metafile) {
+  const outputs = Object.values(metafile.outputs);
+  const sheets = new Set(outputs.flatMap(({ cssBundle }) => Object.keys((cssBundle === void 0 ? void 0 : metafile.outputs[cssBundle])?.inputs ?? {})));
+  if (sheets.size === 0) return "";
+  const importers = Object.entries(metafile.inputs).flatMap(([path, input]) => input.imports.some((entry) => sheets.has(entry.path)) ? [path] : []);
+  return ` The stylesheet holds ${listing([...sheets])}, which ${listing(importers)} ${importers.length === 1 ? "imports" : "import"}. The function vendorBundle() does not bundle a script that imports a stylesheet.`;
+}
+function vendorImports(bundles) {
+  const files = new Map([...bundles].map(({ source, file }) => [source, file]));
+  const stems = new Set(
+    [...files.keys()].flatMap((source) => {
+      const stem = withoutExtension(source);
+      return basename(stem) === "index" ? [stem, dirname3(stem)] : [stem];
+    })
+  );
+  const asked = {};
+  return {
+    name: "blockr.ui-vendor-imports",
+    setup(build2) {
+      const dir = build2.initialOptions.absWorkingDir ?? process.cwd();
+      const answers = /* @__PURE__ */ new Map();
+      const ask = (args) => {
+        const { kind, importer, namespace, resolveDir, path } = args;
+        const key = JSON.stringify([kind, resolveDir, path, args.with]);
+        const asking = answers.get(key) ?? build2.resolve(path, { kind, importer, namespace, resolveDir, with: args.with, pluginData: asked }).then((resolved) => resolved.errors.length === 0 && files.has(resolved.path) ? resolved.path : void 0);
+        answers.set(key, asking);
+        return asking;
+      };
+      build2.onResolve({ filter: /^\.\.?(\/|$)/ }, async (args) => {
+        if (args.pluginData === asked) return void 0;
+        const path = resolve2(args.resolveDir, args.path);
+        const source = files.has(path) ? path : stems.has(path) || stems.has(withoutExtension(path)) ? await ask(args) : void 0;
+        const file = source === void 0 ? void 0 : files.get(source);
+        if (source === void 0 || file === void 0) return void 0;
+        const stylesheet = file.endsWith(".css");
+        if (stylesheet !== STYLESHEET_IMPORTS.has(args.kind)) {
+          return { errors: [{ text: crossedImport(relative3(dir, source), stylesheet) }] };
+        }
+        return { path: `./${file}`, external: true, sideEffects: false };
+      });
+    }
+  };
+}
+var STYLESHEET_IMPORTS = /* @__PURE__ */ new Set(["import-rule", "composes-from", "url-token"]);
+function crossedImport(vendor, stylesheet) {
+  return stylesheet ? `A script imports the vendor stylesheet ${vendor}, whose bundle only a stylesheet can import. Import it with @import from the module's stylesheet instead.` : `A stylesheet imports the vendor script ${vendor}, whose bundle only a script can import.`;
+}
+function withoutExtension(path) {
+  return path.slice(0, path.length - extname(path).length);
+}
+
 // srcts/build/vendor-check.ts
-import { relative as relative3 } from "node:path";
+import { relative as relative4 } from "node:path";
 var vendorCheck = {
   name: "blockr.ui-vendor-check",
-  setup(build) {
-    build.initialOptions.metafile = true;
-    const dir = build.initialOptions.absWorkingDir ?? process.cwd();
-    build.onEnd((result) => ({
+  setup(build2) {
+    build2.initialOptions.metafile = true;
+    const dir = build2.initialOptions.absWorkingDir ?? process.cwd();
+    build2.onEnd((result) => ({
       errors: [...bundledPackages(result.metafile, dir)].flatMap(
-        ([file, packages]) => [...new Set(packages.map(({ name }) => name))].map((name) => ({ text: bundledError(name, relative3(dir, file)) }))
+        ([file, packages]) => [...new Set(packages.map(({ name }) => name))].map((name) => ({ text: bundledError(name, relative4(dir, file)) }))
       )
     }));
   }
@@ -472,5 +555,41 @@ export {
   staticImports,
   themeCheck,
   themeVariables,
-  vendorCheck
+  vendorBundle,
+  vendorCheck,
+  vendorImports
 };
+/**
+ * Bundles a vendor file of a package, minified, into a file of its own beside the package's modules,
+ * and gives the bundle's name and the metafile of its build.
+ *
+ * A vendor file is a file of the package's own that only re-exports what the package uses from other projects:
+ * the parts of the libraries that the package bundles, and the icons of `@blockr/ui/icons` that it draws.
+ * It alone decides what the package bundles from other projects.
+ * The package's modules import those parts from it,
+ * since the vendor check fails a build that puts code from `node_modules` into one of the package's own files.
+ * A script is bundled into a script, and a stylesheet, such as `vendor.css`, into a stylesheet.
+ * If a module imports the vendor file with a static import, the page loads the bundle as the page starts.
+ * If the module imports the vendor file with `import()`, the page loads the bundle on demand.
+ *
+ * The bundle's name is `name` followed by esbuild's hash of the bundle's content, as `dagre-FDYXKK2T.js`.
+ * The hash keeps a browser from running an old copy from its cache.
+ * The bundle keeps, at its end, the comments that esbuild counts as legal: those that start with `//!` or `/*!`, or hold `@license` or `@preserve`.
+ * A comment that a library repeats in each of its modules, as lucide does in each icon's module, appears there once.
+ * If a library's license header is a plain comment, as the header of `@internationalized/date` is, the bundle does not keep that header.
+ * So a package lists the license of every library that its bundles hold in `LICENSES`, with `licenses()`.
+ * The function fails if esbuild warns, and esbuild prints the warnings.
+ * It also fails if the build writes a second file beside the bundle.
+ * Esbuild writes one for a library whose script imports a stylesheet, and the function does not bundle such a script.
+ *
+ * A package bundles each of its vendor files before its modules.
+ * In the modules, {@link vendorImports} replaces each import of a vendor file with an import of its bundle, as in:
+ *
+ * ```ts
+ * const bundles = [await vendorBundle("srcts/layout/vendor.ts", "dagre", { root, out, preset })];
+ * await esbuild.build({ ...preset, plugins: [vendorImports(bundles), ...preset.plugins, vendorCheck], ... });
+ * ```
+ *
+ * @param file The vendor file, by its path from `options.root` or in full.
+ * @param name The start of the bundle's name, as `dagre` for `dagre-FDYXKK2T.js`.
+ */

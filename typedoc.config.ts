@@ -213,10 +213,11 @@ const reference: Reference = {
       {
         title: "Build preset",
         description:
-          "The build preset, with which a package bundles its modules, the checks that a build runs, " +
+          "The build preset, with which a package bundles its modules, the bundles of its vendor files, the checks that a build runs, " +
           "and the npm packages whose code its files hold, whose licenses it writes beside them.",
         members: {
           Modules: ["preset", "vendorCheck", "staticImports"],
+          "Vendor files": ["vendorBundle", "VendorBundle", "VendorBundleOptions", "vendorImports"],
           "Packages and licenses": ["bundledPackages", "BundledPackage", "inputPackage", "licenses", "LicenseOptions", "CopiedSource"],
           "Theme variables": ["themeVariables", "themeCheck"],
         },

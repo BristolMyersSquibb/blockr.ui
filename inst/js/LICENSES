@@ -1,4 +1,4 @@
-@internationalized/date 3.12.4, in react-aria-CMD4IYMV.js and vendor-723651e1.js
+@internationalized/date 3.12.4, in react-aria-CMD4IYMV.js and vendor-U72F35IT.js
 @internationalized/number 3.6.9, in react-aria-CMD4IYMV.js
 @internationalized/string 3.2.10, in react-aria-CMD4IYMV.js
 react-aria 3.53.1, in react-aria-I3UUQTOJ.js, react-aria-components.js and react-aria.js
@@ -321,7 +321,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ------------------------------------------------------------------------------
 
-lucide 1.75.0, in vendor-723651e1.js
+lucide 1.75.0, in vendor-U72F35IT.js
 
 ISC License
 
@@ -369,9 +369,9 @@ SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-react 19.3.1, in react-963521e2.js
-react-dom 19.3.1, in react-963521e2.js
-scheduler 0.28.0, in react-963521e2.js
+react 19.3.1, in react-Z6XI6ART.js
+react-dom 19.3.1, in react-Z6XI6ART.js
+scheduler 0.28.0, in react-Z6XI6ART.js
 use-sync-external-store 1.7.0, in react-aria-CMD4IYMV.js
 
 MIT License
