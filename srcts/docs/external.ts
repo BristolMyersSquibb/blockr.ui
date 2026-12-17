@@ -12,7 +12,6 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
-import { Converter } from "typedoc";
 import type { Application } from "typedoc";
 import type { Reference } from "./options.ts";
 import { declarationPages } from "./pages.ts";
@@ -100,17 +99,10 @@ export async function mdnLinks(app: Application): Promise<void> {
 // read.html.
 // The resolver warns about a constructor that no help file documents.
 export function blockStateLinks(app: Application): void {
+  const dir = packageDirectory(app);
+  const name = packageName(dir);
   const warned = new Set<string>();
-  // Each conversion reads the package's directory and name anew.
-  // The resolver reads the help file of each topic once it meets a state.
-  let dir = "";
-  let name: string | undefined;
   let topics: ReadonlyMap<string, string> | undefined;
-  app.converter.on(Converter.EVENT_BEGIN, () => {
-    dir = packageDirectory(app);
-    name = packageName(dir);
-    topics = undefined;
-  });
   app.converter.addUnknownSymbolResolver((_ref, _reflection, _part, symbol) => {
     if (symbol === undefined || symbol.packageName !== name || symbol.qualifiedName !== "State") return undefined;
     const block = /^srcts\/modules\/([^/]+)-block\//.exec(symbol.packagePath)?.[1];

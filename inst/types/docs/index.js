@@ -2,7 +2,6 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
-import { Converter as Converter2 } from "typedoc";
 
 // srcts/docs/pages.ts
 import {
@@ -481,15 +480,10 @@ async function mdnLinks(app) {
   load(app);
 }
 function blockStateLinks(app) {
+  const dir = packageDirectory(app);
+  const name = packageName(dir);
   const warned = /* @__PURE__ */ new Set();
-  let dir = "";
-  let name;
   let topics;
-  app.converter.on(Converter2.EVENT_BEGIN, () => {
-    dir = packageDirectory(app);
-    name = packageName(dir);
-    topics = void 0;
-  });
   app.converter.addUnknownSymbolResolver((_ref, _reflection, _part, symbol) => {
     if (symbol === void 0 || symbol.packageName !== name || symbol.qualifiedName !== "State") return void 0;
     const block = /^srcts\/modules\/([^/]+)-block\//.exec(symbol.packagePath)?.[1];
