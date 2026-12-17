@@ -6,10 +6,9 @@
 // reference leaves out, as it leaves out what an entry re-exports from there.
 // The tests of modules give the package two modules as well, which the
 // reference always reads.
-// From the directory that TypeDoc runs in, the options read the package's
-// folder of modules, its help files and the types that it installed.
-// So TypeDoc runs in the package's directory, as the package's npm script runs
-// it.
+// The tests pass the options to TypeDoc, mostly in the package's directory.
+// TypeDoc then resolves the paths of the options against that directory, as it
+// resolves them against the directory of a package's typedoc.config.ts.
 
 import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -17,7 +16,7 @@ import { dirname, join } from "node:path";
 import { Application, Logger, LogLevel } from "typedoc";
 import type { TypeDocOptions } from "typedoc";
 import type { PluginOptions } from "typedoc-plugin-markdown";
-import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import { afterEach, beforeEach, expect, test } from "vitest";
 import { encodeBrackets } from "./articles.ts";
 import { installedPages } from "./external.ts";
 import { typedocOptions, writePageMap } from "./index.ts";
@@ -161,26 +160,31 @@ const modules = {
   ],
 } satisfies ReferenceOptions["modules"];
 
-// Runs TypeDoc in the fixture's directory, with the options of `reference`,
-// those of the section of modules `held` if it gets one, and the package's own
-// options `extra`.
+// Runs TypeDoc with the options of `reference`, those of the section of
+// modules `held` if it gets one, and the package's own options `extra`.
+// TypeDoc runs in the fixture's directory.
+// Given `file`, a file or a directory in the fixture from which TypeDoc reads
+// the options, TypeDoc runs in an empty directory of its own instead.
 // It gives the pages that TypeDoc writes, by their files, and TypeDoc's
 // warnings.
 async function run(
   given: Reference,
   extra: Partial<TypeDocOptions & PluginOptions> = {},
   held?: ReferenceOptions["modules"],
+  file?: string,
 ): Promise<{ pages: Record<string, string>; warnings: string[] }> {
   const cwd = process.cwd();
-  process.chdir(root);
+  const dir = file === undefined ? root : await mkdtemp(join(tmpdir(), "blockr-ui-elsewhere-"));
+  process.chdir(dir);
   try {
     const options = typedocOptions({ reference: given, modules: held, typedoc: extra });
     const app = await Application.bootstrapWithPlugins({
       ...options,
-      entryPoints: (options.entryPoints ?? []).map((file) => join(root, file)),
+      entryPoints: (options.entryPoints ?? []).map((entry) => join(root, entry)),
       tsconfig: join(root, "tsconfig.json"),
       out: join(root, "out"),
       treatWarningsAsErrors: false,
+      ...(file === undefined ? {} : { options: file }),
     });
     // TypeDoc logs an error of its own if it could not load a plugin.
     if (app.logger.hasErrors()) throw new Error("TypeDoc could not load its options or its plugins.");
@@ -196,6 +200,7 @@ async function run(
     return { pages, warnings: logger.messages };
   } finally {
     process.chdir(cwd);
+    if (dir !== root) await rm(dir, { recursive: true, force: true });
   }
 }
 
@@ -1060,32 +1065,46 @@ test("warns about a declaration whose page in the map of pages differs from the 
   expect(slugged.warnings).toContain("The map of pages gives Things.html#thing for Thing, but the reference documents Thing at Things.html#Thing.");
 }, 120_000);
 
-test("refuses to run in another directory than that of the file that it reads the options from", async () => {
-  await write({ "typedoc.json": "{}", "sub/typedoc.json": "{}" });
-  const cwd = process.cwd();
-  process.chdir(root);
-  // TypeDoc prints its errors to the console before a test can give it a
-  // logger of its own.
-  const error = vi.spyOn(console, "error").mockImplementation(() => undefined);
-  try {
-    // TypeDoc reads the options from a file, or from the file of a known name
-    // in a directory.
-    for (const given of [join(root, "typedoc.json"), root]) {
-      const inPackage = await Application.bootstrapWithPlugins({ ...typedocOptions({ reference }), options: given });
-      expect(inPackage.logger.hasErrors()).toBe(false);
-    }
-    for (const given of [join(root, "sub", "typedoc.json"), join(root, "sub")]) {
-      const elsewhere = await Application.bootstrapWithPlugins({ ...typedocOptions({ reference }), options: given });
-      expect(elsewhere.logger.hasErrors()).toBe(true);
-      expect(error).toHaveBeenLastCalledWith(
-        expect.stringContaining(`TypeDoc reads the options of the reference from ${given}, but runs in ${process.cwd()}. Run it in the package's directory`),
-      );
-    }
-  } finally {
-    error.mockRestore();
-    process.chdir(cwd);
+test("reads the package's modules, its help files and the types that it installed from the directory of the options, in whichever directory TypeDoc runs", async () => {
+  await write({
+    ...moduleFiles,
+    ...blockrTypes,
+    "typedoc.json": "{}",
+    "srcts/modules/first-block/index.ts": `/**
+ * The UI of the first block.
+ *
+ * @module
+ */
+
+import type { Json } from "@blockr/core";
+
+/** The state of the block, its state args. */
+interface State {
+  /** The value of the block. */
+  readonly value: Json;
+}
+
+/** The major of the API that the module was built against. */
+export const api = 1;
+
+/** The UI module, which core mounts for each block, with the block's state. */
+export default function (state: State): Json {
+  return state.value;
+}
+`,
+    "man/first.Rd": "\\name{first}\n\\alias{first}\n\\alias{new_first_block}\n\\title{First blocks}\n",
+  });
+
+  // TypeDoc reads the options from a file, or from the file of a known name in
+  // a directory.
+  for (const file of [join(root, "typedoc.json"), root]) {
+    const { pages, warnings } = await run(reference, {}, modules, file);
+
+    expect(warnings).toEqual([]);
+    expect(pages["Block-UIs.Rmd"]).toContain("[`State`](../../reference/first.html)");
+    expect(pages["Block-UIs.Rmd"]).toContain("[`Json`](https://core.example/dev/articles/typescript/Values.html#json)");
   }
-}, 60_000);
+}, 120_000);
 
 test("links the state of a block module to the page of the R reference that documents the block's constructor, and warns about a state that none documents", async () => {
   await write(moduleFiles);

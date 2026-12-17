@@ -162,12 +162,11 @@ export interface ReferenceOptions {
  * articles of the package's site, beside its R reference.
  *
  * A package's `typedoc.config.ts` exports them as its default, and its npm
- * script `docs` runs `typedoc --options typedoc.config.ts` in the package's
- * directory.
- * From the directory that TypeDoc runs in, the options read the package's
- * modules, its help files and the types that it installed.
- * So TypeDoc refuses to run in another directory than that of the file that
- * it reads the options from.
+ * script `docs` runs `typedoc --options typedoc.config.ts`.
+ * TypeDoc resolves each path that the options give against the directory of
+ * `typedoc.config.ts`, the package's directory.
+ * The options read the package's modules, its help files and its installed
+ * types from that directory too, in whichever directory TypeDoc runs.
  * A package that needs another option passes it as `typedoc`.
  *
  * The reference is laid out as a package's R reference is:

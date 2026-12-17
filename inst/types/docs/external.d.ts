@@ -3,6 +3,7 @@ import type { Reference } from "./options.ts";
 export declare const OTHER_DOCS: Readonly<Record<string, Readonly<Record<string, string>>>>;
 export declare function mdnLinks(app: Application): Promise<void>;
 export declare function blockStateLinks(app: Application): void;
+export declare function packageDirectory(app: Application): string;
 /**
  * Writes the map of the reference's pages into the package's types package,
  * as `inst/types/page-map.json`.

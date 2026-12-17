@@ -106,9 +106,10 @@ function layOut(
   // from the source of each module, by the name of the module's folder.
   // TypeDoc reads each entry point into a reflection of the kind Module of its
   // own, as typedocOptions() asks it to with alwaysCreateEntryPointModule.
-  // TypeDoc resolved the paths of the entry points that typedocOptions() gave
-  // it: the sources of the entries, in the order of the reference, and then
-  // the glob of the modules, if the package has a folder of modules.
+  // TypeDoc resolved the paths of the entry points, which start with the
+  // sources of the entries, in the order of the reference.
+  // The glob of the modules follows, if the package has a folder of modules
+  // (moduleSources() of ./options.ts).
   // So an entry point that is no entry's source is the source of a module,
   // from the module's folder in MODULES.
   // An entry point that a package adds through the option `typedoc` is

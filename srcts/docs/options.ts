@@ -1,13 +1,13 @@
 // The options of TypeDoc with which a package writes its TypeScript reference,
 // and the map of the reference's pages that a package gives them.
 
-import { existsSync, realpathSync, statSync } from "node:fs";
-import { dirname } from "node:path";
-import { OptionDefaults } from "typedoc";
-import type { Application, TypeDocOptions } from "typedoc";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { Application, OptionDefaults } from "typedoc";
+import type { TypeDocOptions } from "typedoc";
 import type { PluginOptions } from "typedoc-plugin-markdown";
 import { pkgdownArticles } from "./articles.ts";
-import { blockStateLinks, installedPages, mdnLinks, OTHER_DOCS } from "./external.ts";
+import { blockStateLinks, installedPages, mdnLinks, OTHER_DOCS, packageDirectory } from "./external.ts";
 import { MODULES, referencePages, REFERENCE } from "./pages.ts";
 
 /**
@@ -181,12 +181,11 @@ export interface ReferenceOptions {
  * articles of the package's site, beside its R reference.
  *
  * A package's `typedoc.config.ts` exports them as its default, and its npm
- * script `docs` runs `typedoc --options typedoc.config.ts` in the package's
- * directory.
- * From the directory that TypeDoc runs in, the options read the package's
- * modules, its help files and the types that it installed.
- * So TypeDoc refuses to run in another directory than that of the file that
- * it reads the options from.
+ * script `docs` runs `typedoc --options typedoc.config.ts`.
+ * TypeDoc resolves each path that the options give against the directory of
+ * `typedoc.config.ts`, the package's directory.
+ * The options read the package's modules, its help files and its installed
+ * types from that directory too, in whichever directory TypeDoc runs.
  * A package that needs another option passes it as `typedoc`.
  *
  * The reference is laid out as a package's R reference is:
@@ -263,13 +262,10 @@ export interface ReferenceOptions {
 export function typedocOptions(options: ReferenceOptions): Partial<TypeDocOptions & PluginOptions> {
   const { reference, modules, intentionallyNotExported = [], typedoc = {} } = options;
   const shared: Partial<TypeDocOptions & PluginOptions> = {
-    // The sources of the entries, in the order of the reference, and then the
-    // sources of the modules, if the package has a folder of modules.
-    // TypeDoc finds the sources of the modules through a glob.
-    entryPoints: [
-      ...Object.values(reference).flatMap((entry) => ("source" in entry ? [entry.source] : [])),
-      ...(existsSync(MODULES) ? [`${MODULES}/*/index.{ts,tsx}`] : []),
-    ],
+    // The sources of the entries, in the order of the reference.
+    // The sources of the package's modules follow once TypeDoc has read the
+    // options (moduleSources()).
+    entryPoints: Object.values(reference).flatMap((entry) => ("source" in entry ? [entry.source] : [])),
     // TypeDoc reads each entry point into a module of its own, even the only
     // one, as of a package with one module and no entry.
     alwaysCreateEntryPointModule: true,
@@ -283,7 +279,7 @@ export function typedocOptions(options: ReferenceOptions): Partial<TypeDocOption
     // The pages name the file of each declaration by its path in the package,
     // as srcts/index.ts, rather than from the directory that its sources share.
     displayBasePath: ".",
-    plugin: ["typedoc-plugin-markdown", referencePages(reference, modules), pkgdownArticles, mdnLinks, blockStateLinks, inPackage],
+    plugin: ["typedoc-plugin-markdown", referencePages(reference, modules), pkgdownArticles, mdnLinks, blockStateLinks, moduleSources, blockrLinks],
     // The theme and the router that referencePages defines, and the order of
     // the source for the members of each declaration.
     theme: REFERENCE,
@@ -335,7 +331,9 @@ export function typedocOptions(options: ReferenceOptions): Partial<TypeDocOption
     excludeExternals: true,
     // The pages of other docs to which the types of other packages link, as do
     // their names in comments.
-    externalSymbolLinkMappings: { ...OTHER_DOCS, ...installedPages(".") },
+    // The pages of other blockr packages follow once TypeDoc has read the
+    // options (blockrLinks()).
+    externalSymbolLinkMappings: { ...OTHER_DOCS },
     intentionallyNotExported: [...intentionallyNotExported],
     // TypeDoc warns about an export without a comment, as R CMD check warns
     // about an R export without a help page.
@@ -357,28 +355,30 @@ export function typedocOptions(options: ReferenceOptions): Partial<TypeDocOption
   return merge(shared, typedoc) as Partial<TypeDocOptions & PluginOptions>;
 }
 
-// Refuses to run TypeDoc in another directory than that of the file that it
-// reads the options from, the package's typedoc.config.ts.
-// TypeDoc resolves the paths that the options give, as entryPoints and out,
-// against the directory of that file.
-// But from the directory that TypeDoc runs in, typedocOptions() and its
-// plugins read the package's folder of modules, its help files and the types
-// that the package installed.
-// In another directory, the reference would leave out the package's modules,
-// and the types of other blockr packages would not link anything, without a
-// warning.
-// TypeDoc stops on the error once it has loaded its plugins.
-function inPackage(app: Application): void {
-  if (!app.options.isSet("options")) return;
-  const file = app.options.getValue("options");
-  // TypeDoc reads the options from a file, or from a file of a known name in
-  // a directory.
-  const dir = statSync(file, { throwIfNoEntry: false })?.isDirectory() === true ? file : dirname(file);
-  if (realpathSync(dir) !== realpathSync(process.cwd())) {
-    app.logger.error(
-      `TypeDoc reads the options of the reference from ${file}, but runs in ${process.cwd()}. Run it in the package's directory, as the package's npm script docs does.`,
-    );
-  }
+// Reads the package's modules, by adding the glob of their sources to the
+// entry points.
+// TypeDoc resolves the glob against the package's directory.
+// A package without a folder of modules gets no glob, since TypeDoc would warn
+// about a glob that matches no file.
+function moduleSources(app: Application): void {
+  app.on(Application.EVENT_BOOTSTRAP_END, () => {
+    const dir = packageDirectory(app);
+    if (!existsSync(join(dir, MODULES))) return;
+    app.options.setValue("entryPoints", [...app.options.getValue("entryPoints"), `${MODULES}/*/index.{ts,tsx}`], dir);
+  });
+}
+
+// Links the declarations of other blockr packages, by the maps of pages that
+// their types packages ship (installedPages()).
+// The package installed those types packages into node_modules/@blockr.
+// If the package gives a page of its own for a declaration of a blockr
+// package, through its option `typedoc`, that page takes the place of the one
+// in the map.
+function blockrLinks(app: Application): void {
+  app.on(Application.EVENT_BOOTSTRAP_END, () => {
+    const mappings = merge(installedPages(packageDirectory(app)), app.options.getValue("externalSymbolLinkMappings"));
+    app.options.setValue("externalSymbolLinkMappings", mappings as TypeDocOptions["externalSymbolLinkMappings"]);
+  });
 }
 
 // The annotations of ts-json-schema-generator 2, such as `@minimum` on a state
@@ -439,6 +439,8 @@ const SCHEMA_TAGS = SCHEMA_ANNOTATIONS.filter((tag) => !defined.has(tag));
 // package's own options `own` merged into them: a list adds to the list of
 // `shared`, a map merges key by key, and any other value replaces that of
 // `shared`, unless it is undefined.
+// The pages of other blockr packages merge with the pages that a package gives
+// in the same way, as `shared` and `own` (blockrLinks()).
 function merge(shared: unknown, own: unknown): unknown {
   if (Array.isArray(shared) && Array.isArray(own)) return [...(shared as unknown[]), ...(own as unknown[])];
   if (!isMap(shared) || !isMap(own)) return own;

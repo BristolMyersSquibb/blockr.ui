@@ -1,7 +1,8 @@
 // srcts/docs/external.ts
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { writeFile } from "node:fs/promises";
-import { join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
+import { Converter as Converter2 } from "typedoc";
 
 // srcts/docs/pages.ts
 import {
@@ -479,14 +480,20 @@ async function mdnLinks(app) {
   load(app);
 }
 function blockStateLinks(app) {
-  const name = packageName(".");
   const warned = /* @__PURE__ */ new Set();
+  let dir = "";
+  let name;
   let topics;
+  app.converter.on(Converter2.EVENT_BEGIN, () => {
+    dir = packageDirectory(app);
+    name = packageName(dir);
+    topics = void 0;
+  });
   app.converter.addUnknownSymbolResolver((_ref, _reflection, _part, symbol) => {
     if (symbol === void 0 || symbol.packageName !== name || symbol.qualifiedName !== "State") return void 0;
     const block = /^srcts\/modules\/([^/]+)-block\//.exec(symbol.packagePath)?.[1];
     if (block === void 0) return void 0;
-    topics ??= helpFiles("man");
+    topics ??= helpFiles(join(dir, "man"));
     const constructor = `new_${block.replaceAll("-", "_")}_block`;
     const file = topics.get(constructor);
     if (file !== void 0) return `../../reference/${file}.html`;
@@ -498,6 +505,11 @@ function blockStateLinks(app) {
     }
     return void 0;
   });
+}
+function packageDirectory(app) {
+  if (!app.options.isSet("options")) return process.cwd();
+  const file = app.options.getValue("options");
+  return statSync(file, { throwIfNoEntry: false })?.isDirectory() === true ? file : dirname(file);
 }
 function packageName(root) {
   const file = join(root, "package.json");
@@ -558,9 +570,9 @@ function isPages(value) {
 }
 
 // srcts/docs/options.ts
-import { existsSync as existsSync2, realpathSync, statSync } from "node:fs";
-import { dirname } from "node:path";
-import { OptionDefaults } from "typedoc";
+import { existsSync as existsSync2 } from "node:fs";
+import { join as join2 } from "node:path";
+import { Application, OptionDefaults } from "typedoc";
 
 // srcts/docs/articles.ts
 import { MarkdownPageEvent } from "typedoc-plugin-markdown";
@@ -589,13 +601,10 @@ function encodeBrackets(markdown) {
 function typedocOptions(options) {
   const { reference, modules, intentionallyNotExported = [], typedoc = {} } = options;
   const shared = {
-    // The sources of the entries, in the order of the reference, and then the
-    // sources of the modules, if the package has a folder of modules.
-    // TypeDoc finds the sources of the modules through a glob.
-    entryPoints: [
-      ...Object.values(reference).flatMap((entry) => "source" in entry ? [entry.source] : []),
-      ...existsSync2(MODULES) ? [`${MODULES}/*/index.{ts,tsx}`] : []
-    ],
+    // The sources of the entries, in the order of the reference.
+    // The sources of the package's modules follow once TypeDoc has read the
+    // options (moduleSources()).
+    entryPoints: Object.values(reference).flatMap((entry) => "source" in entry ? [entry.source] : []),
     // TypeDoc reads each entry point into a module of its own, even the only
     // one, as of a package with one module and no entry.
     alwaysCreateEntryPointModule: true,
@@ -609,7 +618,7 @@ function typedocOptions(options) {
     // The pages name the file of each declaration by its path in the package,
     // as srcts/index.ts, rather than from the directory that its sources share.
     displayBasePath: ".",
-    plugin: ["typedoc-plugin-markdown", referencePages(reference, modules), pkgdownArticles, mdnLinks, blockStateLinks, inPackage],
+    plugin: ["typedoc-plugin-markdown", referencePages(reference, modules), pkgdownArticles, mdnLinks, blockStateLinks, moduleSources, blockrLinks],
     // The theme and the router that referencePages defines, and the order of
     // the source for the members of each declaration.
     theme: REFERENCE,
@@ -661,7 +670,9 @@ function typedocOptions(options) {
     excludeExternals: true,
     // The pages of other docs to which the types of other packages link, as do
     // their names in comments.
-    externalSymbolLinkMappings: { ...OTHER_DOCS, ...installedPages(".") },
+    // The pages of other blockr packages follow once TypeDoc has read the
+    // options (blockrLinks()).
+    externalSymbolLinkMappings: { ...OTHER_DOCS },
     intentionallyNotExported: [...intentionallyNotExported],
     // TypeDoc warns about an export without a comment, as R CMD check warns
     // about an R export without a help page.
@@ -682,15 +693,18 @@ function typedocOptions(options) {
   };
   return merge(shared, typedoc);
 }
-function inPackage(app) {
-  if (!app.options.isSet("options")) return;
-  const file = app.options.getValue("options");
-  const dir = statSync(file, { throwIfNoEntry: false })?.isDirectory() === true ? file : dirname(file);
-  if (realpathSync(dir) !== realpathSync(process.cwd())) {
-    app.logger.error(
-      `TypeDoc reads the options of the reference from ${file}, but runs in ${process.cwd()}. Run it in the package's directory, as the package's npm script docs does.`
-    );
-  }
+function moduleSources(app) {
+  app.on(Application.EVENT_BOOTSTRAP_END, () => {
+    const dir = packageDirectory(app);
+    if (!existsSync2(join2(dir, MODULES))) return;
+    app.options.setValue("entryPoints", [...app.options.getValue("entryPoints"), `${MODULES}/*/index.{ts,tsx}`], dir);
+  });
+}
+function blockrLinks(app) {
+  app.on(Application.EVENT_BOOTSTRAP_END, () => {
+    const mappings = merge(installedPages(packageDirectory(app)), app.options.getValue("externalSymbolLinkMappings"));
+    app.options.setValue("externalSymbolLinkMappings", mappings);
+  });
 }
 var SCHEMA_ANNOTATIONS = [
   "@title",

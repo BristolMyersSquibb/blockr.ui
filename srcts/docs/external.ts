@@ -9,9 +9,10 @@
 // (writePageMap()), from which the references of other packages link its
 // declarations.
 
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { writeFile } from "node:fs/promises";
-import { join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
+import { Converter } from "typedoc";
 import type { Application } from "typedoc";
 import type { Reference } from "./options.ts";
 import { declarationPages } from "./pages.ts";
@@ -99,14 +100,22 @@ export async function mdnLinks(app: Application): Promise<void> {
 // read.html.
 // The resolver warns about a constructor that no help file documents.
 export function blockStateLinks(app: Application): void {
-  const name = packageName(".");
   const warned = new Set<string>();
+  // Each conversion reads the package's directory and name anew.
+  // The resolver reads the help file of each topic once it meets a state.
+  let dir = "";
+  let name: string | undefined;
   let topics: ReadonlyMap<string, string> | undefined;
+  app.converter.on(Converter.EVENT_BEGIN, () => {
+    dir = packageDirectory(app);
+    name = packageName(dir);
+    topics = undefined;
+  });
   app.converter.addUnknownSymbolResolver((_ref, _reflection, _part, symbol) => {
     if (symbol === undefined || symbol.packageName !== name || symbol.qualifiedName !== "State") return undefined;
     const block = /^srcts\/modules\/([^/]+)-block\//.exec(symbol.packagePath)?.[1];
     if (block === undefined) return undefined;
-    topics ??= helpFiles("man");
+    topics ??= helpFiles(join(dir, "man"));
     const constructor = `new_${block.replaceAll("-", "_")}_block`;
     const file = topics.get(constructor);
     if (file !== undefined) return `../../reference/${file}.html`;
@@ -118,6 +127,23 @@ export function blockStateLinks(app: Application): void {
     }
     return undefined;
   });
+}
+
+// The directory of the package whose reference TypeDoc writes, from which the
+// options read the package's files.
+// The option `options` names the file that TypeDoc reads the options from, as
+// the package's typedoc.config.ts, and the package's directory is that of the
+// file.
+// TypeDoc resolves the paths that the file gives against that directory too.
+// If `options` names a directory, TypeDoc looks in it for a file of a known
+// name, and the package's directory is that directory.
+// If `options` is not set, as when a test passes the options to TypeDoc, the
+// package's directory is the one that TypeDoc runs in.
+// TypeDoc then resolves the paths of the options against that directory too.
+export function packageDirectory(app: Application): string {
+  if (!app.options.isSet("options")) return process.cwd();
+  const file = app.options.getValue("options");
+  return statSync(file, { throwIfNoEntry: false })?.isDirectory() === true ? file : dirname(file);
 }
 
 // The name of the package at `root`, which TypeDoc gives as the package of a
