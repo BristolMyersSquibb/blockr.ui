@@ -189,15 +189,20 @@ test("names React and React Aria's three packages as the peers of the package, a
   expect(manifest.peerDependencies).toEqual(Object.fromEntries(versions));
 });
 
-test("names lucide and @internationalized/date as the dependencies of the package, at the versions that blockr.ui pins", async () => {
+test("names lucide and @internationalized/date as the dependencies of the package, at the versions that blockr.ui pins, and typedoc-plugin-mdn-links", async () => {
   const manifest = JSON.parse(await readFile(join(repo, "inst/types/package.json"), "utf8")) as typeof TYPES_PACKAGE;
   const own = JSON.parse(await readFile(join(repo, "package.json"), "utf8")) as { dependencies: Record<string, string> };
+  const version = async (name: string): Promise<string> =>
+    (JSON.parse(await readFile(join(repo, "node_modules", name, "package.json"), "utf8")) as { version: string }).version;
   const names = ["@internationalized/date", "lucide"];
-  const installed = await Promise.all(
-    names.map(async (name) => (JSON.parse(await readFile(join(repo, "node_modules", name, "package.json"), "utf8")) as { version: string }).version),
-  );
+  const installed = await Promise.all(names.map(version));
 
-  expect(manifest.dependencies).toEqual(Object.fromEntries(names.map((name) => [name, own.dependencies[name]])));
+  // The options of the reference load typedoc-plugin-mdn-links, at the
+  // version that blockr.ui's own reference loads.
+  expect(manifest.dependencies).toEqual({
+    ...Object.fromEntries(names.map((name) => [name, own.dependencies[name]])),
+    "typedoc-plugin-mdn-links": await version("typedoc-plugin-mdn-links"),
+  });
   expect(installed).toEqual(names.map((name) => own.dependencies[name]));
 });
 

@@ -1,6 +1,10 @@
 /**
- * The build preset that blockr.ui ships to packages, as `@blockr/ui/build`,
- * with which a package bundles its modules against blockr.ui, as blockr.ui
+ * The build preset, with which a package bundles its modules.
+ * Beside the preset is what a build needs: the bundles of its vendor files,
+ * its checks, and the licenses of the npm packages whose code is in its files.
+ *
+ * The preset comes to packages as `@blockr/ui/build`.
+ * A package bundles its modules with it against blockr.ui, as blockr.ui
  * bundles its own components
  * (https://github.com/BristolMyersSquibb/blockr/wiki/Rewrite-1.7.4#the-build-preset).
  * Beside it are the vendor check, which fails a build that puts a library into

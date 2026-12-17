@@ -1,7 +1,11 @@
 /**
- * The setup that fails a test on an error or a warning that the test prints to
- * the console, through console.error or console.warn.
- * A package's vitest.config.ts lists it in `setupFiles`, as
+ * The setup that fails a test on an error or a warning that the test prints.
+ * A package may let some messages pass, as exceptions that it holds for the
+ * moment.
+ *
+ * The test prints such a message to the console, through console.error or
+ * console.warn.
+ * A package's vitest.config.ts lists the setup in `setupFiles`, as
  * `@blockr/ui/stubs/setup`, before its own setup files.
  * Vitest shows what a passing test prints only on request, so that such a
  * message would go unseen.
