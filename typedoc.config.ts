@@ -3,6 +3,9 @@
 // articles of blockr.ui's site, with the options that blockr.ui offers every
 // package as `@blockr/ui/docs`.
 // Run: npm run docs
+// The build writes the map of the reference's pages into inst/types as well,
+// from which the references of other packages link the declarations of
+// blockr.ui (./srcts/build/build.ts).
 
 import { createRequire } from "node:module";
 import { typedocOptions } from "./srcts/docs/index.ts";
@@ -20,7 +23,7 @@ const lucide = (createRequire(import.meta.url)("lucide/package.json") as { versi
 // stays short.
 // TypeDoc warns about an export that no page holds, and about a name here
 // that the entry does not export.
-const reference: Reference = {
+export const reference: Reference = {
   "@blockr/ui": {
     source: "srcts/index.ts",
     pages: {
@@ -209,30 +212,22 @@ const reference: Reference = {
   },
   "@blockr/ui/build": {
     source: "srcts/build/index.ts",
-    pages: [
-      {
-        title: "Build preset",
-        description:
-          "The build preset, with which a package bundles its modules, the bundles of its vendor files, the checks that a build runs, " +
-          "and the npm packages whose code its files hold, whose licenses it writes beside them.",
-        members: {
-          Modules: ["preset", "vendorCheck", "staticImports"],
-          "Vendor files": ["vendorBundle", "VendorBundle", "VendorBundleOptions", "vendorImports"],
-          "Packages and licenses": ["bundledPackages", "BundledPackage", "inputPackage", "licenses", "LicenseOptions", "CopiedSource"],
-          "Theme variables": ["themeVariables", "themeCheck"],
-        },
+    page: {
+      title: "Build preset",
+      members: {
+        Modules: ["preset", "vendorCheck", "staticImports"],
+        "Vendor files": ["vendorBundle", "VendorBundle", "VendorBundleOptions", "vendorImports"],
+        "Packages and licenses": ["bundledPackages", "BundledPackage", "inputPackage", "licenses", "LicenseOptions", "CopiedSource"],
+        "Theme variables": ["themeVariables", "themeCheck"],
       },
-    ],
+    },
   },
   "@blockr/ui/docs": {
     source: "srcts/docs/index.ts",
-    pages: [
-      {
-        title: "TypeDoc options",
-        description: "The options of TypeDoc with which a package writes its TypeScript reference, the map of its pages, and the pages of its modules.",
-        members: ["typedocOptions", "ReferenceOptions", "Reference", "Entry", "Page", "ModulesPage"],
-      },
-    ],
+    page: {
+      title: "TypeDoc options",
+      members: ["typedocOptions", "ReferenceOptions", "Reference", "Entry", "Page", "Members", "ModulesPage", "writePageMap"],
+    },
   },
   "@blockr/ui/stubs": {
     source: "srcts/stubs/index.ts",
@@ -327,62 +322,15 @@ const reference: Reference = {
   },
   "@blockr/ui/stubs/setup": {
     source: "srcts/stubs/setup.ts",
-    pages: [
-      {
-        title: "Test setup",
-        description: "The setup that fails a test on an error or a warning that it prints, and the exceptions that a package holds.",
-        members: ["allowMessage"],
-      },
-    ],
+    page: { title: "Test setup", members: ["allowMessage"] },
   },
 };
 
-// The entries of React Aria's documentation of the parts of React Aria that
-// @blockr/ui offers as they are, which the reference leaves to React Aria.
-// TypeDoc links each type that names one of them, and the reference each name
-// of one in a comment.
-// TypeDoc looks a part up under the package that declares it, which for some
-// of them is react-aria or react-stately, rather than react-aria-components.
-// Text, Keyboard, Heading, Focusable and Color have no entry of their own, so
-// each links what shows it.
-const reactAria = "https://react-aria.adobe.com";
-const externalSymbolLinkMappings = {
-  "react-aria-components": {
-    Text: `${reactAria}/ListBox#text-slots`,
-    FileTrigger: `${reactAria}/FileTrigger#filetrigger`,
-    Autocomplete: `${reactAria}/Autocomplete#autocomplete`,
-    ColorSwatchProps: `${reactAria}/ColorSwatch#api`,
-    ColorSwatchPickerItemProps: `${reactAria}/ColorSwatchPicker#colorswatchpickeritem`,
-    ColorThumbProps: `${reactAria}/ColorSlider#colorthumb`,
-    DialogTrigger: `${reactAria}/Modal#dialogtrigger`,
-    Heading: `${reactAria}/Modal`,
-    Keyboard: `${reactAria}/Menu#text-slots`,
-    DisclosureGroup: `${reactAria}/DisclosureGroup#disclosuregroup`,
-    ToastContent: `${reactAria}/Toast#toastcontent`,
-    GridListSection: `${reactAria}/GridList#gridlistsection`,
-    DragAndDropOptions: `${reactAria}/dnd#usedraganddrop`,
-    DragAndDropHooks: `${reactAria}/dnd#usedraganddrop`,
-    DropIndicatorProps: `${reactAria}/dnd#dropindicator`,
-  },
-  "react-aria": {
-    useFilter: `${reactAria}/useFilter`,
-    Focusable: `${reactAria}/Tooltip#custom-trigger`,
-  },
-  "react-stately": {
-    Color: `${reactAria}/ColorPicker#value`,
-    ToastQueue: `${reactAria}/Toast#toastqueue`,
-    QueuedToast: `${reactAria}/Toast#toastqueue`,
-  },
-};
-
-export default {
-  ...typedocOptions({
-    reference,
-    // The types that the exports refer to, but which no entry exports, so that
-    // the pages name them without a link.
-    // A select's type parameter of the mode of its selection, "single" or
-    // "multiple", and a slider's of its value, a number or an array of numbers.
-    intentionallyNotExported: ["Mode", "Value"],
-  }),
-  externalSymbolLinkMappings,
-};
+export default typedocOptions({
+  reference,
+  // The types that the exports refer to, but which no entry exports, so that
+  // the pages name them without a link.
+  // A select's type parameter of the mode of its selection, "single" or
+  // "multiple", and a slider's of its value, a number or an array of numbers.
+  intentionallyNotExported: ["Mode", "Value"],
+});

@@ -69,6 +69,9 @@
 //   which a package's stylesheet imports as `@blockr/ui/preset.css`.
 //   The package.json names blockr.ui's version, and blockr.ui's license file, LICENSE.md, goes beside it,
 //   since a package's build lists the code of `@blockr/ui` that it bundles by both.
+//   The map of the pages of blockr.ui's TypeScript reference goes there last, as page-map.json,
+//   from the map that typedoc.config.ts gives the options of the reference.
+//   The references of other packages link the declarations of blockr.ui that they name through it.
 //
 // The build owns inst/js and inst/types and empties them first,
 // so that nothing is left of a file that is gone.
@@ -442,6 +445,10 @@ function descriptionVersion(): string {
 // The options of the reference run in TypeDoc, with typedoc-plugin-markdown.
 // The bundle leaves both imports, which resolve to those that the package installs to write its reference,
 // so the package names neither.
+// The options load typedoc-plugin-mdn-links as well, which links the types of JavaScript, of the DOM and of TypeScript
+// to MDN and to TypeScript's handbook.
+// So the package names it as its dependency, at the version that blockr.ui's own reference loads,
+// and npm installs it with `@blockr/ui`, rather than each package installing it.
 // The build preset bundles a package's vendor files with esbuild, in vendorBundle().
 // The bundle leaves esbuild an import, which resolves to the esbuild that a package builds its modules with.
 // So `@blockr/ui` does not name esbuild either.
@@ -464,6 +471,7 @@ export const TYPES_PACKAGE = {
   dependencies: {
     "@internationalized/date": packageVersion("@internationalized/date"),
     lucide: packageVersion("lucide"),
+    "typedoc-plugin-mdn-links": packageVersion("typedoc-plugin-mdn-links"),
   },
   peerDependencies: {
     react: packageVersion("react"),
@@ -645,7 +653,12 @@ async function iconsEntry(root: string, dir: string): Promise<string[]> {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  for (const file of [...(await build(repo)), ...(await types(repo))]) {
+  const written = [...(await build(repo)), ...(await types(repo))];
+  // The map of the reference's pages goes into inst/types once types() has emptied and written it.
+  // The map and the function that writes it load TypeDoc, which the rest of the build does not need.
+  const [{ reference }, { writePageMap }] = await Promise.all([import("../../typedoc.config.ts"), import("../docs/index.ts")]);
+  written.push(relative(repo, await writePageMap(reference, repo)));
+  for (const file of written) {
     console.log(file);
   }
 }

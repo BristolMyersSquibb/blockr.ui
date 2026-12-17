@@ -3,6 +3,8 @@
 // the map becomes such a reflection, which holds the page's declarations.
 // Each entry becomes a section of the index, which lists the entry's pages,
 // under the headings of its topics where it has topics.
+// The one page of an entry may take the entry's comment, and the one page of
+// a module the module's comment, in place of a description of its own.
 // The pages of the package's modules form one more section of the index, with
 // the heading and the description that the package gives it.
 // Each of those pages holds the declarations of each of its modules under the
@@ -11,7 +13,6 @@
 // which it would otherwise look up among the declarations of the comment's
 // page alone.
 
-import { basename, dirname } from "node:path";
 import {
   Comment,
   Converter,
@@ -25,10 +26,14 @@ import type { Application, CommentDisplayPart, Context, ProjectReflection, Route
 import { MarkdownTheme, ModuleRouter } from "typedoc-plugin-markdown";
 import type { MarkdownPageEvent, MarkdownThemeContext } from "typedoc-plugin-markdown";
 import { linkNames } from "./links.ts";
-import type { ModulesPage, Page, Reference, ReferenceOptions } from "./options.ts";
+import type { Members, ModulesPage, Reference, ReferenceOptions } from "./options.ts";
 
 // The name under which referencePages() defines its theme and its router.
 export const REFERENCE = "reference";
+
+// The folder of the package's modules, which core mounts, each in a folder of
+// its own, from whose index.ts or index.tsx TypeDoc reads it.
+export const MODULES = "srcts/modules";
 
 // The plugin that lays out the reference by `reference`, and the section of the
 // package's modules by `modules`, which a package without modules leaves out.
@@ -61,6 +66,19 @@ interface Read {
 // with the module's name (ReferenceRouter).
 const moduleOf = new WeakMap<Reflection, string>();
 
+// The pages of one module that take the module's comment, which the index
+// lists beside them, but which each page shows only in the module's section
+// (ReferenceTheme).
+const opensWithSection = new WeakSet<Reflection>();
+
+// A page of an entry: one of its pages, or its one page, which may leave out
+// its description.
+interface EntryPage {
+  readonly title: string;
+  readonly description?: string;
+  readonly members: Members;
+}
+
 function layOut(app: Application, project: ProjectReflection, reference: Reference, modules: ReferenceOptions["modules"]): void {
   const warn = (message: string): void => {
     app.logger.warn(message);
@@ -73,8 +91,11 @@ function layOut(app: Application, project: ProjectReflection, reference: Referen
   // own, as typedocOptions() asks it to with alwaysCreateEntryPointModule.
   // TypeDoc resolved the paths of the entry points that typedocOptions() gave
   // it: the sources of the entries, in the order of the reference, and then
-  // the glob of the modules, where the package has modules.
-  // So an entry point that is no entry's source is the source of a module.
+  // the glob of the modules, where the package has a folder of modules.
+  // So an entry point that is no entry's source is the source of a module,
+  // from the module's folder in MODULES.
+  // An entry point that a package adds through the option `typedoc` is
+  // neither, and gets a warning.
   const named = Object.entries(reference).flatMap(([name, entry]) => ("source" in entry ? [name] : []));
   const resolved: readonly string[] = app.options.getValue("entryPoints");
   const read = new Map<string, Read>();
@@ -83,11 +104,12 @@ function layOut(app: Application, project: ProjectReflection, reference: Referen
   for (const reflection of gone) {
     const file = reflection.sources?.[0]?.fullFileName ?? "";
     const name = named[resolved.indexOf(file)];
+    const module = moduleName(file);
     const contents: Read = { declarations: reflection.children ?? [], comment: reflection.comment };
     if (name !== undefined) {
       read.set(name, contents);
-    } else if (modules !== undefined) {
-      found.set(basename(dirname(file)), contents);
+    } else if (module !== undefined) {
+      found.set(module, contents);
     } else {
       warn(`The reference names no entry for the entry point ${reflection.name}.`);
     }
@@ -112,19 +134,23 @@ function layOut(app: Application, project: ProjectReflection, reference: Referen
       warn(`The reference names ${entry.source} as the source of ${name}, but TypeDoc read no entry point from there.`);
       return section;
     }
-    section.description = contents.comment?.summary;
+    // The section opens with the entry's comment, unless the entry's one page
+    // takes the comment.
+    if (!("page" in entry) || entry.page.description !== undefined) section.description = contents.comment?.summary;
     const declarations = new Map(contents.declarations.map((child) => [child.name, child]));
     exported.set(name, declarations);
     const placed = new Set<DeclarationReflection>();
-    const write = (page: Page): DeclarationReflection => {
+    const write = (page: EntryPage): DeclarationReflection => {
       titled(page.title);
-      const reflection = pageOf(project, page, name, declarations, placed, warn);
+      const reflection = pageOf(project, page, name, contents, declarations, placed, warn);
       entries.set(reflection, name);
       section.children.push(reflection);
       pages.push(reflection);
       return reflection;
     };
-    if (isList(entry.pages)) {
+    if ("page" in entry) {
+      write(entry.page);
+    } else if (isList(entry.pages)) {
       entry.pages.forEach(write);
     } else {
       section.categories = Object.entries(entry.pages).map(([heading, topic]) => {
@@ -152,6 +178,10 @@ function layOut(app: Application, project: ProjectReflection, reference: Referen
     const reflection = modulesPageOf(project, page, found, held, warn);
     moduleSections.push(...(reflection.categories ?? []));
     pages.push(reflection);
+    // A page that takes its module's comment links the names in it as the
+    // module's section does.
+    const [module] = page.modules;
+    if (opensWithSection.has(reflection) && module !== undefined) entries.set(reflection, module);
     return reflection;
   });
   for (const [name, contents] of found) {
@@ -190,12 +220,16 @@ function layOut(app: Application, project: ProjectReflection, reference: Referen
 }
 
 // The page that documents the declarations that `page` names, of the entry
-// `entry`, which `declarations` gives by their names.
+// `entry`, which `declarations` gives by their names, and of which `contents`
+// is what TypeDoc read.
 // It adds each to `placed`.
+// The page opens with its description, or else with the entry's comment, and
+// names the entry to import its declarations from.
 function pageOf(
   project: ProjectReflection,
-  page: Page,
+  page: EntryPage,
   entry: string,
+  contents: Read,
   declarations: ReadonlyMap<string, DeclarationReflection>,
   placed: Set<DeclarationReflection>,
   warn: (message: string) => void,
@@ -211,9 +245,12 @@ function pageOf(
       return [member];
     });
   const { members } = page;
-  const count = isList(members) ? members.length : Object.values(members).flat().length;
+  const count = listed(members).length;
+  if (page.description === undefined && contents.comment === undefined) {
+    warn(`The page ${page.title} of the reference gives no description, and ${entry} has no comment to take its place.`);
+  }
   const description: CommentDisplayPart[] = [
-    ...displayParts(page.description),
+    ...(page.description === undefined ? (contents.comment?.summary ?? []) : displayParts(page.description)),
     { kind: "text", text: `\n\nImport ${count === 1 ? "it" : "them"} from ` },
     { kind: "code", text: `\`${entry}\`` },
     { kind: "text", text: "." },
@@ -239,6 +276,8 @@ function pageOf(
 // It adds the module's name to `held`.
 // The page opens with its description alone, and names no entry to import the
 // modules from.
+// A page of one module without a description takes the module's comment, which
+// the index lists beside it, and opens with the module's section.
 function modulesPageOf(
   project: ProjectReflection,
   page: ModulesPage,
@@ -249,14 +288,26 @@ function modulesPageOf(
   const sections = page.modules.flatMap((name): PageSection[] => {
     const contents = found.get(name);
     if (contents === undefined) {
-      warn(`The page ${page.title} of the reference names the module ${name}, which TypeDoc did not find in srcts/modules.`);
+      warn(`The page ${page.title} of the reference names the module ${name}, which TypeDoc did not find in ${MODULES}.`);
       return [];
     }
     held.add(name);
     for (const member of contents.declarations) moduleOf.set(member, name);
     return [{ heading: name, description: contents.comment?.summary, members: contents.declarations }];
   });
-  return newPage(project, page.title, displayParts(page.description), { sections });
+  if (page.description !== undefined) return newPage(project, page.title, displayParts(page.description), { sections });
+  const [module, ...others] = page.modules;
+  if (others.length > 0) {
+    warn(`The page ${page.title} of the reference documents several modules, so it needs a description.`);
+    return newPage(project, page.title, [], { sections });
+  }
+  const comment = sections[0]?.description;
+  if (comment === undefined && module !== undefined && found.has(module)) {
+    warn(`The page ${page.title} of the reference gives no description, and the module ${module} has no comment to take its place.`);
+  }
+  const reflection = newPage(project, page.title, [...(comment ?? [])], { sections });
+  opensWithSection.add(reflection);
+  return reflection;
 }
 
 // A section of a page: its heading, the comment that opens it, if any, and the
@@ -308,10 +359,22 @@ function displayParts(text: string): CommentDisplayPart[] {
     .map((piece): CommentDisplayPart => (piece.startsWith("`") ? { kind: "code", text: piece } : { kind: "text", text: piece }));
 }
 
+// The name of the module whose source `file` is, by its folder in MODULES, if
+// it is a module's source.
+function moduleName(file: string): string | undefined {
+  return /(?:^|[/\\])srcts[/\\]modules[/\\]([^/\\]+)[/\\]index\.tsx?$/.exec(file)?.[1];
+}
+
 // Whether `given`, the members of a page or the pages of an entry, is a list
 // rather than a map of headings to lists.
 function isList<T>(given: readonly T[] | Readonly<Record<string, readonly T[]>>): given is readonly T[] {
   return Array.isArray(given);
+}
+
+// What `given`, the members of a page or the pages of an entry, lists, in its
+// order, under the headings of its sections or topics where it has them.
+export function listed<T>(given: readonly T[] | Readonly<Record<string, readonly T[]>>): readonly T[] {
+  return isList(given) ? given : Object.values(given).flat();
 }
 
 // Names the props of each component "props", as React does.
@@ -344,27 +407,62 @@ function nameProps(project: ProjectReflection): void {
 // The module router slugs the anchors of a declaration and of its members from
 // the declaration's name, so the export takes the longer name while the router
 // builds them.
+// The router gives each declaration of a page its anchor before any member
+// takes one, from the names of the page's declarations alone, in their order
+// on the page.
+// The map of pages that a types package ships gives the same anchors from the
+// map of the reference alone (declarationPages() of ./external.ts).
+// A name that differs from an earlier name of the page only in case takes the
+// next number, as VendorBundle takes #vendorbundle-1 after vendorBundle().
+// Without this, the signature of vendorBundle() would take #vendorbundle-1,
+// and VendorBundle #vendorbundle-2.
 class ReferenceRouter extends ModuleRouter {
+  // The anchor of each declaration of a page, which buildAnchors() gives all
+  // the declarations of a page when it meets the first of them.
+  private readonly declared = new Map<Reflection, string>();
+
   protected override buildAnchors(target: RouterTarget, pageTarget: RouterTarget): void {
     if (pageTarget instanceof Reflection && !this.hasOwnDocument(pageTarget)) return;
-    const module = target instanceof Reflection ? moduleOf.get(target) : undefined;
-    if (!(target instanceof Reflection) || module === undefined) {
+    if (!(target instanceof Reflection)) {
       super.buildAnchors(target, pageTarget);
       return;
     }
+    const onPage = pageTarget instanceof DeclarationReflection && target.parent === pageTarget;
+    if (onPage && !this.declared.has(target)) {
+      const slugger = this.getSlugger(pageTarget);
+      for (const declaration of pageTarget.children ?? []) this.declared.set(declaration, slugger.slug(anchorName(declaration)));
+    }
     const name = target.name;
-    target.name = `${module}-${name}`;
+    target.name = anchorName(target);
     try {
       super.buildAnchors(target, pageTarget);
     } finally {
       target.name = name;
     }
+    const anchor = onPage ? this.declared.get(target) : undefined;
+    if (anchor !== undefined) {
+      this.anchors.set(target, anchor);
+      this.fullUrls.set(target, `${this.getFullUrl(pageTarget)}#${anchor}`);
+    }
   }
 }
 
-// The theme of typedoc-plugin-markdown, with two changes:
+// The name from which the router slugs the anchors of a declaration and of its
+// members: the declaration's own, after the name of its module if a page of
+// modules holds it.
+function anchorName(declaration: Reflection): string {
+  const module = moduleOf.get(declaration);
+  return module === undefined ? declaration.name : `${module}-${declaration.name}`;
+}
+
+// The theme of typedoc-plugin-markdown, with three changes:
 // - The section of the index for an entry without pages shows the entry's
 //   description alone, rather than an empty table.
+// - A page of one module that takes the module's comment opens with the
+//   module's section, which the comment opens, rather than with the comment
+//   as well.
+//   The index lists the page beside the comment, which it takes from the
+//   page.
 // - The table of an object type's members writes the name of each method, and
 //   of each property whose type is a function, bare: as `apply` rather than
 //   `apply()`.
@@ -388,6 +486,17 @@ class ReferenceTheme extends MarkdownTheme {
     const context = super.getRenderContext(page);
     const groupIndex = context.partials.groupIndex;
     context.partials.groupIndex = (group) => (group.children.length === 0 ? "" : groupIndex(group));
+    const memberWithGroups = context.partials.memberWithGroups;
+    context.partials.memberWithGroups = (model, options) => {
+      if (!opensWithSection.has(model)) return memberWithGroups(model, options);
+      const { comment } = model;
+      delete model.comment;
+      try {
+        return memberWithGroups(model, options);
+      } finally {
+        model.comment = comment;
+      }
+    };
     const typeDeclarationTable = context.partials.typeDeclarationTable;
     context.partials.typeDeclarationTable = (model, options) =>
       typeDeclarationTable(model, options).replace(/^((?:\| |<tr>\n<td>\n\n)(?:<a id="[^"]*"><\/a> )?`[^`]+)\(\)(\??`)/gm, "$1$2");

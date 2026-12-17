@@ -1,10 +1,23 @@
 // The options of TypeDoc with which a package writes its TypeScript reference,
 // and the map of the reference's pages that a package gives them.
 
+import { existsSync } from "node:fs";
+import { OptionDefaults } from "typedoc";
 import type { TypeDocOptions } from "typedoc";
 import type { PluginOptions } from "typedoc-plugin-markdown";
 import { pkgdownArticles } from "./articles.ts";
-import { referencePages, REFERENCE } from "./pages.ts";
+import { blockStates, installedPages, mdnLinks, OTHER_DOCS } from "./external.ts";
+import { MODULES, referencePages, REFERENCE } from "./pages.ts";
+
+/**
+ * The declarations that a page documents, by the names that its entry exports
+ * them under, in the order that the page lists them.
+ * A page that groups its declarations gives them under the heading of each
+ * group, which the page shows as a section.
+ * A heading must differ from the names of the page's declarations, since the
+ * section would otherwise take the anchor of the declaration of its name.
+ */
+export type Members = readonly string[] | Readonly<Record<string, readonly string[]>>;
 
 /**
  * A page of the reference, which documents related declarations of one entry,
@@ -22,15 +35,8 @@ export interface Page {
    * in the index.
    */
   readonly description: string;
-  /**
-   * The declarations that the page documents, by the names that its entry
-   * exports them under, in the order that the page lists them.
-   * A page that groups its declarations gives them under the heading of each
-   * group, which the page shows as a section.
-   * A heading must differ from the names of the page's declarations, since the
-   * section would otherwise take the anchor of the declaration of its name.
-   */
-  readonly members: readonly string[] | Readonly<Record<string, readonly string[]>>;
+  /** The declarations that the page documents. */
+  readonly members: Members;
 }
 
 /**
@@ -40,6 +46,11 @@ export interface Page {
  * TypeDoc reads the entry's declarations from its source.
  * The comment at the head of the source, which carries the tag `@module`,
  * introduces the entry in the index.
+ *
+ * An entry that one page documents gives it as `page`.
+ * Without a description, the page takes the entry's comment: the index lists
+ * the page beside the first paragraph of the comment, without the comment
+ * above it, and the page opens with the whole comment.
  *
  * An entry that the package's build writes from another package, as blockr.ui
  * writes `@blockr/ui/icons` from Lucide, has no source of its own.
@@ -56,6 +67,26 @@ export type Entry =
        * pages stays short.
        */
       readonly pages: readonly Page[] | Readonly<Record<string, readonly Page[]>>;
+    }
+  | {
+      /** The file that TypeDoc reads the entry from, as `srcts/index.ts`. */
+      readonly source: string;
+      /** The one page of the entry, which documents all that it exports. */
+      readonly page: {
+        /**
+         * The title of the page, which names the page's file as well, as
+         * `Build-preset.Rmd` for the title Build preset.
+         * No two pages of a reference share a title.
+         */
+        readonly title: string;
+        /**
+         * What the page documents, which opens the page and stands beside its
+         * title in the index, in place of the entry's comment.
+         */
+        readonly description?: string;
+        /** The declarations that the page documents. */
+        readonly members: Members;
+      };
     }
   | {
       /** What the entry offers, which introduces it in the index. */
@@ -89,8 +120,12 @@ export interface ModulesPage {
   /**
    * What the page documents, which opens the page and stands beside its title
    * in the index.
+   * A page of one module may leave it out: the index then lists the page
+   * beside the first paragraph of the module's comment, and the page opens
+   * with the module's section.
+   * A page of several modules without a description is a warning.
    */
-  readonly description: string;
+  readonly description?: string;
   /**
    * The modules that the page documents, each by the name of its folder in
    * `srcts/modules/`, as `head-block` for `srcts/modules/head-block/index.tsx`,
@@ -121,10 +156,21 @@ export interface ReferenceOptions {
   /**
    * The types that the exports of the entries refer to, but which no entry
    * exports, so that the pages name them without a link.
-   * TypeDoc warns about any other such type, and about a name here that it no
-   * longer finds.
+   * TypeDoc warns about any other such type that no other documentation
+   * documents, and about a name here that it no longer finds.
    */
   readonly intentionallyNotExported?: readonly string[];
+  /**
+   * The package's own options of TypeDoc, which {@link typedocOptions} merges
+   * into those that it sets:
+   *
+   * - A list adds to the list that it sets, as for `plugin` and `blockTags`.
+   * - A map merges key by key, as for `externalSymbolLinkMappings` and
+   *   `validation`, and the values of a key that both give merge in the same
+   *   way.
+   * - Any other option replaces the value that it sets.
+   */
+  readonly typedoc?: Partial<TypeDocOptions & PluginOptions>;
 }
 
 /**
@@ -133,8 +179,9 @@ export interface ReferenceOptions {
  * articles of the package's site, beside its R reference.
  *
  * A package's `typedoc.config.ts` exports them as its default, and its npm
- * script `docs` runs `typedoc --options typedoc.config.ts`.
- * A package that needs another option sets it on what this returns.
+ * script `docs` runs `typedoc --options typedoc.config.ts` in the package's
+ * directory.
+ * A package that needs another option passes it as `typedoc`.
  *
  * The reference is laid out as a package's R reference is:
  *
@@ -142,41 +189,63 @@ export interface ReferenceOptions {
  *   introduces, and lists the entry's pages in a table, each beside its
  *   description.
  *   An entry with topics lists the pages of each topic under its heading.
+ *   An entry whose one page has no description lists the page beside the first
+ *   paragraph of the entry's comment instead.
  *   The pages of the package's modules follow in a section of their own.
  *   The package gives that section its heading and the description that
  *   opens it.
  * - Each page documents the declarations that the map gives it, each with its
  *   comment, and its properties and parameters in tables.
+ *   A page of an entry names the entry to import them from, after its
+ *   description.
  *   A page of modules documents the exports of each module in a section, which
  *   the module's comment opens.
  * - The reference leaves the declarations of other packages to their own
  *   documentation: those that an entry re-exports as they are, and the members
  *   that a declaration inherits from one, as roxygen's page of re-exports
  *   leaves an R package's re-exports to the help of their own package.
- *   A type or a comment that names one links the page that TypeDoc's option
- *   `externalSymbolLinkMappings` gives for it, which a package sets on what
- *   this returns.
+ * - A type or a comment that names what the reference does not document links
+ *   the documentation of its package:
+ *   - The types of JavaScript, of the DOM and of TypeScript, such as `Promise`,
+ *     `HTMLElement` and `Record`, link MDN and TypeScript's handbook.
+ *   - The parts of React, React Aria, esbuild and JSON Schema link their docs.
+ *   - The declarations of another blockr package link its reference, by the
+ *     map of pages that its types package ships ({@link writePageMap}).
+ *   - The `State` of a block module in `srcts/modules/<name>-block/`, which the
+ *     module does not export, links the page of the package's R reference that
+ *     documents `new_<name>_block()`.
  * - A name of a declaration in a comment links the declaration, as downlit
  *   links the functions that an article names.
  * - A declaration's anchor is its name, as `#blockhost`, and a member's is its
  *   path on the page, as `#blockhostsubmit`.
+ *   A declaration whose name differs from that of an earlier declaration of
+ *   its page only in case takes the next number, as `#vendorbundle-1` for
+ *   `VendorBundle` after `vendorBundle()`.
  *   The anchor of a module's export starts with the module's name, as
  *   `#head-block-default`.
  *   Each module that core mounts exports `api` and `default`, and a page of
  *   modules holds those of several modules.
  *
+ * A documentation comment, which opens with `/**`, documents an export, and an
+ * editor shows it to the author of another package's module.
+ * A comment that opens with `//` explains how the code works, and the
+ * reference leaves it out.
+ * The annotations from which a build writes JSON Schemas with
+ * ts-json-schema-generator, such as `@minimum`, stay out of the pages too.
+ *
  * TypeDoc fails on a warning, such as for an export without a documentation
- * comment, an export or a module that no page holds, or a name in the map that
- * its entry does not export.
+ * comment, an export or a module that no page holds, a name in the map that
+ * its entry does not export, a type that no page documents, or a broken link.
  */
 export function typedocOptions(options: ReferenceOptions): Partial<TypeDocOptions & PluginOptions> {
-  const { reference, modules, intentionallyNotExported = [] } = options;
-  return {
+  const { reference, modules, intentionallyNotExported = [], typedoc = {} } = options;
+  const own: Partial<TypeDocOptions & PluginOptions> = {
     // The sources of the entries, in the order of the reference, and then the
-    // sources of the modules, which TypeDoc finds through a glob.
+    // sources of the modules, which TypeDoc finds through a glob, where the
+    // package has a folder of modules.
     entryPoints: [
       ...Object.values(reference).flatMap((entry) => ("source" in entry ? [entry.source] : [])),
-      ...(modules === undefined ? [] : ["srcts/modules/*/index.{ts,tsx}"]),
+      ...(existsSync(MODULES) ? [`${MODULES}/*/index.{ts,tsx}`] : []),
     ],
     // TypeDoc reads each entry point into a module of its own, even the only
     // one, as of a package with one module and no entry.
@@ -191,7 +260,7 @@ export function typedocOptions(options: ReferenceOptions): Partial<TypeDocOption
     // The pages name the file of each declaration by its path in the package,
     // as srcts/index.ts, rather than from the directory that its sources share.
     displayBasePath: ".",
-    plugin: ["typedoc-plugin-markdown", referencePages(reference, modules), pkgdownArticles],
+    plugin: ["typedoc-plugin-markdown", referencePages(reference, modules), pkgdownArticles, mdnLinks, blockStates],
     // The theme and the router that referencePages defines, and the order of
     // the source for the members of each declaration.
     theme: REFERENCE,
@@ -228,15 +297,107 @@ export function typedocOptions(options: ReferenceOptions): Partial<TypeDocOption
     propertyMembersFormat: "table",
     parametersFormat: "table",
     enumMembersFormat: "table",
+    // Only a comment that opens with /** documents a declaration.
+    commentStyle: "jsdoc",
+    // The annotations from which a build writes JSON Schemas, which TypeDoc
+    // accepts as tags and leaves out of the pages.
+    blockTags: [...OptionDefaults.blockTags, ...SCHEMA_TAGS],
+    excludeTags: [...OptionDefaults.excludeTags, ...SCHEMA_TAGS],
     // The reference documents only the package's own declarations, and leaves
     // what an entry re-exports from another package, and the members that a
     // declaration inherits from one, to that package's documentation, as the
     // props of blockr.ui's Button inherit those of React Aria's Button.
     excludeExternals: true,
+    // The pages of other docs to which the types of other packages link, as do
+    // their names in comments.
+    externalSymbolLinkMappings: { ...OTHER_DOCS, ...installedPages() },
     intentionallyNotExported: [...intentionallyNotExported],
     // TypeDoc warns about an export without a comment, as R CMD check warns
     // about an R export without a help page.
-    validation: { notDocumented: true },
+    // It also warns about a type that the pages name but neither document nor
+    // link, about a link that leads nowhere, and about a module that asks to
+    // merge with one that it does not find.
+    validation: {
+      notExported: true,
+      notDocumented: true,
+      invalidLink: true,
+      invalidPath: true,
+      rewrittenLink: true,
+      unusedMergeModuleWith: true,
+    },
     treatWarningsAsErrors: true,
   };
+  return merge(own, typedoc) as Partial<TypeDocOptions & PluginOptions>;
+}
+
+// The annotations of ts-json-schema-generator 2, from which a package's build
+// writes the JSON Schema of a type, such as `@minimum` on a state arg of a
+// block class: the text and the JSON annotations that its
+// BasicAnnotationsReader reads, and the four that its
+// ExtendedAnnotationsReader reads beside them.
+const SCHEMA_ANNOTATIONS = [
+  "@title",
+  "@description",
+  "@id",
+  "@format",
+  "@pattern",
+  "@ref",
+  "@comment",
+  "@contentMediaType",
+  "@contentEncoding",
+  "@discriminator",
+  "@minimum",
+  "@exclusiveMinimum",
+  "@maximum",
+  "@exclusiveMaximum",
+  "@multipleOf",
+  "@minLength",
+  "@maxLength",
+  "@minProperties",
+  "@maxProperties",
+  "@minItems",
+  "@maxItems",
+  "@uniqueItems",
+  "@propertyNames",
+  "@contains",
+  "@const",
+  "@examples",
+  "@default",
+  "@required",
+  "@if",
+  "@then",
+  "@else",
+  "@readOnly",
+  "@writeOnly",
+  "@deprecated",
+  "@nullable",
+  "@asType",
+  "@example",
+  "@hidden",
+] as const;
+
+// The annotations that TypeDoc does not define as tags, and would warn about
+// as unknown, as `@minimum`.
+// TypeDoc treats those that it defines as it treats them anywhere: it shows
+// `@example` on the page, and leaves out what `@hidden` marks.
+const defined = new Set<string>([...OptionDefaults.blockTags, ...OptionDefaults.modifierTags, ...OptionDefaults.inlineTags]);
+const SCHEMA_TAGS = SCHEMA_ANNOTATIONS.filter((tag) => !defined.has(tag));
+
+// The options `own`, which typedocOptions() sets, with a package's own options
+// `given` merged into them: a list adds to the list of `own`, a map merges key
+// by key, and any other value replaces that of `own`, unless it is undefined.
+function merge(own: unknown, given: unknown): unknown {
+  if (Array.isArray(own) && Array.isArray(given)) return [...(own as unknown[]), ...(given as unknown[])];
+  if (!isMap(own) || !isMap(given)) return given;
+  const result: Record<string, unknown> = { ...own };
+  for (const [key, value] of Object.entries(given)) {
+    if (value !== undefined) result[key] = key in own ? merge(own[key], value) : value;
+  }
+  return result;
+}
+
+// Whether `value` is a map of keys to values, as a JSON object is, rather than
+// a list, a function or an instance of a class.
+function isMap(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && Object.getPrototypeOf(value) === Object.prototype;
 }

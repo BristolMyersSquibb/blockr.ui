@@ -29,7 +29,7 @@ The directory `testing/` is the exception, since it holds only the helpers of bl
 | [`vendor/`][vendor] | The libraries that the components draw with beside React and React Aria: the date functions of @internationalized/date, and the icons of Lucide that the components draw. |
 | [`import-map/`][import-map] | The imports that the page resolves through its import map. |
 | [`build/`][build] | The build of blockr.ui, and the build preset that it ships to packages. |
-| [`docs/`][docs] | The options of TypeDoc with which a package writes its TypeScript reference. |
+| [`docs/`][docs] | The options of TypeDoc with which a package writes its TypeScript reference, and the map of its pages. |
 | [`stubs/`][stubs] | What blockr.ui ships for the tests of packages. |
 | [`testing/`][testing] | The setup of blockr.ui's own tests. |
 | [`fonts/`][fonts] | The files of Open Sans, with its license. |
@@ -73,8 +73,10 @@ Core's [`install_js_types()`](https://bristolmyerssquibb.github.io/blockr.core/r
 | `@blockr/ui/preset.css` | `srcts/build/preset.css`, as it stands |
 
 Its `package.json` names React and React Aria as its peers, at the versions that blockr.ui's files hold.
-It names Lucide and @internationalized/date as its dependencies.
+It names Lucide and @internationalized/date as its dependencies, and typedoc-plugin-mdn-links, which the options of the reference load.
 It names blockr.ui's version as well, and the package holds blockr.ui's `LICENSE.md`, since a package's build lists the code of `@blockr/ui` that it bundles, `iconMarkup()`, by both.
+The package holds `page-map.json` too, the map of the pages of blockr.ui's TypeScript reference.
+The references of other packages link the declarations of blockr.ui through it.
 Another script, `npm run docs`, writes the TypeScript reference into `vignettes/articles/typescript`, which git ignores.
 
 ## How the page gets the components
@@ -257,10 +259,12 @@ The reference page [Build preset](typescript/Build-preset.html) holds their sign
 ### The options of the reference
 
 - **Entry point:** [`srcts/docs/index.ts`][docs], the entry `@blockr/ui/docs`, which [`typedoc.config.ts`][typedoc-config] imports from the source.
-- **Data:** none.
+- **Data:** the pages of the docs of React, React Aria, esbuild and JSON Schema that the reference links, and the annotations of ts-json-schema-generator that it accepts.
   A package gives `typedocOptions()` the map of its pages in its own `typedoc.config.ts`, and the pages of its modules in `srcts/modules/`, which core mounts.
   The index lists those pages in a section with the heading and the description that the package gives.
-- **Calls:** TypeDoc and typedoc-plugin-markdown, from the package's own `node_modules`.
+  The options read the map of pages that the types of each blockr package ship from `node_modules/@blockr`, and the help files of the package's R reference from `man/`.
+  A package's build writes the map of its own pages into its types with `writePageMap()`, as blockr.ui's build does.
+- **Calls:** TypeDoc and typedoc-plugin-markdown, from the package's own `node_modules`, and typedoc-plugin-mdn-links, which npm installs with `@blockr/ui`.
 - **Tests:** [`docs.test.ts`][docs-test], which runs TypeDoc on a package of its own.
 - **Reference:** [TypeDoc options](typescript/TypeDoc-options.html).
 
