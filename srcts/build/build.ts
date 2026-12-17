@@ -70,8 +70,8 @@
 //   The package.json names blockr.ui's version, and blockr.ui's license file, LICENSE.md, goes beside it,
 //   since a package's build lists the code of `@blockr/ui` that it bundles by both.
 //   The map of the pages of blockr.ui's TypeScript reference goes there last, as page-map.json,
-//   from the map that typedoc.config.ts gives the options of the reference.
-//   The references of other packages link the declarations of blockr.ui that they name through it.
+//   from the map that typedoc.config.ts passes to the options of the reference.
+//   Through page-map.json, the references of other packages link the declarations of blockr.ui that they name.
 //
 // The build owns inst/js and inst/types and empties them first,
 // so that nothing is left of a file that is gone.

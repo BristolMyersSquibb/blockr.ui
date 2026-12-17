@@ -1,6 +1,7 @@
 /**
- * The setup that fails a test on an error or a warning that the test prints,
- * and the exceptions that a package holds.
+ * The setup that fails a test on an error or a warning that the test prints.
+ * A package may let some messages pass, as exceptions that it holds for the
+ * moment.
  *
  * The test prints such a message to the console, through console.error or
  * console.warn.

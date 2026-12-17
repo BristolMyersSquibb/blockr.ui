@@ -262,8 +262,11 @@ The reference page [Build preset](typescript/Build-preset.html) holds their sign
 - **Data:** the pages of the docs of React, React Aria, esbuild and JSON Schema that the reference links, and the annotations of ts-json-schema-generator that it accepts.
   A package gives `typedocOptions()` the map of its pages in its own `typedoc.config.ts`, and the pages of its modules in `srcts/modules/`, which core mounts.
   The index lists those pages in a section with the heading and the description that the package gives.
-  The options read the map of pages that the types of each blockr package ship from `node_modules/@blockr`, and the help files of the package's R reference from `man/`.
+  From `node_modules/@blockr`, the options read the map of pages that the types of each blockr package ship, and from `man/`, the help files of the package's R reference.
+  They read both, and the package's modules, from the directory that TypeDoc runs in, so TypeDoc refuses to run in another directory than that of `typedoc.config.ts`.
   A package's build writes the map of its own pages into its types with `writePageMap()`, as blockr.ui's build does.
+  The map derives the page and the anchor of each declaration from the map of the reference alone, so that the build need not run TypeDoc.
+  The reference warns about each declaration for which TypeDoc's router gives another page or anchor.
 - **Calls:** TypeDoc and typedoc-plugin-markdown, from the package's own `node_modules`, and typedoc-plugin-mdn-links, which npm installs with `@blockr/ui`.
 - **Tests:** [`docs.test.ts`][docs-test], which runs TypeDoc on a package of its own.
 - **Reference:** [TypeDoc options](typescript/TypeDoc-options.html).

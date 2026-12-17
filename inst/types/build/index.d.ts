@@ -1,7 +1,7 @@
 /**
- * The build preset, with which a package bundles its modules, and what a build
- * needs beside it: the bundles of its vendor files, its checks, and the
- * licenses of the npm packages whose code its files hold.
+ * The build preset, with which a package bundles its modules.
+ * Beside the preset is what a build needs: the bundles of its vendor files,
+ * its checks, and the licenses of the npm packages whose code is in its files.
  *
  * The preset comes to packages as `@blockr/ui/build`.
  * A package bundles its modules with it against blockr.ui, as blockr.ui

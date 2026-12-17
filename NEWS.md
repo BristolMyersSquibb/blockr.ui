@@ -29,11 +29,13 @@
 * The function `typedocOptions()` of `@blockr/ui/docs` sets what the
   TypeScript references of blockr's packages share (#184).
   A package passes its own options of TypeDoc as `typedoc`, and the function
-  merges them into its own: a list adds to its list, a map merges key by key,
-  and any other option replaces its value.
+  merges them into those that it sets.
+  A list adds to the list that the function sets, a map merges key by key,
+  and any other option replaces the value that the function sets.
   The reference links the types of JavaScript, of the DOM and of TypeScript to
-  MDN and to TypeScript's handbook, and those of React, React Aria, esbuild and
-  JSON Schema to their docs.
+  MDN and to TypeScript's handbook, if typedoc-plugin-mdn-links knows them.
+  It links the types of React and esbuild to their docs, and also `JSONSchema7`
+  and the parts of React Aria that blockr.ui offers as React Aria has them.
   It links the declarations of another blockr package to that package's
   reference, by the map of pages that the package's types ship.
   A package's build writes that map with the new `writePageMap()`, and the
@@ -46,10 +48,11 @@
   the module's comment.
   The function always reads `srcts/modules/`, so TypeDoc warns about each
   module that no page holds.
-  TypeDoc accepts the annotations of ts-json-schema-generator, such as
-  `@minimum`, and leaves them out of the pages.
-  It documents an export only by a comment that opens with `/**`, and warns
-  about a type that no page documents and about a broken link.
+  TypeDoc accepts the annotations of ts-json-schema-generator, and leaves
+  those that it does not define, such as `@minimum`, out of the pages.
+  It documents an export only by a comment that opens with `/**`.
+  It warns about a type of the package's own that the pages name but no page
+  documents, and about a broken link.
 
 * The package ships a pkgdown template for the sites of blockr's packages
   (#173).

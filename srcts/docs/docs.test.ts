@@ -6,9 +6,10 @@
 // reference leaves out, as it leaves out what an entry re-exports from there.
 // The tests of modules give the package two modules as well, which the
 // reference always reads.
-// TypeDoc runs in the package's directory, as the package's npm script runs
-// it, since the options read the package's folder of modules, its help files
-// and the types that it installed from there.
+// From the directory that TypeDoc runs in, the options read the package's
+// folder of modules, its help files and the types that it installed.
+// So TypeDoc runs in the package's directory, as the package's npm script runs
+// it.
 
 import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -16,10 +17,11 @@ import { dirname, join } from "node:path";
 import { Application, Logger, LogLevel } from "typedoc";
 import type { TypeDocOptions } from "typedoc";
 import type { PluginOptions } from "typedoc-plugin-markdown";
-import { afterEach, beforeEach, expect, test } from "vitest";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { encodeBrackets } from "./articles.ts";
-import { declarationPages, installedPages } from "./external.ts";
+import { installedPages } from "./external.ts";
 import { typedocOptions, writePageMap } from "./index.ts";
+import { declarationPages } from "./pages.ts";
 import type { Reference, ReferenceOptions } from "./index.ts";
 
 let root: string;
@@ -160,9 +162,10 @@ const modules = {
 } satisfies ReferenceOptions["modules"];
 
 // Runs TypeDoc in the fixture's directory, with the options of `reference`,
-// those of the section of modules `held` where it gets one, and the package's
-// own options `extra`, and gives the pages that it writes, by their files, and
-// its warnings.
+// those of the section of modules `held` if it gets one, and the package's own
+// options `extra`.
+// It gives the pages that TypeDoc writes, by their files, and TypeDoc's
+// warnings.
 async function run(
   given: Reference,
   extra: Partial<TypeDocOptions & PluginOptions> = {},
@@ -179,7 +182,7 @@ async function run(
       out: join(root, "out"),
       treatWarningsAsErrors: false,
     });
-    // TypeDoc logs an error of its own where it could not load a plugin.
+    // TypeDoc logs an error of its own if it could not load a plugin.
     if (app.logger.hasErrors()) throw new Error("TypeDoc could not load its options or its plugins.");
     const logger = new Warnings();
     app.logger = logger;
@@ -653,7 +656,7 @@ const spareParts = `/**
 export const Spare = 1;
 `;
 
-test("lists the one page of an entry beside the first paragraph of the entry's comment, and opens the page with the whole comment", async () => {
+test("lists the one page of an entry beside the first paragraph of the entry's comment, and opens the page with the comment's text", async () => {
   await write({ "srcts/spare/index.ts": spareParts });
   const { pages, warnings } = await run({
     ...reference,
@@ -690,15 +693,21 @@ test("lists the one page of an entry beside its description, which takes the pla
   expect(pages["Spare-parts.Rmd"]).toContain("---\n\nThe spare parts.\n\nImport it from `@fixture/spare`.\n\n## Spare");
 }, 60_000);
 
-test("warns about the one page of an entry without a description, where the entry has no comment either", async () => {
-  await write({ "srcts/spare/index.ts": "/** A spare part. */\nexport const Spare = 1;\n" });
-  const { warnings } = await run({
-    ...reference,
-    "@fixture/spare": { source: "srcts/spare/index.ts", page: { title: "Spare parts", members: ["Spare"] } },
-  });
+test("warns about the one page of an entry without a description, where the entry has no comment with text either", async () => {
+  // The entry has no comment, or one whose text follows its tag, which
+  // TypeDoc reads as the tag's.
+  for (const comment of ["", "/** @module The spare parts. */\n\n"]) {
+    await write({ "srcts/spare/index.ts": `${comment}/** A spare part. */\nexport const Spare = 1;\n` });
+    const { warnings } = await run({
+      ...reference,
+      "@fixture/spare": { source: "srcts/spare/index.ts", page: { title: "Spare parts", members: ["Spare"] } },
+    });
 
-  expect(warnings).toEqual(["The page Spare parts of the reference gives no description, and @fixture/spare has no comment to take its place."]);
-}, 60_000);
+    expect(warnings).toEqual([
+      "The page Spare parts of the reference gives no description. The comment of @fixture/spare, which would take its place, is missing or has no text before its tags.",
+    ]);
+  }
+}, 120_000);
 
 test("lists a page of one module beside the first paragraph of the module's comment, and opens the page with the module's section", async () => {
   await write(moduleFiles);
@@ -740,20 +749,27 @@ export default function (): string {
   expect(pages["Second-block.Rmd"]).toContain("---\n\nThe UI of the second block, as a page describes it.\n\n## second-block\n\nThe UI of the second block.\n\n### api");
 }, 60_000);
 
-test("warns about a page of several modules without a description, and about a page of one module without one, where the module has no comment", async () => {
+test("warns about a page of several modules without a description, and about a page of one module without one, where the module has no comment with text", async () => {
   await write(moduleFiles);
-  await write({ "srcts/modules/third-block/index.ts": '/** The major of the API. */\nexport const api = 3;\n\n/** The UI module. */\nexport default function (): string {\n  return "third";\n}\n' });
+  const blockModule = (comment: string): string =>
+    `${comment}/** The major of the API. */\nexport const api = 3;\n\n/** The UI module. */\nexport default function (): string {\n  return "block";\n}\n`;
+  await write({
+    "srcts/modules/third-block/index.ts": blockModule(""),
+    "srcts/modules/fourth-block/index.ts": blockModule("/** @module The UI of the fourth block. */\n\n"),
+  });
   const { warnings } = await run(reference, {}, {
     ...modules,
     pages: [
       { title: "Block UIs", modules: ["second-block", "first-block"] },
       { title: "Third block", modules: ["third-block"] },
+      { title: "Fourth block", modules: ["fourth-block"] },
     ],
   });
 
   expect(warnings).toEqual([
     "The page Block UIs of the reference documents several modules, so it needs a description.",
-    "The page Third block of the reference gives no description, and the module third-block has no comment to take its place.",
+    "The page Third block of the reference gives no description. The comment of the module third-block, which would take its place, is missing or has no text before its tags.",
+    "The page Fourth block of the reference gives no description. The comment of the module fourth-block, which would take its place, is missing or has no text before its tags.",
   ]);
 }, 60_000);
 
@@ -838,10 +854,11 @@ export function makeThing(name: string): Promise<string> {
     const { pages, warnings } = await run(reference, extra);
 
     expect(warnings).toEqual([]);
+    // The plugin gives the page of each type.
     const things = pages["Things.Rmd"] ?? "";
-    expect(things).toContain("[`HTMLElement`](https://developer.mozilla.org/docs/Web/API/HTMLElement)");
-    expect(things).toContain("[`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)");
-    expect(things).toContain("[`Partial`](https://www.typescriptlang.org/docs/handbook/utility-types.html#partialtype)");
+    expect(things).toMatch(/\[`HTMLElement`\]\(https:\/\/developer\.mozilla\.org\/[^)]+\)/);
+    expect(things).toMatch(/\[`Promise`\]\(https:\/\/developer\.mozilla\.org\/[^)]+\)/);
+    expect(things).toMatch(/\[`Partial`\]\(https:\/\/www\.typescriptlang\.org\/[^)]+\)/);
   }
 }, 120_000);
 
@@ -892,18 +909,60 @@ export function makeThing(name: string): string {
   const things = pages["Things.Rmd"] ?? "";
   expect(things).toContain("| [`Json`](https://core.example/dev/articles/typescript/Values.html#json) |");
   expect(things).toContain("whose value is a [`Json`](https://core.example/dev/articles/typescript/Values.html#json).");
-  // A package whose types ship no map leaves its types bare.
+  // A package whose types do not ship a map leaves its types bare.
   expect(things).toContain("| `Plain` |");
   expect(installedPages(root)).toEqual({ "@blockr/core": { Json: "https://core.example/dev/articles/typescript/Values.html#json" } });
 }, 60_000);
 
-test("fails on a map of pages that lacks the address of its reference, or whose package has no name", async () => {
+test("links nothing in a comment for a name that two blockr packages give different pages, but links the type by its package", async () => {
+  await write(blockrTypes);
+  await write({
+    "node_modules/@blockr/ui/package.json": JSON.stringify({ name: "@blockr/ui", version: "1.0.0", types: "index.d.ts" }),
+    "node_modules/@blockr/ui/index.d.ts": "/** A value as JSON. */\nexport type Json = null | number;\n",
+    "node_modules/@blockr/ui/page-map.json": JSON.stringify({ address: "https://ui.example/dev/articles/typescript/", pages: { Json: "Bound.html#json" } }),
+    "srcts/thing.ts": `import type { Json } from "@blockr/core";
+import type { Base } from "other";
+
+/** The props of \`Thing\`, whose value is a \`Json\`. */
+export interface ThingProps extends Base {
+  /** The name of the thing. */
+  readonly name: string;
+  /** The value of the thing. */
+  readonly value?: Json;
+}
+
+/** Draws a thing. */
+export function Thing({ name }: ThingProps): string {
+  return name;
+}
+
+/** Makes the name of a thing. */
+export function makeThing(name: string): string {
+  return name;
+}
+`,
+  });
+  const { pages, warnings } = await run(reference);
+
+  expect(warnings).toEqual([]);
+  const things = pages["Things.Rmd"] ?? "";
+  expect(things).toContain("| [`Json`](https://core.example/dev/articles/typescript/Values.html#json) |");
+  expect(things).toContain("whose value is a `Json`.");
+}, 60_000);
+
+test("fails on a map of pages that lacks the address of its reference or its pages, or beside which no package.json gives a name", async () => {
   const file = join(root, "node_modules/@blockr/core/page-map.json");
   await write({ ...blockrTypes, "node_modules/@blockr/core/page-map.json": JSON.stringify({ pages: { Json: "Values.html#json" } }) });
-  expect(() => installedPages(root)).toThrow(`${file} lacks the address of its reference or the pages of its declarations.`);
+  expect(() => installedPages(root)).toThrow(`${file} gives no address of its reference.`);
+
+  await write({ "node_modules/@blockr/core/page-map.json": JSON.stringify({ address: "https://core.example/", pages: ["Values.html#json"] }) });
+  expect(() => installedPages(root)).toThrow(`${file} gives no pages of its declarations, as a map of their names to their pages.`);
 
   await write({ ...blockrTypes, "node_modules/@blockr/core/package.json": JSON.stringify({ version: "1.0.0" }) });
   expect(() => installedPages(root)).toThrow(`The package.json beside ${file} gives no name, so the map links no package.`);
+
+  await rm(join(root, "node_modules/@blockr/core/package.json"));
+  expect(() => installedPages(root)).toThrow(`No package.json lies beside ${file}, so the map links no package.`);
 });
 
 test("writes the map of pages into the types package, with the address of the reference below the site's URL", async () => {
@@ -917,8 +976,17 @@ test("writes the map of pages into the types package, with the address of the re
     pages: { Thing: "Things.html#thing", ThingProps: "Things.html#thingprops", makeThing: "Things.html#makething", Spare: "Spare-parts.html#spare" },
   });
 
+  // The URL may be quoted, and its line may end with a comment.
+  await write({ "_pkgdown.yml": "url: 'https://fixture.example/' # the released site\n" });
+  expect(JSON.parse(await readFile(await writePageMap(reference, root), "utf8"))).toHaveProperty("address", "https://fixture.example/dev/articles/typescript/");
+
+  const site = join(root, "_pkgdown.yml");
+  await write({ "_pkgdown.yml": "url:\n  - https://fixture.example\n" });
+  await expect(writePageMap(reference, root)).rejects.toThrow(`${site} gives its url in a form that the map of pages cannot read.`);
   await write({ "_pkgdown.yml": "template:\n  bootstrap: 5\n" });
-  await expect(writePageMap(reference, root)).rejects.toThrow(`${join(root, "_pkgdown.yml")} gives no url`);
+  await expect(writePageMap(reference, root)).rejects.toThrow(`${site} gives no url`);
+  await rm(site);
+  await expect(writePageMap(reference, root)).rejects.toThrow(`${site} does not exist.`);
 });
 
 test("gives each declaration in the map of pages the anchor that TypeDoc gives it, also after a name that differs only in case", async () => {
@@ -979,6 +1047,46 @@ export interface MakeThing {
   }
 }, 60_000);
 
+test("warns about a declaration whose page in the map of pages differs from the one that the reference gives it", async () => {
+  // The router drops the question mark from the name of the page's file.
+  const titled = await run({
+    ...reference,
+    "@fixture/spare": { source: "srcts/spare/index.ts", page: { title: "Spare parts?", description: "The spare parts.", members: ["Spare"] } },
+  });
+  expect(titled.warnings).toEqual(["The map of pages gives Spare-parts?.html#spare for Spare, but the reference documents Spare at Spare-parts.html#spare."]);
+
+  // The package's own option keeps the case of each anchor.
+  const slugged = await run(reference, { sluggerConfiguration: { lowercase: false } });
+  expect(slugged.warnings).toContain("The map of pages gives Things.html#thing for Thing, but the reference documents Thing at Things.html#Thing.");
+}, 120_000);
+
+test("refuses to run in another directory than that of the file that it reads the options from", async () => {
+  await write({ "typedoc.json": "{}", "sub/typedoc.json": "{}" });
+  const cwd = process.cwd();
+  process.chdir(root);
+  // TypeDoc prints its errors to the console before a test can give it a
+  // logger of its own.
+  const error = vi.spyOn(console, "error").mockImplementation(() => undefined);
+  try {
+    // TypeDoc reads the options from a file, or from the file of a known name
+    // in a directory.
+    for (const given of [join(root, "typedoc.json"), root]) {
+      const inPackage = await Application.bootstrapWithPlugins({ ...typedocOptions({ reference }), options: given });
+      expect(inPackage.logger.hasErrors()).toBe(false);
+    }
+    for (const given of [join(root, "sub", "typedoc.json"), join(root, "sub")]) {
+      const elsewhere = await Application.bootstrapWithPlugins({ ...typedocOptions({ reference }), options: given });
+      expect(elsewhere.logger.hasErrors()).toBe(true);
+      expect(error).toHaveBeenLastCalledWith(
+        expect.stringContaining(`TypeDoc reads the options of the reference from ${given}, but runs in ${process.cwd()}. Run it in the package's directory`),
+      );
+    }
+  } finally {
+    error.mockRestore();
+    process.chdir(cwd);
+  }
+}, 60_000);
+
 test("links the state of a block module to the page of the R reference that documents the block's constructor, and warns about a state that none documents", async () => {
   await write(moduleFiles);
   const blockModule = (name: string): string => `/**
@@ -1036,8 +1144,8 @@ test("sets the comment style of documentation comments and all of TypeDoc's vali
       // A list adds to the list that the options set.
       plugin: [plugin],
       blockTags: ["@since"],
-      // A map merges key by key, and the maps of a key that both give merge
-      // in the same way.
+      // A map merges key by key.
+      // If both give a key, its two maps merge in the same way.
       externalSymbolLinkMappings: { esbuild: { Metafile: "https://esbuild.example/metafile" }, other: { Base: "https://other.example/base" } },
       validation: { invalidLink: false },
       // Any other option replaces the value that the options set, unless the
