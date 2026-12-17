@@ -35,7 +35,7 @@ the exception, since it holds only the helpers of blockr.ui’s own tests.
 | [`vendor/`](https://github.com/BristolMyersSquibb/blockr.ui/tree/js-state/srcts/vendor) | The libraries that the components draw with beside React and React Aria: the date functions of @internationalized/date, and the icons of Lucide that the components draw. |
 | [`import-map/`](https://github.com/BristolMyersSquibb/blockr.ui/tree/js-state/srcts/import-map) | The imports that the page resolves through its import map. |
 | [`build/`](https://github.com/BristolMyersSquibb/blockr.ui/tree/js-state/srcts/build) | The build of blockr.ui, and the build preset that it ships to packages. |
-| [`docs/`](https://github.com/BristolMyersSquibb/blockr.ui/tree/js-state/srcts/docs) | The options of TypeDoc with which a package writes its TypeScript reference. |
+| [`docs/`](https://github.com/BristolMyersSquibb/blockr.ui/tree/js-state/srcts/docs) | The options of TypeDoc with which a package writes its TypeScript reference, and the map of its pages. |
 | [`stubs/`](https://github.com/BristolMyersSquibb/blockr.ui/tree/js-state/srcts/stubs) | What blockr.ui ships for the tests of packages. |
 | [`testing/`](https://github.com/BristolMyersSquibb/blockr.ui/tree/js-state/srcts/testing) | The setup of blockr.ui’s own tests. |
 | [`fonts/`](https://github.com/BristolMyersSquibb/blockr.ui/tree/js-state/srcts/fonts) | The files of Open Sans, with its license. |
@@ -87,10 +87,14 @@ installs it into the `node_modules` of a package:
 
 Its `package.json` names React and React Aria as its peers, at the
 versions that blockr.ui’s files hold. It names Lucide and
-@internationalized/date as its dependencies. It names blockr.ui’s
-version as well, and the package holds blockr.ui’s `LICENSE.md`, since a
-package’s build lists the code of `@blockr/ui` that it bundles,
-`iconMarkup()`, by both. Another script, `npm run docs`, writes the
+@internationalized/date as its dependencies, and
+typedoc-plugin-mdn-links, which the options of the reference load. It
+names blockr.ui’s version as well, and the package holds blockr.ui’s
+`LICENSE.md`, since a package’s build lists the code of `@blockr/ui`
+that it bundles, `iconMarkup()`, by both. The package holds
+`page-map.json` too, the map of the pages of blockr.ui’s TypeScript
+reference. The references of other packages link the declarations of
+blockr.ui through it. Another script, `npm run docs`, writes the
 TypeScript reference into `vignettes/articles/typescript`, which git
 ignores.
 
@@ -455,12 +459,26 @@ holds their signatures.
   the entry `@blockr/ui/docs`, which
   [`typedoc.config.ts`](https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/typedoc.config.ts)
   imports from the source.
-- **Data:** none. A package gives `typedocOptions()` the map of its
-  pages in its own `typedoc.config.ts`, and the pages of its modules in
-  `srcts/modules/`, which core mounts. The index lists those pages in a
-  section with the heading and the description that the package gives.
+- **Data:** the pages of the docs of React, React Aria, esbuild and JSON
+  Schema that the reference links, and the annotations of
+  ts-json-schema-generator that it accepts. A package gives
+  `typedocOptions()` the map of its pages in its own
+  `typedoc.config.ts`, and the pages of its modules in `srcts/modules/`,
+  which core mounts. The index lists those pages in a section with the
+  heading and the description that the package gives. From
+  `node_modules/@blockr`, the options read the map of pages that the
+  types of each blockr package ship, and from `man/`, the help files of
+  the package’s R reference. They read both, and the package’s modules,
+  from the directory of `typedoc.config.ts`, against which TypeDoc
+  resolves the paths of the options as well. A package’s build writes
+  the map of its own pages into its types with `writePageMap()`, as
+  blockr.ui’s build does. The map derives the page and the anchor of
+  each declaration from the map of the reference alone, so that the
+  build need not run TypeDoc. The reference warns about each declaration
+  for which TypeDoc’s router gives another page or anchor.
 - **Calls:** TypeDoc and typedoc-plugin-markdown, from the package’s own
-  `node_modules`.
+  `node_modules`, and typedoc-plugin-mdn-links, which npm installs with
+  `@blockr/ui`.
 - **Tests:**
   [`docs.test.ts`](https://github.com/BristolMyersSquibb/blockr.ui/blob/js-state/srcts/docs/docs.test.ts),
   which runs TypeDoc on a package of its own.

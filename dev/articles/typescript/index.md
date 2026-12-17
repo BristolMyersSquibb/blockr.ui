@@ -79,39 +79,15 @@ draws and `iconMarkup()` writes as SVG markup. The entry offers
 
 ## @blockr/ui/build
 
-The build preset that blockr.ui ships to packages, as
-`@blockr/ui/build`, with which a package bundles its modules against
-blockr.ui, as blockr.ui bundles its own components
-(<https://github.com/BristolMyersSquibb/blockr/wiki/Rewrite-1.7.4#the-build-preset>).
-Beside it are the vendor check, which fails a build that puts a library
-into a file of the package’s own code, and what each file of a build
-imports up front, which R names in the head of the page that it serves.
-A package names the libraries that it bundles in vendor files of its
-own. The entry bundles each vendor file into a file of its own, and its
-plugin replaces each import of a vendor file with an import of that
-bundle. The entry also gives the npm packages whose code each file of a
-build holds, and writes their licenses into `LICENSES` beside the files.
-Beside these are the list of theme variables, and the check that a
-build’s stylesheets and code keep to it. A package’s stylesheet imports
-the Tailwind half of the preset as `@blockr/ui/preset.css`.
-
 | Page | Description |
 |----|----|
-| [Build preset](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Build-preset.md) | The build preset, with which a package bundles its modules, the bundles of its vendor files, the checks that a build runs, and the npm packages whose code its files hold, whose licenses it writes beside them. |
+| [Build preset](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Build-preset.md) | The build preset, with which a package bundles its modules. Beside the preset is what a build needs: the bundles of its vendor files, its checks, and the licenses of the npm packages whose code is in its files. |
 
 ## @blockr/ui/docs
 
-The options of TypeDoc with which a package writes its TypeScript
-reference into its pkgdown site, beside its R reference. The package
-gives them the map of the reference’s pages, and the pages of its
-modules. A package’s `typedoc.config.ts` imports them from here, as
-blockr.ui’s imports them from its source. The entry runs in TypeDoc,
-from the TypeDoc and the typedoc-plugin-markdown that the package
-installs.
-
 | Page | Description |
 |----|----|
-| [TypeDoc options](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/TypeDoc-options.md) | The options of TypeDoc with which a package writes its TypeScript reference, the map of its pages, and the pages of its modules. |
+| [TypeDoc options](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/TypeDoc-options.md) | The options of TypeDoc with which a package writes its TypeScript reference into its pkgdown site, beside its R reference. The package gives them the map of the reference’s pages. |
 
 ## @blockr/ui/stubs
 
@@ -166,33 +142,6 @@ loading the stubs sets up nothing.
 
 ## @blockr/ui/stubs/setup
 
-The setup that fails a test on an error or a warning that the test
-prints to the console, through console.error or console.warn. A
-package’s vitest.config.ts lists it in `setupFiles`, as
-`@blockr/ui/stubs/setup`, before its own setup files. Vitest shows what
-a passing test prints only on request, so that such a message would go
-unseen. The messages include React’s warnings of an update outside
-act(): the stubs turn on React’s act environment, in which React expects
-each update that a test sets off to run inside act().
-
-After each test, the setup fails the test where anything printed an
-error or a warning while it ran, its hooks included. After the last test
-of a file, the setup fails the file where anything printed one outside a
-test, as the file loaded or between two tests. Every message still
-reaches the console, so that Vitest shows it with the test that fails. A
-test names the errors and the warnings that it sets off on purpose with
-`expectedErrors()` and `expectedWarnings()` of `@blockr/ui/stubs`, which
-take them off the console before the setup sees them. A package that
-sets off a message that it cannot fix yet, such as an error that another
-package fixes later, holds it as an exception with
-[`allowMessage()`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Test-setup.html#allowmessage),
-in a setup file of its own.
-
-The setup loads nothing of React, unlike the stubs. React DOM reads the
-hook of React’s developer tools as it loads, and some tests set that
-hook first, as core’s tests do to count React’s commits. Those tests can
-run with the setup too.
-
 | Page | Description |
 |----|----|
-| [Test setup](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Test-setup.md) | The setup that fails a test on an error or a warning that it prints, and the exceptions that a package holds. |
+| [Test setup](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Test-setup.md) | The setup that fails a test on an error or a warning that the test prints. A package may let some messages pass, as exceptions that it holds for the moment. |

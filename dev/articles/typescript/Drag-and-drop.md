@@ -10,7 +10,7 @@ Import them from `@blockr/ui`.
 > **useDragAndDrop**\<`T`\>(`options`): `object`
 
 Defined in:
-[srcts/dnd/dnd.tsx:38](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/dnd/dnd.tsx#L38)
+[srcts/dnd/dnd.tsx:38](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/dnd/dnd.tsx#L38)
 
 What drags the items of blockr.ui’s
 [`Table`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Tables.html#table),
@@ -50,16 +50,17 @@ too.
 
 | Name | Type | Description | Defined in |
 |----|----|----|----|
-| `dragAndDropHooks` | [`DragAndDropHooks`](https://react-aria.adobe.com/dnd#usedraganddrop)\<`T`\> | The hooks that the caller hands to its list as its prop of that name. | [srcts/dnd/dnd.tsx:40](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/dnd/dnd.tsx#L40) |
+| `dragAndDropHooks` | [`DragAndDropHooks`](https://react-aria.adobe.com/dnd#usedraganddrop)\<`T`\> | The hooks that the caller hands to its list as its prop of that name. | [srcts/dnd/dnd.tsx:40](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/dnd/dnd.tsx#L40) |
 
 ------------------------------------------------------------------------
 
 ## DropIndicator()
 
-> **DropIndicator**(`props`): `ReactElement`
+> **DropIndicator**(`props`):
+> [`ReactElement`](https://react.dev/learn/typescript)
 
 Defined in:
-[srcts/dnd/dnd.tsx:51](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/dnd/dnd.tsx#L51)
+[srcts/dnd/dnd.tsx:51](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/dnd/dnd.tsx#L51)
 
 The line that shows where a dragged item would land: React Aria’s
 DropIndicator, drawn in the brand colour. React Aria lays it out between
@@ -74,4 +75,4 @@ the caller’s `renderDropIndicator` draws another.
 
 ### Returns
 
-`ReactElement`
+[`ReactElement`](https://react.dev/learn/typescript)

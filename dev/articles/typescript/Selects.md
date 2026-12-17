@@ -12,10 +12,11 @@ Import them from `@blockr/ui`.
 
 ### ComboBox()
 
-> **ComboBox**\<`T`, `M`\>(`props`): `ReactElement`
+> **ComboBox**\<`T`, `M`\>(`props`):
+> [`ReactElement`](https://react.dev/learn/typescript)
 
 Defined in:
-[srcts/inputs/combobox.tsx:170](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/combobox.tsx#L170)
+[srcts/inputs/combobox.tsx:170](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/combobox.tsx#L170)
 
 The one select of blockr.ui, which core’s own UIs, frontends, the UIs of
 plugins and those of blocks all draw with: React Aria’s ComboBox
@@ -103,14 +104,14 @@ itself why its last submit was refused, the `error` of its `bound`.
 
 #### Returns
 
-`ReactElement`
+[`ReactElement`](https://react.dev/learn/typescript)
 
 ------------------------------------------------------------------------
 
 ### ComboBoxProps
 
 Defined in:
-[srcts/inputs/combobox.tsx:50](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/combobox.tsx#L50)
+[srcts/inputs/combobox.tsx:50](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/combobox.tsx#L50)
 
 The props of [`ComboBox`](#combobox): those of React Aria’s ComboBox,
 and the ones below. The type parameter
@@ -119,7 +120,8 @@ and the ones below. The type parameter
 
 #### Extends
 
-- `Omit`\<`AriaComboBoxProps`\<`T`, `M`\>, `"children"`\>
+- [`Omit`](https://www.typescriptlang.org/docs/handbook/utility-types.html#omittype-keys)\<`AriaComboBoxProps`\<`T`,
+  `M`\>, `"children"`\>
 
 #### Type Parameters
 
@@ -132,24 +134,25 @@ and the ones below. The type parameter
 
 | Property | Modifier | Type | Description | Defined in |
 |----|----|----|----|----|
-|  `label?` | `readonly` | `string` | The label above the field, which the starter kit adds. | [srcts/inputs/combobox.tsx:53](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/combobox.tsx#L53) |
-|  `description?` | `readonly` | `string` \| `null` | The description below the field, which the starter kit adds. | [srcts/inputs/combobox.tsx:55](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/combobox.tsx#L55) |
-|  `errorMessage?` | `readonly` | `string` \| ((`validation`) =\> `string`) | What the select says below the field while it is invalid, which the starter kit adds: a text, or a function that gives the text from React Aria’s result of the validation. | [srcts/inputs/combobox.tsx:61](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/combobox.tsx#L61) |
-|  `placeholder?` | `readonly` | `string` | What the field shows while the select holds no pick, which the starter kit adds. | [srcts/inputs/combobox.tsx:63](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/combobox.tsx#L63) |
-|  `children` | `readonly` | `ReactNode` \| ((`item`) =\> `ReactNode`) | The rows of the list: [`ComboBoxItem`](#comboboxitem) and [`ComboBoxSection`](#comboboxsection), or a function that draws the row of each of `items` or `defaultItems`. | [srcts/inputs/combobox.tsx:68](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/combobox.tsx#L68) |
-|  `renderEmptyState?` | `readonly` | () =\> `ReactNode` | What the list says where it has no item at all, as in React Aria’s ListBox. It says “No options” by default. | [srcts/inputs/combobox.tsx:74](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/combobox.tsx#L74) |
-|  `bound?` | `readonly` | [`Bound`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Bound.html#bound) | The value that the select shows and submits: one string, or an array of strings where it picks several, by the ids of its items. | [srcts/inputs/combobox.tsx:79](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/combobox.tsx#L79) |
-|  `outdated?` | `readonly` | `boolean` | Whether the items may be for older data, as while the request that gives them asks again. The list then says “Loading…” where it has no items, and a bound select marks no value that its items lack. | [srcts/inputs/combobox.tsx:86](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/combobox.tsx#L86) |
-|  `ordered?` | `readonly` | `boolean` | Whether a bound select of several submits its picks in the order of its items, rather than in the order the user picked them. | [srcts/inputs/combobox.tsx:91](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/combobox.tsx#L91) |
+|  `label?` | `readonly` | `string` | The label above the field, which the starter kit adds. | [srcts/inputs/combobox.tsx:53](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/combobox.tsx#L53) |
+|  `description?` | `readonly` | `string` \| `null` | The description below the field, which the starter kit adds. | [srcts/inputs/combobox.tsx:55](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/combobox.tsx#L55) |
+|  `errorMessage?` | `readonly` | `string` \| ((`validation`) =\> `string`) | What the select says below the field while it is invalid, which the starter kit adds: a text, or a function that gives the text from React Aria’s result of the validation. | [srcts/inputs/combobox.tsx:61](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/combobox.tsx#L61) |
+|  `placeholder?` | `readonly` | `string` | What the field shows while the select holds no pick, which the starter kit adds. | [srcts/inputs/combobox.tsx:63](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/combobox.tsx#L63) |
+|  `children` | `readonly` | [`ReactNode`](https://react.dev/learn/typescript) \| ((`item`) =\> [`ReactNode`](https://react.dev/learn/typescript)) | The rows of the list: [`ComboBoxItem`](#comboboxitem) and [`ComboBoxSection`](#comboboxsection), or a function that draws the row of each of `items` or `defaultItems`. | [srcts/inputs/combobox.tsx:68](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/combobox.tsx#L68) |
+|  `renderEmptyState?` | `readonly` | () =\> [`ReactNode`](https://react.dev/learn/typescript) | What the list says where it has no item at all, as in React Aria’s ListBox. It says “No options” by default. | [srcts/inputs/combobox.tsx:74](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/combobox.tsx#L74) |
+|  `bound?` | `readonly` | [`Bound`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Bound.html#bound) | The value that the select shows and submits: one string, or an array of strings where it picks several, by the ids of its items. | [srcts/inputs/combobox.tsx:79](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/combobox.tsx#L79) |
+|  `outdated?` | `readonly` | `boolean` | Whether the items may be for older data, as while the request that gives them asks again. The list then says “Loading…” where it has no items, and a bound select marks no value that its items lack. | [srcts/inputs/combobox.tsx:86](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/combobox.tsx#L86) |
+|  `ordered?` | `readonly` | `boolean` | Whether a bound select of several submits its picks in the order of its items, rather than in the order the user picked them. | [srcts/inputs/combobox.tsx:91](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/combobox.tsx#L91) |
 
 ------------------------------------------------------------------------
 
 ### ComboBoxItem()
 
-> **ComboBoxItem**(`props`): `ReactElement`
+> **ComboBoxItem**(`props`):
+> [`ReactElement`](https://react.dev/learn/typescript)
 
 Defined in:
-[srcts/inputs/combobox.tsx:616](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/combobox.tsx#L616)
+[srcts/inputs/combobox.tsx:616](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/combobox.tsx#L616)
 
 A row of the list of a [`ComboBox`](#combobox): the item, after a tick
 where the select picks several, in weight 600 where the select picks one
@@ -168,16 +171,17 @@ where they are a string.
 
 #### Returns
 
-`ReactElement`
+[`ReactElement`](https://react.dev/learn/typescript)
 
 ------------------------------------------------------------------------
 
 ### ComboBoxSection()
 
-> **ComboBoxSection**\<`T`\>(`props`): `ReactElement`
+> **ComboBoxSection**\<`T`\>(`props`):
+> [`ReactElement`](https://react.dev/learn/typescript)
 
 Defined in:
-[srcts/inputs/combobox.tsx:654](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/combobox.tsx#L654)
+[srcts/inputs/combobox.tsx:654](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/combobox.tsx#L654)
 
 A group of rows of the list of a [`ComboBox`](#combobox), under a
 heading, its `title`. The list’s Virtualizer lays the heading out as it
@@ -197,14 +201,14 @@ lays out a row, so the heading scrolls away with the rows of its group.
 
 #### Returns
 
-`ReactElement`
+[`ReactElement`](https://react.dev/learn/typescript)
 
 ------------------------------------------------------------------------
 
 ### ComboBoxSectionProps
 
 Defined in:
-[srcts/inputs/combobox.tsx:642](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/combobox.tsx#L642)
+[srcts/inputs/combobox.tsx:642](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/combobox.tsx#L642)
 
 The props of [`ComboBoxSection`](#comboboxsection): those of React
 Aria’s ListBoxSection, and the ones below.
@@ -223,17 +227,18 @@ Aria’s ListBoxSection, and the ones below.
 
 | Property | Modifier | Type | Description | Overrides | Defined in |
 |----|----|----|----|----|----|
-|  `title?` | `readonly` | `string` | The heading of the group. | \- | [srcts/inputs/combobox.tsx:644](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/combobox.tsx#L644) |
-|  `items?` | `readonly` | `Iterable`\<`T`, `any`, `any`\> | The items of the group, which its children draw where they are a function of the item. | `ListBoxSectionProps.items` | [srcts/inputs/combobox.tsx:646](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/combobox.tsx#L646) |
+|  `title?` | `readonly` | `string` | The heading of the group. | \- | [srcts/inputs/combobox.tsx:644](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/combobox.tsx#L644) |
+|  `items?` | `readonly` | [`Iterable`](https://www.typescriptlang.org/docs/handbook/iterators-and-generators.html#iterable-interface)\<`T`, `any`, `any`\> | The items of the group, which its children draw where they are a function of the item. | `ListBoxSectionProps.items` | [srcts/inputs/combobox.tsx:646](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/combobox.tsx#L646) |
 
 ## Selects
 
 ### Select()
 
-> **Select**\<`T`, `M`\>(`props`): `ReactElement`
+> **Select**\<`T`, `M`\>(`props`):
+> [`ReactElement`](https://react.dev/learn/typescript)
 
 Defined in:
-[srcts/inputs/select.tsx:110](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/select.tsx#L110)
+[srcts/inputs/select.tsx:110](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/select.tsx#L110)
 
 The select of blockr.ui that has no field to type into: React Aria’s
 Select (<https://react-aria.adobe.com/Select>), drawn with the theme
@@ -284,14 +289,14 @@ was refused, the `error` of its `bound`.
 
 #### Returns
 
-`ReactElement`
+[`ReactElement`](https://react.dev/learn/typescript)
 
 ------------------------------------------------------------------------
 
 ### SelectProps
 
 Defined in:
-[srcts/inputs/select.tsx:36](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/select.tsx#L36)
+[srcts/inputs/select.tsx:36](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/select.tsx#L36)
 
 The props of [`Select`](#select): those of React Aria’s Select, and the
 ones below. The type parameter [`M`](#type-parameter-selectpropsm) is
@@ -300,7 +305,8 @@ the mode of its selection, “single” or “multiple”, as its
 
 #### Extends
 
-- `Omit`\<`AriaSelectProps`\<`T`, `M`\>, `"children"`\>
+- [`Omit`](https://www.typescriptlang.org/docs/handbook/utility-types.html#omittype-keys)\<`AriaSelectProps`\<`T`,
+  `M`\>, `"children"`\>
 
 #### Type Parameters
 
@@ -313,23 +319,24 @@ the mode of its selection, “single” or “multiple”, as its
 
 | Property | Modifier | Type | Description | Defined in |
 |----|----|----|----|----|
-|  `label?` | `readonly` | `string` | The label above the button, which the starter kit adds. | [srcts/inputs/select.tsx:38](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/select.tsx#L38) |
-|  `description?` | `readonly` | `string` \| `null` | The description below the button, which the starter kit adds. | [srcts/inputs/select.tsx:40](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/select.tsx#L40) |
-|  `errorMessage?` | `readonly` | `string` \| ((`validation`) =\> `string`) | What the select says below the button while it is invalid, which the starter kit adds: a text, or a function that gives the text from React Aria’s result of the validation. | [srcts/inputs/select.tsx:46](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/select.tsx#L46) |
-|  `items?` | `readonly` | `Iterable`\<`T`, `any`, `any`\> | The items of the list, which its children draw as a function of the item, as the starter kit adds them. | [srcts/inputs/select.tsx:48](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/select.tsx#L48) |
-|  `children` | `readonly` | `ReactNode` \| ((`item`) =\> `ReactNode`) | The rows of the list: [`SelectItem`](#selectitem) and [`SelectSection`](#selectsection), or a function that draws the row of each of [`items`](#property-selectpropsitems). | [srcts/inputs/select.tsx:53](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/select.tsx#L53) |
-|  `bound?` | `readonly` | [`Bound`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Bound.html#bound) | The value that the select shows and submits: one string, or an array of strings where it picks several, by the ids of its items. | [srcts/inputs/select.tsx:58](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/select.tsx#L58) |
-|  `outdated?` | `readonly` | `boolean` | Whether the items may be for older data, as while the request that gives them asks again. A bound select then marks no value that its items lack. | [srcts/inputs/select.tsx:64](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/select.tsx#L64) |
-|  `ordered?` | `readonly` | `boolean` | Whether a bound select of several submits its picks in the order of its items, rather than in the order the user picked them. | [srcts/inputs/select.tsx:69](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/select.tsx#L69) |
+|  `label?` | `readonly` | `string` | The label above the button, which the starter kit adds. | [srcts/inputs/select.tsx:38](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/select.tsx#L38) |
+|  `description?` | `readonly` | `string` \| `null` | The description below the button, which the starter kit adds. | [srcts/inputs/select.tsx:40](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/select.tsx#L40) |
+|  `errorMessage?` | `readonly` | `string` \| ((`validation`) =\> `string`) | What the select says below the button while it is invalid, which the starter kit adds: a text, or a function that gives the text from React Aria’s result of the validation. | [srcts/inputs/select.tsx:46](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/select.tsx#L46) |
+|  `items?` | `readonly` | [`Iterable`](https://www.typescriptlang.org/docs/handbook/iterators-and-generators.html#iterable-interface)\<`T`, `any`, `any`\> | The items of the list, which its children draw as a function of the item, as the starter kit adds them. | [srcts/inputs/select.tsx:48](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/select.tsx#L48) |
+|  `children` | `readonly` | [`ReactNode`](https://react.dev/learn/typescript) \| ((`item`) =\> [`ReactNode`](https://react.dev/learn/typescript)) | The rows of the list: [`SelectItem`](#selectitem) and [`SelectSection`](#selectsection), or a function that draws the row of each of [`items`](#property-selectpropsitems). | [srcts/inputs/select.tsx:53](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/select.tsx#L53) |
+|  `bound?` | `readonly` | [`Bound`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Bound.html#bound) | The value that the select shows and submits: one string, or an array of strings where it picks several, by the ids of its items. | [srcts/inputs/select.tsx:58](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/select.tsx#L58) |
+|  `outdated?` | `readonly` | `boolean` | Whether the items may be for older data, as while the request that gives them asks again. A bound select then marks no value that its items lack. | [srcts/inputs/select.tsx:64](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/select.tsx#L64) |
+|  `ordered?` | `readonly` | `boolean` | Whether a bound select of several submits its picks in the order of its items, rather than in the order the user picked them. | [srcts/inputs/select.tsx:69](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/select.tsx#L69) |
 
 ------------------------------------------------------------------------
 
 ### SelectItem()
 
-> **SelectItem**(`props`): `ReactElement`
+> **SelectItem**(`props`):
+> [`ReactElement`](https://react.dev/learn/typescript)
 
 Defined in:
-[srcts/inputs/select.tsx:121](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/select.tsx#L121)
+[srcts/inputs/select.tsx:121](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/select.tsx#L121)
 
 A row of the list of a [`Select`](#select), as
 [`ComboBoxItem`](#comboboxitem) is a row of the list of a
@@ -343,16 +350,17 @@ A row of the list of a [`Select`](#select), as
 
 #### Returns
 
-`ReactElement`
+[`ReactElement`](https://react.dev/learn/typescript)
 
 ------------------------------------------------------------------------
 
 ### SelectSection()
 
-> **SelectSection**\<`T`\>(`props`): `ReactElement`
+> **SelectSection**\<`T`\>(`props`):
+> [`ReactElement`](https://react.dev/learn/typescript)
 
 Defined in:
-[srcts/inputs/select.tsx:132](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/select.tsx#L132)
+[srcts/inputs/select.tsx:132](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/select.tsx#L132)
 
 A group of rows of the list of a [`Select`](#select), under a heading,
 its `title`, as [`ComboBoxSection`](#comboboxsection) is a group of the
@@ -372,7 +380,7 @@ list of a [`ComboBox`](#combobox).
 
 #### Returns
 
-`ReactElement`
+[`ReactElement`](https://react.dev/learn/typescript)
 
 ------------------------------------------------------------------------
 
@@ -382,7 +390,7 @@ list of a [`ComboBox`](#combobox).
 > [`ComboBoxSectionProps`](#comboboxsectionprops)\<`T`\>
 
 Defined in:
-[srcts/inputs/select.tsx:126](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/select.tsx#L126)
+[srcts/inputs/select.tsx:126](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/select.tsx#L126)
 
 The props of [`SelectSection`](#selectsection): those of
 [`ComboBoxSection`](#comboboxsection).

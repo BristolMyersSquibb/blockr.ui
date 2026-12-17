@@ -8,7 +8,7 @@ Import them from `@blockr/ui`.
 ## Bound
 
 Defined in:
-[srcts/inputs/bound.ts:41](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/bound.ts#L41)
+[srcts/inputs/bound.ts:41](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/bound.ts#L41)
 
 The interface through which an input of blockr.ui takes the value that
 it shows and submits, its prop `bound`
@@ -46,8 +46,8 @@ binding that its caller made.
 
 | Property | Modifier | Type | Description | Defined in |
 |----|----|----|----|----|
-|  `value` | `readonly` | [`Json`](#json) \| `undefined` | The value that the binding last gave the input to show. | [srcts/inputs/bound.ts:43](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/bound.ts#L43) |
-|  `error` | `readonly` | `string` \| `null` | Why the last submit was refused, which the input shows below itself. | [srcts/inputs/bound.ts:45](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/bound.ts#L45) |
+|  `value` | `readonly` | [`Json`](#json) \| `undefined` | The value that the binding last gave the input to show. | [srcts/inputs/bound.ts:43](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/bound.ts#L43) |
+|  `error` | `readonly` | `string` \| `null` | Why the last submit was refused, which the input shows below itself. | [srcts/inputs/bound.ts:45](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/bound.ts#L45) |
 
 ### Methods
 
@@ -56,7 +56,7 @@ binding that its caller made.
 > **get**(): [`Json`](#json) \| `undefined`
 
 Defined in:
-[srcts/inputs/bound.ts:47](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/bound.ts#L47)
+[srcts/inputs/bound.ts:47](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/bound.ts#L47)
 
 The value as it is held now.
 
@@ -66,10 +66,11 @@ The value as it is held now.
 
 #### commit()
 
-> **commit**(`value`): `Promise`\<`boolean`\>
+> **commit**(`value`):
+> [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`boolean`\>
 
 Defined in:
-[srcts/inputs/bound.ts:49](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/bound.ts#L49)
+[srcts/inputs/bound.ts:49](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/bound.ts#L49)
 
 Submits a pick at once, and resolves with whether it was taken.
 
@@ -81,27 +82,28 @@ Submits a pick at once, and resolves with whether it was taken.
 
 ##### Returns
 
-`Promise`\<`boolean`\>
+[`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`boolean`\>
 
 #### unset()
 
-> **unset**(): `Promise`\<`boolean`\>
+> **unset**():
+> [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`boolean`\>
 
 Defined in:
-[srcts/inputs/bound.ts:51](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/bound.ts#L51)
+[srcts/inputs/bound.ts:51](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/bound.ts#L51)
 
 Clears the value, as for an arg without a default.
 
 ##### Returns
 
-`Promise`\<`boolean`\>
+[`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`boolean`\>
 
 #### type()
 
 > **type**(`value`): `void`
 
 Defined in:
-[srcts/inputs/bound.ts:53](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/bound.ts#L53)
+[srcts/inputs/bound.ts:53](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/bound.ts#L53)
 
 Takes what the user typed, which is submitted once the user pauses.
 
@@ -120,7 +122,7 @@ Takes what the user typed, which is submitted once the user pauses.
 > **flush**(): `void`
 
 Defined in:
-[srcts/inputs/bound.ts:58](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/bound.ts#L58)
+[srcts/inputs/bound.ts:58](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/bound.ts#L58)
 
 Submits what the user typed at once, as on Enter or as the user leaves
 the input.
@@ -137,7 +139,7 @@ the input.
 > [`Json`](#json)\[\] \| {\[`key`: `string`\]: [`Json`](#json); }
 
 Defined in:
-[srcts/inputs/bound.ts:9](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/bound.ts#L9)
+[srcts/inputs/bound.ts:9](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/bound.ts#L9)
 
 The plain JSON values that an input shows and submits. They are
 read-only, so that no input changes a value that its `bound` holds in

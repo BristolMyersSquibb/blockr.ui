@@ -9,10 +9,11 @@ Import them from `@blockr/ui`.
 
 ## GridList()
 
-> **GridList**\<`T`\>(`props`): `ReactElement`
+> **GridList**\<`T`\>(`props`):
+> [`ReactElement`](https://react.dev/learn/typescript)
 
 Defined in:
-[srcts/gridlist/gridlist.tsx:43](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/gridlist/gridlist.tsx#L43)
+[srcts/gridlist/gridlist.tsx:43](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/gridlist/gridlist.tsx#L43)
 
 The grid list of blockr.ui: React Aria’s GridList
 (<https://react-aria.adobe.com/GridList>), drawn with the theme
@@ -49,16 +50,17 @@ list shows on the fill of a hover, inside a ring in the brand colour.
 
 ### Returns
 
-`ReactElement`
+[`ReactElement`](https://react.dev/learn/typescript)
 
 ------------------------------------------------------------------------
 
 ## GridListItem()
 
-> **GridListItem**(`props`): `ReactElement`
+> **GridListItem**(`props`):
+> [`ReactElement`](https://react.dev/learn/typescript)
 
 Defined in:
-[srcts/gridlist/gridlist.tsx:60](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/gridlist/gridlist.tsx#L60)
+[srcts/gridlist/gridlist.tsx:60](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/gridlist/gridlist.tsx#L60)
 
 An item of a [`GridList`](#gridlist): React Aria’s GridListItem, which
 takes the props of React Aria’s. It starts with the button that drags
@@ -79,16 +81,17 @@ another.
 
 ### Returns
 
-`ReactElement`
+[`ReactElement`](https://react.dev/learn/typescript)
 
 ------------------------------------------------------------------------
 
 ## GridListHeader()
 
-> **GridListHeader**(`props`): `ReactElement`
+> **GridListHeader**(`props`):
+> [`ReactElement`](https://react.dev/learn/typescript)
 
 Defined in:
-[srcts/gridlist/gridlist.tsx:80](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/gridlist/gridlist.tsx#L80)
+[srcts/gridlist/gridlist.tsx:80](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/gridlist/gridlist.tsx#L80)
 
 The header of a
 [`GridListSection`](https://react-aria.adobe.com/GridList#gridlistsection),
@@ -98,10 +101,10 @@ React Aria’s GridListHeader, which takes the props of an HTML element.
 
 ### Parameters
 
-| Parameter | Type                              |
-|-----------|-----------------------------------|
-| `props`   | `HTMLAttributes`\<`HTMLElement`\> |
+| Parameter | Type |
+|----|----|
+| `props` | [`HTMLAttributes`](https://react.dev/learn/typescript)\<[`HTMLElement`](https://developer.mozilla.org/docs/Web/API/HTMLElement)\> |
 
 ### Returns
 
-`ReactElement`
+[`ReactElement`](https://react.dev/learn/typescript)

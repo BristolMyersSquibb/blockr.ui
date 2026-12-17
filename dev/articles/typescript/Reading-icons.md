@@ -10,7 +10,7 @@ Import it from `@blockr/ui/stubs`.
 > **shownIcon**(`el`): `IconNode`
 
 Defined in:
-[srcts/stubs/icons.ts:17](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/stubs/icons.ts#L17)
+[srcts/stubs/icons.ts:17](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/stubs/icons.ts#L17)
 
 The icon that the element shows: the shape of the first svg inside it,
 or of the element itself where it is an svg. The shape lists each
@@ -23,9 +23,9 @@ element or the element shows no icon, so that a test can hand it what
 
 ### Parameters
 
-| Parameter | Type                               |
-|-----------|------------------------------------|
-| `el`      | `Element` \| `null` \| `undefined` |
+| Parameter | Type |
+|----|----|
+| `el` | [`Element`](https://developer.mozilla.org/docs/Web/API/Element) \| `null` \| `undefined` |
 
 ### Returns
 

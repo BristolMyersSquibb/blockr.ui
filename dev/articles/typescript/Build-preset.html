@@ -82,10 +82,25 @@
 
     
     
-<p>The build preset, with which a package bundles its modules, the
-bundles of its vendor files, the checks that a build runs, and the npm
-packages whose code its files hold, whose licenses it writes beside
-them.</p>
+<p>The build preset, with which a package bundles its modules. Beside
+the preset is what a build needs: the bundles of its vendor files, its
+checks, and the licenses of the npm packages whose code is in its
+files.</p>
+<p>The preset comes to packages as <code>@blockr/ui/build</code>. A
+package bundles its modules with it against blockr.ui, as blockr.ui
+bundles its own components (<a href="https://github.com/BristolMyersSquibb/blockr/wiki/Rewrite-1.7.4#the-build-preset" class="external-link uri">https://github.com/BristolMyersSquibb/blockr/wiki/Rewrite-1.7.4#the-build-preset</a>).
+Beside it are the vendor check, which fails a build that puts a library
+into a file of the package’s own code, and what each file of a build
+imports up front, which R names in the head of the page that it serves.
+A package names the libraries that it bundles in vendor files of its
+own. The entry bundles each vendor file into a file of its own, and its
+plugin replaces each import of a vendor file with an import of that
+bundle. The entry also gives the npm packages whose code each file of a
+build holds, and writes their licenses into <code>LICENSES</code> beside
+the files. Beside these are the list of theme variables, and the check
+that a build’s stylesheets and code keep to it. A package’s stylesheet
+imports the Tailwind half of the preset as
+<code>@blockr/ui/preset.css</code>.</p>
 <p>Import them from <code>@blockr/ui/build</code>.</p>
 <div class="section level2">
 <h2 id="modules">Modules<a class="anchor" aria-label="anchor" href="#modules"></a>
@@ -96,7 +111,7 @@ them.</p>
 <blockquote>
 <p><code>const</code> <strong>preset</strong>: <code>object</code></p>
 </blockquote>
-<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/build/preset.ts#L237" class="external-link">srcts/build/preset.ts:237</a></p>
+<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/build/preset.ts#L237" class="external-link">srcts/build/preset.ts:237</a></p>
 <p>The build preset, with which blockr.ui’s build bundles its
 components, and which blockr.ui ships to packages, so that every package
 builds its modules against blockr.ui alike (<a href="https://github.com/BristolMyersSquibb/blockr/wiki/Rewrite-1.7.4#the-build-preset" class="external-link uri">https://github.com/BristolMyersSquibb/blockr/wiki/Rewrite-1.7.4#the-build-preset</a>).
@@ -139,7 +154,7 @@ preset’s plugins leave out.</p>
 <td><code>true</code></td>
 <td>Bundles what a module imports into the module’s file, but for the
 imports that the plugins leave.</td>
-<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/build/preset.ts#L239" class="external-link">srcts/build/preset.ts:239</a></td>
+<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/build/preset.ts#L239" class="external-link">srcts/build/preset.ts:239</a></td>
 </tr>
 <tr class="even">
 <td>
@@ -148,7 +163,7 @@ imports that the plugins leave.</td>
 <td><code>"esm"</code></td>
 <td><code>"esm"</code></td>
 <td>Writes an ES module, which the page imports.</td>
-<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/build/preset.ts#L241" class="external-link">srcts/build/preset.ts:241</a></td>
+<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/build/preset.ts#L241" class="external-link">srcts/build/preset.ts:241</a></td>
 </tr>
 <tr class="odd">
 <td>
@@ -157,7 +172,7 @@ imports that the plugins leave.</td>
 <td><code>"browser"</code></td>
 <td><code>"browser"</code></td>
 <td>Writes a module for the browser.</td>
-<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/build/preset.ts#L243" class="external-link">srcts/build/preset.ts:243</a></td>
+<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/build/preset.ts#L243" class="external-link">srcts/build/preset.ts:243</a></td>
 </tr>
 <tr class="even">
 <td>
@@ -166,7 +181,7 @@ imports that the plugins leave.</td>
 <td><code>string</code></td>
 <td><code>"es2022"</code></td>
 <td>Writes the JavaScript of ES2022.</td>
-<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/build/preset.ts#L245" class="external-link">srcts/build/preset.ts:245</a></td>
+<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/build/preset.ts#L245" class="external-link">srcts/build/preset.ts:245</a></td>
 </tr>
 <tr class="odd">
 <td>
@@ -176,7 +191,7 @@ imports that the plugins leave.</td>
 <td><code>"automatic"</code></td>
 <td>Writes the JSX of a module as calls of React’s
 <code>react/jsx-runtime</code>, which the import map names.</td>
-<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/build/preset.ts#L247" class="external-link">srcts/build/preset.ts:247</a></td>
+<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/build/preset.ts#L247" class="external-link">srcts/build/preset.ts:247</a></td>
 </tr>
 <tr class="even">
 <td>
@@ -186,7 +201,7 @@ imports that the plugins leave.</td>
 <td>-</td>
 <td>The names that the build replaces in the code with the values
 given.</td>
-<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/build/preset.ts#L249" class="external-link">srcts/build/preset.ts:249</a></td>
+<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/build/preset.ts#L249" class="external-link">srcts/build/preset.ts:249</a></td>
 </tr>
 <tr class="odd">
 <td><code>define.process.env.NODE_ENV</code></td>
@@ -194,14 +209,14 @@ given.</td>
 <td>-</td>
 <td>The mode of production, which React and the libraries built on it
 read, to leave out what they check only while an app is developed.</td>
-<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/build/preset.ts#L254" class="external-link">srcts/build/preset.ts:254</a></td>
+<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/build/preset.ts#L254" class="external-link">srcts/build/preset.ts:254</a></td>
 </tr>
 <tr class="even">
 <td>
 <a id="property-presetplugins"></a> <code>plugins</code>
 </td>
 <td>
-<code>Plugin</code>[]</td>
+<a href="https://esbuild.github.io/plugins/" class="external-link"><code>Plugin</code></a>[]</td>
 <td>-</td>
 <td>The plugin of the preset, which leaves each import that the page’s
 import map names an import. It fails the build where a module imports an
@@ -219,7 +234,7 @@ the build where a module imports one of Lucide’s packages, such as
 Compiler’s runtime, <code>react-compiler-runtime</code> or
 <code>react/compiler-runtime</code>, to a module that reads the runtime
 of the one copy of React on the page.</td>
-<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/build/preset.ts#L270" class="external-link">srcts/build/preset.ts:270</a></td>
+<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/build/preset.ts#L270" class="external-link">srcts/build/preset.ts:270</a></td>
 </tr>
 </tbody>
 </table>
@@ -230,10 +245,9 @@ of the one copy of React on the page.</td>
 <h3 id="vendorcheck">vendorCheck<a class="anchor" aria-label="anchor" href="#vendorcheck"></a>
 </h3>
 <blockquote>
-<p><code>const</code> <strong>vendorCheck</strong>:
-<code>Plugin</code></p>
+<p><code>const</code> <strong>vendorCheck</strong>: <a href="https://esbuild.github.io/plugins/" class="external-link"><code>Plugin</code></a></p>
 </blockquote>
-<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/build/vendor-check.ts#L32" class="external-link">srcts/build/vendor-check.ts:32</a></p>
+<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/build/vendor-check.ts#L32" class="external-link">srcts/build/vendor-check.ts:32</a></p>
 <p>The vendor check, a plugin of esbuild that blockr.ui ships to
 packages beside the build preset. It fails a build that puts code from
 node_modules into one of the files that it writes, naming each npm
@@ -262,11 +276,10 @@ rather than tell the package to bundle <code>@blockr/ui</code>.</p>
 <h3 id="staticimports">staticImports()<a class="anchor" aria-label="anchor" href="#staticimports"></a>
 </h3>
 <blockquote>
-<p><strong>staticImports</strong>(<code>metafiles</code>):
-<code>Record</code>&lt;<code>string</code>,
+<p><strong>staticImports</strong>(<code>metafiles</code>): <a href="https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type" class="external-link"><code>Record</code></a>&lt;<code>string</code>,
 <code>string</code>[]&gt;</p>
 </blockquote>
-<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/build/preload.ts#L27" class="external-link">srcts/build/preload.ts:27</a></p>
+<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/build/preload.ts#L27" class="external-link">srcts/build/preload.ts:27</a></p>
 <p>The static imports of each file that the builds of the metafiles
 given wrote, by the file’s name, of the files that import any. A build
 writes them into preload.json beside its files. R reads that file, to
@@ -289,20 +302,25 @@ metafiles of its builds, as in
 <h4 id="parameters">Parameters<a class="anchor" aria-label="anchor" href="#parameters"></a>
 </h4>
 <table class="table">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
 <thead><tr class="header">
 <th>Parameter</th>
 <th>Type</th>
 </tr></thead>
 <tbody><tr class="odd">
 <td><code>metafiles</code></td>
-<td>readonly (<code>Metafile</code> | <code>undefined</code>)[]</td>
+<td>readonly (<a href="https://esbuild.github.io/api/" class="external-link"><code>Metafile</code></a> |
+<code>undefined</code>)[]</td>
 </tr></tbody>
 </table>
 </div>
 <div class="section level4">
 <h4 id="returns">Returns<a class="anchor" aria-label="anchor" href="#returns"></a>
 </h4>
-<p><code>Record</code>&lt;<code>string</code>,
+<p><a href="https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type" class="external-link"><code>Record</code></a>&lt;<code>string</code>,
 <code>string</code>[]&gt;</p>
 </div>
 </div>
@@ -315,9 +333,9 @@ metafiles of its builds, as in
 </h3>
 <blockquote>
 <p><strong>vendorBundle</strong>(<code>file</code>, <code>name</code>,
-<code>options</code>): <code>Promise</code>&lt;<a href="#vendorbundle-2"><code>VendorBundle</code></a>&gt;</p>
+<code>options</code>): <a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise" class="external-link"><code>Promise</code></a>&lt;<a href="#vendorbundle-1"><code>VendorBundle</code></a>&gt;</p>
 </blockquote>
-<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/build/vendor-bundle.ts#L78" class="external-link">srcts/build/vendor-bundle.ts:78</a></p>
+<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/build/vendor-bundle.ts#L78" class="external-link">srcts/build/vendor-bundle.ts:78</a></p>
 <p>Bundles a vendor file of a package, minified, into a file of its own
 beside the package’s modules, and gives the bundle’s name and the
 metafile of its build.</p>
@@ -390,14 +408,14 @@ full.</td>
 <div class="section level4">
 <h4 id="returns-1">Returns<a class="anchor" aria-label="anchor" href="#returns-1"></a>
 </h4>
-<p><code>Promise</code>&lt;<a href="#vendorbundle-2"><code>VendorBundle</code></a>&gt;</p>
+<p><a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise" class="external-link"><code>Promise</code></a>&lt;<a href="#vendorbundle-1"><code>VendorBundle</code></a>&gt;</p>
 <hr>
 </div>
 </div>
 <div class="section level3">
-<h3 id="vendorbundle-2">VendorBundle<a class="anchor" aria-label="anchor" href="#vendorbundle-2"></a>
+<h3 id="vendorbundle-1">VendorBundle<a class="anchor" aria-label="anchor" href="#vendorbundle-1"></a>
 </h3>
-<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/build/vendor-bundle.ts#L31" class="external-link">srcts/build/vendor-bundle.ts:31</a></p>
+<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/build/vendor-bundle.ts#L31" class="external-link">srcts/build/vendor-bundle.ts:31</a></p>
 <p>A bundle that <a href="#vendorbundle">vendorBundle</a> wrote of a
 vendor file.</p>
 <div class="section level4">
@@ -426,7 +444,7 @@ vendor file.</p>
 <td><code>readonly</code></td>
 <td><code>string</code></td>
 <td>The vendor file, by its path.</td>
-<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/build/vendor-bundle.ts#L33" class="external-link">srcts/build/vendor-bundle.ts:33</a></td>
+<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/build/vendor-bundle.ts#L33" class="external-link">srcts/build/vendor-bundle.ts:33</a></td>
 </tr>
 <tr class="even">
 <td>
@@ -436,7 +454,7 @@ vendor file.</p>
 <td><code>string</code></td>
 <td>The bundle’s name, as <code>dagre-FDYXKK2T.js</code>, under which it
 sits beside the package’s modules.</td>
-<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/build/vendor-bundle.ts#L35" class="external-link">srcts/build/vendor-bundle.ts:35</a></td>
+<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/build/vendor-bundle.ts#L35" class="external-link">srcts/build/vendor-bundle.ts:35</a></td>
 </tr>
 <tr class="odd">
 <td>
@@ -444,13 +462,13 @@ sits beside the package’s modules.</td>
 <code>metafile</code>
 </td>
 <td><code>readonly</code></td>
-<td><code>Metafile</code></td>
+<td><a href="https://esbuild.github.io/api/" class="external-link"><code>Metafile</code></a></td>
 <td>The metafile of the bundle’s build, which names the bundle by its
 path from the package’s directory. The function <a href="#staticimports"><code>staticImports()</code></a> reads from the
 metafile what the bundle imports up front, and <a href="#bundledpackages"><code>bundledPackages()</code></a> reads the npm
 packages whose code the bundle holds, as both do for the package’s other
 builds.</td>
-<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/build/vendor-bundle.ts#L41" class="external-link">srcts/build/vendor-bundle.ts:41</a></td>
+<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/build/vendor-bundle.ts#L41" class="external-link">srcts/build/vendor-bundle.ts:41</a></td>
 </tr>
 </tbody>
 </table>
@@ -460,7 +478,7 @@ builds.</td>
 <div class="section level3">
 <h3 id="vendorbundleoptions">VendorBundleOptions<a class="anchor" aria-label="anchor" href="#vendorbundleoptions"></a>
 </h3>
-<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/build/vendor-bundle.ts#L12" class="external-link">srcts/build/vendor-bundle.ts:12</a></p>
+<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/build/vendor-bundle.ts#L12" class="external-link">srcts/build/vendor-bundle.ts:12</a></p>
 <p>What <a href="#vendorbundle">vendorBundle</a> takes beside the vendor
 file and the start of the bundle’s name.</p>
 <div class="section level4">
@@ -492,7 +510,7 @@ file and the start of the bundle’s name.</p>
 path in full or from the current directory. The build resolves what the
 vendor file imports from there, and its metafile gives each path from
 there.</td>
-<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/build/vendor-bundle.ts#L17" class="external-link">srcts/build/vendor-bundle.ts:17</a></td>
+<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/build/vendor-bundle.ts#L17" class="external-link">srcts/build/vendor-bundle.ts:17</a></td>
 </tr>
 <tr class="even">
 <td>
@@ -502,7 +520,7 @@ there.</td>
 <td><code>string</code></td>
 <td>The directory that the bundle goes into, beside the package’s
 modules, as <code>inst/js</code> in <a href="#property-vendorbundleoptionsroot"><code>root</code></a>.</td>
-<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/build/vendor-bundle.ts#L19" class="external-link">srcts/build/vendor-bundle.ts:19</a></td>
+<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/build/vendor-bundle.ts#L19" class="external-link">srcts/build/vendor-bundle.ts:19</a></td>
 </tr>
 <tr class="odd">
 <td>
@@ -510,7 +528,7 @@ modules, as <code>inst/js</code> in <a href="#property-vendorbundleoptionsroot">
 <code>preset</code>
 </td>
 <td><code>readonly</code></td>
-<td><code>BuildOptions</code></td>
+<td><a href="https://esbuild.github.io/api/" class="external-link"><code>BuildOptions</code></a></td>
 <td>The build preset that the package’s modules take:
 <code>preset</code> of <code>@blockr/ui/build</code>, or of
 <code>@blockr/core/build</code> for a package that builds on core. A
@@ -518,7 +536,7 @@ vendor script takes it, so that its bundle leaves the imports that the
 modules leave, such as React Flow’s imports of React, and bundles the
 icons that it imports from <code>@blockr/ui/icons</code>. A vendor
 stylesheet does not take it.</td>
-<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/build/vendor-bundle.ts#L27" class="external-link">srcts/build/vendor-bundle.ts:27</a></td>
+<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/build/vendor-bundle.ts#L27" class="external-link">srcts/build/vendor-bundle.ts:27</a></td>
 </tr>
 </tbody>
 </table>
@@ -529,10 +547,9 @@ stylesheet does not take it.</td>
 <h3 id="vendorimports">vendorImports()<a class="anchor" aria-label="anchor" href="#vendorimports"></a>
 </h3>
 <blockquote>
-<p><strong>vendorImports</strong>(<code>bundles</code>):
-<code>Plugin</code></p>
+<p><strong>vendorImports</strong>(<code>bundles</code>): <a href="https://esbuild.github.io/plugins/" class="external-link"><code>Plugin</code></a></p>
 </blockquote>
-<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/build/vendor-bundle.ts#L140" class="external-link">srcts/build/vendor-bundle.ts:140</a></p>
+<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/build/vendor-bundle.ts#L140" class="external-link">srcts/build/vendor-bundle.ts:140</a></p>
 <p>The plugin of esbuild for the vendor files that <a href="#vendorbundle">vendorBundle</a> bundled. It replaces each import
 of such a file with an import of the file’s bundle, by the bundle’s name
 beside the module, as <code>./dagre-FDYXKK2T.js</code>. It does so for a
@@ -557,6 +574,10 @@ stylesheets, before the preset’s plugins and the vendor check, as in
 <h4 id="parameters-2">Parameters<a class="anchor" aria-label="anchor" href="#parameters-2"></a>
 </h4>
 <table class="table">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
 <thead><tr class="header">
 <th>Parameter</th>
 <th>Type</th>
@@ -564,14 +585,14 @@ stylesheets, before the preset’s plugins and the vendor check, as in
 <tbody><tr class="odd">
 <td><code>bundles</code></td>
 <td>
-<code>Iterable</code>&lt;<a href="#vendorbundle-2"><code>VendorBundle</code></a>&gt;</td>
+<a href="https://www.typescriptlang.org/docs/handbook/iterators-and-generators.html#iterable-interface" class="external-link"><code>Iterable</code></a>&lt;<a href="#vendorbundle-1"><code>VendorBundle</code></a>&gt;</td>
 </tr></tbody>
 </table>
 </div>
 <div class="section level4">
 <h4 id="returns-2">Returns<a class="anchor" aria-label="anchor" href="#returns-2"></a>
 </h4>
-<p><code>Plugin</code></p>
+<p><a href="https://esbuild.github.io/plugins/" class="external-link"><code>Plugin</code></a></p>
 </div>
 </div>
 </div>
@@ -583,9 +604,10 @@ stylesheets, before the preset’s plugins and the vendor check, as in
 </h3>
 <blockquote>
 <p><strong>bundledPackages</strong>(<code>metafile</code>,
-<code>dir</code>): <code>Map</code>&lt;<code>string</code>, <a href="#bundledpackage"><code>BundledPackage</code></a>[]&gt;</p>
+<code>dir</code>): <a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Map" class="external-link"><code>Map</code></a>&lt;<code>string</code>,
+<a href="#bundledpackage"><code>BundledPackage</code></a>[]&gt;</p>
 </blockquote>
-<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/build/packages.ts#L37" class="external-link">srcts/build/packages.ts:37</a></p>
+<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/build/packages.ts#L37" class="external-link">srcts/build/packages.ts:37</a></p>
 <p>The npm packages whose code each file of a build holds, by the file’s
 path. The metafile of the build gives each path from the build’s working
 directory, <code>dir</code>. A file that holds no code of an npm package
@@ -607,6 +629,10 @@ its <code>LICENSES</code> from the metafiles of its builds, as in
 <h4 id="parameters-3">Parameters<a class="anchor" aria-label="anchor" href="#parameters-3"></a>
 </h4>
 <table class="table">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
 <thead><tr class="header">
 <th>Parameter</th>
 <th>Type</th>
@@ -615,7 +641,8 @@ its <code>LICENSES</code> from the metafiles of its builds, as in
 <tr class="odd">
 <td><code>metafile</code></td>
 <td>
-<code>Metafile</code> | <code>undefined</code>
+<a href="https://esbuild.github.io/api/" class="external-link"><code>Metafile</code></a> |
+<code>undefined</code>
 </td>
 </tr>
 <tr class="even">
@@ -628,14 +655,15 @@ its <code>LICENSES</code> from the metafiles of its builds, as in
 <div class="section level4">
 <h4 id="returns-3">Returns<a class="anchor" aria-label="anchor" href="#returns-3"></a>
 </h4>
-<p><code>Map</code>&lt;<code>string</code>, <a href="#bundledpackage"><code>BundledPackage</code></a>[]&gt;</p>
+<p><a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Map" class="external-link"><code>Map</code></a>&lt;<code>string</code>,
+<a href="#bundledpackage"><code>BundledPackage</code></a>[]&gt;</p>
 <hr>
 </div>
 </div>
 <div class="section level3">
 <h3 id="bundledpackage">BundledPackage<a class="anchor" aria-label="anchor" href="#bundledpackage"></a>
 </h3>
-<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/build/packages.ts#L11" class="external-link">srcts/build/packages.ts:11</a></p>
+<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/build/packages.ts#L11" class="external-link">srcts/build/packages.ts:11</a></p>
 <p>An npm package whose code a file of a build holds.</p>
 <div class="section level4">
 <h4 id="properties-2">Properties<a class="anchor" aria-label="anchor" href="#properties-2"></a>
@@ -663,7 +691,7 @@ its <code>LICENSES</code> from the metafiles of its builds, as in
 <td><code>readonly</code></td>
 <td><code>string</code></td>
 <td>The package’s name, as <code>@preact/signals-core</code>.</td>
-<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/build/packages.ts#L13" class="external-link">srcts/build/packages.ts:13</a></td>
+<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/build/packages.ts#L13" class="external-link">srcts/build/packages.ts:13</a></td>
 </tr>
 <tr class="even">
 <td>
@@ -673,7 +701,7 @@ its <code>LICENSES</code> from the metafiles of its builds, as in
 <td><code>string</code></td>
 <td>The package’s directory in <code>node_modules</code>, by its
 path.</td>
-<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/build/packages.ts#L15" class="external-link">srcts/build/packages.ts:15</a></td>
+<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/build/packages.ts#L15" class="external-link">srcts/build/packages.ts:15</a></td>
 </tr>
 </tbody>
 </table>
@@ -687,7 +715,7 @@ path.</td>
 <p><strong>inputPackage</strong>(<code>path</code>): <code>string</code>
 | <code>undefined</code></p>
 </blockquote>
-<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/build/packages.ts#L68" class="external-link">srcts/build/packages.ts:68</a></p>
+<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/build/packages.ts#L68" class="external-link">srcts/build/packages.ts:68</a></p>
 <p>The npm package of a path, by its name, as
 <code>@preact/signals-core</code> for
 <code>node_modules/@preact/signals-core/dist/signals-core.module.js</code>.
@@ -724,10 +752,10 @@ a dot.</p>
 </h3>
 <blockquote>
 <p><strong>licenses</strong>(<code>out</code>, <code>bundled</code>,
-<code>options?</code>): <code>Promise</code>&lt;<code>string</code> |
-<code>undefined</code>&gt;</p>
+<code>options?</code>): <a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise" class="external-link"><code>Promise</code></a>&lt;<code>string</code>
+| <code>undefined</code>&gt;</p>
 </blockquote>
-<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/build/licenses.ts#L57" class="external-link">srcts/build/licenses.ts:57</a></p>
+<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/build/licenses.ts#L57" class="external-link">srcts/build/licenses.ts:57</a></p>
 <p>Writes the licenses of what the files of a build hold from other
 projects into <code>LICENSES</code>, in <code>out</code>, the directory
 that holds the files. It gives the path of <code>LICENSES</code>. Where
@@ -780,15 +808,15 @@ its license.</p>
 <div class="section level4">
 <h4 id="returns-5">Returns<a class="anchor" aria-label="anchor" href="#returns-5"></a>
 </h4>
-<p><code>Promise</code>&lt;<code>string</code> |
-<code>undefined</code>&gt;</p>
+<p><a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise" class="external-link"><code>Promise</code></a>&lt;<code>string</code>
+| <code>undefined</code>&gt;</p>
 <hr>
 </div>
 </div>
 <div class="section level3">
 <h3 id="licenseoptions">LicenseOptions<a class="anchor" aria-label="anchor" href="#licenseoptions"></a>
 </h3>
-<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/build/licenses.ts#L27" class="external-link">srcts/build/licenses.ts:27</a></p>
+<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/build/licenses.ts#L27" class="external-link">srcts/build/licenses.ts:27</a></p>
 <p>What <a href="#licenses">licenses</a> takes beside the npm packages
 of the files.</p>
 <div class="section level4">
@@ -821,7 +849,7 @@ installs without one, such as <code>srcts/build/licenses</code>. It
 holds the license files of each such package in a directory of the
 package’s name, as
 <code>srcts/build/licenses/@cfworker/json-schema/LICENSE.md</code>.</td>
-<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/build/licenses.ts#L33" class="external-link">srcts/build/licenses.ts:33</a></td>
+<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/build/licenses.ts#L33" class="external-link">srcts/build/licenses.ts:33</a></td>
 </tr>
 <tr class="even">
 <td>
@@ -830,7 +858,7 @@ package’s name, as
 <td><code>readonly</code></td>
 <td>readonly <a href="#copiedsource"><code>CopiedSource</code></a>[]</td>
 <td>The sources that the package copied from other projects.</td>
-<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/build/licenses.ts#L35" class="external-link">srcts/build/licenses.ts:35</a></td>
+<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/build/licenses.ts#L35" class="external-link">srcts/build/licenses.ts:35</a></td>
 </tr>
 </tbody>
 </table>
@@ -840,7 +868,7 @@ package’s name, as
 <div class="section level3">
 <h3 id="copiedsource">CopiedSource<a class="anchor" aria-label="anchor" href="#copiedsource"></a>
 </h3>
-<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/build/licenses.ts#L14" class="external-link">srcts/build/licenses.ts:14</a></p>
+<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/build/licenses.ts#L14" class="external-link">srcts/build/licenses.ts:14</a></p>
 <p>Work that a package copied from other projects into its sources, such
 as fonts or word lists, with the files of a build that hold it.</p>
 <div class="section level4">
@@ -872,7 +900,7 @@ as fonts or word lists, with the files of a build that hold it.</p>
 <td>The lines that <code>LICENSES</code> names the projects by, each
 with a project and its authors, as
 <code>"Open Sans, by The Open Sans Project Authors"</code>.</td>
-<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/build/licenses.ts#L19" class="external-link">srcts/build/licenses.ts:19</a></td>
+<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/build/licenses.ts#L19" class="external-link">srcts/build/licenses.ts:19</a></td>
 </tr>
 <tr class="even">
 <td>
@@ -881,7 +909,7 @@ with a project and its authors, as
 <td><code>readonly</code></td>
 <td><code>string</code></td>
 <td>The file that holds the license of the projects, by its path.</td>
-<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/build/licenses.ts#L21" class="external-link">srcts/build/licenses.ts:21</a></td>
+<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/build/licenses.ts#L21" class="external-link">srcts/build/licenses.ts:21</a></td>
 </tr>
 <tr class="odd">
 <td>
@@ -890,7 +918,7 @@ with a project and its authors, as
 <td><code>readonly</code></td>
 <td>readonly <code>string</code>[]</td>
 <td>The files of the build that hold the work, by their paths.</td>
-<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/build/licenses.ts#L23" class="external-link">srcts/build/licenses.ts:23</a></td>
+<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/build/licenses.ts#L23" class="external-link">srcts/build/licenses.ts:23</a></td>
 </tr>
 </tbody>
 </table>
@@ -907,7 +935,7 @@ with a project and its authors, as
 <p><code>const</code> <strong>themeVariables</strong>:
 <code>object</code></p>
 </blockquote>
-<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/build/theme-variables.ts#L22" class="external-link">srcts/build/theme-variables.ts:22</a></p>
+<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/build/theme-variables.ts#L22" class="external-link">srcts/build/theme-variables.ts:22</a></p>
 <p>The list of theme variables: what blockr.ui’s stylesheet provides
 every other package (<a href="https://github.com/BristolMyersSquibb/blockr/wiki/Rewrite-1.7.4#the-list-of-theme-variables" class="external-link uri">https://github.com/BristolMyersSquibb/blockr/wiki/Rewrite-1.7.4#the-list-of-theme-variables</a>).
 Every package’s stylesheet reads blockr.ui’s variables. Tailwind CSS
@@ -981,7 +1009,7 @@ removing or renaming takes a major.</p>
 <td>The theme variables, as The theme variables lists them (<a href="https://github.com/BristolMyersSquibb/blockr/wiki/Rewrite-1.7.2#which-theme-variables-blockrui-declares" class="external-link uri">https://github.com/BristolMyersSquibb/blockr/wiki/Rewrite-1.7.2#which-theme-variables-blockrui-declares</a>):
 the colours by job, the faces, the sizes of text, the radius, the
 shadows, the spacing and the layer of the overlays.</td>
-<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/build/theme-variables.ts#L28" class="external-link">srcts/build/theme-variables.ts:28</a></td>
+<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/build/theme-variables.ts#L28" class="external-link">srcts/build/theme-variables.ts:28</a></td>
 </tr>
 <tr class="even">
 <td>
@@ -992,7 +1020,7 @@ shadows, the spacing and the layer of the overlays.</td>
 <td>The fonts whose faces blockr.ui’s stylesheet writes, by their
 families. Open Sans is the default of <code>--bk-font-sans</code>, and
 the package ships its files.</td>
-<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/build/theme-variables.ts#L73" class="external-link">srcts/build/theme-variables.ts:73</a></td>
+<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/build/theme-variables.ts#L73" class="external-link">srcts/build/theme-variables.ts:73</a></td>
 </tr>
 <tr class="odd">
 <td>
@@ -1004,7 +1032,7 @@ the package ships its files.</td>
 <td>The attribute on the page’s root that holds the mode,
 <code>light</code> or <code>dark</code>. Core’s board option dark_mode
 sets it, and the dark variant of the preset keys on it (<a href="https://github.com/BristolMyersSquibb/blockr/wiki/Rewrite-1.7.4#prefixes" class="external-link uri">https://github.com/BristolMyersSquibb/blockr/wiki/Rewrite-1.7.4#prefixes</a>).</td>
-<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/build/theme-variables.ts#L79" class="external-link">srcts/build/theme-variables.ts:79</a></td>
+<td><a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/build/theme-variables.ts#L79" class="external-link">srcts/build/theme-variables.ts:79</a></td>
 </tr>
 </tbody>
 </table>
@@ -1015,10 +1043,9 @@ sets it, and the dark variant of the preset keys on it (<a href="https://github.
 <h3 id="themecheck">themeCheck()<a class="anchor" aria-label="anchor" href="#themecheck"></a>
 </h3>
 <blockquote>
-<p><strong>themeCheck</strong>(<code>files</code>):
-<code>Promise</code>&lt;<code>void</code>&gt;</p>
+<p><strong>themeCheck</strong>(<code>files</code>): <a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise" class="external-link"><code>Promise</code></a>&lt;<code>void</code>&gt;</p>
 </blockquote>
-<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/build/theme-check.ts#L229" class="external-link">srcts/build/theme-check.ts:229</a></p>
+<p>Defined in: <a href="https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/build/theme-check.ts#L229" class="external-link">srcts/build/theme-check.ts:229</a></p>
 <p>Fails a package’s build where its stylesheets or its code fail one of
 the checks of the Tailwind half of the build preset (<a href="https://github.com/BristolMyersSquibb/blockr/wiki/Rewrite-1.7.4#the-build-preset" class="external-link uri">https://github.com/BristolMyersSquibb/blockr/wiki/Rewrite-1.7.4#the-build-preset</a>).
 It takes the paths of the stylesheets that the build wrote, as
@@ -1092,7 +1119,7 @@ the check on its CSS and on its code.</p>
 <div class="section level4">
 <h4 id="returns-6">Returns<a class="anchor" aria-label="anchor" href="#returns-6"></a>
 </h4>
-<p><code>Promise</code>&lt;<code>void</code>&gt;</p>
+<p><a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise" class="external-link"><code>Promise</code></a>&lt;<code>void</code>&gt;</p>
 </div>
 </div>
 </div>

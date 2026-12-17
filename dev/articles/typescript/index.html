@@ -287,21 +287,6 @@ shape, Lucide’s <code>IconNode</code>. Lucide lists its icons at <a href="http
 <h2 id="blockruibuild">
 <span class="citation">@blockr/ui/build</span><a class="anchor" aria-label="anchor" href="#blockruibuild"></a>
 </h2>
-<p>The build preset that blockr.ui ships to packages, as
-<code>@blockr/ui/build</code>, with which a package bundles its modules
-against blockr.ui, as blockr.ui bundles its own components (<a href="https://github.com/BristolMyersSquibb/blockr/wiki/Rewrite-1.7.4#the-build-preset" class="external-link uri">https://github.com/BristolMyersSquibb/blockr/wiki/Rewrite-1.7.4#the-build-preset</a>).
-Beside it are the vendor check, which fails a build that puts a library
-into a file of the package’s own code, and what each file of a build
-imports up front, which R names in the head of the page that it serves.
-A package names the libraries that it bundles in vendor files of its
-own. The entry bundles each vendor file into a file of its own, and its
-plugin replaces each import of a vendor file with an import of that
-bundle. The entry also gives the npm packages whose code each file of a
-build holds, and writes their licenses into <code>LICENSES</code> beside
-the files. Beside these are the list of theme variables, and the check
-that a build’s stylesheets and code keep to it. A package’s stylesheet
-imports the Tailwind half of the preset as
-<code>@blockr/ui/preset.css</code>.</p>
 <table class="table">
 <colgroup>
 <col width="50%">
@@ -313,10 +298,10 @@ imports the Tailwind half of the preset as
 </tr></thead>
 <tbody><tr class="odd">
 <td><a href="Build-preset.html">Build preset</a></td>
-<td>The build preset, with which a package bundles its modules, the
-bundles of its vendor files, the checks that a build runs, and the npm
-packages whose code its files hold, whose licenses it writes beside
-them.</td>
+<td>The build preset, with which a package bundles its modules. Beside
+the preset is what a build needs: the bundles of its vendor files, its
+checks, and the licenses of the npm packages whose code is in its
+files.</td>
 </tr></tbody>
 </table>
 </div>
@@ -324,13 +309,6 @@ them.</td>
 <h2 id="blockruidocs">
 <span class="citation">@blockr/ui/docs</span><a class="anchor" aria-label="anchor" href="#blockruidocs"></a>
 </h2>
-<p>The options of TypeDoc with which a package writes its TypeScript
-reference into its pkgdown site, beside its R reference. The package
-gives them the map of the reference’s pages, and the pages of its
-modules. A package’s <code>typedoc.config.ts</code> imports them from
-here, as blockr.ui’s imports them from its source. The entry runs in
-TypeDoc, from the TypeDoc and the typedoc-plugin-markdown that the
-package installs.</p>
 <table class="table">
 <colgroup>
 <col width="50%">
@@ -343,7 +321,8 @@ package installs.</p>
 <tbody><tr class="odd">
 <td><a href="TypeDoc-options.html">TypeDoc options</a></td>
 <td>The options of TypeDoc with which a package writes its TypeScript
-reference, the map of its pages, and the pages of its modules.</td>
+reference into its pkgdown site, beside its R reference. The package
+gives them the map of the reference’s pages.</td>
 </tr></tbody>
 </table>
 </div>
@@ -435,30 +414,6 @@ it sets off on purpose off the console.</td>
 <h2 id="blockruistubssetup">
 <span class="citation">@blockr/ui/stubs/setup</span><a class="anchor" aria-label="anchor" href="#blockruistubssetup"></a>
 </h2>
-<p>The setup that fails a test on an error or a warning that the test
-prints to the console, through console.error or console.warn. A
-package’s vitest.config.ts lists it in <code>setupFiles</code>, as
-<code>@blockr/ui/stubs/setup</code>, before its own setup files. Vitest
-shows what a passing test prints only on request, so that such a message
-would go unseen. The messages include React’s warnings of an update
-outside act(): the stubs turn on React’s act environment, in which React
-expects each update that a test sets off to run inside act().</p>
-<p>After each test, the setup fails the test where anything printed an
-error or a warning while it ran, its hooks included. After the last test
-of a file, the setup fails the file where anything printed one outside a
-test, as the file loaded or between two tests. Every message still
-reaches the console, so that Vitest shows it with the test that fails. A
-test names the errors and the warnings that it sets off on purpose with
-<code>expectedErrors()</code> and <code>expectedWarnings()</code> of
-<code>@blockr/ui/stubs</code>, which take them off the console before
-the setup sees them. A package that sets off a message that it cannot
-fix yet, such as an error that another package fixes later, holds it as
-an exception with <a href="Test-setup.html#allowmessage"><code>allowMessage()</code></a>, in a
-setup file of its own.</p>
-<p>The setup loads nothing of React, unlike the stubs. React DOM reads
-the hook of React’s developer tools as it loads, and some tests set that
-hook first, as core’s tests do to count React’s commits. Those tests can
-run with the setup too.</p>
 <table class="table">
 <colgroup>
 <col width="50%">
@@ -470,8 +425,9 @@ run with the setup too.</p>
 </tr></thead>
 <tbody><tr class="odd">
 <td><a href="Test-setup.html">Test setup</a></td>
-<td>The setup that fails a test on an error or a warning that it prints,
-and the exceptions that a package holds.</td>
+<td>The setup that fails a test on an error or a warning that the test
+prints. A package may let some messages pass, as exceptions that it
+holds for the moment.</td>
 </tr></tbody>
 </table>
 </div>

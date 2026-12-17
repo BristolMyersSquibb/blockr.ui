@@ -9,10 +9,11 @@ Import them from `@blockr/ui`.
 
 ### ListBox()
 
-> **ListBox**\<`T`\>(`props`): `ReactElement`
+> **ListBox**\<`T`\>(`props`):
+> [`ReactElement`](https://react.dev/learn/typescript)
 
 Defined in:
-[srcts/inputs/listbox.tsx:25](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/listbox.tsx#L25)
+[srcts/inputs/listbox.tsx:25](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/listbox.tsx#L25)
 
 The list box of blockr.ui: React Aria’s ListBox
 (<https://react-aria.adobe.com/ListBox>), drawn with the theme
@@ -48,16 +49,17 @@ itself.
 
 #### Returns
 
-`ReactElement`
+[`ReactElement`](https://react.dev/learn/typescript)
 
 ------------------------------------------------------------------------
 
 ### ListBoxItem()
 
-> **ListBoxItem**(`props`): `ReactElement`
+> **ListBoxItem**(`props`):
+> [`ReactElement`](https://react.dev/learn/typescript)
 
 Defined in:
-[srcts/inputs/listbox.tsx:34](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/listbox.tsx#L34)
+[srcts/inputs/listbox.tsx:34](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/listbox.tsx#L34)
 
 A row of a [`ListBox`](#listbox), as
 [`ComboBoxItem`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Selects.html#comboboxitem)
@@ -73,16 +75,17 @@ It takes the props of React Aria’s ListBoxItem.
 
 #### Returns
 
-`ReactElement`
+[`ReactElement`](https://react.dev/learn/typescript)
 
 ## Tags
 
 ### TagGroup()
 
-> **TagGroup**\<`T`\>(`props`): `ReactElement`
+> **TagGroup**\<`T`\>(`props`):
+> [`ReactElement`](https://react.dev/learn/typescript)
 
 Defined in:
-[srcts/inputs/tags.tsx:56](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/tags.tsx#L56)
+[srcts/inputs/tags.tsx:56](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/tags.tsx#L56)
 
 The tag group of blockr.ui: React Aria’s TagGroup and TagList
 (<https://react-aria.adobe.com/TagGroup>), drawn with the theme
@@ -110,14 +113,14 @@ or removes with it holds what it picks itself.
 
 #### Returns
 
-`ReactElement`
+[`ReactElement`](https://react.dev/learn/typescript)
 
 ------------------------------------------------------------------------
 
 ### TagGroupProps
 
 Defined in:
-[srcts/inputs/tags.tsx:28](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/tags.tsx#L28)
+[srcts/inputs/tags.tsx:28](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/tags.tsx#L28)
 
 The props of [`TagGroup`](#taggroup): those of React Aria’s TagGroup,
 the `items`, the `children` and the `renderEmptyState` of its TagList,
@@ -125,9 +128,10 @@ and the ones below.
 
 #### Extends
 
-- `Omit`\<`AriaTagGroupProps`, `"children"`\>
-- `Pick`\<`TagListProps`\<`T`\>, `"items"` \| `"children"` \|
-  `"renderEmptyState"`\>
+- [`Omit`](https://www.typescriptlang.org/docs/handbook/utility-types.html#omittype-keys)\<`AriaTagGroupProps`,
+  `"children"`\>
+- [`Pick`](https://www.typescriptlang.org/docs/handbook/utility-types.html#picktype-keys)\<`TagListProps`\<`T`\>,
+  `"items"` \| `"children"` \| `"renderEmptyState"`\>
 
 #### Type Parameters
 
@@ -139,19 +143,19 @@ and the ones below.
 
 | Property | Modifier | Type | Description | Defined in |
 |----|----|----|----|----|
-|  `color?` | `readonly` | `"gray"` \| `"accent"` | The colour of the group’s tags, unless a tag gives its own, which the starter kit adds: “gray”, a quiet fill with the edge of an outline, by default, or “accent”, with an edge in the brand colour. | [srcts/inputs/tags.tsx:34](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/tags.tsx#L34) |
-|  `label?` | `readonly` | `string` | The label above the tags, which the starter kit adds. | [srcts/inputs/tags.tsx:36](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/tags.tsx#L36) |
-|  `description?` | `readonly` | `string` | The description below the tags, which the starter kit adds. | [srcts/inputs/tags.tsx:38](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/tags.tsx#L38) |
-|  `errorMessage?` | `readonly` | `string` | The error that the group shows below its tags, where it is given, which the starter kit adds. | [srcts/inputs/tags.tsx:40](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/tags.tsx#L40) |
+|  `color?` | `readonly` | `"gray"` \| `"accent"` | The colour of the group’s tags, unless a tag gives its own, which the starter kit adds: “gray”, a quiet fill with the edge of an outline, by default, or “accent”, with an edge in the brand colour. | [srcts/inputs/tags.tsx:34](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/tags.tsx#L34) |
+|  `label?` | `readonly` | `string` | The label above the tags, which the starter kit adds. | [srcts/inputs/tags.tsx:36](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/tags.tsx#L36) |
+|  `description?` | `readonly` | `string` | The description below the tags, which the starter kit adds. | [srcts/inputs/tags.tsx:38](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/tags.tsx#L38) |
+|  `errorMessage?` | `readonly` | `string` | The error that the group shows below its tags, where it is given, which the starter kit adds. | [srcts/inputs/tags.tsx:40](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/tags.tsx#L40) |
 
 ------------------------------------------------------------------------
 
 ### Tag()
 
-> **Tag**(`props`): `ReactElement`
+> **Tag**(`props`): [`ReactElement`](https://react.dev/learn/typescript)
 
 Defined in:
-[srcts/inputs/tags.tsx:100](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/tags.tsx#L100)
+[srcts/inputs/tags.tsx:100](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/tags.tsx#L100)
 
 A tag of a [`TagGroup`](#taggroup), drawn as a chip of the field of
 [`ComboBox`](https://bristolmyerssquibb.github.io/blockr.ui/dev/articles/typescript/Selects.html#combobox).
@@ -167,14 +171,14 @@ picked tag takes the brand colour.
 
 #### Returns
 
-`ReactElement`
+[`ReactElement`](https://react.dev/learn/typescript)
 
 ------------------------------------------------------------------------
 
 ### TagProps
 
 Defined in:
-[srcts/inputs/tags.tsx:86](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/tags.tsx#L86)
+[srcts/inputs/tags.tsx:86](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/tags.tsx#L86)
 
 The props of [`Tag`](#tag): those of React Aria’s Tag, and the ones
 below.
@@ -187,5 +191,5 @@ below.
 
 | Property | Modifier | Type | Description | Overrides | Defined in |
 |----|----|----|----|----|----|
-|  `color?` | `readonly` | `"gray"` \| `"accent"` | The colour of the tag, which the starter kit adds: the colour of its group unless given. | \- | [srcts/inputs/tags.tsx:88](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/tags.tsx#L88) |
-|  `children?` | `readonly` | `ReactNode` | The text of the tag, which React Aria takes as its `textValue` where it is a string. | `AriaTagProps.children` | [srcts/inputs/tags.tsx:90](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/tags.tsx#L90) |
+|  `color?` | `readonly` | `"gray"` \| `"accent"` | The colour of the tag, which the starter kit adds: the colour of its group unless given. | \- | [srcts/inputs/tags.tsx:88](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/tags.tsx#L88) |
+|  `children?` | `readonly` | [`ReactNode`](https://react.dev/learn/typescript) | The text of the tag, which React Aria takes as its `textValue` where it is a string. | `AriaTagProps.children` | [srcts/inputs/tags.tsx:90](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/tags.tsx#L90) |

@@ -6,10 +6,11 @@ Import them from `@blockr/ui/stubs`.
 
 ## openMenu()
 
-> **openMenu**(`label`): `HTMLElement`
+> **openMenu**(`label`):
+> [`HTMLElement`](https://developer.mozilla.org/docs/Web/API/HTMLElement)
 
 Defined in:
-[srcts/stubs/overlays.ts:22](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/stubs/overlays.ts#L22)
+[srcts/stubs/overlays.ts:22](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/stubs/overlays.ts#L22)
 
 The menu that is open, by its label. It throws where no such menu is
 open.
@@ -22,7 +23,7 @@ open.
 
 ### Returns
 
-`HTMLElement`
+[`HTMLElement`](https://developer.mozilla.org/docs/Web/API/HTMLElement)
 
 ------------------------------------------------------------------------
 
@@ -31,7 +32,7 @@ open.
 > **menuItems**(`menu`): `string`\[\]
 
 Defined in:
-[srcts/stubs/overlays.ts:42](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/stubs/overlays.ts#L42)
+[srcts/stubs/overlays.ts:42](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/stubs/overlays.ts#L42)
 
 The label of each item of the menu, or of one of its groups, in order,
 as [`menuItem()`](#menuitem) reads it.
@@ -50,10 +51,11 @@ as [`menuItem()`](#menuitem) reads it.
 
 ## menuItem()
 
-> **menuItem**(`menu`, `label`): `HTMLElement`
+> **menuItem**(`menu`, `label`):
+> [`HTMLElement`](https://developer.mozilla.org/docs/Web/API/HTMLElement)
 
 Defined in:
-[srcts/stubs/overlays.ts:32](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/stubs/overlays.ts#L32)
+[srcts/stubs/overlays.ts:32](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/stubs/overlays.ts#L32)
 
 The item of the menu, or of one of its groups, whose label is the one
 given. An item’s label is what its slot “label” holds, as React Aria
@@ -69,16 +71,17 @@ menu holds no such item.
 
 ### Returns
 
-`HTMLElement`
+[`HTMLElement`](https://developer.mozilla.org/docs/Web/API/HTMLElement)
 
 ------------------------------------------------------------------------
 
 ## menuGroup()
 
-> **menuGroup**(`menu`, `title`): `HTMLElement`
+> **menuGroup**(`menu`, `title`):
+> [`HTMLElement`](https://developer.mozilla.org/docs/Web/API/HTMLElement)
 
 Defined in:
-[srcts/stubs/overlays.ts:68](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/stubs/overlays.ts#L68)
+[srcts/stubs/overlays.ts:68](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/stubs/overlays.ts#L68)
 
 The group of the menu under the title given. It throws where the menu
 holds no such group.
@@ -92,7 +95,7 @@ holds no such group.
 
 ### Returns
 
-`HTMLElement`
+[`HTMLElement`](https://developer.mozilla.org/docs/Web/API/HTMLElement)
 
 ------------------------------------------------------------------------
 
@@ -101,16 +104,16 @@ holds no such group.
 > **itemDescribed**(`item`): `string`\[\]
 
 Defined in:
-[srcts/stubs/overlays.ts:57](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/stubs/overlays.ts#L57)
+[srcts/stubs/overlays.ts:57](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/stubs/overlays.ts#L57)
 
 The texts that name the item’s description and shortcut to assistive
 technology, through its aria-describedby, in order.
 
 ### Parameters
 
-| Parameter | Type      |
-|-----------|-----------|
-| `item`    | `Element` |
+| Parameter | Type                                                            |
+|-----------|-----------------------------------------------------------------|
+| `item`    | [`Element`](https://developer.mozilla.org/docs/Web/API/Element) |
 
 ### Returns
 
@@ -120,17 +123,18 @@ technology, through its aria-describedby, in order.
 
 ## openDialog()
 
-> **openDialog**(): `HTMLElement`
+> **openDialog**():
+> [`HTMLElement`](https://developer.mozilla.org/docs/Web/API/HTMLElement)
 
 Defined in:
-[srcts/stubs/overlays.ts:14](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/stubs/overlays.ts#L14)
+[srcts/stubs/overlays.ts:14](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/stubs/overlays.ts#L14)
 
 The dialog that is open, anywhere on the page. It throws where no dialog
 is open.
 
 ### Returns
 
-`HTMLElement`
+[`HTMLElement`](https://developer.mozilla.org/docs/Web/API/HTMLElement)
 
 ------------------------------------------------------------------------
 
@@ -139,15 +143,15 @@ is open.
 > **inert**(`el`): `boolean`
 
 Defined in:
-[srcts/stubs/overlays.ts:78](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/stubs/overlays.ts#L78)
+[srcts/stubs/overlays.ts:78](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/stubs/overlays.ts#L78)
 
 Whether the element sits in a part of the page that a modal made inert.
 
 ### Parameters
 
-| Parameter | Type      |
-|-----------|-----------|
-| `el`      | `Element` |
+| Parameter | Type                                                            |
+|-----------|-----------------------------------------------------------------|
+| `el`      | [`Element`](https://developer.mozilla.org/docs/Web/API/Element) |
 
 ### Returns
 
@@ -160,7 +164,7 @@ Whether the element sits in a part of the page that a modal made inert.
 > **pointTo**(`el`): `void`
 
 Defined in:
-[srcts/stubs/overlays.ts:110](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/stubs/overlays.ts#L110)
+[srcts/stubs/overlays.ts:110](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/stubs/overlays.ts#L110)
 
 Moves the pointer onto the element, as a mouse does, so that React Aria
 counts what the user does next as the pointer’s, and hears the element
@@ -168,9 +172,9 @@ as hovered.
 
 ### Parameters
 
-| Parameter | Type      |
-|-----------|-----------|
-| `el`      | `Element` |
+| Parameter | Type                                                            |
+|-----------|-----------------------------------------------------------------|
+| `el`      | [`Element`](https://developer.mozilla.org/docs/Web/API/Element) |
 
 ### Returns
 
@@ -180,10 +184,11 @@ as hovered.
 
 ## pointerPress()
 
-> **pointerPress**(`el`): `Promise`\<`void`\>
+> **pointerPress**(`el`):
+> [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
 
 Defined in:
-[srcts/stubs/overlays.ts:122](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/stubs/overlays.ts#L122)
+[srcts/stubs/overlays.ts:122](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/stubs/overlays.ts#L122)
 
 Presses the element with the mouse’s main button and lets it go, as a
 browser fires the events of the pointer and then the click, through
@@ -193,13 +198,13 @@ press, and moves the focus later.
 
 ### Parameters
 
-| Parameter | Type          |
-|-----------|---------------|
-| `el`      | `HTMLElement` |
+| Parameter | Type |
+|----|----|
+| `el` | [`HTMLElement`](https://developer.mozilla.org/docs/Web/API/HTMLElement) |
 
 ### Returns
 
-`Promise`\<`void`\>
+[`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
 
 ------------------------------------------------------------------------
 
@@ -208,7 +213,7 @@ press, and moves the focus later.
 > **shownTip**(): `string` \| `null`
 
 Defined in:
-[srcts/stubs/overlays.ts:86](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/stubs/overlays.ts#L86)
+[srcts/stubs/overlays.ts:86](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/stubs/overlays.ts#L86)
 
 The text of the tooltip that shows, or null while none shows.
 
@@ -220,10 +225,12 @@ The text of the tooltip that shows, or null while none shows.
 
 ## tipOnFocus()
 
-> **tipOnFocus**(`el`): `Promise`\<`string` \| `null`\>
+> **tipOnFocus**(`el`):
+> [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`string`
+> \| `null`\>
 
 Defined in:
-[srcts/stubs/overlays.ts:97](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/stubs/overlays.ts#L97)
+[srcts/stubs/overlays.ts:97](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/stubs/overlays.ts#L97)
 
 The text of the tooltip that shows as the keyboard’s focus moves to the
 element, which React Aria shows at once, or null where none shows. The
@@ -233,10 +240,11 @@ focus as the keyboard’s. It moves the focus through
 
 ### Parameters
 
-| Parameter | Type          |
-|-----------|---------------|
-| `el`      | `HTMLElement` |
+| Parameter | Type |
+|----|----|
+| `el` | [`HTMLElement`](https://developer.mozilla.org/docs/Web/API/HTMLElement) |
 
 ### Returns
 
-`Promise`\<`string` \| `null`\>
+[`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`string`
+\| `null`\>

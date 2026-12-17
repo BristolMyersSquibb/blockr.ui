@@ -11,10 +11,11 @@ Import them from `@blockr/ui`.
 
 ### Modal()
 
-> **Modal**(`props`): `ReactElement`
+> **Modal**(`props`):
+> [`ReactElement`](https://react.dev/learn/typescript)
 
 Defined in:
-[srcts/overlays/dialog.tsx:45](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/overlays/dialog.tsx#L45)
+[srcts/overlays/dialog.tsx:45](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/overlays/dialog.tsx#L45)
 
 The modal of blockr.ui: React Aria’s ModalOverlay and Modal
 (<https://react-aria.adobe.com/Modal>), drawn as one with the theme
@@ -39,22 +40,23 @@ and `popover-foreground`, with the edge of an outline, `border`.
 
 #### Parameters
 
-| Parameter | Type                                                        |
-|-----------|-------------------------------------------------------------|
-| `props`   | `Omit`\<`ModalOverlayProps`, `"UNSTABLE_portalContainer"`\> |
+| Parameter | Type |
+|----|----|
+| `props` | [`Omit`](https://www.typescriptlang.org/docs/handbook/utility-types.html#omittype-keys)\<`ModalOverlayProps`, `"UNSTABLE_portalContainer"`\> |
 
 #### Returns
 
-`ReactElement`
+[`ReactElement`](https://react.dev/learn/typescript)
 
 ------------------------------------------------------------------------
 
 ### Dialog()
 
-> **Dialog**(`props`): `ReactElement`
+> **Dialog**(`props`):
+> [`ReactElement`](https://react.dev/learn/typescript)
 
 Defined in:
-[srcts/overlays/dialog.tsx:85](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/overlays/dialog.tsx#L85)
+[srcts/overlays/dialog.tsx:85](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/overlays/dialog.tsx#L85)
 
 The dialog of blockr.ui, which goes in a [`Modal`](#modal) or a
 [`Popover`](#popover): React Aria’s Dialog
@@ -73,16 +75,17 @@ which names the dialog.
 
 #### Returns
 
-`ReactElement`
+[`ReactElement`](https://react.dev/learn/typescript)
 
 ## Dialogs that ask
 
 ### AlertDialog()
 
-> **AlertDialog**(`props`): `ReactElement`
+> **AlertDialog**(`props`):
+> [`ReactElement`](https://react.dev/learn/typescript)
 
 Defined in:
-[srcts/overlays/dialog.tsx:123](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/overlays/dialog.tsx#L123)
+[srcts/overlays/dialog.tsx:123](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/overlays/dialog.tsx#L123)
 
 The dialog that asks, after the AlertDialog of React Aria’s Tailwind
 starter kit
@@ -101,41 +104,43 @@ closes the dialog alone, and the button that confirms, which runs
 
 #### Returns
 
-`ReactElement`
+[`ReactElement`](https://react.dev/learn/typescript)
 
 ------------------------------------------------------------------------
 
 ### AlertDialogProps
 
 Defined in:
-[srcts/overlays/dialog.tsx:90](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/overlays/dialog.tsx#L90)
+[srcts/overlays/dialog.tsx:90](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/overlays/dialog.tsx#L90)
 
 The props of [`AlertDialog`](#alertdialog): those of React Aria’s
 Dialog, and the ones below.
 
 #### Extends
 
-- `Omit`\<`DialogProps`, `"children"`\>
+- [`Omit`](https://www.typescriptlang.org/docs/handbook/utility-types.html#omittype-keys)\<`DialogProps`,
+  `"children"`\>
 
 #### Properties
 
 | Property | Modifier | Type | Description | Defined in |
 |----|----|----|----|----|
-|  `title` | `readonly` | `string` | The title of the dialog, which names it. | [srcts/overlays/dialog.tsx:92](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/overlays/dialog.tsx#L92) |
-|  `children` | `readonly` | `ReactNode` | The text of the dialog, below its title, which says what the user confirms. | [srcts/overlays/dialog.tsx:94](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/overlays/dialog.tsx#L94) |
-|  `variant?` | `readonly` | `"destructive"` \| `"info"` | How the dialog looks. The variant “info”, the default, draws the button that confirms in the brand colour, and marks the dialog with Lucide’s Info, in the text of that colour. The variant “destructive”, for what cannot be undone, draws that button in the colour of what removes, and marks the dialog with an exclamation mark in a circle, Lucide’s CircleExclamationPoint, in the text of that colour. | [srcts/overlays/dialog.tsx:104](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/overlays/dialog.tsx#L104) |
-|  `actionLabel` | `readonly` | `string` | The label of the button that confirms, which has the focus as the dialog opens. | [srcts/overlays/dialog.tsx:106](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/overlays/dialog.tsx#L106) |
-|  `cancelLabel?` | `readonly` | `string` | The label of the button that closes the dialog alone, “Cancel” by default. | [srcts/overlays/dialog.tsx:108](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/overlays/dialog.tsx#L108) |
-|  `onAction?` | `readonly` | () =\> `void` | What the button that confirms runs, before it closes the dialog. | [srcts/overlays/dialog.tsx:110](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/overlays/dialog.tsx#L110) |
+|  `title` | `readonly` | `string` | The title of the dialog, which names it. | [srcts/overlays/dialog.tsx:92](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/overlays/dialog.tsx#L92) |
+|  `children` | `readonly` | [`ReactNode`](https://react.dev/learn/typescript) | The text of the dialog, below its title, which says what the user confirms. | [srcts/overlays/dialog.tsx:94](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/overlays/dialog.tsx#L94) |
+|  `variant?` | `readonly` | `"destructive"` \| `"info"` | How the dialog looks. The variant “info”, the default, draws the button that confirms in the brand colour, and marks the dialog with Lucide’s Info, in the text of that colour. The variant “destructive”, for what cannot be undone, draws that button in the colour of what removes, and marks the dialog with an exclamation mark in a circle, Lucide’s CircleExclamationPoint, in the text of that colour. | [srcts/overlays/dialog.tsx:104](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/overlays/dialog.tsx#L104) |
+|  `actionLabel` | `readonly` | `string` | The label of the button that confirms, which has the focus as the dialog opens. | [srcts/overlays/dialog.tsx:106](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/overlays/dialog.tsx#L106) |
+|  `cancelLabel?` | `readonly` | `string` | The label of the button that closes the dialog alone, “Cancel” by default. | [srcts/overlays/dialog.tsx:108](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/overlays/dialog.tsx#L108) |
+|  `onAction?` | `readonly` | () =\> `void` | What the button that confirms runs, before it closes the dialog. | [srcts/overlays/dialog.tsx:110](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/overlays/dialog.tsx#L110) |
 
 ## Sheets
 
 ### Sheet()
 
-> **Sheet**(`props`): `ReactElement`
+> **Sheet**(`props`):
+> [`ReactElement`](https://react.dev/learn/typescript)
 
 Defined in:
-[srcts/overlays/sheet.tsx:51](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/overlays/sheet.tsx#L51)
+[srcts/overlays/sheet.tsx:51](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/overlays/sheet.tsx#L51)
 
 The sheet of blockr.ui: React Aria’s SheetOverlay, Sheet, SheetBackdrop
 and SheetContent (<https://react-aria.adobe.com/Sheet>), drawn as one
@@ -162,14 +167,14 @@ shadow of a dialog, `shadow-lg`.
 
 #### Returns
 
-`ReactElement`
+[`ReactElement`](https://react.dev/learn/typescript)
 
 ------------------------------------------------------------------------
 
 ### SheetProps
 
 Defined in:
-[srcts/overlays/sheet.tsx:22](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/overlays/sheet.tsx#L22)
+[srcts/overlays/sheet.tsx:22](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/overlays/sheet.tsx#L22)
 
 The props of [`Sheet`](#sheet): those of React Aria’s SheetOverlay, and
 the ones below. Among React Aria’s are `position`, the edge of the
@@ -178,23 +183,25 @@ window that the sheet slides in from, the bottom by default, and
 
 #### Extends
 
-- `Omit`\<`SheetOverlayProps`, `"children"`\>
+- [`Omit`](https://www.typescriptlang.org/docs/handbook/utility-types.html#omittype-keys)\<`SheetOverlayProps`,
+  `"children"`\>
 
 #### Properties
 
 | Property | Modifier | Type | Description | Defined in |
 |----|----|----|----|----|
-|  `children?` | `readonly` | `ReactNode` \| ((`opts`) =\> `ReactNode`) | What the sheet holds, which it draws in a dialog. | [srcts/overlays/sheet.tsx:24](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/overlays/sheet.tsx#L24) |
-|  `overscrollPadding?` | `readonly` | `boolean` | Whether the sheet seems to go on past the edge of the window as the user drags it beyond that edge, as the starter kit’s `overscrollPadding` has it. It is true by default. | [srcts/overlays/sheet.tsx:30](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/overlays/sheet.tsx#L30) |
+|  `children?` | `readonly` | [`ReactNode`](https://react.dev/learn/typescript) \| ((`opts`) =\> [`ReactNode`](https://react.dev/learn/typescript)) | What the sheet holds, which it draws in a dialog. | [srcts/overlays/sheet.tsx:24](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/overlays/sheet.tsx#L24) |
+|  `overscrollPadding?` | `readonly` | `boolean` | Whether the sheet seems to go on past the edge of the window as the user drags it beyond that edge, as the starter kit’s `overscrollPadding` has it. It is true by default. | [srcts/overlays/sheet.tsx:30](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/overlays/sheet.tsx#L30) |
 
 ## Popovers
 
 ### Popover()
 
-> **Popover**(`props`): `ReactElement`
+> **Popover**(`props`):
+> [`ReactElement`](https://react.dev/learn/typescript)
 
 Defined in:
-[srcts/overlays/popover.tsx:25](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/overlays/popover.tsx#L25)
+[srcts/overlays/popover.tsx:25](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/overlays/popover.tsx#L25)
 
 The popover of blockr.ui: React Aria’s Popover
 (<https://react-aria.adobe.com/Popover>), drawn with the theme
@@ -217,4 +224,4 @@ React Aria writes on it. It draws in the colours of an overlay,
 
 #### Returns
 
-`ReactElement`
+[`ReactElement`](https://react.dev/learn/typescript)

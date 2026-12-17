@@ -12,10 +12,11 @@ Import them from `@blockr/ui`.
 
 ### Form()
 
-> **Form**(`props`): `ReactElement`
+> **Form**(`props`):
+> [`ReactElement`](https://react.dev/learn/typescript)
 
 Defined in:
-[srcts/inputs/form.tsx:22](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/form.tsx#L22)
+[srcts/inputs/form.tsx:22](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/form.tsx#L22)
 
 The form of blockr.ui: React Aria’s Form
 (<https://react-aria.adobe.com/Form>), drawn with the theme variables,
@@ -37,16 +38,17 @@ that the caller binds or holds the values of itself.
 
 #### Returns
 
-`ReactElement`
+[`ReactElement`](https://react.dev/learn/typescript)
 
 ------------------------------------------------------------------------
 
 ### FormLayout()
 
-> **FormLayout**(`props`): `ReactElement`
+> **FormLayout**(`props`):
+> [`ReactElement`](https://react.dev/learn/typescript)
 
 Defined in:
-[srcts/inputs/inputs.tsx:39](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/inputs.tsx#L39)
+[srcts/inputs/inputs.tsx:39](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/inputs.tsx#L39)
 
 The controls of a UI, one below the other, as Shopify’s Polaris names
 the component that does the same
@@ -58,23 +60,24 @@ its `children` in a grid, with a gap between them.
 
 #### Parameters
 
-| Parameter        | Type                         |
-|------------------|------------------------------|
-| `props`          | { `children`: `ReactNode`; } |
-| `props.children` | `ReactNode`                  |
+| Parameter | Type |
+|----|----|
+| `props` | { `children`: [`ReactNode`](https://react.dev/learn/typescript); } |
+| `props.children` | [`ReactNode`](https://react.dev/learn/typescript) |
 
 #### Returns
 
-`ReactElement`
+[`ReactElement`](https://react.dev/learn/typescript)
 
 ## Fields
 
 ### Field()
 
-> **Field**(`props`): `ReactElement`
+> **Field**(`props`):
+> [`ReactElement`](https://react.dev/learn/typescript)
 
 Defined in:
-[srcts/inputs/inputs.tsx:48](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/inputs.tsx#L48)
+[srcts/inputs/inputs.tsx:48](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/inputs.tsx#L48)
 
 A label that holds its input, so that it needs no id, as a block’s UI
 may be mounted in several places at once. It shows its `label` above the
@@ -82,24 +85,25 @@ input, which it holds as its `children`.
 
 #### Parameters
 
-| Parameter        | Type                                            |
-|------------------|-------------------------------------------------|
-| `props`          | { `label`: `string`; `children`: `ReactNode`; } |
-| `props.label`    | `string`                                        |
-| `props.children` | `ReactNode`                                     |
+| Parameter | Type |
+|----|----|
+| `props` | { `label`: `string`; `children`: [`ReactNode`](https://react.dev/learn/typescript); } |
+| `props.label` | `string` |
+| `props.children` | [`ReactNode`](https://react.dev/learn/typescript) |
 
 #### Returns
 
-`ReactElement`
+[`ReactElement`](https://react.dev/learn/typescript)
 
 ------------------------------------------------------------------------
 
 ### Label()
 
-> **Label**(`props`): `ReactElement`
+> **Label**(`props`):
+> [`ReactElement`](https://react.dev/learn/typescript)
 
 Defined in:
-[srcts/inputs/inputs.tsx:66](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/inputs.tsx#L66)
+[srcts/inputs/inputs.tsx:66](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/inputs.tsx#L66)
 
 The label of a field: React Aria’s Label, drawn with the theme
 variables, after the Label of React Aria’s Tailwind starter kit
@@ -116,16 +120,17 @@ at through `aria-labelledby`, such as a group of controls.
 
 #### Returns
 
-`ReactElement`
+[`ReactElement`](https://react.dev/learn/typescript)
 
 ------------------------------------------------------------------------
 
 ### Description()
 
-> **Description**(`props`): `ReactElement`
+> **Description**(`props`):
+> [`ReactElement`](https://react.dev/learn/typescript)
 
 Defined in:
-[srcts/inputs/inputs.tsx:81](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/inputs.tsx#L81)
+[srcts/inputs/inputs.tsx:81](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/inputs.tsx#L81)
 
 The description of a field: React Aria’s
 [`Text`](https://react-aria.adobe.com/ListBox#text-slots) in the slot
@@ -144,16 +149,17 @@ description is hidden then.
 
 #### Returns
 
-`ReactElement`
+[`ReactElement`](https://react.dev/learn/typescript)
 
 ------------------------------------------------------------------------
 
 ### FieldError()
 
-> **FieldError**(`props`): `ReactElement`
+> **FieldError**(`props`):
+> [`ReactElement`](https://react.dev/learn/typescript)
 
 Defined in:
-[srcts/inputs/inputs.tsx:92](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/inputs.tsx#L92)
+[srcts/inputs/inputs.tsx:92](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/inputs.tsx#L92)
 
 The error of a field: React Aria’s FieldError, which shows only while
 the field is invalid, in the colour of an error, after the FieldError of
@@ -168,16 +174,17 @@ FieldError. The inputs of blockr.ui draw their errors with it.
 
 #### Returns
 
-`ReactElement`
+[`ReactElement`](https://react.dev/learn/typescript)
 
 ------------------------------------------------------------------------
 
 ### FieldButton()
 
-> **FieldButton**(`props`): `ReactElement`
+> **FieldButton**(`props`):
+> [`ReactElement`](https://react.dev/learn/typescript)
 
 Defined in:
-[srcts/inputs/button.tsx:63](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/button.tsx#L63)
+[srcts/inputs/button.tsx:63](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/button.tsx#L63)
 
 A button inside a field, such as the button of the select’s field that
 clears the pick, or of the search field that clears the search: React
@@ -196,16 +203,17 @@ unless the button sets `slot={null}`.
 
 #### Returns
 
-`ReactElement`
+[`ReactElement`](https://react.dev/learn/typescript)
 
 ## Files
 
 ### DropZone()
 
-> **DropZone**(`props`): `ReactElement`
+> **DropZone**(`props`):
+> [`ReactElement`](https://react.dev/learn/typescript)
 
 Defined in:
-[srcts/inputs/dropzone.tsx:29](https://github.com/BristolMyersSquibb/blockr.ui/blob/40dd331fa6afa835e5911281d7dd0f549f2ce5a0/srcts/inputs/dropzone.tsx#L29)
+[srcts/inputs/dropzone.tsx:29](https://github.com/BristolMyersSquibb/blockr.ui/blob/7e66c30cf1a28b577fe9c9ce6dae1fbeab218df8/srcts/inputs/dropzone.tsx#L29)
 
 The drop zone of blockr.ui: React Aria’s DropZone
 (<https://react-aria.adobe.com/DropZone>), drawn with the theme
@@ -235,4 +243,4 @@ block class that receives it
 
 #### Returns
 
-`ReactElement`
+[`ReactElement`](https://react.dev/learn/typescript)
