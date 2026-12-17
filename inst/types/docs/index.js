@@ -57,7 +57,8 @@ function linkNames(project, exported, entries, introduced, external) {
         const match = /^`([A-Za-z_$][\w$]*)((?:\.[A-Za-z_$][\w$]*)*)(\(\))?`$/.exec(part.text);
         if (!match) return [part];
         const [, first = "", path = "", call] = match;
-        const url = path === "" ? external.get(first) : void 0;
+        const bare = call === void 0 && /^[a-z]/.test(first);
+        const url = path === "" && !bare ? external.get(first) : void 0;
         const outside = url === void 0 ? [part] : [{ kind: "inline-tag", tag: "@linkcode", text: part.text.slice(1, -1), target: url }];
         if (FOREIGN.test(preceding)) return outside;
         const members = path.split(".").slice(1);

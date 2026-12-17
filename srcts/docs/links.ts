@@ -41,6 +41,9 @@ const FOREIGN = /\b[A-Z][\w.-]*'s\s+$/;
 // A name that the reference does not document, as `DialogTrigger`, which
 // blockr.ui offers as React Aria has it, links the page of the other package's
 // documentation that the map `external` gives for it, if any.
+// A name in lower case links that page only as a call, as `iconMarkup()`,
+// since the name alone, as `picked`, may name a prop or a variable of the
+// comment's own.
 // A name after the possessive of another package, as React Aria's ComboBox,
 // names that package's declaration, and links only such a page.
 //
@@ -101,7 +104,8 @@ export function linkNames(
         const match = /^`([A-Za-z_$][\w$]*)((?:\.[A-Za-z_$][\w$]*)*)(\(\))?`$/.exec(part.text);
         if (!match) return [part];
         const [, first = "", path = "", call] = match;
-        const url = path === "" ? external.get(first) : undefined;
+        const bare = call === undefined && /^[a-z]/.test(first);
+        const url = path === "" && !bare ? external.get(first) : undefined;
         const outside: CommentDisplayPart[] = url === undefined ? [part] : [{ kind: "inline-tag", tag: "@linkcode", text: part.text.slice(1, -1), target: url }];
         if (FOREIGN.test(preceding)) return outside;
         const members = path.split(".").slice(1);

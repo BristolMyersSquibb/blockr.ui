@@ -955,6 +955,38 @@ export function makeThing(name: string): string {
   expect(things).toContain("whose value is a `Json`.");
 }, 60_000);
 
+test("links a name in lower case of another blockr package in a comment only as a call, since the name alone may name a prop", async () => {
+  await write({
+    ...blockrTypes,
+    "node_modules/@blockr/core/page-map.json": JSON.stringify({
+      address: "https://core.example/dev/articles/typescript/",
+      pages: { Json: "Values.html#json", picked: "Values.html#picked" },
+    }),
+    "srcts/thing.ts": `import type { Base } from "other";
+
+/** The props of \`Thing\`. */
+export interface ThingProps extends Base {
+  /** The name of the thing. */
+  readonly name: string;
+}
+
+/** Draws a thing. */
+export function Thing({ name }: ThingProps): string {
+  return name;
+}
+
+/** Makes the name of a thing from its \`picked\` value, as \`picked()\` gives it. */
+export function makeThing(name: string): string {
+  return name;
+}
+`,
+  });
+  const { pages, warnings } = await run(reference);
+
+  expect(warnings).toEqual([]);
+  expect(pages["Things.Rmd"]).toContain("from its `picked` value, as [`picked()`](https://core.example/dev/articles/typescript/Values.html#picked) gives it.");
+}, 60_000);
+
 test("fails on a map of pages that lacks the address of its reference or its pages, or beside which no package.json gives a name", async () => {
   const file = join(root, "node_modules/@blockr/core/page-map.json");
   await write({ ...blockrTypes, "node_modules/@blockr/core/page-map.json": JSON.stringify({ pages: { Json: "Values.html#json" } }) });

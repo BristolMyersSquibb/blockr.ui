@@ -229,6 +229,8 @@ export interface ReferenceOptions {
  *   A name that the reference does not document links a page only if the
  *   options give one for that name: a declaration of another blockr package,
  *   `JSONSchema7`, esbuild's `Plugin` or a part of React Aria.
+ *   Such a name in lower case links only as a call, as `iconMarkup()`, since
+ *   the name alone, as `picked`, may name a prop.
  *   The types that typedoc-plugin-mdn-links links, the other parts of React
  *   and esbuild, and the `State` of a block module link in types alone.
  *   A comment does not name a package, so if two packages give different
