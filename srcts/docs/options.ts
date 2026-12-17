@@ -230,7 +230,8 @@ export interface ReferenceOptions {
  *   A name that the reference does not document links a page only if the
  *   options give one for that name: a declaration of another blockr package,
  *   `JSONSchema7`, esbuild's `Plugin` or a part of React Aria.
- *   The other types above link in types alone.
+ *   The types that typedoc-plugin-mdn-links links, the other parts of React
+ *   and esbuild, and the `State` of a block module link in types alone.
  *   A comment does not name a package, so if two packages give different
  *   pages for a name, the name does not link either page.
  * - A declaration's anchor is its name, as `#blockhost`, and a member's is its

@@ -437,11 +437,13 @@ function listed<T>(given: readonly T[] | Readonly<Record<string, readonly T[]>>)
 // before any member takes an anchor.
 // It numbers a name that comes again on the page in another case, as
 // TypeDoc's Slugger does (ReferenceRouter).
-// That holds for a title of letters, digits, spaces and hyphens, and for the
-// anchors that TypeDoc's Slugger makes by default.
+// That holds for the anchors that TypeDoc's Slugger makes by default, and for
+// most titles of letters, digits, spaces and hyphens.
 // The router gives another file for a title with a character that it drops or
-// replaces, as `?` or `<`, and the reference then warns about each
-// declaration of the page (checkPageMap()).
+// replaces, as `?` or `<`, and for a title that differs only in case from that
+// of another page, or from index.
+// The reference then warns about each declaration of the page
+// (checkPageMap()).
 // A declaration that two entries export is documented with the first of them,
 // so it takes the page of the first.
 export function declarationPages(reference: Reference): Record<string, string> {
